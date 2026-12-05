@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "ms_MY", "name": "Bahasa Melayu (ms_MY)", "access_key": "$1(&2)$3", "version": "1.1.0", "author": "Gemini AI"},
+  "meta": {"locale": "ms_MY", "name": "Bahasa Melayu (ms_MY)", "access_key": "$1(&2)$3", "version": "1.1.1", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -105,7 +105,7 @@
           {"src": "Time Difference:", "dst": "Perbezaan Masa:"},
           {
             "src": "** Clear All (To delete one by one, right click the item.) **",
-            "dst": "** Kosongkan Semua (Untuk memadam satu demi satu, klik kanan pada item.) **"
+            "dst": "** Kosongkan Semua (Untuk memadam satu demi satu, klik kanan pada item) **"
           }
         ]
       },
@@ -489,6 +489,18 @@
           {"src": "PGP: Attach Public Key", "dst": "PGP: Lampirkan Kunci Awam", "hint_src": "Attach a PGP public key", "hint_dst": "Lampirkan kunci awam PGP"},
           {"src": "UI Language", "dst": "Bahasa Antara Muka", "hint_src": "Select the user interface language", "hint_dst": "Pilih bahasa antara muka"},
           {
+            "src": "Full-text Search",
+            "dst": "Carian Teks Penuh",
+            "hint_src": "Searches the full text of messages",
+            "hint_dst": "Cari keseluruhan teks dalam mesej"
+          },
+          {
+            "src": "Update Full-text Search Index",
+            "dst": "Kemas Kini Indeks Carian Teks Penuh",
+            "hint_src": "Updates the full-text search index",
+            "hint_dst": "Kemas kini indeks carian teks penuh"
+          },
+          {
             "src": "Voice Attachment",
             "dst": "Lampiran Suara",
             "hint_src": "Record your voice and attach it to the outgoing message.",
@@ -566,7 +578,7 @@
         "src": "Redirect",
         "dst": "Hala Semula",
         "hint_src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact",
-        "hint_dst": "Hala semula mesej yang dipilih dengan mengekalkan medan \"Daripada\", \"Kepada\", dsb"
+        "hint_dst": "Hala semula mesej yang dipilih dengan mengekalkan medan \"Daripada\", \"Kepada\", dsb."
       },
       {
         "cmd_id": 32784,
@@ -802,6 +814,11 @@
         "hint_src": "Create HTML message",
         "hint_dst": "Cipta mesej berformat HTML"
       },
+      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: Tinggi"},
+      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: Agak Tinggi"},
+      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: Biasa"},
+      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: Agak Rendah"},
+      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: Rendah"},
       {
         "cmd_id": 32856,
         "translate": true,
@@ -1061,11 +1078,11 @@
       {
         "cmd_id": 32933,
         "translate": true,
-        "dst": "Senarai Mel Berkaitan(&R): $1",
         "hint_src": "Associate the folder with a mailing list",
         "hint_dst": "Kaitkan folder dengan senarai mel",
         "mode": "regex",
-        "pattern": "^Related ML(?:: ?(.*))?$",
+        "pattern": "^Related ML(: ?.*)?$",
+        "replace": "Senarai Mel Berkaitan(&R)$1",
         "as_is": true
       },
       {
@@ -1164,6 +1181,9 @@
         "hint_src": "Open all the message threads of the current folder",
         "hint_dst": "Kembangkan semua jalur perbualan mesej dalam folder semasa"
       },
+      {"cmd_id": 32960, "translate": true, "src": "Compose To This Address", "dst": "Karang Kepada Alamat Ini"},
+      {"cmd_id": 32961, "translate": true, "src": "Reply To This Address", "dst": "Balas Kepada Alamat Ini"},
+      {"cmd_id": 32962, "translate": true, "src": "Add To Address Book", "dst": "Tambah Ke Buku Alamat"},
       {
         "cmd_id": 32963,
         "translate": true,
@@ -1249,11 +1269,12 @@
       {
         "cmd_id": 32982,
         "translate": true,
-        "src": "Customize List Columns(Z)",
+        "src": "Customize List Columns",
         "dst": "Sesuaikan Lajur Senarai",
         "hint_src": "Customize the columns headers of the list view.",
         "hint_dst": "Sesuaikan pengepala lajur bagi paparan senarai"
       },
+      {"cmd_id": 32983, "translate": true, "src": "F: Flag", "dst": "Bendera"},
       {
         "cmd_id": 32984,
         "translate": true,
@@ -1393,7 +1414,7 @@
       {
         "cmd_id": 33004,
         "translate": true,
-        "src": "View Memo(D)",
+        "src": "View Memo",
         "dst": "Lihat Memo",
         "hint_src": "Write or view a memo associated to the current message.",
         "hint_dst": "Tulis atau lihat memo yang dikaitkan dengan mesej semasa"
@@ -1406,16 +1427,18 @@
         "hint_src": "Go to the Headlines Search bar at the right top.",
         "hint_dst": "Pergi ke bar Carian Tajuk Utama di sebelah kanan atas"
       },
+      {"cmd_id": 33010, "translate": true, "src": "Copy", "dst": "Salin"},
       {
         "cmd_id": 33011,
         "translate": true,
-        "src": "Add Agent(Z)",
+        "src": "Add Agent",
         "dst": "Tambah Tugas Ejen",
         "hint_src": "Assign Agent to the selected messages.",
         "hint_dst": "Tugaskan Ejen kepada mesej yang dipilih",
         "tooltip_src": "Assign Agent to this message and give him/her tasks",
         "tooltip_dst": "Tugaskan Ejen kepada mesej ini dan berikan tugas kepadanya"
       },
+      {"cmd_id": 33012, "translate": true, "src": "Copy with Field", "dst": "Salin dengan Medan"},
       {
         "cmd_id": 33013,
         "translate": true,
@@ -1424,11 +1447,11 @@
         "hint_src": "Assign Agent with a \"Bookmark\" task to the selected messages.",
         "hint_dst": "Tugaskan Ejen dengan tanda \"Penanda Buku\" kepada mesej yang dipilih"
       },
-      {"cmd_id": 33017, "translate": true, "src": "Headlines Search (K)", "dst": "Bar Carian Tajuk Utama"},
+      {"cmd_id": 33017, "translate": true, "src": "Headlines Search", "dst": "Bar Carian Tajuk Utama"},
       {
         "cmd_id": 33019,
         "translate": true,
-        "src": "Go Previous Folder (Y)",
+        "src": "Go Previous Folder",
         "dst": "Ke Folder Sebelumnya",
         "hint_src": "Select previously open folder.",
         "hint_dst": "Pilih folder yang dibuka sebelumnya"
@@ -1436,11 +1459,13 @@
       {
         "cmd_id": 33021,
         "translate": true,
-        "src": "Go Original Message (J)",
+        "src": "Go Original Message",
         "dst": "Ke Mesej Asal",
         "hint_src": "Open the original message this item links.",
         "hint_dst": "Buka mesej asal yang dipautkan oleh item ini"
       },
+      {"cmd_id": 33022, "translate": true, "src": "Headlines Search", "dst": "Carian Tajuk Utama"},
+      {"cmd_id": 33023, "translate": true, "src": "Query", "dst": "Carian"},
       {
         "cmd_id": 33024,
         "translate": true,
@@ -1483,6 +1508,23 @@
         "hint_src": "Opens Becky! data folder location",
         "hint_dst": "Buka lokasi folder data Becky!"
       },
+      {"cmd_id": 40947, "translate": true, "hint_src": "(Automatic)", "hint_dst": "(Automatik)"},
+      {"cmd_id": 40948, "translate": true, "hint_src": "Maroon", "hint_dst": "Merah Hati"},
+      {"cmd_id": 40949, "translate": true, "hint_src": "Green", "hint_dst": "Hijau"},
+      {"cmd_id": 40950, "translate": true, "hint_src": "Olive", "hint_dst": "Zaitun"},
+      {"cmd_id": 40951, "translate": true, "hint_src": "Navy", "hint_dst": "Biru Laut"},
+      {"cmd_id": 40952, "translate": true, "hint_src": "Purple", "hint_dst": "Ungu"},
+      {"cmd_id": 40953, "translate": true, "hint_src": "Teal", "hint_dst": "Hijau Kebiruan"},
+      {"cmd_id": 40954, "translate": true, "hint_src": "Gray", "hint_dst": "Kelabu"},
+      {"cmd_id": 40955, "translate": true, "hint_src": "Silver", "hint_dst": "Perak"},
+      {"cmd_id": 40956, "translate": true, "hint_src": "Red", "hint_dst": "Merah"},
+      {"cmd_id": 40957, "translate": true, "hint_src": "Lime", "hint_dst": "Hijau Limau"},
+      {"cmd_id": 40958, "translate": true, "hint_src": "Yellow", "hint_dst": "Kuning"},
+      {"cmd_id": 40959, "translate": true, "hint_src": "Blue", "hint_dst": "Biru"},
+      {"cmd_id": 40960, "translate": true, "hint_src": "Fuchsia", "hint_dst": "Fuchsia"},
+      {"cmd_id": 40961, "translate": true, "hint_src": "Aqua", "hint_dst": "Biru Muda"},
+      {"cmd_id": 40962, "translate": true, "hint_src": "White", "hint_dst": "Putih"},
+      {"cmd_id": 40963, "translate": true, "hint_src": "Others...", "hint_dst": "Lain-lain..."},
       {"cmd_id": 42778, "translate": true, "src": "Address Book", "dst": "Buku Alamat", "hint_src": "Open Address Book", "hint_dst": "Buka Buku Alamat"},
       {
         "cmd_id": 42787,
@@ -1589,7 +1631,7 @@
           {"src": "Becky2! Multicolor Icons.", "dst": "Ikon Pelbagai Warna Becky2!"},
           {"src": "Becky! PGP Plug-In", "dst": "Pemalam PGP Becky!"},
           {"src": "Becky! Voice Message Plug-in", "dst": "Pemalam Mesej Suara Becky!"},
-          {"src": "Becky! UI Inspector", "dst": "Pemeriksa UI Becky!"},
+          {"src": "Becky! Full-text Search", "dst": "Carian Teks Penuh Becky!"},
           {"src": "Becky! I18n", "dst": "Antarabangsa (I18n) Becky!"}
         ]
       },
@@ -1747,6 +1789,21 @@
                   "control_subtype": "SysListView32",
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
+                  "column_data": [
+                    {
+                      "column_name": "Subject",
+                      "translate": true,
+                      "mode": "regex",
+                      "rules": [
+                        {"pattern": "\\{Need to Reply\\}", "replace": "{Perlu Dibalas}"},
+                        {"pattern": "\\{Need to Send\\}", "replace": "{Perlu Dihantar}"},
+                        {"pattern": "\\{Need Action\\}", "replace": "{Perlu Tindakan}"},
+                        {"pattern": "\\{Watch for Reply\\}", "replace": "{Pantau Balasan}"},
+                        {"pattern": "\\{Follow the Topic\\}", "replace": "{Ikuti Topik Ini}"},
+                        {"pattern": "\\{Bookmark\\}", "replace": "{Penanda Buku}"}
+                      ]
+                    }
+                  ],
                   "children": [
                     {
                       "class_name": "SysHeader32",
@@ -1761,6 +1818,7 @@
                         {"translate": true, "src": "Sent Date", "dst": "Tarikh Dihantar"},
                         {"translate": true, "src": "Received Date", "dst": "Tarikh Diterima"},
                         {"translate": true, "src": "Delivered Date", "dst": "Tarikh Diserahkan"},
+                        {"translate": true, "src": "Scheduled Date", "dst": "Tarikh Dijadualkan"},
                         {"translate": true, "src": "Size", "dst": "Saiz"},
                         {"translate": true, "src": "Deadline", "dst": "Tarikh akhir"},
                         {"translate": true, "src": "Comment", "dst": "Catatan"},
@@ -1774,10 +1832,6 @@
                         {"translate": true, "src": "SMTP Server", "dst": "Pelayan SMTP"}
                       ]
                     }
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "\\{Need to Reply\\}", "replace": "{Perlu Dibalas}"},
-                    {"pattern": "\\{Follow the Topic\\}", "replace": "{Ikuti Topik Ini}"}
                   ]
                 },
                 {
@@ -1785,6 +1839,24 @@
                   "ctrl_id": 59664,
                   "control_subtype": "ChildDialog",
                   "translate": false,
+                  "dynamic_data": [
+                    {"pattern": "^Task:\\s", "replace": "Tugas: "},
+                    {"pattern": "Need Action", "replace": "Perlu Tindakan"},
+                    {"pattern": "Until Read", "replace": "Sehingga Dibaca"},
+                    {"pattern": "Until Forwarded", "replace": "Sehingga Dimajukan"},
+                    {"pattern": "Until Deadline", "replace": "Sehingga Tarikh Akhir"},
+                    {"pattern": "Need to Reply", "replace": "Perlu Dibalas"},
+                    {"pattern": "Need to Send", "replace": "Perlu Dihantar"},
+                    {"pattern": "Watch for Reply", "replace": "Pantau Balasan"},
+                    {"pattern": "Follow the Topic", "replace": "Ikuti Topik Ini"},
+                    {"pattern": "Bookmark", "replace": "Penanda Buku"},
+                    {"pattern": "Done on\\s", "replace": "Selesai pada "},
+                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
+                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
+                    {"pattern": "^Deadline:", "replace": "Tarikh akhir:"},
+                    {"pattern": "more days?", "replace": "hari"},
+                    {"pattern": "^Comment:", "replace": "Catatan:"}
+                  ],
                   "children": [
                     {"class_name": "Button", "ctrl_id": 148, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
                     {"class_name": "Button", "ctrl_id": 166, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
@@ -1813,28 +1885,48 @@
                       ],
                       "children": [{"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false}]
                     },
-                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From: ", "dst": "Dari: "},
+                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From", "dst": "Dari"},
                     {"class_name": "Edit", "ctrl_id": 1005, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To: ", "dst": "Ke: "},
+                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To", "dst": "Ke"},
                     {"class_name": "Edit", "ctrl_id": 115, "control_subtype": "Edit", "translate": true, "mode": "regex", "pattern": "Cc: ", "replace": "Cc: "},
-                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject: ", "dst": "Subjek: "},
+                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject", "dst": "Subjek"},
                     {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date: ", "dst": "Date: "},
+                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date", "dst": "Date"},
                     {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "Status"},
+                    {
+                      "class_name": "Static",
+                      "ctrl_id": 1544,
+                      "control_subtype": "TextStatic",
+                      "translate": true,
+                      "src": "Status",
+                      "dst": "Status",
+                      "widen_by": 0
+                    },
                     {
                       "class_name": "ComboBox",
                       "ctrl_id": 1532,
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
-                      "items": [
-                        {"index": 0, "src": "Active", "dst": "Aktif"},
-                        {"index": 1, "src": "Done", "dst": "Selesai"},
-                        {"index": 2, "src": "Suspended", "dst": "Ditangguhkan"}
-                      ]
+                      "items": [{"src": "Active", "dst": "Aktif"}, {"src": "Done", "dst": "Selesai"}, {"src": "Suspended", "dst": "Ditangguhkan"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Edit Task", "dst": "Sunting Tugas"},
-                    {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete Task", "dst": "Padam Tugas"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Edit Task",
+                      "dst": "Sunting Tugas",
+                      "widen_by": 8
+                    },
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1067,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Delete Task",
+                      "dst": "Padam Tugas",
+                      "widen_by": 4
+                    },
                     {
                       "class_name": "Button",
                       "ctrl_id": 1069,
@@ -1842,18 +1934,17 @@
                       "translate": true,
                       "rules": [{"src": "To Original", "dst": "Ke Asal"}, {"src": "To \"Tasks\"", "dst": "Ke Tugas"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1552, "control_subtype": "PushButton", "translate": true, "src": "Next->", "dst": "Seterusnya->"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1552,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Next->",
+                      "dst": "&N-->",
+                      "as_is": true
+                    },
                     {"class_name": "Static", "ctrl_id": 1554, "control_subtype": "TextStatic", "translate": false, "src": "[99/99]"},
                     {"class_name": "EdgeBrowserHost", "ctrl_id": 105, "control_subtype": "EdgeBrowserHost", "translate": false}
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "^Task:\\s*Need to Reply", "replace": "Tugas: Perlu Dibalas"},
-                    {"pattern": "^Task:\\s*Follow the Topic", "replace": "Tugas: Ikuti Topik Ini"},
-                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
-                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
-                    {"pattern": "^Deadline:", "replace": "Tarikh akhir:"},
-                    {"pattern": "more days?", "replace": "hari"},
-                    {"pattern": "^Comment:", "replace": "Catatan:"}
                   ]
                 }
               ]
@@ -1913,17 +2004,6 @@
             {"pattern": "^Compose - From:\\s*(.*)$", "replace": "Karang - Daripada: $1"},
             {"pattern": "^Reply - From:\\s*(.*)$", "replace": "Balas - Daripada: $1"},
             {"pattern": "^Forward - From:\\s*(.*)$", "replace": "Majukan - Daripada: $1"}
-          ]
-        },
-        "glyph_menu": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^(\\d+:\\s*)High$", "replace": "$1Tinggi"},
-            {"pattern": "^(\\d+:\\s*)Middle High$", "replace": "$1Sederhana Tinggi"},
-            {"pattern": "^(\\d+:\\s*)Normal$", "replace": "$1Normal"},
-            {"pattern": "^(\\d+:\\s*)Middle Low$", "replace": "$1Sederhana Rendah"},
-            {"pattern": "^(\\d+:\\s*)Low$", "replace": "$1Rendah"}
           ]
         }
       },
@@ -2047,17 +2127,14 @@
               "translate": false,
               "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
             },
-            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "Pengepala"},
+            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "Pengepala", "widen_by": 6},
             {"class_name": "Static", "ctrl_id": 10537, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "Tandatangan"},
             {
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
               "translate": true,
-              "items": [
-                {"index": 0, "translate": true, "src": "(No Signature)", "dst": "(Tiada tandatangan)"},
-                {"index": 1, "translate": true, "src": "Default", "dst": "Lalai"}
-              ]
+              "items": [{"src": "(No Signature)", "dst": "(Tiada tandatangan)"}, {"src": "Default", "dst": "Lalai"}]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
             {"class_name": "Button", "ctrl_id": 10549, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -2110,8 +2187,24 @@
                     },
                     {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Tambah"},
                     {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Padam"},
-                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "Input"},
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "Kosongkan"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1466,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Input",
+                      "dst": "Input",
+                      "widen_by": 0
+                    },
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Clear",
+                      "dst": "Kosongkan",
+                      "widen_by": 8
+                    },
                     {"class_name": "Button", "ctrl_id": 1177, "control_subtype": "PushButton", "translate": true, "src": "Up", "dst": "Atas"},
                     {"class_name": "Button", "ctrl_id": 1178, "control_subtype": "PushButton", "translate": true, "src": "Down", "dst": "Bawah"}
                   ]
@@ -2137,10 +2230,10 @@
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
                       "items": [
-                        {"index": 0, "translate": true, "src": "by Name", "dst": "Ikut Nama"},
-                        {"index": 1, "translate": true, "src": "by E-mail", "dst": "Ikut E-mel"},
-                        {"index": 2, "translate": true, "src": "by Name & E-mail", "dst": "Ikut Nama dan E-mel"},
-                        {"index": 3, "translate": true, "src": "by Note", "dst": "Ikut Nota"}
+                        {"src": "by Name", "dst": "Ikut Nama"},
+                        {"src": "by E-mail", "dst": "Ikut E-mel"},
+                        {"src": "by Name & E-mail", "dst": "Ikut Nama dan E-mel"},
+                        {"src": "by Note", "dst": "Ikut Nota"}
                       ]
                     },
                     {"class_name": "Button", "ctrl_id": 1305, "control_subtype": "PushButton", "translate": true, "src": "Search", "dst": "Cari"},
@@ -2190,7 +2283,7 @@
                     {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
                     {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Work phone", "dst": "Telefon Kerja"},
                     {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Faks"},
+                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Faks", "widen_by": 4},
                     {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
                     {
                       "class_name": "Static",
@@ -2257,6 +2350,2328 @@
               "dst": "Untuk memasukkan alamat e-mel ke dalam mesej keluar, klik butang \"Karang\"."
             },
             {"index": 1, "translate": true, "mode": "regex", "pattern": "^Addresses:\\s*(.*?)\\s*$", "replace": "Bilangan: $1"}
+          ]
+        }
+      ]
+    },
+    "#32770:General Setup": {
+      "class_name": "#32770",
+      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "Tetapan Umum"}},
+      "children": [
+        {
+          "class_name": "SysTabControl32",
+          "ctrl_id": 12320,
+          "control_subtype": "SysTabControl32",
+          "translate": true,
+          "tabs": [
+            {"index": 0, "translate": true, "src": "General", "dst": "Umum"},
+            {"index": 1, "translate": true, "src": "Tree/List", "dst": "Pepohon/Senarai"},
+            {"index": 2, "translate": true, "src": "Message View", "dst": "Paparan Mesej"},
+            {"index": 3, "translate": true, "src": "Editor", "dst": "Penyunting"},
+            {"index": 4, "translate": true, "src": "Citation", "dst": "Petikan"},
+            {"index": 5, "translate": true, "src": "Languages", "dst": "Bahasa"},
+            {"index": 6, "translate": true, "src": "Shortcut Keys", "dst": "Kekunci Pintas"},
+            {"index": 7, "translate": true, "src": "Keywords", "dst": "Kata Kunci"},
+            {"index": 8, "translate": true, "src": "Send", "dst": "Hantar"},
+            {"index": 9, "translate": true, "src": "Receive", "dst": "Terima"},
+            {"index": 10, "translate": true, "src": "MIME", "dst": "MIME"},
+            {"index": 11, "translate": true, "src": "Advanced", "dst": "Lanjutan"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "General",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Startup", "dst": "Semasa Permulaan"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1166,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Collection and Delivery\".",
+              "dst": "Jalankan \"Pengumpulan Dan Penghantaran\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Send and Receive\".",
+              "dst": "Jalankan \"Hantar Dan Terima\""
+            },
+            {"class_name": "Button", "ctrl_id": 1167, "control_subtype": "AutoCheckBox", "translate": true, "src": "Minimize.", "dst": "Minimumkan tetingkap"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Exit", "dst": "Semasa Keluar"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Empty Trashbox.",
+              "dst": "Kosongkan folder Sampah"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn unsent messages in Outbox.",
+              "dst": "Beri amaran mesej belum dihantar di Peti Keluar"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Sort messages to folders.",
+              "dst": "Isih mesej ke dalam folder"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Warning", "dst": "Amaran"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1132,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn opening these types of attachments",
+              "dst": "Beri amaran apabila membuka jenis lampiran ini"
+            },
+            {"class_name": "Edit", "ctrl_id": 1133, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1134,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not allow executing these types",
+              "dst": "Jangan benarkan pelaksanaan jenis fail ini"
+            },
+            {"class_name": "Edit", "ctrl_id": 1135, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1495,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn outgoing attachments, too.",
+              "dst": "Beri amaran bagi lampiran keluar juga"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm posting to mailing lists.",
+              "dst": "Sahkan sebelum menghantar ke senarai mel"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1458,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm trashing mail items.",
+              "dst": "Sahkan sebelum membuang item mel ke Sampah"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1469,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn External Link.",
+              "dst": "Beri amaran pautan luaran"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1488,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn drag and drop to Outbox.",
+              "dst": "Beri amaran seret dan lepas ke Peti Keluar"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1489,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn reediting a message if \"From\" is not me.",
+              "dst": "Beri amaran sunting semula jika \"Daripada\" bukan saya"
+            },
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Others", "dst": "Lain-lain"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Instant Lock", "dst": "Kunci Segera"},
+            {"class_name": "Button", "ctrl_id": 1354, "control_subtype": "AutoCheckBox", "translate": true, "src": "Unlocking word", "dst": "Kata buka kunci"},
+            {"class_name": "Button", "ctrl_id": 1355, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "Tukar"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Need when restoring from minimized window.",
+              "dst": "Diperlukan semasa memulihkan tetingkap minimum"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Misc.", "dst": "Pelbagai"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show only on tasktray when minimized.",
+              "dst": "Papar di dulang sistem sahaja apabila diminimumkan"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show network error on the statusbar instead of a message box.",
+              "dst": "Papar ralat rangkaian pada bar status bukan kotak mesej"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1517,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Delete History for Search, etc.",
+              "dst": "Padam Sejarah Carian, dsb."
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1524,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Make it \"Default\" mail program.",
+              "dst": "Jadikan program mel \"Lalai\""
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Tree/List",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Tree View", "dst": "Paparan Pepohon"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Bring up the current mailbox on top.",
+              "dst": "Naikkan peti mel semasa ke bahagian atas"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show unread number.",
+              "dst": "Papar bilangan belum dibaca"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Collapse tree items that were expanded while D&D.",
+              "dst": "Lipat item pepohon yang dikembangkan semasa seret dan lepas"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Folders",
+              "dst": "Tindakan Semasa Menukar Folder"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "Tiada tindakan"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select Last Read Message",
+              "dst": "Pilih Mesej Terakhir Dibaca"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select First Unread Message",
+              "dst": "Pilih Mesej Pertama Belum Dibaca"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Mailboxes",
+              "dst": "Tindakan Semasa Menukar Peti Mel"
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "Tiada tindakan"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 112,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\"",
+              "dst": "Pilih \"Peti Masuk\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Tasks\"",
+              "dst": "Pilih \"Tugas\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 121,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\" if \"Tasks\" is empty",
+              "dst": "Pilih \"Peti Masuk\" jika \"Tugas\" kosong"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "\"Tasks\" folder", "dst": "Folder \"Tugas\""},
+            {
+              "class_name": "Button",
+              "ctrl_id": 122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always Visible.",
+              "dst": "Sentiasa Kelihatan"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1097,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Delete \"Done\" tasks after",
+              "dst": "Padam tugas \"Selesai\" selepas"
+            },
+            {"class_name": "Edit", "ctrl_id": 1552, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 1553, "control_subtype": "TextStatic", "translate": true, "src": "days.", "dst": "hari"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"Green\" tasks' count.",
+              "dst": "Papar bilangan tugas \"Hijau\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1554,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add task name to Subject.",
+              "dst": "Tambah nama tugas pada Subjek"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "List View", "dst": "Paparan Senarai"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Message Orders", "dst": "Susunan Mesej"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1072,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember Until Exit",
+              "dst": "Ingat Sehingga Keluar"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1073,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember After Exit",
+              "dst": "Ingat Selepas Keluar"
+            },
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do not Remember", "dst": "Jangan Ingat"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "If \"From\" is me, show \"--> To\" instead.",
+              "dst": "Jika \"Daripada\" ialah saya, papar \"--> Kepada\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting priority items (Priority 1 or 2).",
+              "dst": "Larang memadam item keutamaan (Tahap 1 atau 2)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting flagged items.",
+              "dst": "Larang memadam item berbendera"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting tasked items outside \"Tasks\".",
+              "dst": "Larang memadam item bertugas di luar \"Tugas\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Unread Browsing",
+              "dst": "Pelayaran Belum Dibaca"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Keep current item in the middle.",
+              "dst": "Kekalkan item semasa di tengah"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Pause at the last message in a folder.",
+              "dst": "Berhenti pada mesej terakhir dalam folder"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Double click to view a message.",
+              "dst": "Klik dua kali untuk melihat mesej"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1557,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disallow dropping to outbox.",
+              "dst": "Larang melepaskan item ke Peti Keluar"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tree items\nspacing",
+              "dst": "Jarak item\npepohon"
+            },
+            {"class_name": "Edit", "ctrl_id": 1571, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "List items\nspacing",
+              "dst": "Jarak item\nsenarai"
+            },
+            {"class_name": "Edit", "ctrl_id": 1572, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Size%", "dst": "Saiz%"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false, "move_by": 6},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1573,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "(default font)", "dst": "(fon lalai)"}]
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Message View",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Action for URL/E-mail",
+              "dst": "Tindakan untuk URL/E-mel"
+            },
+            {"class_name": "Button", "ctrl_id": 1099, "control_subtype": "AutoRadioButton", "translate": true, "src": "Single Click", "dst": "Klik Tunggal"},
+            {"class_name": "Button", "ctrl_id": 1100, "control_subtype": "AutoRadioButton", "translate": true, "src": "Double Click", "dst": "Klik Dua Kali"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "URL", "dst": "URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1094,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open with Browser",
+              "dst": "Buka dengan Pelayar"
+            },
+            {"class_name": "Button", "ctrl_id": 1095, "control_subtype": "AutoRadioButton", "translate": true, "src": "Copy URL", "dst": "Salin URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1096,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do Nothing Special",
+              "dst": "Tiada Tindakan Khas"
+            },
+            {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use DDE", "dst": "Guna DDE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "E-mel", "widen_by": 4},
+            {"class_name": "Button", "ctrl_id": 1090, "control_subtype": "AutoRadioButton", "translate": true, "src": "Compose E-mail", "dst": "Karang E-mel"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Add to Address Book",
+              "dst": "Tambah ke Buku Alamat"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1092,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Copy E-mail address",
+              "dst": "Salin alamat E-mel"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1093,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do Nothing Special",
+              "dst": "Tiada Tindakan Khas"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Scroll Mode", "dst": "Mod Tatal"},
+            {"class_name": "Button", "ctrl_id": 1087, "control_subtype": "AutoRadioButton", "translate": true, "src": "Smooth", "dst": "Lancar"},
+            {"class_name": "Button", "ctrl_id": 1088, "control_subtype": "AutoRadioButton", "translate": true, "src": "Skip", "dst": "Langkau"},
+            {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "by Half Page", "dst": "Separuh Halaman"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wheel amount", "dst": "Jumlah roda"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0=Windows default)",
+              "dst": "(0=lalai Windows)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Color", "dst": "Warna"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Target", "dst": "Sasaran"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Text", "dst": "Teks"},
+                {"src": "Background", "dst": "Latar Belakang"},
+                {"src": "Cited Lines", "dst": "Baris Petikan"},
+                {"src": "Signature", "dst": "Tandatangan"},
+                {"src": "URL and E-mail", "dst": "URL dan E-mel"},
+                {"src": "CRLF", "dst": "Pemisah Baris (CRLF)"},
+                {"src": "Tabs", "dst": "Tab"},
+                {"src": "Control Codes", "dst": "Kod Kawalan"},
+                {"src": "Ruler", "dst": "Pembaris"},
+                {"src": "Ruler Background", "dst": "Latar Belakang Pembaris"},
+                {"src": "Marked Lines", "dst": "Baris Bertanda"},
+                {"src": "Changed Mark", "dst": "Tanda Perubahan"},
+                {"src": "UnderLine", "dst": "Garis Bawah"},
+                {"src": "Unread Count in TreeView", "dst": "Bilangan Belum Dibaca di Pepohon"},
+                {"src": "Attention:Red Background", "dst": "Perhatian: Latar Merah"},
+                {"src": "Attention:Green Background", "dst": "Perhatian: Latar Hijau"},
+                {"src": "Attention:Yellow Background", "dst": "Perhatian: Latar Kuning"},
+                {"src": "Attention:Text", "dst": "Perhatian: Teks"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1098, "control_subtype": "OwnerDrawButton", "translate": true, "src": "Color", "dst": "Warna"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mark read immediately when opened.",
+              "dst": "Tanda dibaca serta-merta apabila dibuka"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Wrap long lines to fit the window.",
+              "dst": "Balut baris panjang agar muat tetingkap"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Operate 4way button by the cursor key.",
+              "dst": "Kawal butang 4 arah dengan kekunci anak panah"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always wheel scroll when focused.",
+              "dst": "Sentiasa tatal dengan roda apabila difokus"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1169,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat uuencode in body as an attachment.",
+              "dst": "Anggap uuencode dalam isi sebagai lampiran"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1170,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat BinHex in body as an attachment.",
+              "dst": "Anggap BinHex dalam isi sebagai lampiran"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1171,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Convert EUC messages.",
+              "dst": "Tukar mesej berkod EUC"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always show Tab Sheets.",
+              "dst": "Sentiasa papar helaian tab"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1468,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Large icon view for attachments.",
+              "dst": "Paparan ikon besar untuk lampiran"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1529,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "\"Save & Open\" attachments by default.",
+              "dst": "Guna \"Simpan dan Buka\" lampiran secara lalai"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1566,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Extract attachments from ms-tnef",
+              "dst": "Ekstrak lampiran daripada ms-tnef"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Spacing Between Lines",
+              "dst": "Jarak Antara Baris"
+            },
+            {"class_name": "Edit", "ctrl_id": 1234, "control_subtype": "Edit", "translate": false},
+            {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "dots", "dst": "titik", "widen_by": 6},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "HTML View", "dst": "Paparan HTML"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1474,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Convert to plain text",
+              "dst": "Tukar ke teks biasa"
+            },
+            {"class_name": "Button", "ctrl_id": 1475, "control_subtype": "AutoRadioButton", "translate": true, "src": "HTML View", "dst": "Paparan HTML"},
+            {"class_name": "Button", "ctrl_id": 1476, "control_subtype": "AutoRadioButton", "translate": true, "src": "View Source", "dst": "Lihat Sumber"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "(text/html) as attachments",
+              "dst": "(text/html) sebagai lampiran"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use cache if offline",
+              "dst": "Guna cache jika luar talian"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "View HTML prior to Text",
+              "dst": "Utamakan HTML daripada Teks",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reply/Forward as HTML",
+              "dst": "Balas/Majukan sebagai HTML"
+            },
+            {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "AutoCheckBox", "translate": true, "src": "Disable Scripts", "dst": "Lumpuhkan Skrip"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not download pictures",
+              "dst": "Jangan muat turun gambar"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1585,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable GPU (needs reboot)",
+              "dst": "Lumpuh GPU (mula semula)"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Editor",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 1591, "control_subtype": "PushButton", "translate": true, "src": "Language", "dst": "Bahasa"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1592,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "mode": "regex",
+              "rules": [
+                {"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "Auto: $1, Lokal Tidak Diketahui ($2)"},
+                {"pattern": "^Auto:", "replace": "Auto:"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1282,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use inline HTML editor (MSHTML)",
+              "dst": "Guna penyunting HTML sebaris (MSHTML)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1578,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Automatically show the touch keyboard in tablet mode.",
+              "dst": "Papar papan kekunci sentuh secara automatik dalam mod tablet"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1457,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Open IME Automatically. (if available)",
+              "dst": "Buka IME secara automatik (jika tersedia)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Max Columns", "dst": "Lajur Maks."},
+            {"class_name": "Edit", "ctrl_id": 1123, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to fit the window)",
+              "dst": "(0=muat tetingkap)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Formatting Columns",
+              "dst": "Lajur Format Auto"
+            },
+            {"class_name": "Edit", "ctrl_id": 1122, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tab Size",
+              "dst": "Saiz Tab",
+              "widen_by": 16
+            },
+            {"class_name": "Edit", "ctrl_id": 1127, "control_subtype": "Edit", "translate": false, "move_by": 12},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Editing Options",
+              "dst": "Pilihan Penyuntingan"
+            },
+            {"class_name": "Button", "ctrl_id": 1119, "control_subtype": "AutoCheckBox", "translate": true, "src": "Auto Indent", "dst": "Inden Automatik"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Multibyte spaces, too",
+              "dst": "Termasuk ruang berbilang bait"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Soft Tabs (uses spcs instead of a hardtab)",
+              "dst": "Tab Lembut (guna ruang dan bukan Tab)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1125,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Permit Caret After End of Line",
+              "dst": "Benarkan Kursor Selepas Akhir Baris"
+            },
+            {"class_name": "Button", "ctrl_id": 1126, "control_subtype": "AutoCheckBox", "translate": true, "src": "Free Caret", "dst": "Kursor Bebas"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Oidashi", "dst": "Oidashi"},
+            {"class_name": "Edit", "ctrl_id": 1137, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Burasage", "dst": "Burasage"},
+            {"class_name": "Edit", "ctrl_id": 1138, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Spelling Checker", "dst": "Penyemak Ejaan"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1163,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Before Sending Message",
+              "dst": "Semak Sebelum Menghantar Mesej"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Initial Font Size", "dst": "Saiz Fon Awal"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1571,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "0 (unspecified)", "dst": "0 (tidak ditentukan)"},
+                {"src": "1 (smallest)", "dst": "1 (terkecil)"},
+                {"src": "4 (standard)", "dst": "4 (piawai)"},
+                {"src": "7 (largest)", "dst": "7 (terbesar)"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1283,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use auto complete for To, Cc, and Bcc fields.",
+              "dst": "Guna lengkap automatik untuk medan Kepada, Cc dan Bcc"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Backup Interval",
+              "dst": "Selang Sandaran Auto"
+            },
+            {"class_name": "Edit", "ctrl_id": 1124, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "saat"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Display", "dst": "Paparan"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Changed Mark", "dst": "Tanda Perubahan"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Tab and CRLF",
+              "dst": "Tab dan CRLF",
+              "widen_by": 10
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Underline", "dst": "Garis Bawah"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoCheckBox", "translate": true, "src": "Line Pointer", "dst": "Penunjuk Baris"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1570,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always focus to the editor when composing.",
+              "dst": "Sentiasa fokus pada penyunting semasa mengarang"
+            },
+            {"class_name": "Button", "ctrl_id": 1473, "control_subtype": "PushButton", "translate": true, "src": "External Editors", "dst": "Penyunting Luar"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Citation",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Citation Prefix (for Replying)",
+              "dst": "Awalan Petikan (untuk Membalas)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1353, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "With Name",
+              "dst": "Dengan Nama",
+              "widen_by": 10
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1081,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Part of E-mail",
+              "dst": "Sebahagian E-mel"
+            },
+            {"class_name": "Button", "ctrl_id": 1082, "control_subtype": "AutoRadioButton", "translate": true, "src": "Name", "dst": "Nama"},
+            {"class_name": "Button", "ctrl_id": 1083, "control_subtype": "AutoRadioButton", "translate": true, "src": "Initial", "dst": "Singkatan"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Other Prefixes: (separate by , )",
+              "dst": "Awalan Lain (asingkan dengan , )"
+            },
+            {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add reply sequence number to Subject.",
+              "dst": "Tambah nombor urutan balasan pada Subjek"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use template for replying.",
+              "dst": "Guna templat untuk membalas"
+            },
+            {"class_name": "Edit", "ctrl_id": 1086, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show Reference View.",
+              "dst": "Papar Paparan Rujukan"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use special template for forwarding.",
+              "dst": "Guna templat khas untuk memajukan"
+            },
+            {"class_name": "Edit", "ctrl_id": 1167, "control_subtype": "Edit", "translate": false}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Languages",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Language Settings", "dst": "Tetapan Bahasa"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Language", "dst": "Bahasa"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "(Default)", "dst": "(Lalai)"},
+                {"src": "US-ASCII (7bit ASCII)", "dst": "US-ASCII (7bit ASCII)"},
+                {"src": "ISO-8859-1 (Latin1)", "dst": "ISO-8859-1 (Latin1)"},
+                {"src": "ISO-8859-2 (Latin2)", "dst": "ISO-8859-2 (Latin2)"},
+                {"src": "ISO-8859-15 (Latin9)", "dst": "ISO-8859-15 (Latin9)"},
+                {"src": "ISO-2022-JP (Japanese)", "dst": "ISO-2022-JP (Jepun)"},
+                {"src": "ks_c_5601-1987 (Korean UHC Windows)", "dst": "ks_c_5601-1987 (Korea UHC Windows)"},
+                {"src": "ISO-2022-KR (Korean RFC1557)", "dst": "ISO-2022-KR (Korea RFC1557)"},
+                {"src": "BIG5 (Chinese Traditional)", "dst": "BIG5 (Cina Tradisional)"},
+                {"src": "GB2312 (Chinese Simplified)", "dst": "GB2312 (Cina Ringkas)"},
+                {"src": "GB18030 (Chinese National Standard)", "dst": "GB18030 (Piawaian Kebangsaan Cina)"},
+                {"src": "HZ-GB-2312 (Chinese Simplified HZ)", "dst": "HZ-GB-2312 (Cina Ringkas HZ)"},
+                {"src": "koi8-r (Russian koi8)", "dst": "koi8-r (Rusia koi8)"},
+                {"src": "koi8-u (Ukrainian koi8)", "dst": "koi8-u (Ukraine koi8)"},
+                {"src": "Windows-1251 (Cyrillic)", "dst": "Windows-1251 (Cyril)"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1078, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Tambah"},
+            {"class_name": "Button", "ctrl_id": 1079, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Padam"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use for Composing",
+              "dst": "Guna untuk Mengarang"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Implicit Charset for Incoming Messages.",
+              "dst": "Set Aksara Tersirat untuk Mesej Masuk"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Font", "dst": "Fon"},
+            {"class_name": "Static", "ctrl_id": 1365, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "Tukar"},
+            {"class_name": "Button", "ctrl_id": 1367, "control_subtype": "PushButton", "translate": true, "src": "Back to Default", "dst": "Semula Lalai"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Print Size", "dst": "Saiz Cetak"},
+            {"class_name": "Edit", "ctrl_id": 1364, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Pt. (0 for default)", "dst": "pt (0=lalai)"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "UNICODE font", "dst": "Fon UNICODE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "Set Aksara"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Encoding", "dst": "Pengekodan"},
+            {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "ANSI code page used by the editor",
+              "dst": "Halaman kod ANSI yang digunakan penyunting"
+            },
+            {"class_name": "Edit", "ctrl_id": 1366, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to determine from the font)",
+              "dst": "(0=ikut fon)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "Nota", "widen_by": 6},
+            {"class_name": "Edit", "ctrl_id": 1077, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not use MIME encoding in header. (not recommended)",
+              "dst": "Jangan guna pengekodan MIME pada pengepala (tidak disyorkan)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Replying Foreign Language Mail",
+              "dst": "Membalas Mel Bahasa Asing"
+            },
+            {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "Lalai"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "Guna set aksara asal"
+            },
+            {"class_name": "Button", "ctrl_id": 1556, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Forwarding Foreign Language Mail",
+              "dst": "Memajukan Mel Bahasa Asing"
+            },
+            {"class_name": "Button", "ctrl_id": 1557, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "Lalai"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1558,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "Guna set aksara asal"
+            },
+            {"class_name": "Button", "ctrl_id": 1559, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always use UTF-8(Unicode) for outgoing messages.",
+              "dst": "Sentiasa guna UTF-8 (Unicode) untuk mesej keluar"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Shortcut Keys",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Mail Reader: Main Window", "dst": "Pembaca Mel: Tetingkap Utama"},
+                {"src": "Mail Reader: Composing Window", "dst": "Pembaca Mel: Tetingkap Karang"},
+                {"src": "Editor: Caret Movement", "dst": "Penyunting: Pergerakan Kursor"},
+                {"src": "Editor: Line Edit", "dst": "Penyunting: Suntingan Baris"},
+                {"src": "Editor: Edit", "dst": "Penyunting: Suntingan"},
+                {"src": "Editor: Scroll", "dst": "Penyunting: Tatal"},
+                {"src": "Editor: Find, Jump", "dst": "Penyunting: Cari, Lompat"}
+              ]
+            },
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1216,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [{"translate": true, "src": "Command Name", "dst": "Nama Arahan"}, {"translate": true, "src": "Comment", "dst": "Catatan"}]
+                }
+              ],
+              "column_data": [
+                {"column_name": "Command Name", "translate": false, "items": []},
+                {
+                  "column_name": "Comment",
+                  "translate": true,
+                  "items": [
+                    {"src": "Delete Mail", "dst": "Padam Mel"},
+                    {"src": "Empty Trash", "dst": "Kosongkan Sampah"},
+                    {"src": "Send Now", "dst": "Hantar Sekarang"},
+                    {"src": "Reminder", "dst": "Peringatan"},
+                    {"src": "Send And Receive", "dst": "Hantar Dan Terima"},
+                    {"src": "Receive New Mail", "dst": "Terima Mel Baharu"},
+                    {"src": "Send From Outbox", "dst": "Hantar Dari Peti Keluar"},
+                    {"src": "Remote Mailbox", "dst": "Peti Mel Jauh"},
+                    {"src": "Collection And Delivery", "dst": "Pengumpulan Dan Penghantaran"},
+                    {"src": "Compose Mail", "dst": "Karang Mel"},
+                    {"src": "Compose To Reply Address", "dst": "Karang Ke Alamat Balasan"},
+                    {"src": "Compose To Addresses", "dst": "Karang Ke Alamat Dipilih"},
+                    {"src": "Reply", "dst": "Balas"},
+                    {"src": "Reply To All", "dst": "Balas Kepada Semua"},
+                    {"src": "Reply To Selected Addresses", "dst": "Balas Kepada Alamat Dipilih"},
+                    {"src": "Forward", "dst": "Majukan"},
+                    {"src": "Redirect", "dst": "Hala Semula"},
+                    {"src": "Forward As Attachment", "dst": "Majukan Sebagai Lampiran"},
+                    {"src": "Headlines Search", "dst": "Carian Tajuk Utama"},
+                    {"src": "Mail Query", "dst": "Carian Mel"},
+                    {"src": "Reload Query Folder", "dst": "Muat Semula Folder Carian"},
+                    {"src": "View Related", "dst": "Lihat Mesej Berkaitan"},
+                    {"src": "Thread Mode", "dst": "Mod Jalur Perbualan"},
+                    {"src": "Thread Tool", "dst": "Alat Jalur Perbualan"},
+                    {"src": "Close Threads", "dst": "Tutup Semua Jalur Perbualan"},
+                    {"src": "What's New", "dst": "Apa Yang Baharu"},
+                    {"src": "Open Thread", "dst": "Buka Semua Jalur Perbualan"},
+                    {"src": "Toggle Flag", "dst": "Togol Bendera"},
+                    {"src": "Assign Agent", "dst": "Tugaskan Ejen"},
+                    {"src": "Need Reply", "dst": "Perlu Dibalas"},
+                    {"src": "Follow the Topic", "dst": "Ikuti Topik Ini"},
+                    {"src": "Bookmark", "dst": "Penanda Buku"},
+                    {"src": "View Source", "dst": "Lihat Sumber"},
+                    {"src": "Show Headers", "dst": "Lihat Pengepala"},
+                    {"src": "Write Memo", "dst": "Tulis/Lihat Memo"},
+                    {"src": "Mark Read", "dst": "Tandakan Dibaca"},
+                    {"src": "Mark Unread", "dst": "Tandakan Belum Dibaca"},
+                    {"src": "Direct Editing Mode", "dst": "Mod Suntingan Terus"},
+                    {"src": "Select Read", "dst": "Pilih Mesej Dibaca"},
+                    {"src": "Select Unread", "dst": "Pilih Mesej Belum Dibaca"},
+                    {"src": "Select Flagged", "dst": "Pilih Mesej Berbendera"},
+                    {"src": "Rename Folder", "dst": "Namakan Semula Folder"},
+                    {"src": "Maximize View", "dst": "Maksimumkan Paparan"},
+                    {"src": "Change Layout", "dst": "Tukar Susun Atur"},
+                    {"src": "Mailing Lists Manager", "dst": "Pengurus Senarai Mel"},
+                    {"src": "Filtering Manager", "dst": "Pengurus Penapisan"},
+                    {"src": "Sort to Folder", "dst": "Isih Ke Folder"},
+                    {"src": "Sort Selected Items", "dst": "Isih Item Dipilih"},
+                    {"src": "Go Back", "dst": "Undur"},
+                    {"src": "Go Forward", "dst": "Maju"},
+                    {"src": "Above Mail", "dst": "Mel Di Atas"},
+                    {"src": "Below Mail", "dst": "Mel Di Bawah"},
+                    {"src": "Scroll Down Mail", "dst": "Tatal Mel Ke Bawah"},
+                    {"src": "Scroll Up Mail", "dst": "Tatal Mel Ke Atas"},
+                    {"src": "Previous Folder", "dst": "Folder Sebelumnya"},
+                    {"src": "Go to Original", "dst": "Ke Mesej Asal"},
+                    {"src": "Quick Access", "dst": "Capaian Pantas"},
+                    {"src": "General Setup", "dst": "Tetapan Umum"},
+                    {"src": "Mailbox Setup", "dst": "Tetapan Peti Mel"},
+                    {"src": "Save Message", "dst": "Simpan Mesej"},
+                    {"src": "Import", "dst": "Import"},
+                    {"src": "Export", "dst": "Eksport"},
+                    {"src": "Print", "dst": "Cetak"},
+                    {"src": "Print Preview", "dst": "Pratonton Cetakan"},
+                    {"src": "Switch Mailbox", "dst": "Tukar Peti Mel"},
+                    {"src": "Swtch Profiles", "dst": "Tukar Profil"},
+                    {"src": "Go Next Mailbox", "dst": "Ke Peti Mel Seterusnya"},
+                    {"src": "Go Previous Mailbox", "dst": "Ke Peti Mel Sebelumnya"},
+                    {"src": "Property", "dst": "Sifat"},
+                    {"src": "Save To Outbox", "dst": "Simpan Ke Peti Keluar"},
+                    {"src": "Save To Draft", "dst": "Simpan Ke Draf"},
+                    {"src": "External Edit", "dst": "Suntingan Luar"},
+                    {"src": "Up", "dst": "Atas"},
+                    {"src": "Left", "dst": "Kiri"},
+                    {"src": "Right", "dst": "Kanan"},
+                    {"src": "Down", "dst": "Bawah"},
+                    {"src": "Word Left", "dst": "Satu Perkataan Kiri"},
+                    {"src": "Word Right", "dst": "Satu Perkataan Kanan"},
+                    {"src": "Top Of Line", "dst": "Awal Baris"},
+                    {"src": "End Of Line", "dst": "Akhir Baris"},
+                    {"src": "Left Side", "dst": "Tepi Kiri Tetingkap"},
+                    {"src": "Right Side", "dst": "Tepi Kanan Tetingkap"},
+                    {"src": "Back Space", "dst": "Undur Ruang (Backspace)"},
+                    {"src": "Delete", "dst": "Padam"},
+                    {"src": "Control Code", "dst": "Kod Kawalan"},
+                    {"src": "Tab", "dst": "Tab"},
+                    {"src": "Toggle Case", "dst": "Togol Huruf Besar/Kecil (Perkataan)"},
+                    {"src": "Toggle Case Char", "dst": "Togol Huruf Besar/Kecil (Aksara)"},
+                    {"src": "Delete After", "dst": "Padam Hingga Akhir Baris"},
+                    {"src": "Delete Top", "dst": "Padam Hingga Awal Baris"},
+                    {"src": "Word BS", "dst": "Padam Perkataan Kiri"},
+                    {"src": "Delete Word", "dst": "Padam Perkataan"},
+                    {"src": "Repeat", "dst": "Ulang"},
+                    {"src": "Paste Search String", "dst": "Tampal Rentetan Carian"},
+                    {"src": "Time Stamp", "dst": "Cap Tarikh dan Masa"},
+                    {"src": "CRLF", "dst": "Pemisah Baris (CRLF)"},
+                    {"src": "Delete Line", "dst": "Padam Baris"},
+                    {"src": "Insert Below", "dst": "Sisip Baris Di Bawah"},
+                    {"src": "Insert Above", "dst": "Sisip Baris Di Atas"},
+                    {"src": "Duplicate Line", "dst": "Salin Ganda Baris"},
+                    {"src": "Mark Line", "dst": "Tanda Baris"},
+                    {"src": "Pop Line", "dst": "Pulih Baris Dipadam"},
+                    {"src": "Insert/Overwrite", "dst": "Sisip/Tulis Ganti"},
+                    {"src": "Auto Formatting", "dst": "Pemformatan Automatik"},
+                    {"src": "Copy", "dst": "Salin"},
+                    {"src": "Cut", "dst": "Potong"},
+                    {"src": "Paste", "dst": "Tampal"},
+                    {"src": "Cite and Paste", "dst": "Petik dan Tampal"},
+                    {"src": "Append Copy", "dst": "Salin dan Tambah"},
+                    {"src": "Append Cut", "dst": "Potong dan Tambah"},
+                    {"src": "Undo", "dst": "Buat Asal"},
+                    {"src": "Redo", "dst": "Buat Semula"},
+                    {"src": "StepDo", "dst": "Buat Asal/Ulang Langkah"},
+                    {"src": "Begin Selection", "dst": "Mula Pilihan"},
+                    {"src": "Box Begin", "dst": "Mula Pilihan Kotak"},
+                    {"src": "Paste Box", "dst": "Tampal Pilihan Kotak"},
+                    {"src": "Convert", "dst": "Tukar"},
+                    {"src": "Center", "dst": "Tengah"},
+                    {"src": "Sort", "dst": "Isih"},
+                    {"src": "Indent", "dst": "Tambah Inden"},
+                    {"src": "UnIndent", "dst": "Kurangkan Inden"},
+                    {"src": "Append String", "dst": "Tambah Rentetan"},
+                    {"src": "Select All", "dst": "Pilih Semua"},
+                    {"src": "Copy To File", "dst": "Salin Ke Fail"},
+                    {"src": "Paste from File", "dst": "Tampal Dari Fail"},
+                    {"src": "Append To File", "dst": "Tambah Ke Fail"},
+                    {"src": "Format", "dst": "Formatkan"},
+                    {"src": "Deformat", "dst": "Nyahformat"},
+                    {"src": "Discard Clipboard History", "dst": "Buang Dari Sejarah Papan Keratan"},
+                    {"src": "Paste From History", "dst": "Tampal Dari Sejarah"},
+                    {"src": "Roll Up", "dst": "Tatal Ke Atas"},
+                    {"src": "Roll Down", "dst": "Tatal Ke Bawah"},
+                    {"src": "Roll Up Fixed", "dst": "Tatal Ke Atas (Kursor Tetap)"},
+                    {"src": "Roll Down Fixed", "dst": "Tatal Ke Bawah (Kursor Tetap)"},
+                    {"src": "Roll Up Fast", "dst": "Tatal Ke Atas Pantas"},
+                    {"src": "Roll Down Fast", "dst": "Tatal Ke Bawah Pantas"},
+                    {"src": "Rollup Reference", "dst": "Tatal Rujukan Ke Atas"},
+                    {"src": "Rolldown Reference", "dst": "Tatal Rujukan Ke Bawah"},
+                    {"src": "Rollup Both", "dst": "Tatal Kedua-dua Ke Atas"},
+                    {"src": "Rolldown Both", "dst": "Tatal Kedua-dua Ke Bawah"},
+                    {"src": "Page up", "dst": "Halaman Ke Atas"},
+                    {"src": "Page down", "dst": "Halaman Ke Bawah"},
+                    {"src": "Pageup Half", "dst": "Separuh Halaman Ke Atas"},
+                    {"src": "Pagedown Half", "dst": "Separuh Halaman Ke Bawah"},
+                    {"src": "Roll Left", "dst": "Tatal Ke Kiri"},
+                    {"src": "Roll Right", "dst": "Tatal Ke Kanan"},
+                    {"src": "Auto Rollup", "dst": "Tatal Auto Ke Atas"},
+                    {"src": "Auto Rolldown", "dst": "Tatal Auto Ke Bawah"},
+                    {"src": "Make Top", "dst": "Letak Baris Di Atas"},
+                    {"src": "Make Bottom", "dst": "Letak Baris Di Bawah"},
+                    {"src": "Make Middle", "dst": "Letak Baris Di Tengah"},
+                    {"src": "Top Of Text", "dst": "Awal Teks"},
+                    {"src": "End Of Text", "dst": "Akhir Teks"},
+                    {"src": "Go To Line", "dst": "Pergi Ke Baris"},
+                    {"src": "Previous Position", "dst": "Kedudukan Sebelumnya"},
+                    {"src": "Next Mark", "dst": "Tanda Seterusnya"},
+                    {"src": "Prev Mark", "dst": "Tanda Sebelumnya"},
+                    {"src": "Clear Marks", "dst": "Kosongkan Semua Tanda"},
+                    {"src": "Top Of Window", "dst": "Atas Tetingkap"},
+                    {"src": "Bottom Of Window", "dst": "Bawah Tetingkap"},
+                    {"src": "The Other Paren", "dst": "Kurungan Pasangan"},
+                    {"src": "Find", "dst": "Cari"},
+                    {"src": "Search Backward", "dst": "Cari Ke Belakang"},
+                    {"src": "Find Next", "dst": "Cari Seterusnya"},
+                    {"src": "Find Previous", "dst": "Cari Sebelumnya"},
+                    {"src": "Replace", "dst": "Ganti"},
+                    {"src": "Replace Again", "dst": "Ganti Semula"},
+                    {"src": "Get Search String", "dst": "Ambil Rentetan Carian"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key Assignment (up to two)",
+              "dst": "Kekunci Ditetapkan (maks. 2)",
+              "widen_by": 22
+            },
+            {"class_name": "ListBox", "ctrl_id": 1217, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Padam"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key combination to Add",
+              "dst": "Gabungan kekunci untuk ditambah"
+            },
+            {"class_name": "Edit", "ctrl_id": 1231, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Tambah"},
+            {"class_name": "Button", "ctrl_id": 1220, "control_subtype": "PushButton", "translate": true, "src": "TAB", "dst": "TAB"},
+            {"class_name": "Button", "ctrl_id": 1221, "control_subtype": "PushButton", "translate": true, "src": "Enter", "dst": "Enter"},
+            {"class_name": "Button", "ctrl_id": 1222, "control_subtype": "PushButton", "translate": true, "src": "ESC", "dst": "ESC"},
+            {"class_name": "Button", "ctrl_id": 1223, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "Kosongkan"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Description", "dst": "Penerangan"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1224,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "rules": [
+                {"src": "Delete the selected message items", "dst": "Padam item mesej yang dipilih"},
+                {"src": "Empty Trash box", "dst": "Kosongkan folder Sampah"},
+                {"src": "Send the currently editing message immediately.", "dst": "Hantar mesej yang sedang disunting dengan serta-merta"},
+                {
+                  "src": "Save the current outgoing message as a \"Reminder\" for yourself.",
+                  "dst": "Simpan mesej keluar semasa sebagai \"Peringatan\" untuk diri sendiri"
+                },
+                {"src": "Send and receive messages", "dst": "Hantar dan terima mesej"},
+                {"src": "Retrieve new messages from the server", "dst": "Terima mesej baharu daripada pelayan"},
+                {"src": "Send outgoing messages from Outbox", "dst": "Hantar mesej keluar dari Peti Keluar"},
+                {"src": "List messages on the server", "dst": "Senaraikan mesej pada pelayan jauh"},
+                {"src": "Send and receive messages for multiple mailboxes", "dst": "Hantar dan terima mesej untuk berbilang peti mel serentak"},
+                {"src": "Compose new message", "dst": "Karang mesej e-mel baharu"},
+                {
+                  "src": "Compose new message to the replying address of the selected message",
+                  "dst": "Karang mesej baharu kepada alamat balasan bagi mesej yang dipilih"
+                },
+                {"src": "Compose to the selected addresses in the selected message", "dst": "Karang mesej kepada alamat yang dipilih dalam mesej semasa"},
+                {"src": "Reply to the selected message", "dst": "Balas kepada mesej yang dipilih"},
+                {
+                  "src": "Reply to not only the replying address but also the addresses in \"To\" and \"Cc\" field",
+                  "dst": "Balas kepada pengirim serta semua alamat dalam medan \"Kepada\" dan \"Sk\""
+                },
+                {"src": "Reply to the selected e-mail addresses", "dst": "Balas kepada alamat e-mel yang dipilih"},
+                {"src": "Forward the selected message to others", "dst": "Majukan mesej yang dipilih kepada orang lain"},
+                {
+                  "src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact",
+                  "dst": "Hala semula mesej yang dipilih dengan mengekalkan medan \"Daripada\", \"Kepada\", dsb."
+                },
+                {
+                  "src": "Forward the selected message as \"message/rfc822\" attachments",
+                  "dst": "Majukan mesej yang dipilih sebagai lampiran \"message/rfc822\""
+                },
+                {"src": "Go to the Headlines Search bar at the right top.", "dst": "Pergi ke bar Carian Tajuk Utama di sebelah kanan atas"},
+                {
+                  "src": "Search the specified string in e-mail messages and show results",
+                  "dst": "Cari rentetan yang ditentukan dalam mesej e-mel dan paparkan hasil"
+                },
+                {
+                  "src": "Query again on the Query Result or a saved Query folder.",
+                  "dst": "Lakukan carian semula pada Hasil Carian atau folder Carian tersimpan"
+                },
+                {"src": "View only the related messages to the current message", "dst": "Lihat mesej yang berkaitan dengan mesej semasa sahaja"},
+                {"src": "Toggle message-threading mode", "dst": "Togol mod jalur perbualan mesej"},
+                {
+                  "src": "Associate a selected message to another as a child thread",
+                  "dst": "Kaitkan mesej yang dipilih dengan mesej lain sebagai sub-jalur perbualan"
+                },
+                {"src": "Close all the message threads of the current folder", "dst": "Lipat semua jalur perbualan mesej dalam folder semasa"},
+                {"src": "List recently arrived messages", "dst": "Senaraikan mesej yang baru tiba"},
+                {"src": "Open all the message threads of the current folder", "dst": "Kembangkan semua jalur perbualan mesej dalam folder semasa"},
+                {"src": "Toggle Flag on the selected messages", "dst": "Togol bendera pada mesej yang dipilih"},
+                {"src": "Assign Agent to the selected messages.", "dst": "Tugaskan Ejen kepada mesej yang dipilih"},
+                {"src": "Mark as \"Need Reply\" Task.", "dst": "Tandakan sebagai tugas \"Perlu Dibalas\""},
+                {"src": "Mark as \"Follow the Topic\" Task.", "dst": "Tandakan sebagai tugas \"Ikuti Topik Ini\""},
+                {
+                  "src": "Assign Agent with a \"Bookmark\" task to the selected messages.",
+                  "dst": "Tugaskan Ejen dengan tanda \"Penanda Buku\" kepada mesej yang dipilih"
+                },
+                {"src": "View a source of the current E-mail message", "dst": "Lihat sumber asal mesej e-mel semasa"},
+                {"src": "Show the header part of the message", "dst": "Paparkan bahagian pengepala mesej"},
+                {"src": "Write or view a memo associated to the current message.", "dst": "Tulis atau lihat memo yang dikaitkan dengan mesej semasa"},
+                {"src": "Mark the selected messages read", "dst": "Tandakan mesej yang dipilih sebagai telah dibaca"},
+                {"src": "Mark the selected messages unread", "dst": "Tandakan mesej yang dipilih sebagai belum dibaca"},
+                {"src": "Toggle direct editing mode", "dst": "Togol mod suntingan terus untuk isi mesej"},
+                {"src": "Select all the read messages in the folder", "dst": "Pilih semua mesej yang telah dibaca dalam folder"},
+                {"src": "Select all the unread messages in the folder.", "dst": "Pilih semua mesej yang belum dibaca dalam folder"},
+                {"src": "Select all the flagged messages in the folder", "dst": "Pilih semua mesej berbendera dalam folder"},
+                {"src": "Change the name of the current folder", "dst": "Tukar nama folder semasa"},
+                {"src": "Toggle the size of the message view between maximized and normal", "dst": "Togol saiz paparan mesej antara maksimum dan biasa"},
+                {"src": "Change the layout of the views.", "dst": "Tukar susun atur paparan"},
+                {"src": "Maintain subscription information of mailing lists", "dst": "Urus maklumat langganan senarai mel"},
+                {"src": "Maintain sorting/filtering rules", "dst": "Urus peraturan pengisihan dan penapisan mel"},
+                {
+                  "src": "Sort messages from Inbox and Sent box to folders according to the sorting rules",
+                  "dst": "Isih mesej dari Peti Masuk dan Dihantar ke dalam folder mengikut peraturan penapisan"
+                },
+                {
+                  "src": "Sort the selected message items to folders according to the sorting rules",
+                  "dst": "Isih item mesej yang dipilih ke dalam folder mengikut peraturan penapisan"
+                },
+                {"src": "Go back to the previously read message", "dst": "Kembali ke mesej yang dibaca sebelumnya"},
+                {"src": "Go forward to the next read message", "dst": "Maju ke mesej yang dibaca seterusnya"},
+                {"src": "Select above message in the list", "dst": "Pilih mesej di atas dalam senarai"},
+                {"src": "Select below message in the list", "dst": "Pilih mesej di bawah dalam senarai"},
+                {"src": "Scroll down the current message and mark read at the end", "dst": "Tatal mesej semasa ke bawah dan tandakan dibaca di penghujung"},
+                {"src": "Scroll up the current message", "dst": "Tatal mesej semasa ke atas"},
+                {"src": "Select previously open folder.", "dst": "Pilih folder yang dibuka sebelumnya"},
+                {"src": "Open the original message this item links.", "dst": "Buka mesej asal yang dipautkan oleh item ini"},
+                {
+                  "src": "Open the message recently double-clicked or composed and saved.",
+                  "dst": "Buka mesej yang baru sahaja diklik dua kali atau dikarang dan disimpan"
+                },
+                {"src": "Set up general preferences", "dst": "Konfigurasikan keutamaan umum aplikasi"},
+                {"src": "Set up mailbox preferences", "dst": "Konfigurasikan tetapan peti mel semasa"},
+                {"src": "Save the active message", "dst": "Simpan mesej aktif"},
+                {"src": "Import e-mail messages from external files", "dst": "Import mesej e-mel daripada fail luaran"},
+                {"src": "Export e-mail messages to external files", "dst": "Eksport mesej e-mel ke fail luaran"},
+                {"src": "Print the active document", "dst": "Cetak dokumen aktif"},
+                {"src": "Display full pages", "dst": "Paparkan halaman penuh"},
+                {"src": "Switch to other mailboxes", "dst": "Tukar ke peti mel lain"},
+                {"src": "Switch to another profile in the current mailbox.", "dst": "Tukar ke profil lain dalam peti mel semasa"},
+                {"src": "Open next mailbox.", "dst": "Buka peti mel seterusnya"},
+                {"src": "Open previous mailbox.", "dst": "Buka peti mel sebelumnya"},
+                {"src": "Show the property of the selected item", "dst": "Paparkan sifat bagi item yang dipilih"},
+                {"src": "Save the currently editing message to Outbox", "dst": "Simpan mesej yang sedang disunting ke dalam Peti Keluar"},
+                {"src": "Save the currently editing message to Draft box", "dst": "Simpan mesej yang sedang disunting ke dalam folder Draf"},
+                {"src": "Switch the mailbox that will be used to send this message.", "dst": "Tukar peti mel yang akan digunakan untuk menghantar mesej ini"},
+                {"src": "Edit the current message by an external editor", "dst": "Sunting mesej semasa menggunakan penyunting luaran"},
+                {"src": "Move the caret up", "dst": "Gerakkan kursor naik satu baris"},
+                {"src": "Move the caret left", "dst": "Gerakkan kursor ke kiri satu aksara"},
+                {"src": "Move the caret right", "dst": "Gerakkan kursor ke kanan satu aksara"},
+                {"src": "Move the caret down", "dst": "Gerakkan kursor turun satu baris"},
+                {"src": "Move the caret left by word", "dst": "Gerakkan kursor ke kiri mengikut perkataan"},
+                {"src": "Move the caret right by word", "dst": "Gerakkan kursor ke kanan mengikut perkataan"},
+                {"src": "Move the caret to the top of a line", "dst": "Gerakkan kursor ke awal baris"},
+                {"src": "Move the caret to the end of a line", "dst": "Gerakkan kursor ke akhir baris"},
+                {"src": "Move the caret to the left side of the window", "dst": "Gerakkan kursor ke tepi kiri tetingkap"},
+                {"src": "Move the caret to the right side of the window", "dst": "Gerakkan kursor ke tepi kanan tetingkap"},
+                {"src": "Delete a character before the caret", "dst": "Padam satu aksara sebelum kursor"},
+                {"src": "Delete a character at the caret", "dst": "Padam satu aksara pada kedudukan kursor"},
+                {"src": "Input control code", "dst": "Masukkan kod kawalan"},
+                {"src": "Input Tab", "dst": "Masukkan aksara Tab"},
+                {
+                  "src": "Toggle upper/lower case the word where the caret is at or the selection.",
+                  "dst": "Togol huruf besar/kecil bagi perkataan pada kursor atau pilihan"
+                },
+                {"src": "Toggle upper/lower case the character where the caret is at", "dst": "Togol huruf besar/kecil bagi aksara pada kedudukan kursor"},
+                {"src": "Delete from the caret to EOL", "dst": "Padam teks dari kursor hingga akhir baris"},
+                {"src": "Delete from the caret to TOL", "dst": "Padam teks dari kursor hingga awal baris"},
+                {"src": "Delete a word before the caret.", "dst": "Padam satu perkataan sebelum kursor"},
+                {"src": "Delete a word at the caret", "dst": "Padam satu perkataan pada kedudukan kursor"},
+                {"src": "Repeat the character at the caret", "dst": "Ulang aksara pada kedudukan kursor"},
+                {"src": "Insert the current search string at the caret", "dst": "Sisipkan rentetan carian semasa pada kedudukan kursor"},
+                {"src": "Insert the current date  time at the caret", "dst": "Sisipkan tarikh dan masa semasa pada kedudukan kursor"},
+                {"src": "Insert CRLF", "dst": "Sisipkan pemisah baris (CRLF)"},
+                {"src": "Delete the current line", "dst": "Padam baris semasa"},
+                {"src": "Insert an empty line below the caret", "dst": "Sisipkan baris kosong di bawah kursor"},
+                {"src": "Insert an empty line above the caret", "dst": "Sisipkan baris kosong di atas kursor"},
+                {"src": "Duplicate the current line", "dst": "Salin ganda baris semasa"},
+                {"src": "Toggle the mark of the current line", "dst": "Togol tanda bagi baris semasa"},
+                {"src": "Retrieve the deleted line from the stack", "dst": "Pulihkan baris terakhir yang dipadam daripada tindanan"},
+                {"src": "Toggle Insert/Overwrite mode", "dst": "Togol mod Sisip/Tulis Ganti"},
+                {"src": "Toggle Auto Formatting mode", "dst": "Togol mod pemformatan automatik"},
+                {"src": "Copy the selection and put it on the Clipboard", "dst": "Salin pilihan dan letakkan pada Papan Keratan"},
+                {"src": "Cut the selection and put it on the Clipboard", "dst": "Potong pilihan dan letakkan pada Papan Keratan"},
+                {"src": "Insert Clipboard contents", "dst": "Masukkan kandungan Papan Keratan"},
+                {"src": "Paste text adding citation prefix at each top of a line", "dst": "Tampal teks dengan menambah awalan petikan pada setiap awal baris"},
+                {"src": "Delete the selection", "dst": "Padam pilihan"},
+                {"src": "Append the selection to the clipboard.", "dst": "Tambahkan pilihan ke hujung papan keratan"},
+                {"src": "Cut and append the selection to the clipboard", "dst": "Potong pilihan dan tambahkan ke hujung papan keratan"},
+                {"src": "Undo the last action", "dst": "Buat asal tindakan terakhir"},
+                {"src": "Redo the previously undone action", "dst": "Buat semula tindakan yang telah dibuat asal"},
+                {"src": "Repeat the last action", "dst": "Ulang tindakan terakhir"},
+                {"src": "Undo/Redo by the specified steps", "dst": "Buat asal atau buat semula mengikut bilangan langkah yang ditetapkan"},
+                {"src": "Begin the selection", "dst": "Mulakan pemilihan teks"},
+                {"src": "Begin the box selection", "dst": "Mulakan pemilihan teks berbentuk kotak"},
+                {"src": "Paste a box text previously copied or cut", "dst": "Tampal teks kotak yang telah disalin atau dipotong"},
+                {"src": "Convert the selection", "dst": "Tukar teks yang dipilih"},
+                {"src": "Bring the selection to the center", "dst": "Jajarkan pilihan ke tengah"},
+                {"src": "Bring the selection to the left", "dst": "Jajarkan pilihan ke kiri"},
+                {"src": "Bring the selection to the right", "dst": "Jajarkan pilihan ke kanan"},
+                {"src": "Sort the selection", "dst": "Isih baris yang dipilih"},
+                {"src": "Indent the selection by one level", "dst": "Tambah inden pilihan sebanyak satu aras"},
+                {"src": "UnIndent the selection by one level", "dst": "Kurangkan inden pilihan sebanyak satu aras"},
+                {"src": "Append specified string at the top/end of the selection", "dst": "Tambah rentetan yang ditentukan pada awal/akhir pilihan"},
+                {"src": "Select entirely", "dst": "Pilih keseluruhan"},
+                {"src": "Copy the selection to a file", "dst": "Salin pilihan ke dalam fail"},
+                {"src": "Paste an existing text file at the caret position", "dst": "Tampal fail teks sedia ada pada kedudukan kursor"},
+                {"src": "Append the selection to an existing file", "dst": "Tambah pilihan ke dalam fail sedia ada"},
+                {
+                  "src": "Format the selection or a text block which ends with an empty line",
+                  "dst": "Formatkan pilihan atau blok teks yang berakhir dengan baris kosong"
+                },
+                {
+                  "src": "Remove return codes from the selection or a text block which ends with an empty line",
+                  "dst": "Buang pemisah baris daripada pilihan atau blok teks yang berakhir dengan baris kosong"
+                },
+                {"src": "Discard one entry from the clipboard history", "dst": "Buang satu entri daripada sejarah papan keratan"},
+                {"src": "Paste from the clipboard history", "dst": "Tampal daripada sejarah papan keratan"},
+                {"src": "Scroll up the window", "dst": "Tatal tetingkap ke atas"},
+                {"src": "Scroll down the window", "dst": "Tatal tetingkap ke bawah"},
+                {"src": "Scroll up the window fixing the caret position", "dst": "Tatal tetingkap ke atas sambil mengekalkan kedudukan kursor"},
+                {"src": "Scroll down the window fixing the caret position", "dst": "Tatal tetingkap ke bawah sambil mengekalkan kedudukan kursor"},
+                {"src": "Scroll up fast", "dst": "Tatal ke atas dengan pantas"},
+                {"src": "Scroll down fast", "dst": "Tatal ke bawah dengan pantas"},
+                {"src": "Scroll up the reference window", "dst": "Tatal tetingkap rujukan ke atas"},
+                {"src": "Scroll down the reference window", "dst": "Tatal tetingkap rujukan ke bawah"},
+                {"src": "Scroll up both the current window and the reference window", "dst": "Tatal tetingkap semasa dan tetingkap rujukan ke atas serentak"},
+                {
+                  "src": "Scroll down both the current window and the reference window",
+                  "dst": "Tatal tetingkap semasa dan tetingkap rujukan ke bawah serentak"
+                },
+                {"src": "Page up", "dst": "Tatal satu halaman ke atas"},
+                {"src": "Page down", "dst": "Tatal satu halaman ke bawah"},
+                {"src": "Page up by a half of a page", "dst": "Tatal separuh halaman ke atas"},
+                {"src": "Page down by a half of a page", "dst": "Tatal separuh halaman ke bawah"},
+                {"src": "Scroll left", "dst": "Tatal ke kiri"},
+                {"src": "Scroll right", "dst": "Tatal ke kanan"},
+                {"src": "Scroll up slowly until any key is hit", "dst": "Tatal ke atas perlahan-lahan sehingga sebarang kekunci ditekan"},
+                {"src": "Bring the caret line top", "dst": "Letakkan baris kursor di bahagian atas tetingkap"},
+                {"src": "Bring the caret line bottom", "dst": "Letakkan baris kursor di bahagian bawah tetingkap"},
+                {"src": "Bring the caret line middle", "dst": "Letakkan baris kursor di tengah tetingkap"},
+                {"src": "Go to the top of the text", "dst": "Pergi ke awal teks"},
+                {"src": "Go to the end of the text", "dst": "Pergi ke akhir teks"},
+                {"src": "Go to the specified line number", "dst": "Pergi ke nombor baris yang ditentukan"},
+                {
+                  "src": "Go back to the position the caret was located before the last jumping command",
+                  "dst": "Kembali ke kedudukan kursor sebelum arahan lompat terakhir"
+                },
+                {"src": "Go to the next marked line", "dst": "Pergi ke baris bertanda seterusnya"},
+                {"src": "Go to the previous marked line", "dst": "Pergi ke baris bertanda sebelumnya"},
+                {"src": "Clear all the marks in the selection or in the entire text", "dst": "Kosongkan semua tanda dalam pilihan atau keseluruhan teks"},
+                {"src": "Move the caret to the top of the window", "dst": "Gerakkan kursor ke baris atas tetingkap"},
+                {"src": "Move the caret to the bottom of the window", "dst": "Gerakkan kursor ke baris bawah tetingkap"},
+                {"src": "Move the caret to the corresponding parenthesis", "dst": "Gerakkan kursor ke kurungan pasangannya"},
+                {"src": "Find the specified text", "dst": "Cari teks yang ditentukan"},
+                {"src": "Search a specified string in backward direction", "dst": "Cari rentetan yang ditentukan secara mengundur"},
+                {"src": "Search next candidate", "dst": "Cari padanan seterusnya"},
+                {"src": "Search previous candidate", "dst": "Cari padanan sebelumnya"},
+                {"src": "Replace specific text with different text", "dst": "Gantikan teks tertentu dengan teks lain"},
+                {"src": "Repeat the last replacing operation", "dst": "Ulang operasi penggantian terakhir"},
+                {
+                  "src": "Retrieve words from the caret position repeatedly and set it as a search string",
+                  "dst": "Ambil perkataan secara berulang dari kursor sebagai rentetan carian"
+                }
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Ctrl+", "dst": "Ctrl+"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Two stroke keys",
+              "dst": "Kekunci dua langkah"
+            },
+            {"class_name": "Edit", "ctrl_id": 1370, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1225,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show Menu After",
+              "dst": "Papar Menu Selepas"
+            },
+            {"class_name": "Edit", "ctrl_id": 1226, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "ms.", "dst": "ms"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Keywords",
+          "translate": false,
+          "children": [
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group", "dst": "Kumpulan", "widen_by": 14},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Standard", "dst": "Piawai"}, {"src": "HTML tags", "dst": "Tag HTML"}, {"src": "HTML parameters", "dst": "Parameter HTML"}]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Comment", "dst": "Catatan"},
+            {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME type", "dst": "Jenis MIME"},
+            {"class_name": "ComboBox", "ctrl_id": 1111, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Edit", "ctrl_id": 1079, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "Set Aksara"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords", "dst": "Kata Kunci"},
+            {"class_name": "ListBox", "ctrl_id": 1369, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1102, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Tambah"},
+            {"class_name": "Button", "ctrl_id": 1103, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Padam"},
+            {"class_name": "Button", "ctrl_id": 1104, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "Ganti"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Keyword",
+              "dst": "Kata Kunci",
+              "widen_by": 14
+            },
+            {"class_name": "Edit", "ctrl_id": 1368, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1108, "control_subtype": "AutoCheckBox", "translate": true, "src": "Color", "dst": "Warna", "widen_by": 8},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Keyword",
+              "dst": "Warna Kata Kunci",
+              "move_by": 10
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "Tebal"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Case Sensitive",
+              "dst": "Peka Huruf Besar/Kecil"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Comment Block", "dst": "Blok Komen"},
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1101,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "Begin", "dst": "Mula"},
+                    {"translate": true, "src": "End", "dst": "Tamat"},
+                    {"translate": true, "src": "Col", "dst": "Wrn"},
+                    {"translate": true, "src": "Bld", "dst": "Tbl"}
+                  ]
+                }
+              ],
+              "__COMMENT__": "Nota: nilai column_data mesti bermula dengan Y/N!",
+              "column_data": [
+                {"column_name": "Col", "translate": true, "items": [{"src": "Yes", "dst": "Y Ya"}, {"src": "No", "dst": "N Tidak"}]},
+                {"column_name": "Bld", "translate": true, "items": [{"src": "Yes", "dst": "Y Ya"}, {"src": "No", "dst": "N Tidak"}]}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1105, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Tambah"},
+            {"class_name": "Button", "ctrl_id": 1106, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Padam"},
+            {"class_name": "Button", "ctrl_id": 1107, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "Ganti"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Begin with", "dst": "Bermula dengan"},
+            {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "End with", "dst": "Berakhir dengan"},
+            {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Comment Block",
+              "dst": "Warna Blok Komen"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Keywords in Block",
+              "dst": "Kata Kunci dalam Blok"
+            },
+            {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Colored", "dst": "Berwarna"},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "Tebal"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Send",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Send from Outbox",
+              "dst": "Hantar dari Peti Keluar"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1138,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "(Disabled)Send from all Outboxes using the CURRENT mailbox's SMTP server. ",
+              "dst": "(Dilumpuhkan) Hantar dari semua Peti Keluar melalui pelayan SMTP SEMASA"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1139,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from all Outboxes using EACH mailbox's SMTP server.",
+              "dst": "Hantar dari semua Peti Keluar melalui pelayan SMTP SETIAP peti mel"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1140,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from the current Outbox.",
+              "dst": "Hantar dari Peti Keluar semasa sahaja"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send Now", "dst": "Hantar Sekarang"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1373,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send only the current message.",
+              "dst": "Hantar mesej semasa sahaja"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1374,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox including the current one.",
+              "dst": "Hantar semua mesej dalam Peti Keluar termasuk mesej semasa"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1375,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox then receive messages as well.",
+              "dst": "Hantar semua mesej dalam Peti Keluar kemudian terima mesej"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1232,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send large messages with \"message/partial\" MIME type.",
+              "dst": "Bahagikan mesej besar dengan jenis MIME \"message/partial\""
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Divide by", "dst": "Bahagi per"},
+            {"class_name": "Edit", "ctrl_id": 1233, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "KB", "dst": "KB"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1234,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always confirm recipients before posting.",
+              "dst": "Sentiasa sahkan penerima sebelum menghantar"
+            },
+            {"class_name": "Button", "ctrl_id": 1520, "control_subtype": "PushButton", "translate": true, "src": "--> Exceptions", "dst": "--> Pengecualian"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1562,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "with Checkbox.",
+              "dst": "dengan kotak semak"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1513,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit Group Mailing.",
+              "dst": "Larang Penghantaran Kumpulan"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Date\" Field",
+              "dst": "Abaikan Medan \"Date\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Message-Id\" Field",
+              "dst": "Abaikan Medan \"Message-Id\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1515,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reedit a message that caused a SMTP error.",
+              "dst": "Sunting semula mesej yang menyebabkan ralat SMTP"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send after \"Send and Receive\".",
+              "dst": "Hantar selepas \"Hantar Dan Terima\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1173,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "MIME (although it violates RFC2047, it is widely used.)",
+              "dst": "MIME (melanggar RFC2047 tetapi digunakan secara meluas)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1174,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "RFC2231 (it is defined in RFC, but old mail readers may not support this)",
+              "dst": "RFC2231 (ditakrifkan dalam RFC; klien lama mungkin tidak menyokong)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1175,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Raw (file name may not be passed correctly through the Internet)",
+              "dst": "Mentah (nama fail mungkin tidak dihantar dengan betul melalui Internet)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1176,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "ISO-2022-JP (for very old Japanese mail readers)",
+              "dst": "ISO-2022-JP (untuk pembaca mel Jepun yang sangat lama)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "8bit File Name Conversion",
+              "dst": "Penukaran Nama Fail 8-bit"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Host Name", "dst": "Nama Hos SMTP"},
+            {"class_name": "Edit", "ctrl_id": 1526, "control_subtype": "Edit", "translate": false, "widen_by": 80}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Receive",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Periodical \"Collection and Delivery\"",
+              "dst": "\"Pengumpulan Dan Penghantaran\" Berkala"
+            },
+            {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "Semak Setiap"},
+            {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "minit"},
+            {"class_name": "Button", "ctrl_id": 1372, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "Semak Pada"},
+            {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "Tambah Masa"},
+            {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "Padam Masa"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1152,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Only When Dialup is Active",
+              "dst": "Semak Hanya Apabila Dailan Aktif"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Backup Logs", "dst": "Log Sandaran"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Incoming Messages",
+              "dst": "Sandar Mesej Masuk"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "Padam Slps",
+              "widen_by": 10
+            },
+            {"class_name": "Edit", "ctrl_id": 1371, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "hari (0=simpan)",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Outgoing Messages",
+              "dst": "Sandar Mesej Keluar"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "Padam Slps",
+              "widen_by": 10
+            },
+            {"class_name": "Edit", "ctrl_id": 1373, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "hari (0=simpan)",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mirror (will not be deleted.)",
+              "dst": "Cermin (tidak akan dipadam)"
+            },
+            {"class_name": "Button", "ctrl_id": 1157, "control_subtype": "PushButton", "translate": true, "src": "Sound on Arrival", "dst": "Bunyi Ketibaan"},
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1158, "control_subtype": "PushButton", "translate": true, "src": "Play", "dst": "Main", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify arrival of new mail with a message box when Becky! is not active.",
+              "dst": "Maklumkan mel baharu dengan kotak mesej apabila Becky! tidak aktif"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use Toast instead of the message box. (Windows8 or later)",
+              "dst": "Guna pemberitahuan Toast ganti kotak mesej (Windows 8 ke atas)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify \"No New Message\" with a message box.",
+              "dst": "Maklumkan \"Tiada Mesej Baharu\" dengan kotak mesej"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not send on Periodical Check.",
+              "dst": "Jangan hantar semasa Semakan Berkala"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify when already received messages are found on the server.",
+              "dst": "Maklumkan jika mesej yang telah diterima ditemui pada pelayan"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1145,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"What's New\" list",
+              "dst": "Papar senarai \"Apa Yang Baharu\""
+            },
+            {"class_name": "Button", "ctrl_id": 1458, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ask User", "dst": "Tanya Pengguna"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1459,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Respond Automatically",
+              "dst": "Balas Automatik"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ignore", "dst": "Abaikan"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "How to respond to a request for \"read receipt\"",
+              "dst": "Cara membalas permintaan \"resit bacaan\""
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "MIME",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1127,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "MIME Type", "dst": "Jenis MIME"},
+                    {"translate": true, "src": "Action", "dst": "Tindakan"},
+                    {"translate": true, "src": "File Type", "dst": "Jenis Fail"}
+                  ]
+                }
+              ],
+              "column_data": [
+                {
+                  "column_name": "Action",
+                  "translate": true,
+                  "mode": "regex",
+                  "rules": [
+                    {"pattern": "^Open$", "replace": "Buka"},
+                    {"pattern": "^Save$", "replace": "Simpan"},
+                    {"pattern": "^Launch (.*)$", "replace": "Lancar $1"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "MIME Type/Subtype",
+              "dst": "Jenis/Subjenis MIME"
+            },
+            {"class_name": "Edit", "ctrl_id": 1128, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add New Type", "dst": "Tambah Jenis"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "File Type (Extension)",
+              "dst": "Jenis Fail (Sambungan)",
+              "widen_by": 16
+            },
+            {"class_name": "Edit", "ctrl_id": 1130, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1131, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open", "dst": "Buka"},
+            {"class_name": "Button", "ctrl_id": 1132, "control_subtype": "AutoRadioButton", "translate": true, "src": "Save As", "dst": "Simpan Sebagai"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1133,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open With",
+              "dst": "Buka Dengan",
+              "widen_by": 16
+            },
+            {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false, "widen_by": -16, "move_by": 16},
+            {"class_name": "Button", "ctrl_id": 1135, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Action", "dst": "Tindakan"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Advanced",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Size of Each Mail Storage File",
+              "dst": "Saiz Setiap Fail Storan Mel"
+            },
+            {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "KB", "dst": "KB", "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "* Specify between 64k and 640k. Either too large or too little may cause serious performance problem.",
+              "dst": "* Nyatakan antara 64k hingga 640k. Terlalu besar atau kecil\nboleh menjejaskan prestasi dengan serius."
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Max IMAP Mail Item Cache",
+              "dst": "Cache Item Mel IMAP Maks."
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(0 = Unlimited)", "dst": "(0=Tiada Had)"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Clear on Disconnecting",
+              "dst": "Kosongkan Semasa Putus Sambungan"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keep for", "dst": "Simpan selama"},
+            {"class_name": "Edit", "ctrl_id": 1568, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days. (0 = never delete)",
+              "dst": "hari (0=jangan padam)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Socket Options", "dst": "Pilihan Soket"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Receiving Buffer (SO_RCVBUF=32768)",
+              "dst": "Penimbal Penerimaan Lebih Besar (SO_RCVBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Sending Buffer (SO_SNDBUF=32768)",
+              "dst": "Penimbal Penghantaran Lebih Besar (SO_SNDBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send without Delay (TCP_NODELAY) (Don't check unless you have a problem)",
+              "dst": "Hantar Tanpa Lengah (TCP_NODELAY) (pilih jika ada masalah sahaja)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Set Timeout (SO_RCVTIMEO, SO_SNDTIMEO)",
+              "dst": "Tetapkan Masa Tamat (SO_RCVTIMEO, SO_SNDTIMEO)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1080, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "saat"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check the size of the receiving data before receiving.",
+              "dst": "Semak saiz data sebelum menerima"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Show text messages as HTML",
+              "dst": "Papar mesej teks sebagai HTML"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1590,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Off", "dst": "Mati"}, {"src": "With a screen reader", "dst": "Dengan pembaca skrin"}, {"src": "Always", "dst": "Sentiasa"}]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Default ANSI codepage",
+              "dst": "Halaman kod ANSI lalai"
+            },
+            {"class_name": "Edit", "ctrl_id": 1230, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 for system default)",
+              "dst": "(0=lalai sistem)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Create composing window on an independent thread.",
+              "dst": "Cipta tetingkap karang pada urutan bebas"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Effective after Restarting Program",
+              "dst": "Berkuat Kuasa Selepas Memulakan Semula Program"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "No dropdown menu on the toolbar.",
+              "dst": "Tiada menu lungsur pada bar alat"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "PushButton", "translate": true, "src": "Plug-ins", "dst": "Pemalam"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save Attachments to Separate Data Files.",
+              "dst": "Simpan Lampiran ke Fail Data Berasingan"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1575,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Touch friendly mode. (Bigger UI components.)",
+              "dst": "Mod mesra sentuhan (komponen antara muka lebih besar)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1587,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save mail password encrypted. (will be cleared when PC is changed)",
+              "dst": "Simpan kata laluan mel tersulit (dikosongkan jika tukar PC)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "HTML Rendering Engine",
+              "dst": "Enjin Paparan HTML"
+            },
+            {"class_name": "ComboBox", "ctrl_id": 1584, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "UI Language", "dst": "Bahasa Antara Muka"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1589,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Auto (Windows setting)", "dst": "Auto (tetapan Windows)"},
+                {"src": "Japanese", "dst": "Jepun"},
+                {"src": "English", "dst": "Inggeris"}
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Custom OAuth2 Browser",
+              "dst": "Pelayar OAuth2 Tersuai"
+            },
+            {"class_name": "Edit", "ctrl_id": 1586, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Browse", "dst": "Semak Imbas", "widen_by": 16}
           ]
         }
       ]

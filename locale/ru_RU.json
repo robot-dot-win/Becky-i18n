@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "ru_RU", "name": "Русский (ru_RU)", "access_key": "$1(&2)$3", "version": "1.1.0", "author": "Gemini AI"},
+  "meta": {"locale": "ru_RU", "name": "Русский (ru_RU)", "access_key": "$1(&2)$3", "version": "1.1.1", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -105,7 +105,7 @@
           {"src": "Time Difference:", "dst": "Разница во времени:"},
           {
             "src": "** Clear All (To delete one by one, right click the item.) **",
-            "dst": "** Очистить всё (Для поштучного удаления щёлкните элемент правой кнопкой мыши.) **"
+            "dst": "** Очистить всё (Для поштучного удаления щёлкните элемент правой кнопкой мыши) **"
           }
         ]
       },
@@ -507,6 +507,18 @@
           },
           {"src": "UI Language", "dst": "Язык интерфейса", "hint_src": "Select the user interface language", "hint_dst": "Выбрать язык интерфейса"},
           {
+            "src": "Full-text Search",
+            "dst": "Полнотекстовый поиск",
+            "hint_src": "Searches the full text of messages",
+            "hint_dst": "Поиск по полному тексту писем"
+          },
+          {
+            "src": "Update Full-text Search Index",
+            "dst": "Обновить индекс полнотекстового поиска",
+            "hint_src": "Updates the full-text search index",
+            "hint_dst": "Обновить индекс полнотекстового поиска"
+          },
+          {
             "src": "Voice Attachment",
             "dst": "Голосовое вложение",
             "hint_src": "Record your voice and attach it to the outgoing message.",
@@ -584,7 +596,7 @@
         "src": "Redirect",
         "dst": "Перенаправить (Redirect)",
         "hint_src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact",
-        "hint_dst": "Перенаправить выбранное письмо с сохранением исходных полей «От», «Кому» и т. д"
+        "hint_dst": "Перенаправить выбранное письмо с сохранением исходных полей «От», «Кому» и т. д."
       },
       {
         "cmd_id": 32784,
@@ -820,6 +832,11 @@
         "hint_src": "Create HTML message",
         "hint_dst": "Создать письмо в формате HTML"
       },
+      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: Высокий"},
+      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: Выше среднего"},
+      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: Обычный"},
+      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: Ниже среднего"},
+      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: Низкий"},
       {
         "cmd_id": 32856,
         "translate": true,
@@ -1079,11 +1096,11 @@
       {
         "cmd_id": 32933,
         "translate": true,
-        "dst": "Связанный список рассылки(&R): $1",
         "hint_src": "Associate the folder with a mailing list",
         "hint_dst": "Связать папку со списком рассылки",
         "mode": "regex",
-        "pattern": "^Related ML(?:: ?(.*))?$",
+        "pattern": "^Related ML(: ?.*)?$",
+        "replace": "Связанный список рассылки(&R)$1",
         "as_is": true
       },
       {
@@ -1182,6 +1199,9 @@
         "hint_src": "Open all the message threads of the current folder",
         "hint_dst": "Развернуть все цепочки обсуждений в текущей папке"
       },
+      {"cmd_id": 32960, "translate": true, "src": "Compose To This Address", "dst": "Написать на этот адрес"},
+      {"cmd_id": 32961, "translate": true, "src": "Reply To This Address", "dst": "Ответить на этот адрес"},
+      {"cmd_id": 32962, "translate": true, "src": "Add To Address Book", "dst": "Добавить в адресную книгу"},
       {
         "cmd_id": 32963,
         "translate": true,
@@ -1267,11 +1287,12 @@
       {
         "cmd_id": 32982,
         "translate": true,
-        "src": "Customize List Columns(Z)",
+        "src": "Customize List Columns",
         "dst": "Настроить столбцы списка",
         "hint_src": "Customize the columns headers of the list view.",
         "hint_dst": "Настроить заголовки столбцов списка писем"
       },
+      {"cmd_id": 32983, "translate": true, "src": "F: Flag", "dst": "Флажок"},
       {
         "cmd_id": 32984,
         "translate": true,
@@ -1411,7 +1432,7 @@
       {
         "cmd_id": 33004,
         "translate": true,
-        "src": "View Memo(D)",
+        "src": "View Memo",
         "dst": "Показать заметку",
         "hint_src": "Write or view a memo associated to the current message.",
         "hint_dst": "Написать или просмотреть заметку, прикреплённую к текущему письму"
@@ -1424,16 +1445,18 @@
         "hint_src": "Go to the Headlines Search bar at the right top.",
         "hint_dst": "Перейти к панели поиска по заголовкам в правом верхнем углу"
       },
+      {"cmd_id": 33010, "translate": true, "src": "Copy", "dst": "Копировать"},
       {
         "cmd_id": 33011,
         "translate": true,
-        "src": "Add Agent(Z)",
+        "src": "Add Agent",
         "dst": "Добавить задачу Агента",
         "hint_src": "Assign Agent to the selected messages.",
         "hint_dst": "Назначить задачу Агента для выбранных писем",
         "tooltip_src": "Assign Agent to this message and give him/her tasks",
         "tooltip_dst": "Назначить задачу агента для этого письма и добавить задачи"
       },
+      {"cmd_id": 33012, "translate": true, "src": "Copy with Field", "dst": "Копировать с именем поля"},
       {
         "cmd_id": 33013,
         "translate": true,
@@ -1442,11 +1465,11 @@
         "hint_src": "Assign Agent with a \"Bookmark\" task to the selected messages.",
         "hint_dst": "Назначить выбранным письмам задачу «Закладка»"
       },
-      {"cmd_id": 33017, "translate": true, "src": "Headlines Search (K)", "dst": "Панель поиска по заголовкам"},
+      {"cmd_id": 33017, "translate": true, "src": "Headlines Search", "dst": "Панель поиска по заголовкам"},
       {
         "cmd_id": 33019,
         "translate": true,
-        "src": "Go Previous Folder (Y)",
+        "src": "Go Previous Folder",
         "dst": "Вернуться к предыдущей папке",
         "hint_src": "Select previously open folder.",
         "hint_dst": "Выбрать предыдущую открытую папку"
@@ -1454,11 +1477,13 @@
       {
         "cmd_id": 33021,
         "translate": true,
-        "src": "Go Original Message (J)",
+        "src": "Go Original Message",
         "dst": "Перейти к исходному письму",
         "hint_src": "Open the original message this item links.",
         "hint_dst": "Открыть исходное письмо, на которое ссылается этот элемент"
       },
+      {"cmd_id": 33022, "translate": true, "src": "Headlines Search", "dst": "Поиск по заголовкам"},
+      {"cmd_id": 33023, "translate": true, "src": "Query", "dst": "Поиск"},
       {
         "cmd_id": 33024,
         "translate": true,
@@ -1501,6 +1526,23 @@
         "hint_src": "Opens Becky! data folder location",
         "hint_dst": "Открывает расположение папки данных Becky! в Проводнике"
       },
+      {"cmd_id": 40947, "translate": true, "hint_src": "(Automatic)", "hint_dst": "(Авто)"},
+      {"cmd_id": 40948, "translate": true, "hint_src": "Maroon", "hint_dst": "Тёмно-красный"},
+      {"cmd_id": 40949, "translate": true, "hint_src": "Green", "hint_dst": "Зелёный"},
+      {"cmd_id": 40950, "translate": true, "hint_src": "Olive", "hint_dst": "Оливковый"},
+      {"cmd_id": 40951, "translate": true, "hint_src": "Navy", "hint_dst": "Тёмно-синий"},
+      {"cmd_id": 40952, "translate": true, "hint_src": "Purple", "hint_dst": "Фиолетовый"},
+      {"cmd_id": 40953, "translate": true, "hint_src": "Teal", "hint_dst": "Сине-зелёный"},
+      {"cmd_id": 40954, "translate": true, "hint_src": "Gray", "hint_dst": "Серый"},
+      {"cmd_id": 40955, "translate": true, "hint_src": "Silver", "hint_dst": "Серебристый"},
+      {"cmd_id": 40956, "translate": true, "hint_src": "Red", "hint_dst": "Красный"},
+      {"cmd_id": 40957, "translate": true, "hint_src": "Lime", "hint_dst": "Лаймовый"},
+      {"cmd_id": 40958, "translate": true, "hint_src": "Yellow", "hint_dst": "Жёлтый"},
+      {"cmd_id": 40959, "translate": true, "hint_src": "Blue", "hint_dst": "Синий"},
+      {"cmd_id": 40960, "translate": true, "hint_src": "Fuchsia", "hint_dst": "Фуксия"},
+      {"cmd_id": 40961, "translate": true, "hint_src": "Aqua", "hint_dst": "Голубой"},
+      {"cmd_id": 40962, "translate": true, "hint_src": "White", "hint_dst": "Белый"},
+      {"cmd_id": 40963, "translate": true, "hint_src": "Others...", "hint_dst": "Другие..."},
       {
         "cmd_id": 42778,
         "translate": true,
@@ -1614,7 +1656,7 @@
           {"src": "Becky2! Multicolor Icons.", "dst": "Многоцветные значки Becky2!"},
           {"src": "Becky! PGP Plug-In", "dst": "Плагин шифрования PGP для Becky!"},
           {"src": "Becky! Voice Message Plug-in", "dst": "Плагин голосовых сообщений Becky!"},
-          {"src": "Becky! UI Inspector", "dst": "Инспектор интерфейса (UI) Becky!"},
+          {"src": "Becky! Full-text Search", "dst": "Полнотекстовый поиск Becky!"},
           {"src": "Becky! I18n", "dst": "Плагин локализации (I18n) Becky!"}
         ]
       },
@@ -1786,6 +1828,21 @@
                   "control_subtype": "SysListView32",
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
+                  "column_data": [
+                    {
+                      "column_name": "Subject",
+                      "translate": true,
+                      "mode": "regex",
+                      "rules": [
+                        {"pattern": "\\{Need to Reply\\}", "replace": "{Требует ответа}"},
+                        {"pattern": "\\{Need to Send\\}", "replace": "{К отправке}"},
+                        {"pattern": "\\{Need Action\\}", "replace": "{Требует действий}"},
+                        {"pattern": "\\{Watch for Reply\\}", "replace": "{Ожидание ответа}"},
+                        {"pattern": "\\{Follow the Topic\\}", "replace": "{Следить за темой}"},
+                        {"pattern": "\\{Bookmark\\}", "replace": "{Закладка}"}
+                      ]
+                    }
+                  ],
                   "children": [
                     {
                       "class_name": "SysHeader32",
@@ -1800,6 +1857,7 @@
                         {"translate": true, "src": "Sent Date", "dst": "Дата отправки"},
                         {"translate": true, "src": "Received Date", "dst": "Дата получения"},
                         {"translate": true, "src": "Delivered Date", "dst": "Дата доставки"},
+                        {"translate": true, "src": "Scheduled Date", "dst": "Запланированная дата"},
                         {"translate": true, "src": "Size", "dst": "Размер"},
                         {"translate": true, "src": "Deadline", "dst": "Крайний срок"},
                         {"translate": true, "src": "Comment", "dst": "Комментарий"},
@@ -1813,10 +1871,6 @@
                         {"translate": true, "src": "SMTP Server", "dst": "Сервер исходящей почты (SMTP)"}
                       ]
                     }
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "\\{Need to Reply\\}", "replace": "{Требует ответа}"},
-                    {"pattern": "\\{Follow the Topic\\}", "replace": "{Следить за темой}"}
                   ]
                 },
                 {
@@ -1824,6 +1878,24 @@
                   "ctrl_id": 59664,
                   "control_subtype": "ChildDialog",
                   "translate": false,
+                  "dynamic_data": [
+                    {"pattern": "^Task:\\s", "replace": "Задача: "},
+                    {"pattern": "Need Action", "replace": "Требует действий"},
+                    {"pattern": "Until Read", "replace": "До прочтения"},
+                    {"pattern": "Until Forwarded", "replace": "До пересылки"},
+                    {"pattern": "Until Deadline", "replace": "До срока"},
+                    {"pattern": "Need to Reply", "replace": "Требует ответа"},
+                    {"pattern": "Need to Send", "replace": "К отправке"},
+                    {"pattern": "Watch for Reply", "replace": "Ожидание ответа"},
+                    {"pattern": "Follow the Topic", "replace": "Следить за темой"},
+                    {"pattern": "Bookmark", "replace": "Закладка"},
+                    {"pattern": "Done on\\s", "replace": "Выполнено "},
+                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
+                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
+                    {"pattern": "^Deadline:", "replace": "Срок:"},
+                    {"pattern": "more days?", "replace": "дн."},
+                    {"pattern": "^Comment:", "replace": "Комментарий:"}
+                  ],
                   "children": [
                     {"class_name": "Button", "ctrl_id": 148, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
                     {"class_name": "Button", "ctrl_id": 166, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
@@ -1852,34 +1924,47 @@
                       ],
                       "children": [{"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false}]
                     },
-                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From: ", "dst": "От: "},
+                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From", "dst": "От"},
                     {"class_name": "Edit", "ctrl_id": 1005, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To: ", "dst": "To: "},
+                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To", "dst": "To"},
                     {"class_name": "Edit", "ctrl_id": 115, "control_subtype": "Edit", "translate": true, "mode": "regex", "pattern": "Cc: ", "replace": "Cc: "},
-                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject: ", "dst": "Тема: "},
+                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject", "dst": "Тема"},
                     {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date: ", "dst": "Дата: "},
+                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date", "dst": "Дата"},
                     {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "Status"},
+                    {
+                      "class_name": "Static",
+                      "ctrl_id": 1544,
+                      "control_subtype": "TextStatic",
+                      "translate": true,
+                      "src": "Status",
+                      "dst": "Статус",
+                      "widen_by": 4
+                    },
                     {
                       "class_name": "ComboBox",
                       "ctrl_id": 1532,
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
-                      "items": [
-                        {"index": 0, "src": "Active", "dst": "Активна"},
-                        {"index": 1, "src": "Done", "dst": "Выполнена"},
-                        {"index": 2, "src": "Suspended", "dst": "Отложена"}
-                      ]
+                      "items": [{"src": "Active", "dst": "Активна"}, {"src": "Done", "dst": "Выполнена"}, {"src": "Suspended", "dst": "Отложена"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Edit Task", "dst": "Изменить задачу"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Edit Task",
+                      "dst": "Изменить задачу",
+                      "widen_by": 10
+                    },
                     {
                       "class_name": "Button",
                       "ctrl_id": 1067,
                       "control_subtype": "PushButton",
                       "translate": true,
                       "src": "Delete Task",
-                      "dst": "Удалить задачу"
+                      "dst": "Удалить задачу",
+                      "widen_by": 6
                     },
                     {
                       "class_name": "Button",
@@ -1888,18 +1973,17 @@
                       "translate": true,
                       "rules": [{"src": "To Original", "dst": "К оригиналу"}, {"src": "To \"Tasks\"", "dst": "В задачи"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1552, "control_subtype": "PushButton", "translate": true, "src": "Next->", "dst": "Далее->"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1552,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Next->",
+                      "dst": "&N-->",
+                      "as_is": true
+                    },
                     {"class_name": "Static", "ctrl_id": 1554, "control_subtype": "TextStatic", "translate": false, "src": "[99/99]"},
                     {"class_name": "EdgeBrowserHost", "ctrl_id": 105, "control_subtype": "EdgeBrowserHost", "translate": false}
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "^Task:\\s*Need to Reply", "replace": "Задача: Требует ответа"},
-                    {"pattern": "^Task:\\s*Follow the Topic", "replace": "Задача: Следить за темой"},
-                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
-                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
-                    {"pattern": "^Deadline:", "replace": "Срок:"},
-                    {"pattern": "more days?", "replace": "дн."},
-                    {"pattern": "^Comment:", "replace": "Комментарий:"}
                   ]
                 }
               ]
@@ -1953,17 +2037,6 @@
             {"pattern": "^Compose - From:\\s*(.*)$", "replace": "Создание - От: $1"},
             {"pattern": "^Reply - From:\\s*(.*)$", "replace": "Ответить - От: $1"},
             {"pattern": "^Forward - From:\\s*(.*)$", "replace": "Переслать - От: $1"}
-          ]
-        },
-        "glyph_menu": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^(\\d+:\\s*)High$", "replace": "$1Высокий"},
-            {"pattern": "^(\\d+:\\s*)Middle High$", "replace": "$1Средневысокий"},
-            {"pattern": "^(\\d+:\\s*)Normal$", "replace": "$1Обычный"},
-            {"pattern": "^(\\d+:\\s*)Middle Low$", "replace": "$1Средненизкий"},
-            {"pattern": "^(\\d+:\\s*)Low$", "replace": "$1Низкий"}
           ]
         }
       },
@@ -2096,17 +2169,14 @@
               "translate": false,
               "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
             },
-            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "Загол."},
+            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "Загол.", "widen_by": 2},
             {"class_name": "Static", "ctrl_id": 10537, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "Подпись"},
             {
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
               "translate": true,
-              "items": [
-                {"index": 0, "translate": true, "src": "(No Signature)", "dst": "(Нет подписи)"},
-                {"index": 1, "translate": true, "src": "Default", "dst": "По умолчанию"}
-              ]
+              "items": [{"src": "(No Signature)", "dst": "(Нет подписи)"}, {"src": "Default", "dst": "По умолчанию"}]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
             {"class_name": "Button", "ctrl_id": 10549, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -2159,8 +2229,16 @@
                     },
                     {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Добавить"},
                     {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Удалить"},
-                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "Ввод"},
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "Очистить"},
+                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "Ввод", "widen_by": 4},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Clear",
+                      "dst": "Очистить",
+                      "widen_by": 6
+                    },
                     {"class_name": "Button", "ctrl_id": 1177, "control_subtype": "PushButton", "translate": true, "src": "Up", "dst": "Вверх"},
                     {"class_name": "Button", "ctrl_id": 1178, "control_subtype": "PushButton", "translate": true, "src": "Down", "dst": "Вниз"}
                   ]
@@ -2186,10 +2264,10 @@
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
                       "items": [
-                        {"index": 0, "translate": true, "src": "by Name", "dst": "По имени"},
-                        {"index": 1, "translate": true, "src": "by E-mail", "dst": "По e-mail"},
-                        {"index": 2, "translate": true, "src": "by Name & E-mail", "dst": "По имени и e-mail"},
-                        {"index": 3, "translate": true, "src": "by Note", "dst": "По заметке"}
+                        {"src": "by Name", "dst": "По имени"},
+                        {"src": "by E-mail", "dst": "По e-mail"},
+                        {"src": "by Name & E-mail", "dst": "По имени и e-mail"},
+                        {"src": "by Note", "dst": "По заметке"}
                       ]
                     },
                     {"class_name": "Button", "ctrl_id": 1305, "control_subtype": "PushButton", "translate": true, "src": "Search", "dst": "Найти"},
@@ -2239,7 +2317,7 @@
                     {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
                     {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Work phone", "dst": "Раб. телефон"},
                     {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Факс"},
+                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Факс", "widen_by": 4},
                     {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
                     {
                       "class_name": "Static",
@@ -2306,6 +2384,2342 @@
               "dst": "Чтобы ввести адреса электронной почты в исходящее сообщение, нажмите кнопку «Создание»."
             },
             {"index": 1, "translate": true, "mode": "regex", "pattern": "^Addresses:\\s*(.*?)\\s*$", "replace": "Количество: $1"}
+          ]
+        }
+      ]
+    },
+    "#32770:General Setup": {
+      "class_name": "#32770",
+      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "Общие настройки"}},
+      "children": [
+        {
+          "class_name": "SysTabControl32",
+          "ctrl_id": 12320,
+          "control_subtype": "SysTabControl32",
+          "translate": true,
+          "tabs": [
+            {"index": 0, "translate": true, "src": "General", "dst": "Общие"},
+            {"index": 1, "translate": true, "src": "Tree/List", "dst": "Дерево/Список"},
+            {"index": 2, "translate": true, "src": "Message View", "dst": "Просмотр"},
+            {"index": 3, "translate": true, "src": "Editor", "dst": "Редактор"},
+            {"index": 4, "translate": true, "src": "Citation", "dst": "Цитирование"},
+            {"index": 5, "translate": true, "src": "Languages", "dst": "Языки"},
+            {"index": 6, "translate": true, "src": "Shortcut Keys", "dst": "Клавиши"},
+            {"index": 7, "translate": true, "src": "Keywords", "dst": "Ключевые слова"},
+            {"index": 8, "translate": true, "src": "Send", "dst": "Отправка"},
+            {"index": 9, "translate": true, "src": "Receive", "dst": "Получение"},
+            {"index": 10, "translate": true, "src": "MIME", "dst": "MIME"},
+            {"index": 11, "translate": true, "src": "Advanced", "dst": "Дополнительно"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "General",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Startup", "dst": "При запуске"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1166,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Collection and Delivery\".",
+              "dst": "Выполнять «Сбор и отправка почты»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Send and Receive\".",
+              "dst": "Выполнять «Отправить и получить»"
+            },
+            {"class_name": "Button", "ctrl_id": 1167, "control_subtype": "AutoCheckBox", "translate": true, "src": "Minimize.", "dst": "Сворачивать окно"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Exit", "dst": "При выходе"},
+            {"class_name": "Button", "ctrl_id": 1115, "control_subtype": "AutoCheckBox", "translate": true, "src": "Empty Trashbox.", "dst": "Очищать Корзину"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn unsent messages in Outbox.",
+              "dst": "Предупреждать о письмах в Исходящих"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Sort messages to folders.",
+              "dst": "Сортировать письма по папкам"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Warning", "dst": "Предупреждения"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1132,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn opening these types of attachments",
+              "dst": "Предупреждать при открытии этих вложений"
+            },
+            {"class_name": "Edit", "ctrl_id": 1133, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1134,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not allow executing these types",
+              "dst": "Запретить запуск файлов этих типов"
+            },
+            {"class_name": "Edit", "ctrl_id": 1135, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1495,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn outgoing attachments, too.",
+              "dst": "Предупреждать и об исходящих вложениях"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm posting to mailing lists.",
+              "dst": "Подтверждать отправку в списки рассылки"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1458,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm trashing mail items.",
+              "dst": "Подтверждать перемещение писем в Корзину"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1469,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn External Link.",
+              "dst": "Предупреждать о внешних ссылках"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1488,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn drag and drop to Outbox.",
+              "dst": "Предупреждать при перетаскивании в Исходящие"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1489,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn reediting a message if \"From\" is not me.",
+              "dst": "Предупреждать при правке, если «От» — не я"
+            },
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Others", "dst": "Прочие"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Instant Lock", "dst": "Быстрая блокировка"},
+            {"class_name": "Button", "ctrl_id": 1354, "control_subtype": "AutoCheckBox", "translate": true, "src": "Unlocking word", "dst": "Кодовое слово"},
+            {"class_name": "Button", "ctrl_id": 1355, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "Изменить"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Need when restoring from minimized window.",
+              "dst": "Запрашивать при восстановлении из свёрнутого"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Misc.", "dst": "Разное"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show only on tasktray when minimized.",
+              "dst": "Сворачивать только в область уведомлений"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show network error on the statusbar instead of a message box.",
+              "dst": "Ошибки сети в строке состояния вместо окна"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1517,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Delete History for Search, etc.",
+              "dst": "Очистить историю поиска и т. д."
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1524,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Make it \"Default\" mail program.",
+              "dst": "Сделать почтовой программой по умолчанию"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Tree/List",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Tree View", "dst": "Дерево папок"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Bring up the current mailbox on top.",
+              "dst": "Поднимать текущий ящик наверх"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show unread number.",
+              "dst": "Показывать число непрочитанных"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Collapse tree items that were expanded while D&D.",
+              "dst": "Сворачивать папки, раскрытые при перетаскивании"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Folders",
+              "dst": "При смене папки"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "Ничего не делать"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select Last Read Message",
+              "dst": "Выбирать последнее прочитанное"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select First Unread Message",
+              "dst": "Выбирать первое непрочитанное"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Mailboxes",
+              "dst": "При смене почтового ящика"
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "Ничего не делать"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 112,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\"",
+              "dst": "Выбирать «Входящие»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Tasks\"",
+              "dst": "Выбирать «Задачи»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 121,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\" if \"Tasks\" is empty",
+              "dst": "«Входящие», если «Задачи» пусты"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "\"Tasks\" folder", "dst": "Папка «Задачи»"},
+            {"class_name": "Button", "ctrl_id": 122, "control_subtype": "AutoCheckBox", "translate": true, "src": "Always Visible.", "dst": "Всегда видима"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1097,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Delete \"Done\" tasks after",
+              "dst": "Удалять выполненные через"
+            },
+            {"class_name": "Edit", "ctrl_id": 1552, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 1553, "control_subtype": "TextStatic", "translate": true, "src": "days.", "dst": "дн."},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"Green\" tasks' count.",
+              "dst": "Показывать число «зелёных» задач"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1554,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add task name to Subject.",
+              "dst": "Добавлять имя задачи в Тему"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "List View", "dst": "Список писем"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Message Orders", "dst": "Порядок писем"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1072,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember Until Exit",
+              "dst": "Помнить до выхода"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1073,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember After Exit",
+              "dst": "Помнить после выхода"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1074,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do not Remember",
+              "dst": "Не запоминать"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "If \"From\" is me, show \"--> To\" instead.",
+              "dst": "Если «От» — я, показывать «--> Кому»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting priority items (Priority 1 or 2).",
+              "dst": "Запретить удаление важных писем (приор. 1–2)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting flagged items.",
+              "dst": "Запретить удаление писем с флажком"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting tasked items outside \"Tasks\".",
+              "dst": "Запретить удаление задач вне папки «Задачи»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Unread Browsing",
+              "dst": "Просмотр непрочитанных"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Keep current item in the middle.",
+              "dst": "Держать текущее письмо по центру"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Pause at the last message in a folder.",
+              "dst": "Останавливаться на последнем письме папки"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Double click to view a message.",
+              "dst": "Открывать письмо двойным щелчком"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1557,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disallow dropping to outbox.",
+              "dst": "Запретить перетаскивание в Исходящие"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tree items\nspacing",
+              "dst": "Интерв.\nдерева"
+            },
+            {"class_name": "Edit", "ctrl_id": 1571, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "List items\nspacing",
+              "dst": "Интерв.\nсписка"
+            },
+            {"class_name": "Edit", "ctrl_id": 1572, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Size%", "dst": "Разм.%"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false, "move_by": 6},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1573,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "(default font)", "dst": "(шрифт по умолчанию)"}]
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Message View",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Action for URL/E-mail",
+              "dst": "Действие для URL/E-mail"
+            },
+            {"class_name": "Button", "ctrl_id": 1099, "control_subtype": "AutoRadioButton", "translate": true, "src": "Single Click", "dst": "Один щелчок"},
+            {"class_name": "Button", "ctrl_id": 1100, "control_subtype": "AutoRadioButton", "translate": true, "src": "Double Click", "dst": "Двойной щелчок"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "URL", "dst": "URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1094,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open with Browser",
+              "dst": "Открыть в браузере"
+            },
+            {"class_name": "Button", "ctrl_id": 1095, "control_subtype": "AutoRadioButton", "translate": true, "src": "Copy URL", "dst": "Копировать URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1096,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do Nothing Special",
+              "dst": "Ничего не делать"
+            },
+            {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use DDE", "dst": "Использовать DDE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "E-mail", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Compose E-mail",
+              "dst": "Написать письмо"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Add to Address Book",
+              "dst": "В адресную книгу"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1092,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Copy E-mail address",
+              "dst": "Копировать адрес"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1093,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do Nothing Special",
+              "dst": "Ничего не делать"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Scroll Mode", "dst": "Прокрутка"},
+            {"class_name": "Button", "ctrl_id": 1087, "control_subtype": "AutoRadioButton", "translate": true, "src": "Smooth", "dst": "Плавная"},
+            {"class_name": "Button", "ctrl_id": 1088, "control_subtype": "AutoRadioButton", "translate": true, "src": "Skip", "dst": "Пошаговая"},
+            {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "by Half Page", "dst": "По полстраницы"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wheel amount", "dst": "Строк колеса"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0=Windows default)",
+              "dst": "(0=как в Windows)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Color", "dst": "Цвет"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Target", "dst": "Элемент"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Text", "dst": "Текст"},
+                {"src": "Background", "dst": "Фон"},
+                {"src": "Cited Lines", "dst": "Строки цитат"},
+                {"src": "Signature", "dst": "Подпись"},
+                {"src": "URL and E-mail", "dst": "URL и e-mail"},
+                {"src": "CRLF", "dst": "Перенос строки (CRLF)"},
+                {"src": "Tabs", "dst": "Табуляция"},
+                {"src": "Control Codes", "dst": "Управляющие коды"},
+                {"src": "Ruler", "dst": "Линейка"},
+                {"src": "Ruler Background", "dst": "Фон линейки"},
+                {"src": "Marked Lines", "dst": "Помеченные строки"},
+                {"src": "Changed Mark", "dst": "Метка изменений"},
+                {"src": "UnderLine", "dst": "Подчёркивание"},
+                {"src": "Unread Count in TreeView", "dst": "Счётчик непрочитанных"},
+                {"src": "Attention:Red Background", "dst": "Внимание: Красный фон"},
+                {"src": "Attention:Green Background", "dst": "Внимание: Зелёный фон"},
+                {"src": "Attention:Yellow Background", "dst": "Внимание: Жёлтый фон"},
+                {"src": "Attention:Text", "dst": "Внимание: Текст"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1098, "control_subtype": "OwnerDrawButton", "translate": true, "src": "Color", "dst": "Цвет"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mark read immediately when opened.",
+              "dst": "Помечать прочитанным сразу при открытии"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Wrap long lines to fit the window.",
+              "dst": "Переносить длинные строки по ширине окна"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Operate 4way button by the cursor key.",
+              "dst": "Управлять 4-позиционной кнопкой стрелками"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always wheel scroll when focused.",
+              "dst": "Всегда прокручивать колесом в фокусе"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1169,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat uuencode in body as an attachment.",
+              "dst": "Считать uuencode в тексте вложением"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1170,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat BinHex in body as an attachment.",
+              "dst": "Считать BinHex в тексте вложением"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1171,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Convert EUC messages.",
+              "dst": "Преобразовывать письма EUC"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always show Tab Sheets.",
+              "dst": "Всегда показывать вкладки"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1468,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Large icon view for attachments.",
+              "dst": "Крупные значки для вложений"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1529,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "\"Save & Open\" attachments by default.",
+              "dst": "По умолчанию «Сохранить и открыть» вложения"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1566,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Extract attachments from ms-tnef",
+              "dst": "Извлекать вложения из ms-tnef"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Spacing Between Lines",
+              "dst": "Межстрочный интервал"
+            },
+            {"class_name": "Edit", "ctrl_id": 1234, "control_subtype": "Edit", "translate": false},
+            {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "dots", "dst": "пикс.", "widen_by": 10},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "HTML View", "dst": "Просмотр HTML"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1474,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Convert to plain text",
+              "dst": "Преобразовать в текст"
+            },
+            {"class_name": "Button", "ctrl_id": 1475, "control_subtype": "AutoRadioButton", "translate": true, "src": "HTML View", "dst": "Просмотр HTML"},
+            {"class_name": "Button", "ctrl_id": 1476, "control_subtype": "AutoRadioButton", "translate": true, "src": "View Source", "dst": "Исходный код"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "(text/html) as attachments",
+              "dst": "(text/html) как вложение"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use cache if offline",
+              "dst": "Кэш в автономном режиме"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "View HTML prior to Text",
+              "dst": "HTML вместо текста",
+              "widen_by": 8
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reply/Forward as HTML",
+              "dst": "Отвечать/пересылать HTML"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1466,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable Scripts",
+              "dst": "Отключить скрипты"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not download pictures",
+              "dst": "Не загружать картинки"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1585,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable GPU (needs reboot)",
+              "dst": "Откл. GPU (перезапуск)"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Editor",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 1591, "control_subtype": "PushButton", "translate": true, "src": "Language", "dst": "Язык"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1592,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "mode": "regex",
+              "rules": [
+                {"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "Авто: $1, Неизвестно ($2)"},
+                {"pattern": "^Auto:", "replace": "Авто:"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1282,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use inline HTML editor (MSHTML)",
+              "dst": "Встроенный HTML-редактор (MSHTML)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1578,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Automatically show the touch keyboard in tablet mode.",
+              "dst": "Показывать сенсорную клавиатуру в режиме планшета"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1457,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Open IME Automatically. (if available)",
+              "dst": "Открывать IME автоматически (если доступно)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Max Columns", "dst": "Макс. столбцов"},
+            {"class_name": "Edit", "ctrl_id": 1123, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to fit the window)",
+              "dst": "(0=по шир. окна)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Formatting Columns",
+              "dst": "Столб. автоформата"
+            },
+            {"class_name": "Edit", "ctrl_id": 1122, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tab Size",
+              "dst": "Табуляция",
+              "widen_by": 24
+            },
+            {"class_name": "Edit", "ctrl_id": 1127, "control_subtype": "Edit", "translate": false, "move_by": 20},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Editing Options",
+              "dst": "Параметры редактирования"
+            },
+            {"class_name": "Button", "ctrl_id": 1119, "control_subtype": "AutoCheckBox", "translate": true, "src": "Auto Indent", "dst": "Автоотступ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Multibyte spaces, too",
+              "dst": "Включая многобайтовые пробелы"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Soft Tabs (uses spcs instead of a hardtab)",
+              "dst": "Мягкая табуляция (пробелы вместо Tab)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1125,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Permit Caret After End of Line",
+              "dst": "Курсор за концом строки"
+            },
+            {"class_name": "Button", "ctrl_id": 1126, "control_subtype": "AutoCheckBox", "translate": true, "src": "Free Caret", "dst": "Свободный курсор"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Oidashi", "dst": "Oidashi"},
+            {"class_name": "Edit", "ctrl_id": 1137, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Burasage", "dst": "Burasage"},
+            {"class_name": "Edit", "ctrl_id": 1138, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Spelling Checker",
+              "dst": "Проверка правописания"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1163,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Before Sending Message",
+              "dst": "Проверять перед отправкой"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Initial Font Size",
+              "dst": "Начальный размер шрифта"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1571,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "0 (unspecified)", "dst": "0 (не задан)"},
+                {"src": "1 (smallest)", "dst": "1 (наименьший)"},
+                {"src": "4 (standard)", "dst": "4 (обычный)"},
+                {"src": "7 (largest)", "dst": "7 (наибольший)"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1283,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use auto complete for To, Cc, and Bcc fields.",
+              "dst": "Автодополнение полей Кому, Копия и Bcc"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Backup Interval",
+              "dst": "Автосохранение"
+            },
+            {"class_name": "Edit", "ctrl_id": 1124, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "сек."},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Display", "dst": "Отображение"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Changed Mark", "dst": "Метка изменений"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Tab and CRLF",
+              "dst": "Tab и CRLF",
+              "widen_by": 10
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Underline", "dst": "Подчёркивание"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoCheckBox", "translate": true, "src": "Line Pointer", "dst": "Указатель строки"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1570,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always focus to the editor when composing.",
+              "dst": "Всегда передавать фокус редактору"
+            },
+            {"class_name": "Button", "ctrl_id": 1473, "control_subtype": "PushButton", "translate": true, "src": "External Editors", "dst": "Внешние редакторы"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Citation",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Citation Prefix (for Replying)",
+              "dst": "Префикс цитаты (при ответе)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1353, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "With Name",
+              "dst": "С именем",
+              "widen_by": 10
+            },
+            {"class_name": "Button", "ctrl_id": 1081, "control_subtype": "AutoRadioButton", "translate": true, "src": "Part of E-mail", "dst": "Часть e-mail"},
+            {"class_name": "Button", "ctrl_id": 1082, "control_subtype": "AutoRadioButton", "translate": true, "src": "Name", "dst": "Имя"},
+            {"class_name": "Button", "ctrl_id": 1083, "control_subtype": "AutoRadioButton", "translate": true, "src": "Initial", "dst": "Инициалы"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Other Prefixes: (separate by , )",
+              "dst": "Другие префиксы (через , )"
+            },
+            {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add reply sequence number to Subject.",
+              "dst": "Добавлять номер ответа в Тему"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use template for replying.",
+              "dst": "Использовать шаблон для ответа"
+            },
+            {"class_name": "Edit", "ctrl_id": 1086, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show Reference View.",
+              "dst": "Показывать окно оригинала"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use special template for forwarding.",
+              "dst": "Особый шаблон для пересылки"
+            },
+            {"class_name": "Edit", "ctrl_id": 1167, "control_subtype": "Edit", "translate": false}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Languages",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Language Settings",
+              "dst": "Языковые настройки"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Language", "dst": "Язык"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "(Default)", "dst": "(По умолчанию)"},
+                {"src": "US-ASCII (7bit ASCII)", "dst": "US-ASCII (7-бит ASCII)"},
+                {"src": "ISO-8859-1 (Latin1)", "dst": "ISO-8859-1 (Latin1)"},
+                {"src": "ISO-8859-2 (Latin2)", "dst": "ISO-8859-2 (Latin2)"},
+                {"src": "ISO-8859-15 (Latin9)", "dst": "ISO-8859-15 (Latin9)"},
+                {"src": "ISO-2022-JP (Japanese)", "dst": "ISO-2022-JP (Японская)"},
+                {"src": "ks_c_5601-1987 (Korean UHC Windows)", "dst": "ks_c_5601-1987 (Корейская UHC Windows)"},
+                {"src": "ISO-2022-KR (Korean RFC1557)", "dst": "ISO-2022-KR (Корейская RFC1557)"},
+                {"src": "BIG5 (Chinese Traditional)", "dst": "BIG5 (Китайская традиционная)"},
+                {"src": "GB2312 (Chinese Simplified)", "dst": "GB2312 (Китайская упрощённая)"},
+                {"src": "GB18030 (Chinese National Standard)", "dst": "GB18030 (Китайский госстандарт)"},
+                {"src": "HZ-GB-2312 (Chinese Simplified HZ)", "dst": "HZ-GB-2312 (Китайская упрощённая HZ)"},
+                {"src": "koi8-r (Russian koi8)", "dst": "koi8-r (Русская КОИ8-Р)"},
+                {"src": "koi8-u (Ukrainian koi8)", "dst": "koi8-u (Украинская КОИ8-У)"},
+                {"src": "Windows-1251 (Cyrillic)", "dst": "Windows-1251 (Кириллица)"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1078, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Добавить"},
+            {"class_name": "Button", "ctrl_id": 1079, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Удалить"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use for Composing",
+              "dst": "Для создания писем"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Implicit Charset for Incoming Messages.",
+              "dst": "Кодировка по умолчанию для входящих"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Font", "dst": "Шрифт"},
+            {"class_name": "Static", "ctrl_id": 1365, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "Изменить"},
+            {"class_name": "Button", "ctrl_id": 1367, "control_subtype": "PushButton", "translate": true, "src": "Back to Default", "dst": "Сбросить"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Print Size", "dst": "Разм. печати"},
+            {"class_name": "Edit", "ctrl_id": 1364, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Pt. (0 for default)",
+              "dst": "пт (0=по умолч.)"
+            },
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "UNICODE font", "dst": "Шрифт UNICODE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "Кодировка"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Encoding", "dst": "Шифр. MIME"},
+            {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "ANSI code page used by the editor",
+              "dst": "Кодовая страница ANSI редактора"
+            },
+            {"class_name": "Edit", "ctrl_id": 1366, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to determine from the font)",
+              "dst": "(0=по шрифту)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "Прим.", "widen_by": 6},
+            {"class_name": "Edit", "ctrl_id": 1077, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not use MIME encoding in header. (not recommended)",
+              "dst": "Не кодировать заголовок в MIME (не рекомендуется)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Replying Foreign Language Mail",
+              "dst": "Ответ на письмо на другом языке"
+            },
+            {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "По умолчанию"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "Исходная кодировка"
+            },
+            {"class_name": "Button", "ctrl_id": 1556, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Forwarding Foreign Language Mail",
+              "dst": "Пересылка писем на другом языке"
+            },
+            {"class_name": "Button", "ctrl_id": 1557, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "По умолчанию"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1558,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "Исходная кодировка"
+            },
+            {"class_name": "Button", "ctrl_id": 1559, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always use UTF-8(Unicode) for outgoing messages.",
+              "dst": "Всегда использовать UTF-8 (Юникод) для исходящих"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Shortcut Keys",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Mail Reader: Main Window", "dst": "Почта: Главное окно"},
+                {"src": "Mail Reader: Composing Window", "dst": "Почта: Окно создания"},
+                {"src": "Editor: Caret Movement", "dst": "Редактор: Движение курсора"},
+                {"src": "Editor: Line Edit", "dst": "Редактор: Правка строк"},
+                {"src": "Editor: Edit", "dst": "Редактор: Редактирование"},
+                {"src": "Editor: Scroll", "dst": "Редактор: Прокрутка"},
+                {"src": "Editor: Find, Jump", "dst": "Редактор: Поиск и переход"}
+              ]
+            },
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1216,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [{"translate": true, "src": "Command Name", "dst": "Команда"}, {"translate": true, "src": "Comment", "dst": "Описание"}]
+                }
+              ],
+              "column_data": [
+                {"column_name": "Command Name", "translate": false, "items": []},
+                {
+                  "column_name": "Comment",
+                  "translate": true,
+                  "items": [
+                    {"src": "Delete Mail", "dst": "Удалить письмо"},
+                    {"src": "Empty Trash", "dst": "Очистить Корзину"},
+                    {"src": "Send Now", "dst": "Отправить сейчас"},
+                    {"src": "Reminder", "dst": "Напоминание"},
+                    {"src": "Send And Receive", "dst": "Отправить и получить"},
+                    {"src": "Receive New Mail", "dst": "Получить новую почту"},
+                    {"src": "Send From Outbox", "dst": "Отправить из Исходящих"},
+                    {"src": "Remote Mailbox", "dst": "Удалённый ящик"},
+                    {"src": "Collection And Delivery", "dst": "Сбор и отправка почты"},
+                    {"src": "Compose Mail", "dst": "Написать письмо"},
+                    {"src": "Compose To Reply Address", "dst": "Написать по обратному адресу"},
+                    {"src": "Compose To Addresses", "dst": "Написать выбранным адресатам"},
+                    {"src": "Reply", "dst": "Ответить"},
+                    {"src": "Reply To All", "dst": "Ответить всем"},
+                    {"src": "Reply To Selected Addresses", "dst": "Ответить выбранным адресатам"},
+                    {"src": "Forward", "dst": "Переслать"},
+                    {"src": "Redirect", "dst": "Перенаправить"},
+                    {"src": "Forward As Attachment", "dst": "Переслать как вложение"},
+                    {"src": "Headlines Search", "dst": "Поиск по заголовкам"},
+                    {"src": "Mail Query", "dst": "Поиск писем"},
+                    {"src": "Reload Query Folder", "dst": "Обновить папку поиска"},
+                    {"src": "View Related", "dst": "Связанные письма"},
+                    {"src": "Thread Mode", "dst": "Режим цепочек"},
+                    {"src": "Thread Tool", "dst": "Инструмент цепочек"},
+                    {"src": "Close Threads", "dst": "Свернуть все цепочки"},
+                    {"src": "What's New", "dst": "Новые письма"},
+                    {"src": "Open Thread", "dst": "Развернуть все цепочки"},
+                    {"src": "Toggle Flag", "dst": "Переключить флажок"},
+                    {"src": "Assign Agent", "dst": "Назначить задачу Агента"},
+                    {"src": "Need Reply", "dst": "Требует ответа"},
+                    {"src": "Follow the Topic", "dst": "Следить за темой"},
+                    {"src": "Bookmark", "dst": "Закладка"},
+                    {"src": "View Source", "dst": "Исходный код"},
+                    {"src": "Show Headers", "dst": "Показать заголовки"},
+                    {"src": "Write Memo", "dst": "Написать/показать заметку"},
+                    {"src": "Mark Read", "dst": "Пометить прочитанным"},
+                    {"src": "Mark Unread", "dst": "Пометить непрочитанным"},
+                    {"src": "Direct Editing Mode", "dst": "Режим прямого редактирования"},
+                    {"src": "Select Read", "dst": "Выделить прочитанные"},
+                    {"src": "Select Unread", "dst": "Выделить непрочитанные"},
+                    {"src": "Select Flagged", "dst": "Выделить с флажком"},
+                    {"src": "Rename Folder", "dst": "Переименовать папку"},
+                    {"src": "Maximize View", "dst": "Развернуть просмотр"},
+                    {"src": "Change Layout", "dst": "Изменить макет"},
+                    {"src": "Mailing Lists Manager", "dst": "Диспетчер списков рассылки"},
+                    {"src": "Filtering Manager", "dst": "Диспетчер фильтрации"},
+                    {"src": "Sort to Folder", "dst": "Фильтровать по папкам"},
+                    {"src": "Sort Selected Items", "dst": "Фильтровать выбранные"},
+                    {"src": "Go Back", "dst": "Назад"},
+                    {"src": "Go Forward", "dst": "Вперёд"},
+                    {"src": "Above Mail", "dst": "Предыдущее письмо"},
+                    {"src": "Below Mail", "dst": "Следующее письмо"},
+                    {"src": "Scroll Down Mail", "dst": "Прокрутить письмо вниз"},
+                    {"src": "Scroll Up Mail", "dst": "Прокрутить письмо вверх"},
+                    {"src": "Previous Folder", "dst": "Предыдущая папка"},
+                    {"src": "Go to Original", "dst": "К исходному письму"},
+                    {"src": "Quick Access", "dst": "Быстрый доступ"},
+                    {"src": "General Setup", "dst": "Общие настройки"},
+                    {"src": "Mailbox Setup", "dst": "Настройка ящика"},
+                    {"src": "Save Message", "dst": "Сохранить письмо"},
+                    {"src": "Import", "dst": "Импорт"},
+                    {"src": "Export", "dst": "Экспорт"},
+                    {"src": "Print", "dst": "Печать"},
+                    {"src": "Print Preview", "dst": "Предварительный просмотр"},
+                    {"src": "Switch Mailbox", "dst": "Сменить почтовый ящик"},
+                    {"src": "Swtch Profiles", "dst": "Сменить профиль"},
+                    {"src": "Go Next Mailbox", "dst": "Следующий ящик"},
+                    {"src": "Go Previous Mailbox", "dst": "Предыдущий ящик"},
+                    {"src": "Property", "dst": "Свойства"},
+                    {"src": "Save To Outbox", "dst": "Сохранить в Исходящие"},
+                    {"src": "Save To Draft", "dst": "Сохранить в Черновики"},
+                    {"src": "External Edit", "dst": "Внешний редактор"},
+                    {"src": "Up", "dst": "Вверх"},
+                    {"src": "Left", "dst": "Влево"},
+                    {"src": "Right", "dst": "Вправо"},
+                    {"src": "Down", "dst": "Вниз"},
+                    {"src": "Word Left", "dst": "На слово влево"},
+                    {"src": "Word Right", "dst": "На слово вправо"},
+                    {"src": "Top Of Line", "dst": "В начало строки"},
+                    {"src": "End Of Line", "dst": "В конец строки"},
+                    {"src": "Left Side", "dst": "К левому краю окна"},
+                    {"src": "Right Side", "dst": "К правому краю окна"},
+                    {"src": "Back Space", "dst": "Забой (Backspace)"},
+                    {"src": "Delete", "dst": "Удалить"},
+                    {"src": "Control Code", "dst": "Управляющий код"},
+                    {"src": "Tab", "dst": "Табуляция"},
+                    {"src": "Toggle Case", "dst": "Сменить регистр (слово)"},
+                    {"src": "Toggle Case Char", "dst": "Сменить регистр (символ)"},
+                    {"src": "Delete After", "dst": "Удалить до конца строки"},
+                    {"src": "Delete Top", "dst": "Удалить до начала строки"},
+                    {"src": "Word BS", "dst": "Удалить слово слева"},
+                    {"src": "Delete Word", "dst": "Удалить слово"},
+                    {"src": "Repeat", "dst": "Повторить"},
+                    {"src": "Paste Search String", "dst": "Вставить строку поиска"},
+                    {"src": "Time Stamp", "dst": "Дата и время"},
+                    {"src": "CRLF", "dst": "Перенос строки (CRLF)"},
+                    {"src": "Delete Line", "dst": "Удалить строку"},
+                    {"src": "Insert Below", "dst": "Вставить строку ниже"},
+                    {"src": "Insert Above", "dst": "Вставить строку выше"},
+                    {"src": "Duplicate Line", "dst": "Дублировать строку"},
+                    {"src": "Mark Line", "dst": "Пометить строку"},
+                    {"src": "Pop Line", "dst": "Вернуть удалённую строку"},
+                    {"src": "Insert/Overwrite", "dst": "Вставка/Замена"},
+                    {"src": "Auto Formatting", "dst": "Автоформатирование"},
+                    {"src": "Copy", "dst": "Копировать"},
+                    {"src": "Cut", "dst": "Вырезать"},
+                    {"src": "Paste", "dst": "Вставить"},
+                    {"src": "Cite and Paste", "dst": "Вставить как цитату"},
+                    {"src": "Append Copy", "dst": "Копировать с добавлением"},
+                    {"src": "Append Cut", "dst": "Вырезать с добавлением"},
+                    {"src": "Undo", "dst": "Отменить"},
+                    {"src": "Redo", "dst": "Вернуть"},
+                    {"src": "StepDo", "dst": "Пошаговая отмена/повтор"},
+                    {"src": "Begin Selection", "dst": "Начать выделение"},
+                    {"src": "Box Begin", "dst": "Блочное выделение"},
+                    {"src": "Paste Box", "dst": "Вставить блок текста"},
+                    {"src": "Convert", "dst": "Преобразовать"},
+                    {"src": "Center", "dst": "По центру"},
+                    {"src": "Sort", "dst": "Сортировать"},
+                    {"src": "Indent", "dst": "Увеличить отступ"},
+                    {"src": "UnIndent", "dst": "Уменьшить отступ"},
+                    {"src": "Append String", "dst": "Добавить строку"},
+                    {"src": "Select All", "dst": "Выделить всё"},
+                    {"src": "Copy To File", "dst": "Копировать в файл"},
+                    {"src": "Paste from File", "dst": "Вставить из файла"},
+                    {"src": "Append To File", "dst": "Дописать в файл"},
+                    {"src": "Format", "dst": "Форматировать абзац"},
+                    {"src": "Deformat", "dst": "Отменить форматирование"},
+                    {"src": "Discard Clipboard History", "dst": "Удалить из журнала буфера"},
+                    {"src": "Paste From History", "dst": "Вставить из журнала буфера"},
+                    {"src": "Roll Up", "dst": "Прокрутить вверх"},
+                    {"src": "Roll Down", "dst": "Прокрутить вниз"},
+                    {"src": "Roll Up Fixed", "dst": "Прокрутить вверх (фикс. курсор)"},
+                    {"src": "Roll Down Fixed", "dst": "Прокрутить вниз (фикс. курсор)"},
+                    {"src": "Roll Up Fast", "dst": "Быстрая прокрутка вверх"},
+                    {"src": "Roll Down Fast", "dst": "Быстрая прокрутка вниз"},
+                    {"src": "Rollup Reference", "dst": "Прокрутить оригинал вверх"},
+                    {"src": "Rolldown Reference", "dst": "Прокрутить оригинал вниз"},
+                    {"src": "Rollup Both", "dst": "Прокрутить оба окна вверх"},
+                    {"src": "Rolldown Both", "dst": "Прокрутить оба окна вниз"},
+                    {"src": "Page up", "dst": "На страницу вверх"},
+                    {"src": "Page down", "dst": "На страницу вниз"},
+                    {"src": "Pageup Half", "dst": "На полстраницы вверх"},
+                    {"src": "Pagedown Half", "dst": "На полстраницы вниз"},
+                    {"src": "Roll Left", "dst": "Прокрутить влево"},
+                    {"src": "Roll Right", "dst": "Прокрутить вправо"},
+                    {"src": "Auto Rollup", "dst": "Автопрокрутка вверх"},
+                    {"src": "Auto Rolldown", "dst": "Автопрокрутка вниз"},
+                    {"src": "Make Top", "dst": "Строку в верх окна"},
+                    {"src": "Make Bottom", "dst": "Строку в низ окна"},
+                    {"src": "Make Middle", "dst": "Строку по центру окна"},
+                    {"src": "Top Of Text", "dst": "В начало текста"},
+                    {"src": "End Of Text", "dst": "В конец текста"},
+                    {"src": "Go To Line", "dst": "Перейти к строке"},
+                    {"src": "Previous Position", "dst": "Предыдущая позиция"},
+                    {"src": "Next Mark", "dst": "Следующая метка"},
+                    {"src": "Prev Mark", "dst": "Предыдущая метка"},
+                    {"src": "Clear Marks", "dst": "Снять все метки"},
+                    {"src": "Top Of Window", "dst": "К верху окна"},
+                    {"src": "Bottom Of Window", "dst": "К низу окна"},
+                    {"src": "The Other Paren", "dst": "Парная скобка"},
+                    {"src": "Find", "dst": "Найти"},
+                    {"src": "Search Backward", "dst": "Искать назад"},
+                    {"src": "Find Next", "dst": "Найти далее"},
+                    {"src": "Find Previous", "dst": "Найти предыдущее"},
+                    {"src": "Replace", "dst": "Заменить"},
+                    {"src": "Replace Again", "dst": "Заменить снова"},
+                    {"src": "Get Search String", "dst": "Взять строку для поиска"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key Assignment (up to two)",
+              "dst": "Назначенные клавиши (до 2)",
+              "widen_by": 22
+            },
+            {"class_name": "ListBox", "ctrl_id": 1217, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Удалить"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key combination to Add",
+              "dst": "Новая комбинация клавиш"
+            },
+            {"class_name": "Edit", "ctrl_id": 1231, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Добавить"},
+            {"class_name": "Button", "ctrl_id": 1220, "control_subtype": "PushButton", "translate": true, "src": "TAB", "dst": "TAB"},
+            {"class_name": "Button", "ctrl_id": 1221, "control_subtype": "PushButton", "translate": true, "src": "Enter", "dst": "Enter"},
+            {"class_name": "Button", "ctrl_id": 1222, "control_subtype": "PushButton", "translate": true, "src": "ESC", "dst": "ESC"},
+            {"class_name": "Button", "ctrl_id": 1223, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "Очистить"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Description", "dst": "Подробно"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1224,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "rules": [
+                {"src": "Delete the selected message items", "dst": "Удалить выбранные письма"},
+                {"src": "Empty Trash box", "dst": "Очистить папку «Корзина»"},
+                {"src": "Send the currently editing message immediately.", "dst": "Немедленно отправить текущее редактируемое письмо"},
+                {
+                  "src": "Save the current outgoing message as a \"Reminder\" for yourself.",
+                  "dst": "Сохранить текущее исходящее письмо как «Напоминание» для себя"
+                },
+                {"src": "Send and receive messages", "dst": "Отправить и получить письма"},
+                {"src": "Retrieve new messages from the server", "dst": "Получить новые письма с сервера"},
+                {"src": "Send outgoing messages from Outbox", "dst": "Отправить исходящие письма из папки «Исходящие»"},
+                {"src": "List messages on the server", "dst": "Показать список писем на удалённом сервере"},
+                {"src": "Send and receive messages for multiple mailboxes", "dst": "Одновременно отправить и получить почту для нескольких ящиков"},
+                {"src": "Compose new message", "dst": "Создать новое электронное письмо"},
+                {
+                  "src": "Compose new message to the replying address of the selected message",
+                  "dst": "Написать новое письмо на обратный адрес выбранного сообщения"
+                },
+                {
+                  "src": "Compose to the selected addresses in the selected message",
+                  "dst": "Написать новое письмо на адреса, выделенные в выбранном сообщении"
+                },
+                {"src": "Reply to the selected message", "dst": "Ответить на выбранное письмо"},
+                {
+                  "src": "Reply to not only the replying address but also the addresses in \"To\" and \"Cc\" field",
+                  "dst": "Ответить отправителю, а также всем адресатам в полях «Кому» и «Копия»"
+                },
+                {"src": "Reply to the selected e-mail addresses", "dst": "Ответить на выбранные адреса электронной почты"},
+                {"src": "Forward the selected message to others", "dst": "Переслать выбранное письмо другим адресатам"},
+                {
+                  "src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact",
+                  "dst": "Перенаправить выбранное письмо с сохранением исходных полей «От», «Кому» и т. д."
+                },
+                {
+                  "src": "Forward the selected message as \"message/rfc822\" attachments",
+                  "dst": "Переслать выбранное письмо как вложение формата «message/rfc822»"
+                },
+                {"src": "Go to the Headlines Search bar at the right top.", "dst": "Перейти к панели поиска по заголовкам в правом верхнем углу"},
+                {"src": "Search the specified string in e-mail messages and show results", "dst": "Найти указанный текст в письмах и показать результаты"},
+                {
+                  "src": "Query again on the Query Result or a saved Query folder.",
+                  "dst": "Повторить поиск в папке «Результат запроса» или сохранённой папке поиска"
+                },
+                {"src": "View only the related messages to the current message", "dst": "Показать только письма, связанные с текущим письмом"},
+                {"src": "Toggle message-threading mode", "dst": "Включить/выключить режим отображения цепочек обсуждений"},
+                {"src": "Associate a selected message to another as a child thread", "dst": "Связать выбранное письмо с другим как дочернюю ветвь обсуждения"},
+                {"src": "Close all the message threads of the current folder", "dst": "Свернуть все цепочки обсуждений в текущей папке"},
+                {"src": "List recently arrived messages", "dst": "Показать список недавно полученных писем"},
+                {"src": "Open all the message threads of the current folder", "dst": "Развернуть все цепочки обсуждений в текущей папке"},
+                {"src": "Toggle Flag on the selected messages", "dst": "Включить или выключить флажок для выбранных писем"},
+                {"src": "Assign Agent to the selected messages.", "dst": "Назначить задачу Агента для выбранных писем"},
+                {"src": "Mark as \"Need Reply\" Task.", "dst": "Пометить как задачу «Требует ответа»"},
+                {"src": "Mark as \"Follow the Topic\" Task.", "dst": "Пометить как задачу «Следить за темой»"},
+                {"src": "Assign Agent with a \"Bookmark\" task to the selected messages.", "dst": "Назначить выбранным письмам задачу «Закладка»"},
+                {"src": "View a source of the current E-mail message", "dst": "Просмотреть исходный код текущего электронного письма"},
+                {"src": "Show the header part of the message", "dst": "Показать служебные заголовки письма"},
+                {"src": "Write or view a memo associated to the current message.", "dst": "Написать или просмотреть заметку, прикреплённую к текущему письму"},
+                {"src": "Mark the selected messages read", "dst": "Пометить выбранные письма как прочитанные"},
+                {"src": "Mark the selected messages unread", "dst": "Пометить выбранные письма как непрочитанные"},
+                {"src": "Toggle direct editing mode", "dst": "Включить/выключить режим прямого редактирования текста письма"},
+                {"src": "Select all the read messages in the folder", "dst": "Выделить все прочитанные письма в текущей папке"},
+                {"src": "Select all the unread messages in the folder.", "dst": "Выделить все непрочитанные письма в текущей папке"},
+                {"src": "Select all the flagged messages in the folder", "dst": "Выделить все письма с флажком в текущей папке"},
+                {"src": "Change the name of the current folder", "dst": "Изменить имя текущей папки"},
+                {
+                  "src": "Toggle the size of the message view between maximized and normal",
+                  "dst": "Переключить размер области просмотра письма между максимальным и обычным"
+                },
+                {"src": "Change the layout of the views.", "dst": "Изменить макет расположения панелей окна"},
+                {"src": "Maintain subscription information of mailing lists", "dst": "Управление информацией о подписке на списки рассылки"},
+                {"src": "Maintain sorting/filtering rules", "dst": "Управление правилами сортировки и фильтрации почты"},
+                {
+                  "src": "Sort messages from Inbox and Sent box to folders according to the sorting rules",
+                  "dst": "Рассортировать письма из папок «Входящие» и «Отправленные» по папкам согласно правилам фильтрации"
+                },
+                {
+                  "src": "Sort the selected message items to folders according to the sorting rules",
+                  "dst": "Рассортировать выбранные письма по папкам согласно правилам фильтрации"
+                },
+                {"src": "Go back to the previously read message", "dst": "Вернуться к предыдущему прочитанному письму"},
+                {"src": "Go forward to the next read message", "dst": "Перейти к следующему прочитанному письму"},
+                {"src": "Select above message in the list", "dst": "Выбрать письмо выше в списке"},
+                {"src": "Select below message in the list", "dst": "Выбрать письмо ниже в списке"},
+                {"src": "Scroll down the current message and mark read at the end", "dst": "Прокрутить текущее письмо вниз и пометить прочитанным в конце"},
+                {"src": "Scroll up the current message", "dst": "Прокрутить текущее письмо вверх"},
+                {"src": "Select previously open folder.", "dst": "Выбрать предыдущую открытую папку"},
+                {"src": "Open the original message this item links.", "dst": "Открыть исходное письмо, на которое ссылается этот элемент"},
+                {
+                  "src": "Open the message recently double-clicked or composed and saved.",
+                  "dst": "Открыть недавно просмотренное или созданное и сохранённое письмо"
+                },
+                {"src": "Set up general preferences", "dst": "Настроить общие параметры программы"},
+                {"src": "Set up mailbox preferences", "dst": "Настроить параметры текущего почтового ящика"},
+                {"src": "Save the active message", "dst": "Сохранить активное письмо"},
+                {"src": "Import e-mail messages from external files", "dst": "Импортировать электронные письма из внешних файлов"},
+                {"src": "Export e-mail messages to external files", "dst": "Экспортировать электронные письма во внешние файлы"},
+                {"src": "Print the active document", "dst": "Распечатать активный документ"},
+                {"src": "Display full pages", "dst": "Показать полные страницы перед печатью"},
+                {"src": "Switch to other mailboxes", "dst": "Переключиться на другой почтовый ящик"},
+                {"src": "Switch to another profile in the current mailbox.", "dst": "Переключиться на другой профиль в текущем почтовом ящике"},
+                {"src": "Open next mailbox.", "dst": "Открыть следующий почтовый ящик"},
+                {"src": "Open previous mailbox.", "dst": "Открыть предыдущий почтовый ящик"},
+                {"src": "Show the property of the selected item", "dst": "Показать свойства выбранного элемента"},
+                {"src": "Save the currently editing message to Outbox", "dst": "Сохранить текущее редактируемое письмо в папку «Исходящие»"},
+                {"src": "Save the currently editing message to Draft box", "dst": "Сохранить текущее редактируемое письмо в папку «Черновики»"},
+                {"src": "Switch the mailbox that will be used to send this message.", "dst": "Сменить почтовый ящик, используемый для отправки этого письма"},
+                {"src": "Edit the current message by an external editor", "dst": "Редактировать текущее письмо во внешнем текстовом редакторе"},
+                {"src": "Move the caret up", "dst": "Переместить курсор на строку вверх"},
+                {"src": "Move the caret left", "dst": "Переместить курсор на символ влево"},
+                {"src": "Move the caret right", "dst": "Переместить курсор на символ вправо"},
+                {"src": "Move the caret down", "dst": "Переместить курсор на строку вниз"},
+                {"src": "Move the caret left by word", "dst": "Переместить курсор на слово влево"},
+                {"src": "Move the caret right by word", "dst": "Переместить курсор на слово вправо"},
+                {"src": "Move the caret to the top of a line", "dst": "Переместить курсор в начало строки"},
+                {"src": "Move the caret to the end of a line", "dst": "Переместить курсор в конец строки"},
+                {"src": "Move the caret to the left side of the window", "dst": "Переместить курсор к левому краю окна"},
+                {"src": "Move the caret to the right side of the window", "dst": "Переместить курсор к правому краю окна"},
+                {"src": "Delete a character before the caret", "dst": "Удалить символ перед курсором"},
+                {"src": "Delete a character at the caret", "dst": "Удалить символ в позиции курсора"},
+                {"src": "Input control code", "dst": "Ввести управляющий код"},
+                {"src": "Input Tab", "dst": "Вставить символ табуляции"},
+                {
+                  "src": "Toggle upper/lower case the word where the caret is at or the selection.",
+                  "dst": "Переключить регистр слова под курсором или выделения"
+                },
+                {"src": "Toggle upper/lower case the character where the caret is at", "dst": "Переключить регистр символа в позиции курсора"},
+                {"src": "Delete from the caret to EOL", "dst": "Удалить текст от курсора до конца строки"},
+                {"src": "Delete from the caret to TOL", "dst": "Удалить текст от курсора до начала строки"},
+                {"src": "Delete a word before the caret.", "dst": "Удалить слово перед курсором"},
+                {"src": "Delete a word at the caret", "dst": "Удалить слово в позиции курсора"},
+                {"src": "Repeat the character at the caret", "dst": "Повторить символ в позиции курсора"},
+                {"src": "Insert the current search string at the caret", "dst": "Вставить текущую строку поиска в позицию курсора"},
+                {"src": "Insert the current date  time at the caret", "dst": "Вставить текущие дату и время в позицию курсора"},
+                {"src": "Insert CRLF", "dst": "Вставить перенос строки (CRLF)"},
+                {"src": "Delete the current line", "dst": "Удалить текущую строку"},
+                {"src": "Insert an empty line below the caret", "dst": "Вставить пустую строку ниже курсора"},
+                {"src": "Insert an empty line above the caret", "dst": "Вставить пустую строку выше курсора"},
+                {"src": "Duplicate the current line", "dst": "Дублировать текущую строку"},
+                {"src": "Toggle the mark of the current line", "dst": "Переключить отметку текущей строки"},
+                {"src": "Retrieve the deleted line from the stack", "dst": "Восстановить последнюю удалённую строку из стека"},
+                {"src": "Toggle Insert/Overwrite mode", "dst": "Переключить режим Вставка/Замена"},
+                {"src": "Toggle Auto Formatting mode", "dst": "Включить/выключить режим автоформатирования"},
+                {"src": "Copy the selection and put it on the Clipboard", "dst": "Скопировать выделенный фрагмент в буфер обмена"},
+                {"src": "Cut the selection and put it on the Clipboard", "dst": "Вырезать выделенный фрагмент в буфер обмена"},
+                {"src": "Insert Clipboard contents", "dst": "Вставить содержимое буфера обмена"},
+                {
+                  "src": "Paste text adding citation prefix at each top of a line",
+                  "dst": "Вставить текст с добавлением префикса цитирования в начале каждой строки"
+                },
+                {"src": "Delete the selection", "dst": "Удалить выделенный фрагмент"},
+                {"src": "Append the selection to the clipboard.", "dst": "Дописать выделенный фрагмент в конец буфера обмена"},
+                {"src": "Cut and append the selection to the clipboard", "dst": "Вырезать выделенный фрагмент и дописать в конец буфера обмена"},
+                {"src": "Undo the last action", "dst": "Отменить последнее действие"},
+                {"src": "Redo the previously undone action", "dst": "Вернуть ранее отменённое действие"},
+                {"src": "Repeat the last action", "dst": "Повторить последнее действие"},
+                {"src": "Undo/Redo by the specified steps", "dst": "Отменить или повторить действия на указанное число шагов"},
+                {"src": "Begin the selection", "dst": "Начать выделение текста"},
+                {"src": "Begin the box selection", "dst": "Начать прямоугольное блочное выделение текста"},
+                {"src": "Paste a box text previously copied or cut", "dst": "Вставить ранее скопированный или вырезанный текстовый блок"},
+                {"src": "Convert the selection", "dst": "Преобразовать выделенный текст"},
+                {"src": "Bring the selection to the center", "dst": "Выровнять выделенный текст по центру"},
+                {"src": "Bring the selection to the left", "dst": "Выровнять выделенный текст по левому краю"},
+                {"src": "Bring the selection to the right", "dst": "Выровнять выделенный текст по правому краю"},
+                {"src": "Sort the selection", "dst": "Отсортировать выделенные строки"},
+                {"src": "Indent the selection by one level", "dst": "Увеличить отступ выделенного текста на один уровень"},
+                {"src": "UnIndent the selection by one level", "dst": "Уменьшить отступ выделенного текста на один уровень"},
+                {
+                  "src": "Append specified string at the top/end of the selection",
+                  "dst": "Добавить указанную строку в начале или в конце выделенного фрагмента"
+                },
+                {"src": "Select entirely", "dst": "Выделить весь текст"},
+                {"src": "Copy the selection to a file", "dst": "Скопировать выделенный фрагмент в файл"},
+                {"src": "Paste an existing text file at the caret position", "dst": "Вставить содержимое текстового файла в позицию курсора"},
+                {"src": "Append the selection to an existing file", "dst": "Дописать выделенный фрагмент в конец существующего файла"},
+                {
+                  "src": "Format the selection or a text block which ends with an empty line",
+                  "dst": "Отформатировать выделенный фрагмент или текстовый блок до пустой строки"
+                },
+                {
+                  "src": "Remove return codes from the selection or a text block which ends with an empty line",
+                  "dst": "Удалить символы переноса строки из выделения или блока текста до пустой строки"
+                },
+                {"src": "Discard one entry from the clipboard history", "dst": "Удалить одну запись из журнала буфера обмена"},
+                {"src": "Paste from the clipboard history", "dst": "Вставить из журнала буфера обмена"},
+                {"src": "Scroll up the window", "dst": "Прокрутить окно вверх"},
+                {"src": "Scroll down the window", "dst": "Прокрутить окно вниз"},
+                {"src": "Scroll up the window fixing the caret position", "dst": "Прокрутить вверх с фиксацией позиции курсора"},
+                {"src": "Scroll down the window fixing the caret position", "dst": "Прокрутить вниз с фиксацией позиции курсора"},
+                {"src": "Scroll up fast", "dst": "Быстро прокрутить окно вверх"},
+                {"src": "Scroll down fast", "dst": "Быстро прокрутить окно вниз"},
+                {"src": "Scroll up the reference window", "dst": "Прокрутить окно оригинала вверх"},
+                {"src": "Scroll down the reference window", "dst": "Прокрутить окно оригинала вниз"},
+                {"src": "Scroll up both the current window and the reference window", "dst": "Прокрутить вверх текущее окно и окно оригинала вместе"},
+                {"src": "Scroll down both the current window and the reference window", "dst": "Прокрутить вниз текущее окно и окно оригинала вместе"},
+                {"src": "Page up", "dst": "Прокрутить на страницу вверх"},
+                {"src": "Page down", "dst": "Прокрутить на страницу вниз"},
+                {"src": "Page up by a half of a page", "dst": "Прокрутить на полстраницы вверх"},
+                {"src": "Page down by a half of a page", "dst": "Прокрутить на полстраницы вниз"},
+                {"src": "Scroll left", "dst": "Прокрутить влево"},
+                {"src": "Scroll right", "dst": "Прокрутить вправо"},
+                {"src": "Scroll up slowly until any key is hit", "dst": "Медленно прокручивать вверх до нажатия любой клавиши"},
+                {"src": "Bring the caret line top", "dst": "Поместить строку с курсором в верх окна"},
+                {"src": "Bring the caret line bottom", "dst": "Поместить строку с курсором в низ окна"},
+                {"src": "Bring the caret line middle", "dst": "Поместить строку с курсором по центру окна"},
+                {"src": "Go to the top of the text", "dst": "Перейти в начало текста"},
+                {"src": "Go to the end of the text", "dst": "Перейти в конец текста"},
+                {"src": "Go to the specified line number", "dst": "Перейти к указанному номеру строки"},
+                {
+                  "src": "Go back to the position the caret was located before the last jumping command",
+                  "dst": "Вернуться к позиции курсора до последнего перехода"
+                },
+                {"src": "Go to the next marked line", "dst": "Перейти к следующей помеченной строке"},
+                {"src": "Go to the previous marked line", "dst": "Перейти к предыдущей помеченной строке"},
+                {"src": "Clear all the marks in the selection or in the entire text", "dst": "Снять все отметки строк в выделении или во всём тексте"},
+                {"src": "Move the caret to the top of the window", "dst": "Переместить курсор в верхнюю строку окна"},
+                {"src": "Move the caret to the bottom of the window", "dst": "Переместить курсор в нижнюю строку окна"},
+                {"src": "Move the caret to the corresponding parenthesis", "dst": "Переместить курсор к парной скобке"},
+                {"src": "Find the specified text", "dst": "Найти указанный текст"},
+                {"src": "Search a specified string in backward direction", "dst": "Искать указанную строку в обратном направлении"},
+                {"src": "Search next candidate", "dst": "Найти следующее совпадение"},
+                {"src": "Search previous candidate", "dst": "Найти предыдущее совпадение"},
+                {"src": "Replace specific text with different text", "dst": "Заменить указанный текст другим текстом"},
+                {"src": "Repeat the last replacing operation", "dst": "Повторить последнюю операцию замены"},
+                {
+                  "src": "Retrieve words from the caret position repeatedly and set it as a search string",
+                  "dst": "Последовательно брать слова от курсора как строку поиска"
+                }
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Ctrl+", "dst": "Ctrl+"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Two stroke keys",
+              "dst": "Двухшаговые клавиши"
+            },
+            {"class_name": "Edit", "ctrl_id": 1370, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1225,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show Menu After",
+              "dst": "Показать меню через"
+            },
+            {"class_name": "Edit", "ctrl_id": 1226, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "ms.", "dst": "мс"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Keywords",
+          "translate": false,
+          "children": [
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group", "dst": "Группа", "widen_by": 10},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Standard", "dst": "Стандартные"},
+                {"src": "HTML tags", "dst": "Теги HTML"},
+                {"src": "HTML parameters", "dst": "Параметры HTML"}
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Comment", "dst": "Описание"},
+            {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME type", "dst": "Тип MIME"},
+            {"class_name": "ComboBox", "ctrl_id": 1111, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Edit", "ctrl_id": 1079, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "Кодировка"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords", "dst": "Ключевые слова"},
+            {"class_name": "ListBox", "ctrl_id": 1369, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1102, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Добавить"},
+            {"class_name": "Button", "ctrl_id": 1103, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Удалить"},
+            {"class_name": "Button", "ctrl_id": 1104, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "Заменить"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keyword", "dst": "Слово", "widen_by": 10},
+            {"class_name": "Edit", "ctrl_id": 1368, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1108, "control_subtype": "AutoCheckBox", "translate": true, "src": "Color", "dst": "Цвет", "widen_by": 6},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Keyword",
+              "dst": "Цвет ключевого слова",
+              "move_by": 8
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "Полужирный"},
+            {"class_name": "Button", "ctrl_id": 114, "control_subtype": "AutoCheckBox", "translate": true, "src": "Case Sensitive", "dst": "С учётом регистра"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Comment Block", "dst": "Блок комментария"},
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1101,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "Begin", "dst": "Начало"},
+                    {"translate": true, "src": "End", "dst": "Конец"},
+                    {"translate": true, "src": "Col", "dst": "Цвет"},
+                    {"translate": true, "src": "Bld", "dst": "Жирн."}
+                  ]
+                }
+              ],
+              "__COMMENT__": "Внимание: значения column_data должны начинаться с Y/N!",
+              "column_data": [
+                {"column_name": "Col", "translate": true, "items": [{"src": "Yes", "dst": "Y Да"}, {"src": "No", "dst": "N Нет"}]},
+                {"column_name": "Bld", "translate": true, "items": [{"src": "Yes", "dst": "Y Да"}, {"src": "No", "dst": "N Нет"}]}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1105, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Добавить"},
+            {"class_name": "Button", "ctrl_id": 1106, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Удалить"},
+            {"class_name": "Button", "ctrl_id": 1107, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "Заменить"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Begin with", "dst": "Начинается с"},
+            {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "End with", "dst": "Заканчивается"},
+            {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Comment Block",
+              "dst": "Цвет блока"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords in Block", "dst": "Слова в блоке"},
+            {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Colored", "dst": "Цветные"},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "Полужирный"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Send",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Send from Outbox",
+              "dst": "Отправка из Исходящих"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1138,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "(Disabled)Send from all Outboxes using the CURRENT mailbox's SMTP server. ",
+              "dst": "(Откл.) Из всех Исходящих через ТЕКУЩИЙ SMTP-сервер"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1139,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from all Outboxes using EACH mailbox's SMTP server.",
+              "dst": "Из всех Исходящих через SMTP-сервер КАЖДОГО ящика"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1140,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from the current Outbox.",
+              "dst": "Только из текущей папки «Исходящие»"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send Now", "dst": "Отправить сейчас"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1373,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send only the current message.",
+              "dst": "Отправить только текущее письмо"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1374,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox including the current one.",
+              "dst": "Отправить все Исходящие, включая текущее"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1375,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox then receive messages as well.",
+              "dst": "Отправить все Исходящие, затем получить почту"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1232,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send large messages with \"message/partial\" MIME type.",
+              "dst": "Разбивать большие письма (MIME «message/partial»)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Divide by", "dst": "Разбить по"},
+            {"class_name": "Edit", "ctrl_id": 1233, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "KB", "dst": "КБ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1234,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always confirm recipients before posting.",
+              "dst": "Всегда подтверждать получателей перед отправкой"
+            },
+            {"class_name": "Button", "ctrl_id": 1520, "control_subtype": "PushButton", "translate": true, "src": "--> Exceptions", "dst": "--> Исключения"},
+            {"class_name": "Button", "ctrl_id": 1562, "control_subtype": "AutoCheckBox", "translate": true, "src": "with Checkbox.", "dst": "с флажками"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1513,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit Group Mailing.",
+              "dst": "Запретить групповую рассылку"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Date\" Field",
+              "dst": "Не включать поле «Date»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Message-Id\" Field",
+              "dst": "Не включать поле «Message-Id»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1515,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reedit a message that caused a SMTP error.",
+              "dst": "Повторно редактировать письмо при ошибке SMTP"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send after \"Send and Receive\".",
+              "dst": "Отправлять после «Отправить и получить»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1173,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "MIME (although it violates RFC2047, it is widely used.)",
+              "dst": "MIME (нарушает RFC2047, но широко поддерживается)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1174,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "RFC2231 (it is defined in RFC, but old mail readers may not support this)",
+              "dst": "RFC2231 (стандарт RFC; старые клиенты могут не понять)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1175,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Raw (file name may not be passed correctly through the Internet)",
+              "dst": "Как есть (имя файла может исказиться при передаче)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1176,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "ISO-2022-JP (for very old Japanese mail readers)",
+              "dst": "ISO-2022-JP (для очень старых японских клиентов)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "8bit File Name Conversion",
+              "dst": "Кодирование 8-битных имён файлов"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Host Name", "dst": "Имя хоста SMTP"},
+            {"class_name": "Edit", "ctrl_id": 1526, "control_subtype": "Edit", "translate": false, "widen_by": 80}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Receive",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Periodical \"Collection and Delivery\"",
+              "dst": "Периодический «Сбор и отправка почты»"
+            },
+            {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "Проверять каждые"},
+            {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "мин"},
+            {"class_name": "Button", "ctrl_id": 1372, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "Проверять в"},
+            {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "Добавить"},
+            {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "Удалить"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1152,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Only When Dialup is Active",
+              "dst": "Только при активном удалённом соединении"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Backup Logs", "dst": "Резервные копии"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Incoming Messages",
+              "dst": "Копия входящих"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "Удалять ч/з",
+              "widen_by": 12
+            },
+            {"class_name": "Edit", "ctrl_id": 1371, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "дн.(0=хранить)",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Outgoing Messages",
+              "dst": "Копия исходящих"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "Удалять ч/з",
+              "widen_by": 12
+            },
+            {"class_name": "Edit", "ctrl_id": 1373, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "дн.(0=хранить)",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mirror (will not be deleted.)",
+              "dst": "Зеркало (не удаляется)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1157,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Sound on Arrival",
+              "dst": "Звук при получении"
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1158, "control_subtype": "PushButton", "translate": true, "src": "Play", "dst": "Тест", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify arrival of new mail with a message box when Becky! is not active.",
+              "dst": "Уведомлять окном о новой почте, если Becky! в фоне"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use Toast instead of the message box. (Windows8 or later)",
+              "dst": "Уведомления Toast вместо окна (Windows 8 и выше)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify \"No New Message\" with a message box.",
+              "dst": "Сообщать окном «Новых писем нет»"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not send on Periodical Check.",
+              "dst": "Не отправлять при периодической проверке"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify when already received messages are found on the server.",
+              "dst": "Сообщать об уже загруженных письмах на сервере"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1145,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"What's New\" list",
+              "dst": "Показывать список «Новые письма»"
+            },
+            {"class_name": "Button", "ctrl_id": 1458, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ask User", "dst": "Спрашивать"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1459,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Respond Automatically",
+              "dst": "Отвечать автоматически"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ignore", "dst": "Игнорировать"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "How to respond to a request for \"read receipt\"",
+              "dst": "Реакция на запрос «уведомления о прочтении»"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "MIME",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1127,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "MIME Type", "dst": "Тип MIME"},
+                    {"translate": true, "src": "Action", "dst": "Действие"},
+                    {"translate": true, "src": "File Type", "dst": "Тип файла"}
+                  ]
+                }
+              ],
+              "column_data": [
+                {
+                  "column_name": "Action",
+                  "translate": true,
+                  "mode": "regex",
+                  "rules": [
+                    {"pattern": "^Open$", "replace": "Открыть"},
+                    {"pattern": "^Save$", "replace": "Сохранить"},
+                    {"pattern": "^Launch (.*)$", "replace": "Запустить $1"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "MIME Type/Subtype",
+              "dst": "Тип/Подтип MIME"
+            },
+            {"class_name": "Edit", "ctrl_id": 1128, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add New Type", "dst": "Добавить тип"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "File Type (Extension)",
+              "dst": "Тип файла (расш.)",
+              "widen_by": 12
+            },
+            {"class_name": "Edit", "ctrl_id": 1130, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1131, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open", "dst": "Открыть"},
+            {"class_name": "Button", "ctrl_id": 1132, "control_subtype": "AutoRadioButton", "translate": true, "src": "Save As", "dst": "Сохранить как"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1133,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open With",
+              "dst": "Открыть с помощью",
+              "widen_by": 28
+            },
+            {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false, "widen_by": -28, "move_by": 28},
+            {"class_name": "Button", "ctrl_id": 1135, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Action", "dst": "Действие"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Advanced",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Size of Each Mail Storage File",
+              "dst": "Размер файла хранилища писем"
+            },
+            {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "KB", "dst": "КБ", "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "* Specify between 64k and 640k. Either too large or too little may cause serious performance problem.",
+              "dst": "* Укажите от 64k до 640k. Слишком большое или малое\nзначение может сильно снизить производительность."
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Max IMAP Mail Item Cache",
+              "dst": "Макс. кэш писем IMAP"
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(0 = Unlimited)", "dst": "(0=Без лимита)"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Clear on Disconnecting",
+              "dst": "Очищать при отключении"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keep for", "dst": "Хранить"},
+            {"class_name": "Edit", "ctrl_id": 1568, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days. (0 = never delete)",
+              "dst": "дн. (0=не удалять)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Socket Options", "dst": "Параметры сокетов"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Receiving Buffer (SO_RCVBUF=32768)",
+              "dst": "Увеличенный буфер приёма (SO_RCVBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Sending Buffer (SO_SNDBUF=32768)",
+              "dst": "Увеличенный буфер отправки (SO_SNDBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send without Delay (TCP_NODELAY) (Don't check unless you have a problem)",
+              "dst": "Отправка без задержки (TCP_NODELAY) (при проблемах)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Set Timeout (SO_RCVTIMEO, SO_SNDTIMEO)",
+              "dst": "Тайм-аут (SO_RCVTIMEO, SO_SNDTIMEO)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1080, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "сек."},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check the size of the receiving data before receiving.",
+              "dst": "Проверять размер данных перед получением"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Show text messages as HTML",
+              "dst": "Показывать текстовые письма как HTML"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1590,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Off", "dst": "Выкл."},
+                {"src": "With a screen reader", "dst": "С программой чтения экрана"},
+                {"src": "Always", "dst": "Всегда"}
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Default ANSI codepage",
+              "dst": "Кодовая стр. ANSI"
+            },
+            {"class_name": "Edit", "ctrl_id": 1230, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 for system default)",
+              "dst": "(0=системная)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Create composing window on an independent thread.",
+              "dst": "Создавать окно письма в отдельном потоке"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Effective after Restarting Program",
+              "dst": "Вступает в силу после перезапуска программы"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "No dropdown menu on the toolbar.",
+              "dst": "Без выпадающих меню на панели инструментов"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "PushButton", "translate": true, "src": "Plug-ins", "dst": "Плагины"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save Attachments to Separate Data Files.",
+              "dst": "Сохранять вложения в отдельных файлах данных"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1575,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Touch friendly mode. (Bigger UI components.)",
+              "dst": "Сенсорный режим (увеличенные элементы интерфейса)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1587,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save mail password encrypted. (will be cleared when PC is changed)",
+              "dst": "Шифровать пароль почты (сбросится на другом ПК)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "HTML Rendering Engine",
+              "dst": "Движок отображения HTML"
+            },
+            {"class_name": "ComboBox", "ctrl_id": 1584, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "UI Language", "dst": "Язык интерфейса"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1589,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Auto (Windows setting)", "dst": "Авто (настройка Windows)"},
+                {"src": "Japanese", "dst": "Японский"},
+                {"src": "English", "dst": "Английский"}
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Custom OAuth2 Browser",
+              "dst": "Свой браузер OAuth2"
+            },
+            {"class_name": "Edit", "ctrl_id": 1586, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Browse", "dst": "Обзор", "widen_by": 10}
           ]
         }
       ]

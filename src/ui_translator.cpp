@@ -17,6 +17,7 @@
 #include "api_hooks.hpp"
 #include "win32_guard.hpp"
 #include "logger.hpp"
+#include "limits.hpp"
 #include <commctrl.h>
 #include <cstdint>
 #include <cstring>
@@ -486,7 +487,8 @@ void UiTranslator::translate_statusbar_control(HWND hStatus,
 void UiTranslator::translate_combobox_control(HWND hCombo,
                                               const std::vector<const ControlRule*>& rules) {
     int count = static_cast<int>(::SendMessageW(hCombo, CB_GETCOUNT, 0, 0));
-    if (count <= 0 || count > 256) return;
+    // 运行时条目总数（字体下拉随机器字体可达数百项）使用专用高限额，不能用单条目长度 256 限制。
+    if (count <= 0 || count > limits::kMaxComboItemsRuntime) return;
 
     int curSel = static_cast<int>(::SendMessageW(hCombo, CB_GETCURSEL, 0, 0));
     bool modified = false;
@@ -494,6 +496,7 @@ void UiTranslator::translate_combobox_control(HWND hCombo,
     for (int i = 0; i < count; ++i) {
         int len = static_cast<int>(::SendMessageW(hCombo, CB_GETLBTEXTLEN,
                                                   static_cast<WPARAM>(i), 0));
+        // 此处 256 针对单个条目文本的字符数，单个字体名/条目不会超过，保留合理。
         if (len <= 0 || len > 256) continue;
 
         std::wstring buf(static_cast<size_t>(len + 2), L'\0');
@@ -678,6 +681,62 @@ void UiTranslator::translate_tooltip_notify_w(NMTTDISPINFOW* pTTTW) {
     }
 }
 
+void UiTranslator::apply_control_geometry(HWND hWnd, const std::vector<const ControlRule*>& rules) {
+    if (rules.empty() || rules.front() == nullptr) return;
+
+    const std::string_view normClass = rules.front()->class_name;
+    const bool canMove = I18nManager::supports_move(normClass);
+    const bool canWiden = I18nManager::supports_widen(normClass);
+    if (!canMove && !canWiden) return;
+
+    auto abs_int = [](int v) noexcept { return v < 0 ? -v : v; };
+    int widen = 0, move = 0;
+    for (const auto* r : rules) {
+        if (!r) continue;
+        // move 不受 translate 限制：取绝对值最大的带符号平移，保留方向
+        if (canMove && abs_int(r->move_by) > abs_int(move)) {
+            move = r->move_by;
+        }
+        // widen 与 move 一样不受 translate 限制：取绝对值最大的带符号调整（正=加宽、负=收窄）
+        if (canWiden && abs_int(r->widen_by) > abs_int(widen)) {
+            widen = r->widen_by;
+        }
+    }
+    if (widen == 0 && move == 0) return;
+
+    // 幂等：同一控件只允许应用一次几何，避免多次整树处理（WM_INITDIALOG/TCN_SELCHANGE）重复累加
+    if (!I18nManager::instance().claim_geometry_applied(hWnd)) {
+        return;
+    }
+
+    HWND hParent = ::GetParent(hWnd);
+    if (!hParent) return;
+
+    RECT rc{};
+    if (!::GetWindowRect(hWnd, &rc)) return;
+
+    // 同一控件可同时 move 与 widen：先整体平移（宽度不变），再调整右边界；高度与 top 不变。
+    // widen 为正向右加宽、为负向右边界收窄（left 不动）。
+    RECT target = rc;
+    target.left += move;
+    target.right += move;
+    target.right += widen;
+
+    // 窄化保护：收窄后宽度不得小于最小安全宽度，避免控件消失或不可用
+    if (target.right - target.left < limits::kMinControlWidth) {
+        target.right = target.left + limits::kMinControlWidth;
+    }
+
+    // 屏幕坐标 -> 父窗口客户坐标（返回值为像素偏移，0 偏移不代表失败，故不依赖返回值）
+    ::MapWindowPoints(HWND_DESKTOP, hParent,
+                      reinterpret_cast<POINT*>(&target), 2);
+
+    const int newWidth = target.right - target.left;
+    const int newHeight = target.bottom - target.top;
+    ::SetWindowPos(hWnd, nullptr, target.left, target.top,
+                   newWidth, newHeight, SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
 void UiTranslator::translate_single_control(HWND hWnd) {
     if (!hWnd || !::IsWindow(hWnd)) return;
 
@@ -692,6 +751,16 @@ void UiTranslator::translate_single_control(HWND hWnd) {
         return;
     }
 
+    const std::string& normClass = rules.front()->class_name;
+
+    // 几何调整先于 translate 检查：move 与 widen 均不受 translate 限制（含 Edit 让位与收窄）。
+    // 非 Button/Static/Edit 类在函数内部直接 return，无副作用。
+    if (I18nManager::supports_move(normClass) ||
+        I18nManager::supports_widen(normClass)) {
+        ScopedHookGuard geoGuard;
+        apply_control_geometry(hWnd, rules);
+    }
+
     bool anyTranslatable = false;
     for (const auto* r : rules) {
         if (r && r->translate) {
@@ -702,7 +771,6 @@ void UiTranslator::translate_single_control(HWND hWnd) {
     if (!anyTranslatable) return;
 
     ScopedHookGuard guard;
-    const std::string& normClass = rules.front()->class_name;
 
     if (normClass == "SysHeader32") {
         translate_header_control(hWnd, rules);
@@ -730,7 +798,8 @@ void UiTranslator::translate_single_control(HWND hWnd) {
         return;
     }
 
-    // 普通窗口文本控件（Button / Static / GroupBox 等）
+    // 普通窗口文本控件（Button / Static / GroupBox 等）：几何已在 translate 检查前调整，此处只做文本翻译
+
     int len = ::GetWindowTextLengthW(hWnd);
     if (len > 0 && len < 4096) {
         std::wstring wText(static_cast<size_t>(len + 1), L'\0');
@@ -858,6 +927,8 @@ LRESULT CALLBACK UiTranslator::call_wnd_ret_proc(int nCode, WPARAM wParam,
                     break;
                 }
                 case WM_INITDIALOG: {
+                    // 先建立/更新当前活动页状态，再整树翻译，使首个页面在尚未显示时即可正确收敛
+                    I18nManager::instance().refresh_active_tab_page(pMsg->hwnd);
                     translate_window_tree(pMsg->hwnd);
                     break;
                 }
@@ -890,6 +961,8 @@ LRESULT CALLBACK UiTranslator::call_wnd_ret_proc(int nCode, WPARAM wParam,
                         if (pHdr->code == TCN_SELCHANGE) {
                             HWND hParent = ::GetParent(pHdr->hwndFrom);
                             if (hParent) {
+                                // 先切换活动页标记，再整树重译：新页面（含几何）首次进入即生效
+                                I18nManager::instance().refresh_active_tab_page(hParent);
                                 translate_window_tree(hParent);
                             }
                         } else if (pHdr->code == TTN_NEEDTEXTA) {

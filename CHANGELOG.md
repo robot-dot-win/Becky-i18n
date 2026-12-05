@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0-rc.6] - 2026-12-05
+
+### Program
+
+#### Added
+
+- Localization support for the General Setup dialog (12 tabs).
+- Translation of list-view cell content, with exact or regular-expression
+  matching.
+- Control geometry adjustment: width adjustment (`widen_by`) and position
+  shifting (`move_by`), both signed and combinable.
+- The plug-in respects the host's built-in UI language and stays inactive
+  when the host already provides a localized interface.
+
+#### Changed
+
+- Text normalization now strips the trailing part before processing access
+  keys, and trims spaces from both ends.
+
+#### Fixed
+
+- Controls without an identifier (reported as 65535 or -1 across host
+  versions) are now matched consistently.
+
+### Language packs
+
+#### Format changes
+
+- Added a `column_data` structure for list-view cell content.
+- Renamed `gdi_patterns` to `dynamic_data`.
+- Regular-expression replacement text now uses a dedicated `replace` field.
+
+#### Data changes
+
+- Added translation of the General Setup dialog (12 tabs).
+- Expanded translation coverage in existing windows.
+- All 16 language packs refreshed.
+
 ## [1.0.0-rc.5] - 2026-11-25
 
 ### Added
@@ -112,6 +150,7 @@ First public pre-release.
 - Static CRT linkage and an embedded Windows version resource, so the
   distributed DLL depends only on Windows system libraries.
 
+[1.0.0-rc.6]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.5...v1.0.0-rc.6
 [1.0.0-rc.5]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.4...v1.0.0-rc.5
 [1.0.0-rc.4]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.3...v1.0.0-rc.4
 [1.0.0-rc.3]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.2...v1.0.0-rc.3

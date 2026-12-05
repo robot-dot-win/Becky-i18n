@@ -45,6 +45,11 @@ inline constexpr std::size_t kMaxRegexInputChars = 1024;
 // 单个数组允许的最大元素数（rules/texts/children/buttons/commands 等）
 inline constexpr std::size_t kMaxArrayElements = 256;
 
+// 运行时 ComboBox 实际条目数上限。字体下拉随机器安装的字体数量可达数百项，
+// 与数据侧 kMaxArrayElements（只约束语言包内数组）不同；此限额仅用于防御异常控件返回值，
+// 真实字体数量远低于此值，不能用 256 限制，否则字体较多的机器上整个下拉会被跳过、不翻译。
+inline constexpr int kMaxComboItemsRuntime = 4096;
+
 // locale 目录允许扫描的最大语言包数量
 inline constexpr std::size_t kMaxLocaleFiles = 32;
 
@@ -56,5 +61,14 @@ inline constexpr std::size_t kMaxLogFileBytes = 1u * 1024u * 1024u;  // 1 MB
 
 // 正则冒烟测试合成输入的字符数
 inline constexpr std::size_t kRegexSmokeTestLength = 256;
+
+// 控件几何调整的像素边界：widen_by（宽度调整，带符号，正=向右加宽、负=向右边界收窄）与
+// move_by（整体平移，带符号）均允许 [-此值, 此值]。对话框控件实际调整量均在数十像素内，
+// 超出边界的取值视为乱填、在解析时直接忽略（不截断到边界，而是该调整项作废）。
+inline constexpr int kMaxGeometryAdjustPixels = 100;
+
+// 控件几何调整后允许的最小窗口宽度（像素）。窄化不得把控件收到此宽度以下，
+// 否则控件会消失或不可用；应用时按此值兜底，属于运行时几何安全约束而非数据格式兜底。
+inline constexpr int kMinControlWidth = 12;
 
 }  // namespace bki18n::limits

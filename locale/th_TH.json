@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "th_TH", "name": "ไทย (th_TH)", "access_key": "$1(&2)$3", "version": "1.1.0", "author": "Gemini AI"},
+  "meta": {"locale": "th_TH", "name": "ไทย (th_TH)", "access_key": "$1(&2)$3", "version": "1.1.1", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -455,6 +455,18 @@
           {"src": "PGP: Attach Public Key", "dst": "PGP: แนบกุญแจสาธารณะ", "hint_src": "Attach a PGP public key", "hint_dst": "แนบกุญแจสาธารณะ PGP"},
           {"src": "UI Language", "dst": "ภาษาส่วนติดต่อผู้ใช้", "hint_src": "Select the user interface language", "hint_dst": "เลือกภาษาส่วนติดต่อผู้ใช้"},
           {
+            "src": "Full-text Search",
+            "dst": "ค้นหาข้อความแบบเต็ม",
+            "hint_src": "Searches the full text of messages",
+            "hint_dst": "ค้นหาข้อความทั้งหมดภายในจดหมาย"
+          },
+          {
+            "src": "Update Full-text Search Index",
+            "dst": "อัปเดตดัชนีค้นหาข้อความแบบเต็ม",
+            "hint_src": "Updates the full-text search index",
+            "hint_dst": "อัปเดตดัชนีการค้นหาข้อความแบบเต็ม"
+          },
+          {
             "src": "Voice Attachment",
             "dst": "แนบไฟล์เสียง",
             "hint_src": "Record your voice and attach it to the outgoing message.",
@@ -761,6 +773,11 @@
         "hint_src": "Create HTML message",
         "hint_dst": "สร้างจดหมายรูปแบบ HTML"
       },
+      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: สูง"},
+      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: ค่อนข้างสูง"},
+      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: ปกติ"},
+      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: ค่อนข้างต่ำ"},
+      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: ต่ำ"},
       {
         "cmd_id": 32856,
         "translate": true,
@@ -1020,11 +1037,11 @@
       {
         "cmd_id": 32933,
         "translate": true,
-        "dst": "รายชื่อส่งเมลที่เกี่ยวข้อง(&R): $1",
         "hint_src": "Associate the folder with a mailing list",
         "hint_dst": "เชื่อมโยงโฟลเดอร์เข้ากับรายชื่อส่งเมล",
         "mode": "regex",
-        "pattern": "^Related ML(?:: ?(.*))?$",
+        "pattern": "^Related ML(: ?.*)?$",
+        "replace": "รายชื่อส่งเมลที่เกี่ยวข้อง(&R)$1",
         "as_is": true
       },
       {
@@ -1123,6 +1140,9 @@
         "hint_src": "Open all the message threads of the current folder",
         "hint_dst": "ขยายเธรดการสนทนาทั้งหมดในโฟลเดอร์ปัจจุบัน"
       },
+      {"cmd_id": 32960, "translate": true, "src": "Compose To This Address", "dst": "เขียนจดหมายถึงที่อยู่นี้"},
+      {"cmd_id": 32961, "translate": true, "src": "Reply To This Address", "dst": "ตอบกลับไปยังที่อยู่นี้"},
+      {"cmd_id": 32962, "translate": true, "src": "Add To Address Book", "dst": "เพิ่มลงในสมุดรายชื่อ"},
       {
         "cmd_id": 32963,
         "translate": true,
@@ -1208,11 +1228,12 @@
       {
         "cmd_id": 32982,
         "translate": true,
-        "src": "Customize List Columns(Z)",
+        "src": "Customize List Columns",
         "dst": "ปรับแต่งคอลัมน์รายการ",
         "hint_src": "Customize the columns headers of the list view.",
         "hint_dst": "ปรับแต่งหัวคอลัมน์ของมุมมองรายการจดหมาย"
       },
+      {"cmd_id": 32983, "translate": true, "src": "F: Flag", "dst": "ปักธง"},
       {
         "cmd_id": 32984,
         "translate": true,
@@ -1352,7 +1373,7 @@
       {
         "cmd_id": 33004,
         "translate": true,
-        "src": "View Memo(D)",
+        "src": "View Memo",
         "dst": "ดูบันทึกช่วยจำ",
         "hint_src": "Write or view a memo associated to the current message.",
         "hint_dst": "เขียนหรือดูบันทึกช่วยจำที่เชื่อมโยงกับจดหมายปัจจุบัน"
@@ -1365,16 +1386,18 @@
         "hint_src": "Go to the Headlines Search bar at the right top.",
         "hint_dst": "ไปยังแถบค้นหาหัวข้อจดหมายที่มุมขวาบน"
       },
+      {"cmd_id": 33010, "translate": true, "src": "Copy", "dst": "คัดลอก"},
       {
         "cmd_id": 33011,
         "translate": true,
-        "src": "Add Agent(Z)",
+        "src": "Add Agent",
         "dst": "เพิ่มงานตัวแทน (Agent)",
         "hint_src": "Assign Agent to the selected messages.",
         "hint_dst": "กำหนดงานตัวแทน (Agent) ให้กับจดหมายที่เลือก",
         "tooltip_src": "Assign Agent to this message and give him/her tasks",
         "tooltip_dst": "กำหนดงานตัวแทน (Agent) ให้กับจดหมายฉบับนี้ และเพิ่มงานให้"
       },
+      {"cmd_id": 33012, "translate": true, "src": "Copy with Field", "dst": "คัดลอกพร้อมชื่อฟิลด์"},
       {
         "cmd_id": 33013,
         "translate": true,
@@ -1383,11 +1406,11 @@
         "hint_src": "Assign Agent with a \"Bookmark\" task to the selected messages.",
         "hint_dst": "กำหนดงาน \"บุ๊กมาร์ก\" ให้กับจดหมายที่เลือก"
       },
-      {"cmd_id": 33017, "translate": true, "src": "Headlines Search (K)", "dst": "แถบค้นหาหัวข้อจดหมาย"},
+      {"cmd_id": 33017, "translate": true, "src": "Headlines Search", "dst": "แถบค้นหาหัวข้อจดหมาย"},
       {
         "cmd_id": 33019,
         "translate": true,
-        "src": "Go Previous Folder (Y)",
+        "src": "Go Previous Folder",
         "dst": "กลับไปยังโฟลเดอร์ก่อนหน้า",
         "hint_src": "Select previously open folder.",
         "hint_dst": "เลือกโฟลเดอร์ที่เปิดก่อนหน้านี้"
@@ -1395,11 +1418,13 @@
       {
         "cmd_id": 33021,
         "translate": true,
-        "src": "Go Original Message (J)",
+        "src": "Go Original Message",
         "dst": "ไปยังจดหมายต้นฉบับ",
         "hint_src": "Open the original message this item links.",
         "hint_dst": "เปิดจดหมายต้นฉบับที่รายการนี้เชื่อมโยงอยู่"
       },
+      {"cmd_id": 33022, "translate": true, "src": "Headlines Search", "dst": "ค้นหาหัวข้อจดหมาย"},
+      {"cmd_id": 33023, "translate": true, "src": "Query", "dst": "ค้นหา"},
       {
         "cmd_id": 33024,
         "translate": true,
@@ -1449,6 +1474,23 @@
         "hint_src": "Opens Becky! data folder location",
         "hint_dst": "เปิดตำแหน่งโฟลเดอร์เก็บข้อมูลของ Becky!"
       },
+      {"cmd_id": 40947, "translate": true, "hint_src": "(Automatic)", "hint_dst": "(อัตโนมัติ)"},
+      {"cmd_id": 40948, "translate": true, "hint_src": "Maroon", "hint_dst": "แดงเข้ม"},
+      {"cmd_id": 40949, "translate": true, "hint_src": "Green", "hint_dst": "เขียว"},
+      {"cmd_id": 40950, "translate": true, "hint_src": "Olive", "hint_dst": "เขียวมะกอก"},
+      {"cmd_id": 40951, "translate": true, "hint_src": "Navy", "hint_dst": "น้ำเงินเข้ม"},
+      {"cmd_id": 40952, "translate": true, "hint_src": "Purple", "hint_dst": "ม่วง"},
+      {"cmd_id": 40953, "translate": true, "hint_src": "Teal", "hint_dst": "เขียวน้ำทะเล"},
+      {"cmd_id": 40954, "translate": true, "hint_src": "Gray", "hint_dst": "เทา"},
+      {"cmd_id": 40955, "translate": true, "hint_src": "Silver", "hint_dst": "เงิน"},
+      {"cmd_id": 40956, "translate": true, "hint_src": "Red", "hint_dst": "แดง"},
+      {"cmd_id": 40957, "translate": true, "hint_src": "Lime", "hint_dst": "เขียวมะนาว"},
+      {"cmd_id": 40958, "translate": true, "hint_src": "Yellow", "hint_dst": "เหลือง"},
+      {"cmd_id": 40959, "translate": true, "hint_src": "Blue", "hint_dst": "น้ำเงิน"},
+      {"cmd_id": 40960, "translate": true, "hint_src": "Fuchsia", "hint_dst": "บานเย็น"},
+      {"cmd_id": 40961, "translate": true, "hint_src": "Aqua", "hint_dst": "ฟ้า"},
+      {"cmd_id": 40962, "translate": true, "hint_src": "White", "hint_dst": "ขาว"},
+      {"cmd_id": 40963, "translate": true, "hint_src": "Others...", "hint_dst": "อื่นๆ..."},
       {"cmd_id": 42778, "translate": true, "src": "Address Book", "dst": "สมุดรายชื่อ", "hint_src": "Open Address Book", "hint_dst": "เปิดสมุดรายชื่อ"},
       {
         "cmd_id": 42787,
@@ -1555,7 +1597,7 @@
           {"src": "Becky2! Multicolor Icons.", "dst": "ปลั๊กอินไอคอนหลากสี Becky2!"},
           {"src": "Becky! PGP Plug-In", "dst": "ปลั๊กอินเข้ารหัส PGP ของ Becky!"},
           {"src": "Becky! Voice Message Plug-in", "dst": "ปลั๊กอินข้อความเสียงของ Becky!"},
-          {"src": "Becky! UI Inspector", "dst": "ปลั๊กอินตรวจสอบ UI ของ Becky!"},
+          {"src": "Becky! Full-text Search", "dst": "ค้นหาข้อความแบบเต็ม Becky!"},
           {"src": "Becky! I18n", "dst": "ปลั๊กอินภาษาสากล (I18n) ของ Becky!"}
         ]
       },
@@ -1699,6 +1741,21 @@
                   "control_subtype": "SysListView32",
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
+                  "column_data": [
+                    {
+                      "column_name": "Subject",
+                      "translate": true,
+                      "mode": "regex",
+                      "rules": [
+                        {"pattern": "\\{Need to Reply\\}", "replace": "{ต้องตอบกลับ}"},
+                        {"pattern": "\\{Need to Send\\}", "replace": "{ต้องส่ง}"},
+                        {"pattern": "\\{Need Action\\}", "replace": "{ต้องดำเนินการ}"},
+                        {"pattern": "\\{Watch for Reply\\}", "replace": "{รอการตอบกลับ}"},
+                        {"pattern": "\\{Follow the Topic\\}", "replace": "{ติดตามหัวข้อนี้}"},
+                        {"pattern": "\\{Bookmark\\}", "replace": "{บุ๊กมาร์ก}"}
+                      ]
+                    }
+                  ],
                   "children": [
                     {
                       "class_name": "SysHeader32",
@@ -1713,6 +1770,7 @@
                         {"translate": true, "src": "Sent Date", "dst": "วันที่ส่ง"},
                         {"translate": true, "src": "Received Date", "dst": "วันที่ได้รับ"},
                         {"translate": true, "src": "Delivered Date", "dst": "วันที่นำส่ง"},
+                        {"translate": true, "src": "Scheduled Date", "dst": "วันที่กำหนดส่ง"},
                         {"translate": true, "src": "Size", "dst": "ขนาด"},
                         {"translate": true, "src": "Deadline", "dst": "กำหนดเวลา"},
                         {"translate": true, "src": "Comment", "dst": "หมายเหตุ"},
@@ -1726,10 +1784,6 @@
                         {"translate": true, "src": "SMTP Server", "dst": "เซิร์ฟเวอร์ส่งเมล (SMTP)"}
                       ]
                     }
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "\\{Need to Reply\\}", "replace": "{ต้องตอบกลับ}"},
-                    {"pattern": "\\{Follow the Topic\\}", "replace": "{ติดตามหัวข้อนี้}"}
                   ]
                 },
                 {
@@ -1737,6 +1791,24 @@
                   "ctrl_id": 59664,
                   "control_subtype": "ChildDialog",
                   "translate": false,
+                  "dynamic_data": [
+                    {"pattern": "^Task:\\s", "replace": "งาน: "},
+                    {"pattern": "Need Action", "replace": "ต้องดำเนินการ"},
+                    {"pattern": "Until Read", "replace": "จนกว่าจะอ่าน"},
+                    {"pattern": "Until Forwarded", "replace": "จนกว่าจะส่งต่อ"},
+                    {"pattern": "Until Deadline", "replace": "จนกว่าจะครบกำหนด"},
+                    {"pattern": "Need to Reply", "replace": "ต้องตอบกลับ"},
+                    {"pattern": "Need to Send", "replace": "ต้องส่ง"},
+                    {"pattern": "Watch for Reply", "replace": "รอการตอบกลับ"},
+                    {"pattern": "Follow the Topic", "replace": "ติดตามหัวข้อนี้"},
+                    {"pattern": "Bookmark", "replace": "บุ๊กมาร์ก"},
+                    {"pattern": "Done on\\s", "replace": "เสร็จเมื่อ "},
+                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
+                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
+                    {"pattern": "^Deadline:", "replace": "กำหนดเวลา:"},
+                    {"pattern": "more days?", "replace": "วัน"},
+                    {"pattern": "^Comment:", "replace": "หมายเหตุ:"}
+                  ],
                   "children": [
                     {"class_name": "Button", "ctrl_id": 148, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
                     {"class_name": "Button", "ctrl_id": 166, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
@@ -1765,28 +1837,48 @@
                       ],
                       "children": [{"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false}]
                     },
-                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From: ", "dst": "จาก: "},
+                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From", "dst": "จาก"},
                     {"class_name": "Edit", "ctrl_id": 1005, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To: ", "dst": "ถึง: "},
+                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To", "dst": "ถึง"},
                     {"class_name": "Edit", "ctrl_id": 115, "control_subtype": "Edit", "translate": true, "mode": "regex", "pattern": "Cc: ", "replace": "Cc: "},
-                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject: ", "dst": "เรื่อง: "},
+                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject", "dst": "เรื่อง"},
                     {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date: ", "dst": "วันที่: "},
+                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date", "dst": "วันที่"},
                     {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "Status"},
+                    {
+                      "class_name": "Static",
+                      "ctrl_id": 1544,
+                      "control_subtype": "TextStatic",
+                      "translate": true,
+                      "src": "Status",
+                      "dst": "สถานะ",
+                      "widen_by": 4
+                    },
                     {
                       "class_name": "ComboBox",
                       "ctrl_id": 1532,
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
-                      "items": [
-                        {"index": 0, "src": "Active", "dst": "กำลังดำเนินการ"},
-                        {"index": 1, "src": "Done", "dst": "เสร็จสิ้น"},
-                        {"index": 2, "src": "Suspended", "dst": "ระงับชั่วคราว"}
-                      ]
+                      "items": [{"src": "Active", "dst": "กำลังดำเนินการ"}, {"src": "Done", "dst": "เสร็จสิ้น"}, {"src": "Suspended", "dst": "ระงับชั่วคราว"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Edit Task", "dst": "แก้ไขงาน"},
-                    {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete Task", "dst": "ลบงาน"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Edit Task",
+                      "dst": "แก้ไขงาน",
+                      "widen_by": 8
+                    },
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1067,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Delete Task",
+                      "dst": "ลบงาน",
+                      "widen_by": 4
+                    },
                     {
                       "class_name": "Button",
                       "ctrl_id": 1069,
@@ -1794,18 +1886,17 @@
                       "translate": true,
                       "rules": [{"src": "To Original", "dst": "ไปยังต้นฉบับ"}, {"src": "To \"Tasks\"", "dst": "เพิ่มในงาน"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1552, "control_subtype": "PushButton", "translate": true, "src": "Next->", "dst": "ถัดไป->"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1552,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Next->",
+                      "dst": "&N-->",
+                      "as_is": true
+                    },
                     {"class_name": "Static", "ctrl_id": 1554, "control_subtype": "TextStatic", "translate": false, "src": "[99/99]"},
                     {"class_name": "EdgeBrowserHost", "ctrl_id": 105, "control_subtype": "EdgeBrowserHost", "translate": false}
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "^Task:\\s*Need to Reply", "replace": "งาน: ต้องตอบกลับ"},
-                    {"pattern": "^Task:\\s*Follow the Topic", "replace": "งาน: ติดตามหัวข้อนี้"},
-                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
-                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
-                    {"pattern": "^Deadline:", "replace": "กำหนดเวลา:"},
-                    {"pattern": "more days?", "replace": "วัน"},
-                    {"pattern": "^Comment:", "replace": "หมายเหตุ:"}
                   ]
                 }
               ]
@@ -1865,17 +1956,6 @@
             {"pattern": "^Compose - From:\\s*(.*)$", "replace": "เขียน - จาก: $1"},
             {"pattern": "^Reply - From:\\s*(.*)$", "replace": "ตอบกลับ - จาก: $1"},
             {"pattern": "^Forward - From:\\s*(.*)$", "replace": "ส่งต่อ - จาก: $1"}
-          ]
-        },
-        "glyph_menu": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^(\\d+:\\s*)High$", "replace": "$1สูง"},
-            {"pattern": "^(\\d+:\\s*)Middle High$", "replace": "$1สูงปานกลาง"},
-            {"pattern": "^(\\d+:\\s*)Normal$", "replace": "$1ปกติ"},
-            {"pattern": "^(\\d+:\\s*)Middle Low$", "replace": "$1ต่ำปานกลาง"},
-            {"pattern": "^(\\d+:\\s*)Low$", "replace": "$1ต่ำ"}
           ]
         }
       },
@@ -1996,17 +2076,14 @@
               "translate": false,
               "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
             },
-            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "หัวจดหมาย"},
+            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "หัวจดหมาย", "widen_by": 8},
             {"class_name": "Static", "ctrl_id": 10537, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "ลายเซ็น"},
             {
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
               "translate": true,
-              "items": [
-                {"index": 0, "translate": true, "src": "(No Signature)", "dst": "(ไม่มีลายเซ็น)"},
-                {"index": 1, "translate": true, "src": "Default", "dst": "ค่าเริ่มต้น"}
-              ]
+              "items": [{"src": "(No Signature)", "dst": "(ไม่มีลายเซ็น)"}, {"src": "Default", "dst": "ค่าเริ่มต้น"}]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
             {"class_name": "Button", "ctrl_id": 10549, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -2059,8 +2136,8 @@
                     },
                     {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "เพิ่ม"},
                     {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "ลบ"},
-                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "ป้อน"},
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "ล้าง"},
+                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "ป้อน", "widen_by": 4},
+                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "ล้าง", "widen_by": 4},
                     {"class_name": "Button", "ctrl_id": 1177, "control_subtype": "PushButton", "translate": true, "src": "Up", "dst": "ขึ้น"},
                     {"class_name": "Button", "ctrl_id": 1178, "control_subtype": "PushButton", "translate": true, "src": "Down", "dst": "ลง"}
                   ]
@@ -2086,10 +2163,10 @@
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
                       "items": [
-                        {"index": 0, "translate": true, "src": "by Name", "dst": "ตามชื่อ"},
-                        {"index": 1, "translate": true, "src": "by E-mail", "dst": "ตามอีเมล"},
-                        {"index": 2, "translate": true, "src": "by Name & E-mail", "dst": "ตามชื่อและอีเมล"},
-                        {"index": 3, "translate": true, "src": "by Note", "dst": "ตามบันทึก"}
+                        {"src": "by Name", "dst": "ตามชื่อ"},
+                        {"src": "by E-mail", "dst": "ตามอีเมล"},
+                        {"src": "by Name & E-mail", "dst": "ตามชื่อและอีเมล"},
+                        {"src": "by Note", "dst": "ตามบันทึก"}
                       ]
                     },
                     {"class_name": "Button", "ctrl_id": 1305, "control_subtype": "PushButton", "translate": true, "src": "Search", "dst": "ค้นหา"},
@@ -2146,7 +2223,15 @@
                       "dst": "โทรศัพท์ที่ทำงาน"
                     },
                     {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "โทรสาร"},
+                    {
+                      "class_name": "Static",
+                      "ctrl_id": 65535,
+                      "control_subtype": "TextStatic",
+                      "translate": true,
+                      "src": "Fax",
+                      "dst": "โทรสาร",
+                      "widen_by": 8
+                    },
                     {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
                     {
                       "class_name": "Static",
@@ -2213,6 +2298,2278 @@
               "dst": "หากต้องการป้อนที่อยู่อีเมลลงในข้อความขาออก ให้คลิกปุ่ม \"เขียน\""
             },
             {"index": 1, "translate": true, "mode": "regex", "pattern": "^Addresses:\\s*(.*?)\\s*$", "replace": "จำนวน: $1"}
+          ]
+        }
+      ]
+    },
+    "#32770:General Setup": {
+      "class_name": "#32770",
+      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "ตั้งค่าทั่วไป"}},
+      "children": [
+        {
+          "class_name": "SysTabControl32",
+          "ctrl_id": 12320,
+          "control_subtype": "SysTabControl32",
+          "translate": true,
+          "tabs": [
+            {"index": 0, "translate": true, "src": "General", "dst": "ทั่วไป"},
+            {"index": 1, "translate": true, "src": "Tree/List", "dst": "ผัง/รายการ"},
+            {"index": 2, "translate": true, "src": "Message View", "dst": "ดูข้อความ"},
+            {"index": 3, "translate": true, "src": "Editor", "dst": "ตัวแก้ไข"},
+            {"index": 4, "translate": true, "src": "Citation", "dst": "การอ้างอิง"},
+            {"index": 5, "translate": true, "src": "Languages", "dst": "ภาษา"},
+            {"index": 6, "translate": true, "src": "Shortcut Keys", "dst": "ปุ่มลัด"},
+            {"index": 7, "translate": true, "src": "Keywords", "dst": "คำสำคัญ"},
+            {"index": 8, "translate": true, "src": "Send", "dst": "การส่ง"},
+            {"index": 9, "translate": true, "src": "Receive", "dst": "การรับ"},
+            {"index": 10, "translate": true, "src": "MIME", "dst": "MIME"},
+            {"index": 11, "translate": true, "src": "Advanced", "dst": "ขั้นสูง"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "General",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Startup", "dst": "เมื่อเริ่มต้น"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1166,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Collection and Delivery\".",
+              "dst": "ทำงาน \"รับและส่งหลายบัญชี\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Send and Receive\".",
+              "dst": "ทำงาน \"ส่งและรับ\""
+            },
+            {"class_name": "Button", "ctrl_id": 1167, "control_subtype": "AutoCheckBox", "translate": true, "src": "Minimize.", "dst": "ย่อขนาดหน้าต่าง"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Exit", "dst": "เมื่อออกจากโปรแกรม"},
+            {"class_name": "Button", "ctrl_id": 1115, "control_subtype": "AutoCheckBox", "translate": true, "src": "Empty Trashbox.", "dst": "ล้างถังขยะ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn unsent messages in Outbox.",
+              "dst": "เตือนหากมีจดหมายค้างส่งในกล่องขาออก"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Sort messages to folders.",
+              "dst": "คัดแยกจดหมายลงโฟลเดอร์"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Warning", "dst": "การแจ้งเตือน"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1132,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn opening these types of attachments",
+              "dst": "เตือนเมื่อเปิดไฟล์แนบประเภทต่อไปนี้"
+            },
+            {"class_name": "Edit", "ctrl_id": 1133, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1134,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not allow executing these types",
+              "dst": "ไม่อนุญาตให้เรียกใช้ไฟล์ประเภทต่อไปนี้"
+            },
+            {"class_name": "Edit", "ctrl_id": 1135, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1495,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn outgoing attachments, too.",
+              "dst": "เตือนสำหรับไฟล์แนบขาออกด้วย"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm posting to mailing lists.",
+              "dst": "ยืนยันก่อนโพสต์ไปยังรายชื่อส่งเมล"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1458,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm trashing mail items.",
+              "dst": "ยืนยันก่อนย้ายจดหมายลงถังขยะ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1469,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn External Link.",
+              "dst": "เตือนเมื่อคลิกลิงก์ภายนอก"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1488,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn drag and drop to Outbox.",
+              "dst": "เตือนเมื่อลากและวางลงกล่องขาออก"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1489,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn reediting a message if \"From\" is not me.",
+              "dst": "เตือนเมื่อแก้ไขซ้ำหาก \"จาก\" ไม่ใช่ฉัน"
+            },
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Others", "dst": "อื่นๆ"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Instant Lock", "dst": "ล็อกด่วน"},
+            {"class_name": "Button", "ctrl_id": 1354, "control_subtype": "AutoCheckBox", "translate": true, "src": "Unlocking word", "dst": "รหัสปลดล็อก"},
+            {"class_name": "Button", "ctrl_id": 1355, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "เปลี่ยน"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Need when restoring from minimized window.",
+              "dst": "ต้องกรอกเมื่อคืนค่าจากหน้าต่างย่อ"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Misc.", "dst": "เบ็ดเตล็ด"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show only on tasktray when minimized.",
+              "dst": "แสดงเฉพาะในถาดระบบเมื่อย่อหน้าต่าง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show network error on the statusbar instead of a message box.",
+              "dst": "แสดงข้อผิดพลาดเครือข่ายบนแถบสถานะแทนกล่องข้อความ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1517,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Delete History for Search, etc.",
+              "dst": "ลบประวัติการค้นหา ฯลฯ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1524,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Make it \"Default\" mail program.",
+              "dst": "ตั้งเป็นโปรแกรมอีเมลเริ่มต้น"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Tree/List",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Tree View", "dst": "ผังโฟลเดอร์"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Bring up the current mailbox on top.",
+              "dst": "เลื่อนกล่องจดหมายปัจจุบันไว้บนสุด"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show unread number.",
+              "dst": "แสดงจำนวนจดหมายที่ยังไม่ได้อ่าน"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Collapse tree items that were expanded while D&D.",
+              "dst": "ยุบโฟลเดอร์ที่ขยายระหว่างลากและวาง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Folders",
+              "dst": "เมื่อสลับโฟลเดอร์"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "ไม่ทำอะไร"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select Last Read Message",
+              "dst": "เลือกจดหมายที่อ่านล่าสุด"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select First Unread Message",
+              "dst": "เลือกจดหมายที่ยังไม่อ่านฉบับแรก"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Mailboxes",
+              "dst": "เมื่อสลับกล่องจดหมาย"
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "ไม่ทำอะไร"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 112,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\"",
+              "dst": "เลือก \"กล่องขาเข้า\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Tasks\"",
+              "dst": "เลือก \"งาน\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 121,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\" if \"Tasks\" is empty",
+              "dst": "เลือก \"กล่องขาเข้า\" หาก \"งาน\" ว่าง"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "\"Tasks\" folder", "dst": "โฟลเดอร์ \"งาน\""},
+            {"class_name": "Button", "ctrl_id": 122, "control_subtype": "AutoCheckBox", "translate": true, "src": "Always Visible.", "dst": "แสดงเสมอ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1097,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Delete \"Done\" tasks after",
+              "dst": "ลบงานที่เสร็จสิ้นหลัง"
+            },
+            {"class_name": "Edit", "ctrl_id": 1552, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 1553, "control_subtype": "TextStatic", "translate": true, "src": "days.", "dst": "วัน"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"Green\" tasks' count.",
+              "dst": "แสดงจำนวนงานสถานะ \"สีเขียว\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1554,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add task name to Subject.",
+              "dst": "เพิ่มชื่องานในช่องเรื่อง"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "List View", "dst": "รายการจดหมาย"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Message Orders", "dst": "ลำดับจดหมาย"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1072,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember Until Exit",
+              "dst": "จำจนกว่าจะออก"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1073,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember After Exit",
+              "dst": "จำไว้หลังออก"
+            },
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do not Remember", "dst": "ไม่ต้องจำ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "If \"From\" is me, show \"--> To\" instead.",
+              "dst": "หาก \"จาก\" คือฉัน ให้แสดง \"--> ถึง\" แทน"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting priority items (Priority 1 or 2).",
+              "dst": "ห้ามลบรายการสำคัญ (ระดับ 1 หรือ 2)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting flagged items.",
+              "dst": "ห้ามลบรายการที่ปักธง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting tasked items outside \"Tasks\".",
+              "dst": "ห้ามลบรายการที่มีงานนอกโฟลเดอร์ \"งาน\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Unread Browsing",
+              "dst": "การเรียกดูที่ยังไม่อ่าน"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Keep current item in the middle.",
+              "dst": "จัดรายการปัจจุบันให้อยู่กึ่งกลาง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Pause at the last message in a folder.",
+              "dst": "หยุดที่จดหมายฉบับสุดท้ายในโฟลเดอร์"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Double click to view a message.",
+              "dst": "ดับเบิลคลิกเพื่อเปิดดูจดหมาย"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1557,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disallow dropping to outbox.",
+              "dst": "ห้ามลากวางลงกล่องขาออก"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tree items\nspacing",
+              "dst": "ระยะห่าง\nผัง"
+            },
+            {"class_name": "Edit", "ctrl_id": 1571, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "List items\nspacing",
+              "dst": "ระยะห่าง\nรายการ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1572, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Size%", "dst": "ขนาด%"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false, "move_by": 6},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1573,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "(default font)", "dst": "(แบบอักษรเริ่มต้น)"}]
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Message View",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Action for URL/E-mail",
+              "dst": "การทำงานกับ URL/อีเมล"
+            },
+            {"class_name": "Button", "ctrl_id": 1099, "control_subtype": "AutoRadioButton", "translate": true, "src": "Single Click", "dst": "คลิกเดียว"},
+            {"class_name": "Button", "ctrl_id": 1100, "control_subtype": "AutoRadioButton", "translate": true, "src": "Double Click", "dst": "ดับเบิลคลิก"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "URL", "dst": "URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1094,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open with Browser",
+              "dst": "เปิดด้วยเบราว์เซอร์"
+            },
+            {"class_name": "Button", "ctrl_id": 1095, "control_subtype": "AutoRadioButton", "translate": true, "src": "Copy URL", "dst": "คัดลอก URL"},
+            {"class_name": "Button", "ctrl_id": 1096, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing Special", "dst": "ไม่ทำอะไร"},
+            {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use DDE", "dst": "ใช้ DDE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "อีเมล", "widen_by": 4},
+            {"class_name": "Button", "ctrl_id": 1090, "control_subtype": "AutoRadioButton", "translate": true, "src": "Compose E-mail", "dst": "เขียนอีเมล"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Add to Address Book",
+              "dst": "เพิ่มในสมุดรายชื่อ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1092,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Copy E-mail address",
+              "dst": "คัดลอกที่อยู่อีเมล"
+            },
+            {"class_name": "Button", "ctrl_id": 1093, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing Special", "dst": "ไม่ทำอะไร"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Scroll Mode", "dst": "โหมดเลื่อนหน้า"},
+            {"class_name": "Button", "ctrl_id": 1087, "control_subtype": "AutoRadioButton", "translate": true, "src": "Smooth", "dst": "นุ่มนวล"},
+            {"class_name": "Button", "ctrl_id": 1088, "control_subtype": "AutoRadioButton", "translate": true, "src": "Skip", "dst": "ข้ามช่วง"},
+            {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "by Half Page", "dst": "ทีละครึ่งหน้า"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wheel amount", "dst": "ระยะล้อเลื่อน"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0=Windows default)",
+              "dst": "(0=ค่าเริ่มต้น Windows)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Color", "dst": "สี"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Target", "dst": "เป้าหมาย"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Text", "dst": "ข้อความ"},
+                {"src": "Background", "dst": "พื้นหลัง"},
+                {"src": "Cited Lines", "dst": "บรรทัดอ้างอิง"},
+                {"src": "Signature", "dst": "ลายเซ็น"},
+                {"src": "URL and E-mail", "dst": "URL และอีเมล"},
+                {"src": "CRLF", "dst": "ขึ้นบรรทัดใหม่ (CRLF)"},
+                {"src": "Tabs", "dst": "แท็บ"},
+                {"src": "Control Codes", "dst": "รหัสควบคุม"},
+                {"src": "Ruler", "dst": "ไม้บรรทัด"},
+                {"src": "Ruler Background", "dst": "พื้นหลังไม้บรรทัด"},
+                {"src": "Marked Lines", "dst": "บรรทัดที่ทำเครื่องหมาย"},
+                {"src": "Changed Mark", "dst": "เครื่องหมายแก้ไข"},
+                {"src": "UnderLine", "dst": "ขีดเส้นใต้"},
+                {"src": "Unread Count in TreeView", "dst": "ตัวเลขยังไม่อ่านในผัง"},
+                {"src": "Attention:Red Background", "dst": "แจ้งเตือน: พื้นหลังแดง"},
+                {"src": "Attention:Green Background", "dst": "แจ้งเตือน: พื้นหลังเขียว"},
+                {"src": "Attention:Yellow Background", "dst": "แจ้งเตือน: พื้นหลังเหลือง"},
+                {"src": "Attention:Text", "dst": "แจ้งเตือน: ข้อความ"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1098, "control_subtype": "OwnerDrawButton", "translate": true, "src": "Color", "dst": "สี"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mark read immediately when opened.",
+              "dst": "ทำเครื่องหมายว่าอ่านแล้วทันทีที่เปิด"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Wrap long lines to fit the window.",
+              "dst": "ตัดบรรทัดยาวให้พอดีหน้าต่าง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Operate 4way button by the cursor key.",
+              "dst": "ควบคุมปุ่ม 4 ทิศทางด้วยปุ่มลูกศร"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always wheel scroll when focused.",
+              "dst": "เลื่อนด้วยล้อเมาส์เสมอเมื่อโฟกัส"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1169,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat uuencode in body as an attachment.",
+              "dst": "ถือว่า uuencode ในเนื้อหาเป็นไฟล์แนบ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1170,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat BinHex in body as an attachment.",
+              "dst": "ถือว่า BinHex ในเนื้อหาเป็นไฟล์แนบ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1171,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Convert EUC messages.",
+              "dst": "แปลงจดหมายรหัส EUC"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always show Tab Sheets.",
+              "dst": "แสดงแถบแท็บเนื้อหาเสมอ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1468,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Large icon view for attachments.",
+              "dst": "แสดงไอคอนขนาดใหญ่สำหรับไฟล์แนบ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1529,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "\"Save & Open\" attachments by default.",
+              "dst": "ใช้ \"บันทึกและเปิด\" ไฟล์แนบเป็นค่าเริ่มต้น"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1566,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Extract attachments from ms-tnef",
+              "dst": "แยกไฟล์แนบจาก ms-tnef"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Spacing Between Lines",
+              "dst": "ระยะห่างระหว่างบรรทัด"
+            },
+            {"class_name": "Edit", "ctrl_id": 1234, "control_subtype": "Edit", "translate": false},
+            {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "dots", "dst": "จุด", "widen_by": 4},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "HTML View", "dst": "มุมมอง HTML"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1474,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Convert to plain text",
+              "dst": "แปลงเป็นข้อความธรรมดา"
+            },
+            {"class_name": "Button", "ctrl_id": 1475, "control_subtype": "AutoRadioButton", "translate": true, "src": "HTML View", "dst": "มุมมอง HTML"},
+            {"class_name": "Button", "ctrl_id": 1476, "control_subtype": "AutoRadioButton", "translate": true, "src": "View Source", "dst": "ดูซอร์สโค้ด"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "(text/html) as attachments",
+              "dst": "(text/html) เป็นไฟล์แนบ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use cache if offline",
+              "dst": "ใช้แคชเมื่อออฟไลน์"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "View HTML prior to Text",
+              "dst": "แสดง HTML ก่อนข้อความ",
+              "widen_by": 8
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reply/Forward as HTML",
+              "dst": "ตอบ/ส่งต่อเป็น HTML"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1466,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable Scripts",
+              "dst": "ปิดใช้งานสคริปต์"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not download pictures",
+              "dst": "ไม่ดาวน์โหลดรูปภาพ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1585,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable GPU (needs reboot)",
+              "dst": "ปิด GPU (ต้องเริ่มใหม่)"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Editor",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 1591, "control_subtype": "PushButton", "translate": true, "src": "Language", "dst": "ภาษา"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1592,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "mode": "regex",
+              "rules": [
+                {"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "อัตโนมัติ: $1, ไม่ทราบภาษา ($2)"},
+                {"pattern": "^Auto:", "replace": "อัตโนมัติ:"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1282,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use inline HTML editor (MSHTML)",
+              "dst": "ใช้ตัวแก้ไข HTML ในตัว (MSHTML)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1578,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Automatically show the touch keyboard in tablet mode.",
+              "dst": "แสดงแป้นพิมพ์สัมผัสอัตโนมัติในโหมดแท็บเล็ต"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1457,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Open IME Automatically. (if available)",
+              "dst": "เปิด IME อัตโนมัติ (หากมี)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Max Columns", "dst": "คอลัมน์สูงสุด"},
+            {"class_name": "Edit", "ctrl_id": 1123, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to fit the window)",
+              "dst": "(0=พอดีหน้าต่าง)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Formatting Columns",
+              "dst": "คอลัมน์จัดรูปแบบอัตโนมัติ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1122, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tab Size",
+              "dst": "ขนาดแท็บ",
+              "widen_by": 20
+            },
+            {"class_name": "Edit", "ctrl_id": 1127, "control_subtype": "Edit", "translate": false, "move_by": 16},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Editing Options", "dst": "ตัวเลือกการแก้ไข"},
+            {"class_name": "Button", "ctrl_id": 1119, "control_subtype": "AutoCheckBox", "translate": true, "src": "Auto Indent", "dst": "เยื้องอัตโนมัติ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Multibyte spaces, too",
+              "dst": "รวมช่องว่างแบบหลายไบต์"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Soft Tabs (uses spcs instead of a hardtab)",
+              "dst": "ซอฟต์แท็บ (ใช้ช่องว่างแทนแท็บ)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1125,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Permit Caret After End of Line",
+              "dst": "อนุญาตเคอร์เซอร์หลังท้ายบรรทัด"
+            },
+            {"class_name": "Button", "ctrl_id": 1126, "control_subtype": "AutoCheckBox", "translate": true, "src": "Free Caret", "dst": "เคอร์เซอร์อิสระ"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Oidashi", "dst": "Oidashi"},
+            {"class_name": "Edit", "ctrl_id": 1137, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Burasage", "dst": "Burasage"},
+            {"class_name": "Edit", "ctrl_id": 1138, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Spelling Checker", "dst": "ตัวตรวจการสะกดคำ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1163,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Before Sending Message",
+              "dst": "ตรวจสอบก่อนส่งจดหมาย"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Initial Font Size",
+              "dst": "ขนาดอักษรเริ่มต้น"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1571,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "0 (unspecified)", "dst": "0 (ไม่ระบุ)"},
+                {"src": "1 (smallest)", "dst": "1 (เล็กที่สุด)"},
+                {"src": "4 (standard)", "dst": "4 (มาตรฐาน)"},
+                {"src": "7 (largest)", "dst": "7 (ใหญ่ที่สุด)"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1283,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use auto complete for To, Cc, and Bcc fields.",
+              "dst": "เติมอัตโนมัติในช่อง ถึง, Cc และ Bcc"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Backup Interval",
+              "dst": "ช่วงเวลาสำรองอัตโนมัติ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1124, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "วินาที"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Display", "dst": "การแสดงผล"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Changed Mark", "dst": "เครื่องหมายแก้ไข"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Tab and CRLF",
+              "dst": "แท็บและ CRLF",
+              "widen_by": 10
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Underline", "dst": "ขีดเส้นใต้"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoCheckBox", "translate": true, "src": "Line Pointer", "dst": "ตัวชี้บรรทัด"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1570,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always focus to the editor when composing.",
+              "dst": "โฟกัสที่ตัวแก้ไขเสมอเมื่อเขียนจดหมาย"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1473,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "External Editors",
+              "dst": "โปรแกรมแก้ไขภายนอก"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Citation",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Citation Prefix (for Replying)",
+              "dst": "เครื่องหมายอ้างอิงนำหน้า (เมื่อตอบกลับ)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1353, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "With Name",
+              "dst": "ใส่ชื่อด้วย",
+              "widen_by": 8
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1081,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Part of E-mail",
+              "dst": "ส่วนหนึ่งของอีเมล"
+            },
+            {"class_name": "Button", "ctrl_id": 1082, "control_subtype": "AutoRadioButton", "translate": true, "src": "Name", "dst": "ชื่อ"},
+            {"class_name": "Button", "ctrl_id": 1083, "control_subtype": "AutoRadioButton", "translate": true, "src": "Initial", "dst": "อักษรย่อ"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Other Prefixes: (separate by , )",
+              "dst": "เครื่องหมายอื่น (คั่นด้วย , )"
+            },
+            {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add reply sequence number to Subject.",
+              "dst": "เพิ่มลำดับการตอบกลับในหัวเรื่อง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use template for replying.",
+              "dst": "ใช้แม่แบบเมื่อตอบกลับ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1086, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show Reference View.",
+              "dst": "แสดงมุมมองจดหมายอ้างอิง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use special template for forwarding.",
+              "dst": "ใช้แม่แบบพิเศษเมื่อส่งต่อ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1167, "control_subtype": "Edit", "translate": false}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Languages",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Language Settings", "dst": "การตั้งค่าภาษา"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Language", "dst": "ภาษา"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "(Default)", "dst": "(ค่าเริ่มต้น)"},
+                {"src": "US-ASCII (7bit ASCII)", "dst": "US-ASCII (7 บิต ASCII)"},
+                {"src": "ISO-8859-1 (Latin1)", "dst": "ISO-8859-1 (Latin1)"},
+                {"src": "ISO-8859-2 (Latin2)", "dst": "ISO-8859-2 (Latin2)"},
+                {"src": "ISO-8859-15 (Latin9)", "dst": "ISO-8859-15 (Latin9)"},
+                {"src": "ISO-2022-JP (Japanese)", "dst": "ISO-2022-JP (ญี่ปุ่น)"},
+                {"src": "ks_c_5601-1987 (Korean UHC Windows)", "dst": "ks_c_5601-1987 (เกาหลี UHC Windows)"},
+                {"src": "ISO-2022-KR (Korean RFC1557)", "dst": "ISO-2022-KR (เกาหลี RFC1557)"},
+                {"src": "BIG5 (Chinese Traditional)", "dst": "BIG5 (จีนตัวเต็ม)"},
+                {"src": "GB2312 (Chinese Simplified)", "dst": "GB2312 (จีนตัวย่อ)"},
+                {"src": "GB18030 (Chinese National Standard)", "dst": "GB18030 (มาตรฐานแห่งชาติจีน)"},
+                {"src": "HZ-GB-2312 (Chinese Simplified HZ)", "dst": "HZ-GB-2312 (จีนตัวย่อ HZ)"},
+                {"src": "koi8-r (Russian koi8)", "dst": "koi8-r (รัสเซีย koi8)"},
+                {"src": "koi8-u (Ukrainian koi8)", "dst": "koi8-u (ยูเครน koi8)"},
+                {"src": "Windows-1251 (Cyrillic)", "dst": "Windows-1251 (ซีริลลิก)"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1078, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "เพิ่ม"},
+            {"class_name": "Button", "ctrl_id": 1079, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "ลบ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use for Composing",
+              "dst": "ใช้สำหรับเขียนจดหมาย"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Implicit Charset for Incoming Messages.",
+              "dst": "ชุดอักขระปริยายสำหรับจดหมายขาเข้า"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Font", "dst": "อักษร"},
+            {"class_name": "Static", "ctrl_id": 1365, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "เปลี่ยน"},
+            {"class_name": "Button", "ctrl_id": 1367, "control_subtype": "PushButton", "translate": true, "src": "Back to Default", "dst": "ค่าเริ่มต้น"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Print Size", "dst": "ขนาดพิมพ์"},
+            {"class_name": "Edit", "ctrl_id": 1364, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Pt. (0 for default)",
+              "dst": "pt (0=ค่าเริ่มต้น)"
+            },
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "UNICODE font", "dst": "แบบอักษร UNICODE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "ชุดอักขระ"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Encoding", "dst": "การเข้ารหัส"},
+            {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "ANSI code page used by the editor",
+              "dst": "รหัสหน้า ANSI ที่ตัวแก้ไขใช้"
+            },
+            {"class_name": "Edit", "ctrl_id": 1366, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to determine from the font)",
+              "dst": "(0=ตามแบบอักษร)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "บันทึก", "widen_by": 8},
+            {"class_name": "Edit", "ctrl_id": 1077, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not use MIME encoding in header. (not recommended)",
+              "dst": "ไม่ใช้การเข้ารหัส MIME ในส่วนหัว (ไม่แนะนำ)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Replying Foreign Language Mail",
+              "dst": "การตอบกลับจดหมายภาษาต่างประเทศ"
+            },
+            {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "ค่าเริ่มต้น"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "ใช้ชุดอักขระเดิม"
+            },
+            {"class_name": "Button", "ctrl_id": 1556, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Forwarding Foreign Language Mail",
+              "dst": "การส่งต่อจดหมายภาษาต่างประเทศ"
+            },
+            {"class_name": "Button", "ctrl_id": 1557, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "ค่าเริ่มต้น"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1558,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "ใช้ชุดอักขระเดิม"
+            },
+            {"class_name": "Button", "ctrl_id": 1559, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always use UTF-8(Unicode) for outgoing messages.",
+              "dst": "ใช้ UTF-8 (Unicode) เสมอสำหรับจดหมายขาออก"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Shortcut Keys",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Mail Reader: Main Window", "dst": "โปรแกรมอ่านเมล: หน้าต่างหลัก"},
+                {"src": "Mail Reader: Composing Window", "dst": "โปรแกรมอ่านเมล: หน้าต่างเขียน"},
+                {"src": "Editor: Caret Movement", "dst": "ตัวแก้ไข: การเลื่อนเคอร์เซอร์"},
+                {"src": "Editor: Line Edit", "dst": "ตัวแก้ไข: การแก้ไขบรรทัด"},
+                {"src": "Editor: Edit", "dst": "ตัวแก้ไข: การแก้ไข"},
+                {"src": "Editor: Scroll", "dst": "ตัวแก้ไข: การเลื่อนหน้า"},
+                {"src": "Editor: Find, Jump", "dst": "ตัวแก้ไข: ค้นหาและข้าม"}
+              ]
+            },
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1216,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [{"translate": true, "src": "Command Name", "dst": "ชื่อคำสั่ง"}, {"translate": true, "src": "Comment", "dst": "คำอธิบาย"}]
+                }
+              ],
+              "column_data": [
+                {"column_name": "Command Name", "translate": false, "items": []},
+                {
+                  "column_name": "Comment",
+                  "translate": true,
+                  "items": [
+                    {"src": "Delete Mail", "dst": "ลบจดหมาย"},
+                    {"src": "Empty Trash", "dst": "ล้างถังขยะ"},
+                    {"src": "Send Now", "dst": "ส่งทันที"},
+                    {"src": "Reminder", "dst": "การแจ้งเตือน"},
+                    {"src": "Send And Receive", "dst": "ส่งและรับ"},
+                    {"src": "Receive New Mail", "dst": "รับจดหมายใหม่"},
+                    {"src": "Send From Outbox", "dst": "ส่งจากกล่องขาออก"},
+                    {"src": "Remote Mailbox", "dst": "กล่องจดหมายระยะไกล"},
+                    {"src": "Collection And Delivery", "dst": "รับและส่งหลายบัญชี"},
+                    {"src": "Compose Mail", "dst": "เขียนจดหมายใหม่"},
+                    {"src": "Compose To Reply Address", "dst": "เขียนจดหมายถึงที่อยู่ตอบกลับ"},
+                    {"src": "Compose To Addresses", "dst": "เขียนจดหมายถึงที่อยู่ที่เลือก"},
+                    {"src": "Reply", "dst": "ตอบกลับ"},
+                    {"src": "Reply To All", "dst": "ตอบกลับทั้งหมด"},
+                    {"src": "Reply To Selected Addresses", "dst": "ตอบกลับไปยังที่อยู่ที่เลือก"},
+                    {"src": "Forward", "dst": "ส่งต่อ"},
+                    {"src": "Redirect", "dst": "ส่งต่อคงค่าเดิม"},
+                    {"src": "Forward As Attachment", "dst": "ส่งต่อเป็นไฟล์แนบ"},
+                    {"src": "Headlines Search", "dst": "ค้นหาหัวข้อจดหมาย"},
+                    {"src": "Mail Query", "dst": "ค้นหาจดหมาย"},
+                    {"src": "Reload Query Folder", "dst": "รีเฟรชโฟลเดอร์ค้นหา"},
+                    {"src": "View Related", "dst": "ดูจดหมายที่เกี่ยวข้อง"},
+                    {"src": "Thread Mode", "dst": "โหมดเธรดการสนทนา"},
+                    {"src": "Thread Tool", "dst": "เครื่องมือจัดการเธรด"},
+                    {"src": "Close Threads", "dst": "ยุบเธรดทั้งหมด"},
+                    {"src": "What's New", "dst": "จดหมายมาใหม่"},
+                    {"src": "Open Thread", "dst": "ขยายเธรดทั้งหมด"},
+                    {"src": "Toggle Flag", "dst": "สลับการปักธง"},
+                    {"src": "Assign Agent", "dst": "กำหนดงานตัวแทน (Agent)"},
+                    {"src": "Need Reply", "dst": "ต้องตอบกลับ"},
+                    {"src": "Follow the Topic", "dst": "ติดตามหัวข้อนี้"},
+                    {"src": "Bookmark", "dst": "บุ๊กมาร์ก"},
+                    {"src": "View Source", "dst": "ดูซอร์สโค้ด"},
+                    {"src": "Show Headers", "dst": "ดูส่วนหัวของจดหมาย"},
+                    {"src": "Write Memo", "dst": "เขียน/ดูบันทึกช่วยจำ"},
+                    {"src": "Mark Read", "dst": "ทำเครื่องหมายว่าอ่านแล้ว"},
+                    {"src": "Mark Unread", "dst": "ทำเครื่องหมายว่ายังไม่ได้อ่าน"},
+                    {"src": "Direct Editing Mode", "dst": "โหมดแก้ไขโดยตรง"},
+                    {"src": "Select Read", "dst": "เลือกจดหมายที่อ่านแล้ว"},
+                    {"src": "Select Unread", "dst": "เลือกจดหมายที่ยังไม่ได้อ่าน"},
+                    {"src": "Select Flagged", "dst": "เลือกจดหมายที่ปักธง"},
+                    {"src": "Rename Folder", "dst": "เปลี่ยนชื่อโฟลเดอร์"},
+                    {"src": "Maximize View", "dst": "ขยายมุมมองสูงสุด"},
+                    {"src": "Change Layout", "dst": "เปลี่ยนเค้าโครง"},
+                    {"src": "Mailing Lists Manager", "dst": "จัดการรายชื่อส่งเมล"},
+                    {"src": "Filtering Manager", "dst": "จัดการกฎการคัดกรอง"},
+                    {"src": "Sort to Folder", "dst": "คัดแยกเข้าโฟลเดอร์"},
+                    {"src": "Sort Selected Items", "dst": "คัดกรองรายการที่เลือก"},
+                    {"src": "Go Back", "dst": "ย้อนกลับ"},
+                    {"src": "Go Forward", "dst": "ไปข้างหน้า"},
+                    {"src": "Above Mail", "dst": "จดหมายด้านบน"},
+                    {"src": "Below Mail", "dst": "จดหมายด้านล่าง"},
+                    {"src": "Scroll Down Mail", "dst": "เลื่อนจดหมายลง"},
+                    {"src": "Scroll Up Mail", "dst": "เลื่อนจดหมายขึ้น"},
+                    {"src": "Previous Folder", "dst": "โฟลเดอร์ก่อนหน้า"},
+                    {"src": "Go to Original", "dst": "ไปยังจดหมายต้นฉบับ"},
+                    {"src": "Quick Access", "dst": "การเข้าถึงด่วน"},
+                    {"src": "General Setup", "dst": "ตั้งค่าทั่วไป"},
+                    {"src": "Mailbox Setup", "dst": "ตั้งค่ากล่องจดหมาย"},
+                    {"src": "Save Message", "dst": "บันทึกจดหมาย"},
+                    {"src": "Import", "dst": "นำเข้า"},
+                    {"src": "Export", "dst": "ส่งออก"},
+                    {"src": "Print", "dst": "พิมพ์"},
+                    {"src": "Print Preview", "dst": "ตัวอย่างก่อนพิมพ์"},
+                    {"src": "Switch Mailbox", "dst": "สลับกล่องจดหมาย"},
+                    {"src": "Swtch Profiles", "dst": "สลับโปรไฟล์"},
+                    {"src": "Go Next Mailbox", "dst": "กล่องจดหมายถัดไป"},
+                    {"src": "Go Previous Mailbox", "dst": "กล่องจดหมายก่อนหน้า"},
+                    {"src": "Property", "dst": "คุณสมบัติ"},
+                    {"src": "Save To Outbox", "dst": "บันทึกลงในกล่องขาออก"},
+                    {"src": "Save To Draft", "dst": "บันทึกลงในร่างจดหมาย"},
+                    {"src": "External Edit", "dst": "แก้ไขด้วยโปรแกรมภายนอก"},
+                    {"src": "Up", "dst": "ขึ้น"},
+                    {"src": "Left", "dst": "ซ้าย"},
+                    {"src": "Right", "dst": "ขวา"},
+                    {"src": "Down", "dst": "ลง"},
+                    {"src": "Word Left", "dst": "เลื่อนซ้ายหนึ่งคำ"},
+                    {"src": "Word Right", "dst": "เลื่อนขวาหนึ่งคำ"},
+                    {"src": "Top Of Line", "dst": "ต้นบรรทัด"},
+                    {"src": "End Of Line", "dst": "ท้ายบรรทัด"},
+                    {"src": "Left Side", "dst": "ขอบซ้ายหน้าต่าง"},
+                    {"src": "Right Side", "dst": "ขอบขวาหน้าต่าง"},
+                    {"src": "Back Space", "dst": "ลบถอยหลัง (Backspace)"},
+                    {"src": "Delete", "dst": "ลบ"},
+                    {"src": "Control Code", "dst": "รหัสควบคุม"},
+                    {"src": "Tab", "dst": "แท็บ"},
+                    {"src": "Toggle Case", "dst": "สลับตัวพิมพ์ใหญ่-เล็ก (คำ)"},
+                    {"src": "Toggle Case Char", "dst": "สลับตัวพิมพ์ใหญ่-เล็ก (อักขระ)"},
+                    {"src": "Delete After", "dst": "ลบถึงท้ายบรรทัด"},
+                    {"src": "Delete Top", "dst": "ลบถึงต้นบรรทัด"},
+                    {"src": "Word BS", "dst": "ลบคำด้านซ้าย"},
+                    {"src": "Delete Word", "dst": "ลบคำ"},
+                    {"src": "Repeat", "dst": "ทำซ้ำ"},
+                    {"src": "Paste Search String", "dst": "วางข้อความค้นหา"},
+                    {"src": "Time Stamp", "dst": "วันที่และเวลา"},
+                    {"src": "CRLF", "dst": "ขึ้นบรรทัดใหม่ (CRLF)"},
+                    {"src": "Delete Line", "dst": "ลบบรรทัด"},
+                    {"src": "Insert Below", "dst": "แทรกบรรทัดด้านล่าง"},
+                    {"src": "Insert Above", "dst": "แทรกบรรทัดด้านบน"},
+                    {"src": "Duplicate Line", "dst": "ทำซ้ำบรรทัด"},
+                    {"src": "Mark Line", "dst": "ทำเครื่องหมายบรรทัด"},
+                    {"src": "Pop Line", "dst": "เรียกคืนบรรทัดที่ลบ"},
+                    {"src": "Insert/Overwrite", "dst": "แทรก/พิมพ์ทับ"},
+                    {"src": "Auto Formatting", "dst": "จัดรูปแบบอัตโนมัติ"},
+                    {"src": "Copy", "dst": "คัดลอก"},
+                    {"src": "Cut", "dst": "ตัด"},
+                    {"src": "Paste", "dst": "วาง"},
+                    {"src": "Cite and Paste", "dst": "วางพร้อมอ้างอิง"},
+                    {"src": "Append Copy", "dst": "คัดลอกต่อท้าย"},
+                    {"src": "Append Cut", "dst": "ตัดต่อท้าย"},
+                    {"src": "Undo", "dst": "เลิกทำ"},
+                    {"src": "Redo", "dst": "ทำซ้ำการเลิกทำ"},
+                    {"src": "StepDo", "dst": "เลิกทำ/ทำซ้ำตามขั้น"},
+                    {"src": "Begin Selection", "dst": "เริ่มการเลือก"},
+                    {"src": "Box Begin", "dst": "เริ่มเลือกแบบกล่อง"},
+                    {"src": "Paste Box", "dst": "วางข้อความแบบกล่อง"},
+                    {"src": "Convert", "dst": "แปลงข้อความ"},
+                    {"src": "Center", "dst": "กึ่งกลาง"},
+                    {"src": "Sort", "dst": "เรียงลำดับ"},
+                    {"src": "Indent", "dst": "เพิ่มระยะเยื้อง"},
+                    {"src": "UnIndent", "dst": "ลดระยะเยื้อง"},
+                    {"src": "Append String", "dst": "เพิ่มสายอักขระ"},
+                    {"src": "Select All", "dst": "เลือกทั้งหมด"},
+                    {"src": "Copy To File", "dst": "คัดลอกไปยังไฟล์"},
+                    {"src": "Paste from File", "dst": "วางจากไฟล์"},
+                    {"src": "Append To File", "dst": "ต่อท้ายไฟล์"},
+                    {"src": "Format", "dst": "จัดรูปแบบ"},
+                    {"src": "Deformat", "dst": "ยกเลิกการจัดรูปแบบ"},
+                    {"src": "Discard Clipboard History", "dst": "ลบจากประวัติคลิปบอร์ด"},
+                    {"src": "Paste From History", "dst": "วางจากประวัติคลิปบอร์ด"},
+                    {"src": "Roll Up", "dst": "เลื่อนขึ้น"},
+                    {"src": "Roll Down", "dst": "เลื่อนลง"},
+                    {"src": "Roll Up Fixed", "dst": "เลื่อนขึ้น (ตรึงเคอร์เซอร์)"},
+                    {"src": "Roll Down Fixed", "dst": "เลื่อนลง (ตรึงเคอร์เซอร์)"},
+                    {"src": "Roll Up Fast", "dst": "เลื่อนขึ้นเร็ว"},
+                    {"src": "Roll Down Fast", "dst": "เลื่อนลงเร็ว"},
+                    {"src": "Rollup Reference", "dst": "เลื่อนหน้าต่างอ้างอิงขึ้น"},
+                    {"src": "Rolldown Reference", "dst": "เลื่อนหน้าต่างอ้างอิงลง"},
+                    {"src": "Rollup Both", "dst": "เลื่อนทั้งสองหน้าต่างขึ้น"},
+                    {"src": "Rolldown Both", "dst": "เลื่อนทั้งสองหน้าต่างลง"},
+                    {"src": "Page up", "dst": "ขึ้นหนึ่งหน้า"},
+                    {"src": "Page down", "dst": "ลงหนึ่งหน้า"},
+                    {"src": "Pageup Half", "dst": "ขึ้นครึ่งหน้า"},
+                    {"src": "Pagedown Half", "dst": "ลงครึ่งหน้า"},
+                    {"src": "Roll Left", "dst": "เลื่อนซ้าย"},
+                    {"src": "Roll Right", "dst": "เลื่อนขวา"},
+                    {"src": "Auto Rollup", "dst": "เลื่อนขึ้นอัตโนมัติ"},
+                    {"src": "Auto Rolldown", "dst": "เลื่อนลงอัตโนมัติ"},
+                    {"src": "Make Top", "dst": "ย้ายบรรทัดไว้บนสุด"},
+                    {"src": "Make Bottom", "dst": "ย้ายบรรทัดไว้ล่างสุด"},
+                    {"src": "Make Middle", "dst": "ย้ายบรรทัดไว้กึ่งกลาง"},
+                    {"src": "Top Of Text", "dst": "ต้นข้อความ"},
+                    {"src": "End Of Text", "dst": "ท้ายข้อความ"},
+                    {"src": "Go To Line", "dst": "ไปยังบรรทัด"},
+                    {"src": "Previous Position", "dst": "ตำแหน่งก่อนหน้า"},
+                    {"src": "Next Mark", "dst": "เครื่องหมายถัดไป"},
+                    {"src": "Prev Mark", "dst": "เครื่องหมายก่อนหน้า"},
+                    {"src": "Clear Marks", "dst": "ล้างเครื่องหมายทั้งหมด"},
+                    {"src": "Top Of Window", "dst": "บนสุดของหน้าต่าง"},
+                    {"src": "Bottom Of Window", "dst": "ล่างสุดของหน้าต่าง"},
+                    {"src": "The Other Paren", "dst": "วงเล็บคู่กัน"},
+                    {"src": "Find", "dst": "ค้นหา"},
+                    {"src": "Search Backward", "dst": "ค้นหาย้อนกลับ"},
+                    {"src": "Find Next", "dst": "ค้นหาถัดไป"},
+                    {"src": "Find Previous", "dst": "ค้นหาก่อนหน้า"},
+                    {"src": "Replace", "dst": "แทนที่"},
+                    {"src": "Replace Again", "dst": "แทนที่อีกครั้ง"},
+                    {"src": "Get Search String", "dst": "ดึงคำค้นหา"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key Assignment (up to two)",
+              "dst": "ปุ่มที่กำหนด (สูงสุด 2)",
+              "widen_by": 18
+            },
+            {"class_name": "ListBox", "ctrl_id": 1217, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "ลบ"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key combination to Add",
+              "dst": "ชุดปุ่มลัดที่จะเพิ่ม"
+            },
+            {"class_name": "Edit", "ctrl_id": 1231, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "เพิ่ม"},
+            {"class_name": "Button", "ctrl_id": 1220, "control_subtype": "PushButton", "translate": true, "src": "TAB", "dst": "TAB"},
+            {"class_name": "Button", "ctrl_id": 1221, "control_subtype": "PushButton", "translate": true, "src": "Enter", "dst": "Enter"},
+            {"class_name": "Button", "ctrl_id": 1222, "control_subtype": "PushButton", "translate": true, "src": "ESC", "dst": "ESC"},
+            {"class_name": "Button", "ctrl_id": 1223, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "ล้าง"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Description", "dst": "รายละเอียด"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1224,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "rules": [
+                {"src": "Delete the selected message items", "dst": "ลบรายการจดหมายที่เลือก"},
+                {"src": "Empty Trash box", "dst": "ล้างข้อมูลในถังขยะทั้งหมด"},
+                {"src": "Send the currently editing message immediately.", "dst": "ส่งจดหมายที่กำลังแก้ไขทันที"},
+                {
+                  "src": "Save the current outgoing message as a \"Reminder\" for yourself.",
+                  "dst": "บันทึกจดหมายขาออกปัจจุบันเป็น \"การแจ้งเตือน\" สำหรับตัวคุณเอง"
+                },
+                {"src": "Send and receive messages", "dst": "ส่งและรับจดหมาย"},
+                {"src": "Retrieve new messages from the server", "dst": "รับจดหมายใหม่จากเซิร์ฟเวอร์"},
+                {"src": "Send outgoing messages from Outbox", "dst": "ส่งจดหมายที่รอส่งในกล่องขาออก"},
+                {"src": "List messages on the server", "dst": "แสดงรายการจดหมายที่อยู่บนเซิร์ฟเวอร์"},
+                {"src": "Send and receive messages for multiple mailboxes", "dst": "ส่งและรับจดหมายสำหรับหลายกล่องจดหมายพร้อมกัน"},
+                {"src": "Compose new message", "dst": "เขียนจดหมายอีเมลใหม่"},
+                {"src": "Compose new message to the replying address of the selected message", "dst": "เขียนจดหมายใหม่ไปยังที่อยู่ตอบกลับของจดหมายที่เลือก"},
+                {"src": "Compose to the selected addresses in the selected message", "dst": "เขียนจดหมายใหม่ไปยังที่อยู่ที่เลือกไว้ในจดหมาย"},
+                {"src": "Reply to the selected message", "dst": "ตอบกลับจดหมายที่เลือก"},
+                {
+                  "src": "Reply to not only the replying address but also the addresses in \"To\" and \"Cc\" field",
+                  "dst": "ตอบกลับไปยังผู้ส่งรวมถึงที่อยู่ทั้งหมดในช่อง \"ถึง\" และ \"สำเนาถึง (Cc)\""
+                },
+                {"src": "Reply to the selected e-mail addresses", "dst": "ตอบกลับไปยังที่อยู่อีเมลที่เลือก"},
+                {"src": "Forward the selected message to others", "dst": "ส่งต่อจดหมายที่เลือกไปยังผู้อื่น"},
+                {
+                  "src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact",
+                  "dst": "ส่งต่อจดหมายที่เลือกโดยคงข้อมูลช่อง \"จาก\", \"ถึง\" ฯลฯ ไว้ตามเดิม"
+                },
+                {"src": "Forward the selected message as \"message/rfc822\" attachments", "dst": "ส่งต่อจดหมายที่เลือกเป็นไฟล์แนบแบบ \"message/rfc822\""},
+                {"src": "Go to the Headlines Search bar at the right top.", "dst": "ไปยังแถบค้นหาหัวข้อจดหมายที่มุมขวาบน"},
+                {"src": "Search the specified string in e-mail messages and show results", "dst": "ค้นหาสายอักขระที่ระบุในจดหมายและแสดงผลลัพธ์"},
+                {"src": "Query again on the Query Result or a saved Query folder.", "dst": "ค้นหาซ้ำอีกครั้งในผลการค้นหาหรือโฟลเดอร์ค้นหาที่บันทึกไว้"},
+                {"src": "View only the related messages to the current message", "dst": "แสดงเฉพาะจดหมายที่เกี่ยวข้องกับจดหมายปัจจุบัน"},
+                {"src": "Toggle message-threading mode", "dst": "สลับโหมดการแสดงผลตามเธรดการสนทนา"},
+                {"src": "Associate a selected message to another as a child thread", "dst": "เชื่อมโยงจดหมายที่เลือกเข้ากับจดหมายอื่นเป็นเธรดย่อย"},
+                {"src": "Close all the message threads of the current folder", "dst": "ยุบเธรดการสนทนาทั้งหมดในโฟลเดอร์ปัจจุบัน"},
+                {"src": "List recently arrived messages", "dst": "แสดงรายการจดหมายที่เพิ่งได้รับล่าสุด"},
+                {"src": "Open all the message threads of the current folder", "dst": "ขยายเธรดการสนทนาทั้งหมดในโฟลเดอร์ปัจจุบัน"},
+                {"src": "Toggle Flag on the selected messages", "dst": "สลับการปักธงสำหรับจดหมายที่เลือก"},
+                {"src": "Assign Agent to the selected messages.", "dst": "กำหนดงานตัวแทน (Agent) ให้กับจดหมายที่เลือก"},
+                {"src": "Mark as \"Need Reply\" Task.", "dst": "ทำเครื่องหมายเป็นงาน \"ต้องตอบกลับ\""},
+                {"src": "Mark as \"Follow the Topic\" Task.", "dst": "ทำเครื่องหมายเป็นงาน \"ติดตามหัวข้อนี้\""},
+                {"src": "Assign Agent with a \"Bookmark\" task to the selected messages.", "dst": "กำหนดงาน \"บุ๊กมาร์ก\" ให้กับจดหมายที่เลือก"},
+                {"src": "View a source of the current E-mail message", "dst": "ดูซอร์สโค้ดต้นฉบับของจดหมายอีเมลปัจจุบัน"},
+                {"src": "Show the header part of the message", "dst": "แสดงส่วนหัวของจดหมาย"},
+                {"src": "Write or view a memo associated to the current message.", "dst": "เขียนหรือดูบันทึกช่วยจำที่เชื่อมโยงกับจดหมายปัจจุบัน"},
+                {"src": "Mark the selected messages read", "dst": "ทำเครื่องหมายจดหมายที่เลือกว่าอ่านแล้ว"},
+                {"src": "Mark the selected messages unread", "dst": "ทำเครื่องหมายจดหมายที่เลือกว่ายังไม่ได้อ่าน"},
+                {"src": "Toggle direct editing mode", "dst": "สลับโหมดแก้ไขเนื้อหาจดหมายโดยตรง"},
+                {"src": "Select all the read messages in the folder", "dst": "เลือกจดหมายที่อ่านแล้วทั้งหมดในโฟลเดอร์"},
+                {"src": "Select all the unread messages in the folder.", "dst": "เลือกจดหมายที่ยังไม่ได้อ่านทั้งหมดในโฟลเดอร์"},
+                {"src": "Select all the flagged messages in the folder", "dst": "เลือกจดหมายที่ปักธงทั้งหมดในโฟลเดอร์"},
+                {"src": "Change the name of the current folder", "dst": "เปลี่ยนชื่อของโฟลเดอร์ปัจจุบัน"},
+                {"src": "Toggle the size of the message view between maximized and normal", "dst": "สลับขนาดมุมมองเนื้อหาจดหมายระหว่างขนาดใหญ่สุดและขนาดปกติ"},
+                {"src": "Change the layout of the views.", "dst": "เปลี่ยนเค้าโครงของมุมมอง"},
+                {"src": "Maintain subscription information of mailing lists", "dst": "จัดการข้อมูลการสมัครรับรายชื่อส่งเมล (Mailing Lists)"},
+                {"src": "Maintain sorting/filtering rules", "dst": "จัดการกฎการจัดเรียงและการคัดกรองจดหมาย"},
+                {
+                  "src": "Sort messages from Inbox and Sent box to folders according to the sorting rules",
+                  "dst": "คัดแยกจดหมายจากกล่องขาเข้าและส่งแล้วไปยังโฟลเดอร์ต่างๆ ตามกฎการคัดกรอง"
+                },
+                {
+                  "src": "Sort the selected message items to folders according to the sorting rules",
+                  "dst": "คัดแยกจดหมายที่เลือกไปยังโฟลเดอร์ต่างๆ ตามกฎการคัดกรอง"
+                },
+                {"src": "Go back to the previously read message", "dst": "ย้อนกลับไปยังจดหมายที่อ่านก่อนหน้า"},
+                {"src": "Go forward to the next read message", "dst": "ไปยังจดหมายที่อ่านถัดไป"},
+                {"src": "Select above message in the list", "dst": "เลือกจดหมายด้านบนในรายการ"},
+                {"src": "Select below message in the list", "dst": "เลือกจดหมายด้านล่างในรายการ"},
+                {"src": "Scroll down the current message and mark read at the end", "dst": "เลื่อนจดหมายปัจจุบันลงและทำเครื่องหมายว่าอ่านแล้วเมื่อถึงท้าย"},
+                {"src": "Scroll up the current message", "dst": "เลื่อนจดหมายปัจจุบันขึ้น"},
+                {"src": "Select previously open folder.", "dst": "เลือกโฟลเดอร์ที่เปิดก่อนหน้านี้"},
+                {"src": "Open the original message this item links.", "dst": "เปิดจดหมายต้นฉบับที่รายการนี้เชื่อมโยงอยู่"},
+                {
+                  "src": "Open the message recently double-clicked or composed and saved.",
+                  "dst": "เปิดจดหมายที่เพิ่งดับเบิลคลิกดูหรือเพิ่งเขียนและบันทึกไว้ล่าสุด"
+                },
+                {"src": "Set up general preferences", "dst": "ตั้งค่าตัวเลือกทั่วไปของโปรแกรม"},
+                {"src": "Set up mailbox preferences", "dst": "ตั้งค่าพารามิเตอร์ของกล่องจดหมายปัจจุบัน"},
+                {"src": "Save the active message", "dst": "บันทึกจดหมายปัจจุบัน"},
+                {"src": "Import e-mail messages from external files", "dst": "นำเข้าจดหมายอีเมลจากไฟล์ภายนอก"},
+                {"src": "Export e-mail messages to external files", "dst": "ส่งออกจดหมายอีเมลไปยังไฟล์ภายนอก"},
+                {"src": "Print the active document", "dst": "พิมพ์เอกสารปัจจุบัน"},
+                {"src": "Display full pages", "dst": "แสดงตัวอย่างแบบเต็มหน้า"},
+                {"src": "Switch to other mailboxes", "dst": "สลับไปยังกล่องจดหมายอื่น"},
+                {"src": "Switch to another profile in the current mailbox.", "dst": "สลับไปยังโปรไฟล์อื่นในกล่องจดหมายปัจจุบัน"},
+                {"src": "Open next mailbox.", "dst": "เปิดกล่องจดหมายถัดไป"},
+                {"src": "Open previous mailbox.", "dst": "เปิดกล่องจดหมายก่อนหน้า"},
+                {"src": "Show the property of the selected item", "dst": "แสดงคุณสมบัติของรายการที่เลือก"},
+                {"src": "Save the currently editing message to Outbox", "dst": "บันทึกจดหมายที่กำลังแก้ไขลงในกล่องขาออก"},
+                {"src": "Save the currently editing message to Draft box", "dst": "บันทึกจดหมายที่กำลังแก้ไขลงในโฟลเดอร์ร่างจดหมาย"},
+                {"src": "Switch the mailbox that will be used to send this message.", "dst": "สลับกล่องจดหมายที่จะใช้ส่งจดหมายฉบับนี้"},
+                {"src": "Edit the current message by an external editor", "dst": "แก้ไขจดหมายปัจจุบันด้วยโปรแกรมแก้ไขภายนอก"},
+                {"src": "Move the caret up", "dst": "เลื่อนเคอร์เซอร์ขึ้นหนึ่งบรรทัด"},
+                {"src": "Move the caret left", "dst": "เลื่อนเคอร์เซอร์ไปทางซ้ายหนึ่งอักขระ"},
+                {"src": "Move the caret right", "dst": "เลื่อนเคอร์เซอร์ไปทางขวาหนึ่งอักขระ"},
+                {"src": "Move the caret down", "dst": "เลื่อนเคอร์เซอร์ลงหนึ่งบรรทัด"},
+                {"src": "Move the caret left by word", "dst": "เลื่อนเคอร์เซอร์ไปทางซ้ายทีละคำ"},
+                {"src": "Move the caret right by word", "dst": "เลื่อนเคอร์เซอร์ไปทางขวาทีละคำ"},
+                {"src": "Move the caret to the top of a line", "dst": "เลื่อนเคอร์เซอร์ไปที่ต้นบรรทัด"},
+                {"src": "Move the caret to the end of a line", "dst": "เลื่อนเคอร์เซอร์ไปที่ท้ายบรรทัด"},
+                {"src": "Move the caret to the left side of the window", "dst": "เลื่อนเคอร์เซอร์ไปที่ขอบซ้ายของหน้าต่าง"},
+                {"src": "Move the caret to the right side of the window", "dst": "เลื่อนเคอร์เซอร์ไปที่ขอบขวาของหน้าต่าง"},
+                {"src": "Delete a character before the caret", "dst": "ลบอักขระก่อนตำแหน่งเคอร์เซอร์"},
+                {"src": "Delete a character at the caret", "dst": "ลบอักขระตรงตำแหน่งเคอร์เซอร์"},
+                {"src": "Input control code", "dst": "ป้อนรหัสควบคุม"},
+                {"src": "Input Tab", "dst": "ป้อนอักขระแท็บ"},
+                {
+                  "src": "Toggle upper/lower case the word where the caret is at or the selection.",
+                  "dst": "สลับตัวพิมพ์ใหญ่-เล็กของคำที่เคอร์เซอร์อยู่หรือส่วนที่เลือก"
+                },
+                {"src": "Toggle upper/lower case the character where the caret is at", "dst": "สลับตัวพิมพ์ใหญ่-เล็กของอักขระที่เคอร์เซอร์อยู่"},
+                {"src": "Delete from the caret to EOL", "dst": "ลบข้อความจากเคอร์เซอร์ถึงท้ายบรรทัด"},
+                {"src": "Delete from the caret to TOL", "dst": "ลบข้อความจากเคอร์เซอร์ถึงต้นบรรทัด"},
+                {"src": "Delete a word before the caret.", "dst": "ลบหนึ่งคำก่อนตำแหน่งเคอร์เซอร์"},
+                {"src": "Delete a word at the caret", "dst": "ลบหนึ่งคำตรงตำแหน่งเคอร์เซอร์"},
+                {"src": "Repeat the character at the caret", "dst": "ทำซ้ำอักขระตรงตำแหน่งเคอร์เซอร์"},
+                {"src": "Insert the current search string at the caret", "dst": "แทรกคำค้นหาปัจจุบันตรงตำแหน่งเคอร์เซอร์"},
+                {"src": "Insert the current date  time at the caret", "dst": "แทรกวันที่และเวลาปัจจุบันตรงตำแหน่งเคอร์เซอร์"},
+                {"src": "Insert CRLF", "dst": "แทรกรหัสขึ้นบรรทัดใหม่ (CRLF)"},
+                {"src": "Delete the current line", "dst": "ลบบรรทัดปัจจุบัน"},
+                {"src": "Insert an empty line below the caret", "dst": "แทรกบรรทัดว่างใต้เคอร์เซอร์"},
+                {"src": "Insert an empty line above the caret", "dst": "แทรกบรรทัดว่างเหนือเคอร์เซอร์"},
+                {"src": "Duplicate the current line", "dst": "ทำซ้ำบรรทัดปัจจุบัน"},
+                {"src": "Toggle the mark of the current line", "dst": "สลับเครื่องหมายกำกับของบรรทัดปัจจุบัน"},
+                {"src": "Retrieve the deleted line from the stack", "dst": "เรียกคืนบรรทัดที่เพิ่งลบจากสแต็ก"},
+                {"src": "Toggle Insert/Overwrite mode", "dst": "สลับโหมดแทรก/พิมพ์ทับ"},
+                {"src": "Toggle Auto Formatting mode", "dst": "สลับโหมดการจัดรูปแบบอัตโนมัติ"},
+                {"src": "Copy the selection and put it on the Clipboard", "dst": "คัดลอกส่วนที่เลือกและเก็บไว้ในคลิปบอร์ด"},
+                {"src": "Cut the selection and put it on the Clipboard", "dst": "ตัดส่วนที่เลือกและเก็บไว้ในคลิปบอร์ด"},
+                {"src": "Insert Clipboard contents", "dst": "แทรกเนื้อหาจากคลิปบอร์ด"},
+                {"src": "Paste text adding citation prefix at each top of a line", "dst": "วางข้อความโดยเพิ่มเครื่องหมายอ้างอิงที่ต้นบรรทัดทุกบรรทัด"},
+                {"src": "Delete the selection", "dst": "ลบส่วนที่เลือก"},
+                {"src": "Append the selection to the clipboard.", "dst": "เพิ่มส่วนที่เลือกต่อท้ายคลิปบอร์ด"},
+                {"src": "Cut and append the selection to the clipboard", "dst": "ตัดส่วนที่เลือกและเพิ่มต่อท้ายคลิปบอร์ด"},
+                {"src": "Undo the last action", "dst": "เลิกทำการกระทำล่าสุด"},
+                {"src": "Redo the previously undone action", "dst": "ทำซ้ำการกระทำที่เพิ่งเลิกทำไป"},
+                {"src": "Repeat the last action", "dst": "ทำซ้ำการกระทำล่าสุด"},
+                {"src": "Undo/Redo by the specified steps", "dst": "เลิกทำหรือทำซ้ำตามจำนวนขั้นตอนที่ระบุ"},
+                {"src": "Begin the selection", "dst": "เริ่มการเลือกข้อความ"},
+                {"src": "Begin the box selection", "dst": "เริ่มการเลือกข้อความแบบสี่เหลี่ยม"},
+                {"src": "Paste a box text previously copied or cut", "dst": "วางข้อความแบบกล่องที่ได้คัดลอกหรือตัดไว้ก่อนหน้า"},
+                {"src": "Convert the selection", "dst": "แปลงข้อความที่เลือก"},
+                {"src": "Bring the selection to the center", "dst": "จัดส่วนที่เลือกให้อยู่กึ่งกลาง"},
+                {"src": "Bring the selection to the left", "dst": "จัดส่วนที่เลือกให้ชิดซ้าย"},
+                {"src": "Bring the selection to the right", "dst": "จัดส่วนที่เลือกให้ชิดขวา"},
+                {"src": "Sort the selection", "dst": "เรียงลำดับข้อความที่เลือก"},
+                {"src": "Indent the selection by one level", "dst": "เพิ่มระยะเยื้องของส่วนที่เลือกหนึ่งระดับ"},
+                {"src": "UnIndent the selection by one level", "dst": "ลดระยะเยื้องของส่วนที่เลือกหนึ่งระดับ"},
+                {"src": "Append specified string at the top/end of the selection", "dst": "เพิ่มสายอักขระที่ระบุไว้ที่ต้นหรือท้ายส่วนที่เลือก"},
+                {"src": "Select entirely", "dst": "เลือกทั้งหมด"},
+                {"src": "Copy the selection to a file", "dst": "คัดลอกส่วนที่เลือกไปยังไฟล์"},
+                {"src": "Paste an existing text file at the caret position", "dst": "แทรกไฟล์ข้อความที่มีอยู่ตรงตำแหน่งเคอร์เซอร์"},
+                {"src": "Append the selection to an existing file", "dst": "เพิ่มส่วนที่เลือกต่อท้ายไฟล์ที่มีอยู่"},
+                {
+                  "src": "Format the selection or a text block which ends with an empty line",
+                  "dst": "จัดรูปแบบส่วนที่เลือกหรือบล็อกข้อความที่จบด้วยบรรทัดว่าง"
+                },
+                {
+                  "src": "Remove return codes from the selection or a text block which ends with an empty line",
+                  "dst": "ลบรหัสขึ้นบรรทัดใหม่ออกจากส่วนที่เลือกหรือบล็อกข้อความที่จบด้วยบรรทัดว่าง"
+                },
+                {"src": "Discard one entry from the clipboard history", "dst": "ลบหนึ่งรายการออกจากประวัติคลิปบอร์ด"},
+                {"src": "Paste from the clipboard history", "dst": "วางข้อความจากประวัติคลิปบอร์ด"},
+                {"src": "Scroll up the window", "dst": "เลื่อนหน้าต่างขึ้น"},
+                {"src": "Scroll down the window", "dst": "เลื่อนหน้าต่างลง"},
+                {"src": "Scroll up the window fixing the caret position", "dst": "เลื่อนหน้าต่างขึ้นโดยตรึงตำแหน่งเคอร์เซอร์"},
+                {"src": "Scroll down the window fixing the caret position", "dst": "เลื่อนหน้าต่างลงโดยตรึงตำแหน่งเคอร์เซอร์"},
+                {"src": "Scroll up fast", "dst": "เลื่อนขึ้นอย่างรวดเร็ว"},
+                {"src": "Scroll down fast", "dst": "เลื่อนลงอย่างรวดเร็ว"},
+                {"src": "Scroll up the reference window", "dst": "เลื่อนหน้าต่างอ้างอิงขึ้น"},
+                {"src": "Scroll down the reference window", "dst": "เลื่อนหน้าต่างอ้างอิงลง"},
+                {"src": "Scroll up both the current window and the reference window", "dst": "เลื่อนทั้งหน้าต่างปัจจุบันและหน้าต่างอ้างอิงขึ้นพร้อมกัน"},
+                {"src": "Scroll down both the current window and the reference window", "dst": "เลื่อนทั้งหน้าต่างปัจจุบันและหน้าต่างอ้างอิงลงพร้อมกัน"},
+                {"src": "Page up", "dst": "เลื่อนขึ้นหนึ่งหน้า"},
+                {"src": "Page down", "dst": "เลื่อนลงหนึ่งหน้า"},
+                {"src": "Page up by a half of a page", "dst": "เลื่อนขึ้นครึ่งหน้า"},
+                {"src": "Page down by a half of a page", "dst": "เลื่อนลงครึ่งหน้า"},
+                {"src": "Scroll left", "dst": "เลื่อนไปทางซ้าย"},
+                {"src": "Scroll right", "dst": "เลื่อนไปทางขวา"},
+                {"src": "Scroll up slowly until any key is hit", "dst": "เลื่อนขึ้นช้าๆ จนกว่าจะกดปุ่มใดๆ"},
+                {"src": "Bring the caret line top", "dst": "ย้ายบรรทัดเคอร์เซอร์ไปไว้บนสุดของหน้าต่าง"},
+                {"src": "Bring the caret line bottom", "dst": "ย้ายบรรทัดเคอร์เซอร์ไปไว้ล่างสุดของหน้าต่าง"},
+                {"src": "Bring the caret line middle", "dst": "ย้ายบรรทัดเคอร์เซอร์ไปไว้กึ่งกลางหน้าต่าง"},
+                {"src": "Go to the top of the text", "dst": "ไปยังจุดเริ่มต้นของข้อความ"},
+                {"src": "Go to the end of the text", "dst": "ไปยังจุดสิ้นสุดของข้อความ"},
+                {"src": "Go to the specified line number", "dst": "ไปยังหมายเลขบรรทัดที่ระบุ"},
+                {
+                  "src": "Go back to the position the caret was located before the last jumping command",
+                  "dst": "กลับไปยังตำแหน่งเคอร์เซอร์ก่อนคำสั่งข้ามล่าสุด"
+                },
+                {"src": "Go to the next marked line", "dst": "ไปยังบรรทัดที่ทำเครื่องหมายถัดไป"},
+                {"src": "Go to the previous marked line", "dst": "ไปยังบรรทัดที่ทำเครื่องหมายก่อนหน้า"},
+                {"src": "Clear all the marks in the selection or in the entire text", "dst": "ล้างเครื่องหมายทั้งหมดในส่วนที่เลือกหรือทั้งข้อความ"},
+                {"src": "Move the caret to the top of the window", "dst": "ย้ายเคอร์เซอร์ไปบรรทัดบนสุดของหน้าต่าง"},
+                {"src": "Move the caret to the bottom of the window", "dst": "ย้ายเคอร์เซอร์ไปบรรทัดล่างสุดของหน้าต่าง"},
+                {"src": "Move the caret to the corresponding parenthesis", "dst": "ย้ายเคอร์เซอร์ไปยังวงเล็บที่จับคู่กัน"},
+                {"src": "Find the specified text", "dst": "ค้นหาข้อความที่ระบุ"},
+                {"src": "Search a specified string in backward direction", "dst": "ค้นหาข้อความที่ระบุในทิศทางย้อนกลับ"},
+                {"src": "Search next candidate", "dst": "ค้นหารายการที่ตรงกันถัดไป"},
+                {"src": "Search previous candidate", "dst": "ค้นหารายการที่ตรงกันก่อนหน้า"},
+                {"src": "Replace specific text with different text", "dst": "แทนที่ข้อความที่ระบุด้วยข้อความอื่น"},
+                {"src": "Repeat the last replacing operation", "dst": "ทำซ้ำการแทนที่ล่าสุด"},
+                {
+                  "src": "Retrieve words from the caret position repeatedly and set it as a search string",
+                  "dst": "ดึงคำจากตำแหน่งเคอร์เซอร์ซ้ำๆ เพื่อกำหนดเป็นคำค้นหา"
+                }
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Ctrl+", "dst": "Ctrl+"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Two stroke keys", "dst": "ปุ่มลัดสองจังหวะ"},
+            {"class_name": "Edit", "ctrl_id": 1370, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1225, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show Menu After", "dst": "แสดงเมนูหลัง"},
+            {"class_name": "Edit", "ctrl_id": 1226, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "ms.", "dst": "ms"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Keywords",
+          "translate": false,
+          "children": [
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group", "dst": "กลุ่ม", "widen_by": 8},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Standard", "dst": "มาตรฐาน"}, {"src": "HTML tags", "dst": "แท็ก HTML"}, {"src": "HTML parameters", "dst": "พารามิเตอร์ HTML"}]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Comment", "dst": "คำอธิบาย"},
+            {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME type", "dst": "ชนิด MIME"},
+            {"class_name": "ComboBox", "ctrl_id": 1111, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Edit", "ctrl_id": 1079, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "ชุดอักขระ"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords", "dst": "คำสำคัญ"},
+            {"class_name": "ListBox", "ctrl_id": 1369, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1102, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "เพิ่ม"},
+            {"class_name": "Button", "ctrl_id": 1103, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "ลบ"},
+            {"class_name": "Button", "ctrl_id": 1104, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "แทนที่"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keyword", "dst": "คำสำคัญ", "widen_by": 10},
+            {"class_name": "Edit", "ctrl_id": 1368, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1108, "control_subtype": "AutoCheckBox", "translate": true, "src": "Color", "dst": "สี", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Keyword",
+              "dst": "สีของคำสำคัญ",
+              "move_by": 6
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "ตัวหนา"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Case Sensitive",
+              "dst": "ตรงตัวพิมพ์ใหญ่-เล็ก"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Comment Block", "dst": "บล็อกหมายเหตุ"},
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1101,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "Begin", "dst": "เริ่มต้น"},
+                    {"translate": true, "src": "End", "dst": "สิ้นสุด"},
+                    {"translate": true, "src": "Col", "dst": "สี"},
+                    {"translate": true, "src": "Bld", "dst": "หนา"}
+                  ]
+                }
+              ],
+              "__COMMENT__": "หมายเหตุ: ค่าใน column_data ต้องขึ้นต้นด้วย Y/N!",
+              "column_data": [
+                {"column_name": "Col", "translate": true, "items": [{"src": "Yes", "dst": "Y ใช่"}, {"src": "No", "dst": "N ไม่"}]},
+                {"column_name": "Bld", "translate": true, "items": [{"src": "Yes", "dst": "Y ใช่"}, {"src": "No", "dst": "N ไม่"}]}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1105, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "เพิ่ม"},
+            {"class_name": "Button", "ctrl_id": 1106, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "ลบ"},
+            {"class_name": "Button", "ctrl_id": 1107, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "แทนที่"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Begin with", "dst": "เริ่มด้วย"},
+            {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "End with", "dst": "จบด้วย"},
+            {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Comment Block",
+              "dst": "สีของบล็อกหมายเหตุ"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords in Block", "dst": "คำสำคัญในบล็อก"},
+            {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Colored", "dst": "ใส่สี"},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "ตัวหนา"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Send",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Send from Outbox",
+              "dst": "การส่งจากกล่องขาออก"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1138,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "(Disabled)Send from all Outboxes using the CURRENT mailbox's SMTP server. ",
+              "dst": "(ปิดใช้) ส่งจากทุกกล่องขาออกด้วยเซิร์ฟเวอร์ SMTP ปัจจุบัน"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1139,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from all Outboxes using EACH mailbox's SMTP server.",
+              "dst": "ส่งจากทุกกล่องขาออกด้วยเซิร์ฟเวอร์ SMTP ของแต่ละกล่อง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1140,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from the current Outbox.",
+              "dst": "ส่งจากกล่องขาออกปัจจุบันเท่านั้น"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send Now", "dst": "ส่งทันที"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1373,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send only the current message.",
+              "dst": "ส่งเฉพาะจดหมายปัจจุบัน"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1374,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox including the current one.",
+              "dst": "ส่งจดหมายทั้งหมดในกล่องขาออกรวมฉบับปัจจุบัน"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1375,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox then receive messages as well.",
+              "dst": "ส่งจดหมายทั้งหมดในกล่องขาออกแล้วรับจดหมายด้วย"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1232,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send large messages with \"message/partial\" MIME type.",
+              "dst": "แบ่งส่งจดหมายขนาดใหญ่ด้วย MIME \"message/partial\""
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Divide by", "dst": "แบ่งขนาดละ"},
+            {"class_name": "Edit", "ctrl_id": 1233, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "KB", "dst": "KB"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1234,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always confirm recipients before posting.",
+              "dst": "ยืนยันผู้รับก่อนส่งเสมอ"
+            },
+            {"class_name": "Button", "ctrl_id": 1520, "control_subtype": "PushButton", "translate": true, "src": "--> Exceptions", "dst": "--> ข้อยกเว้น"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1562,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "with Checkbox.",
+              "dst": "พร้อมช่องทำเครื่องหมาย"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1513,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit Group Mailing.",
+              "dst": "ห้ามส่งจดหมายแบบกลุ่ม"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Date\" Field",
+              "dst": "ละเว้นฟิลด์ \"Date\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Message-Id\" Field",
+              "dst": "ละเว้นฟิลด์ \"Message-Id\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1515,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reedit a message that caused a SMTP error.",
+              "dst": "เปิดแก้ไขจดหมายที่เกิดข้อผิดพลาด SMTP อีกครั้ง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send after \"Send and Receive\".",
+              "dst": "ส่งหลังจากคำสั่ง \"ส่งและรับ\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1173,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "MIME (although it violates RFC2047, it is widely used.)",
+              "dst": "MIME (แม้ผิดหลัก RFC2047 แต่ใช้งานกันแพร่หลาย)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1174,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "RFC2231 (it is defined in RFC, but old mail readers may not support this)",
+              "dst": "RFC2231 (มาตรฐาน RFC แต่โปรแกรมรุ่นเก่าอาจไม่รองรับ)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1175,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Raw (file name may not be passed correctly through the Internet)",
+              "dst": "แบบดิบ (ชื่อไฟล์อาจส่งผ่านอินเทอร์เน็ตไม่ถูกต้อง)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1176,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "ISO-2022-JP (for very old Japanese mail readers)",
+              "dst": "ISO-2022-JP (สำหรับโปรแกรมอีเมลภาษาญี่ปุ่นรุ่นเก่ามาก)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "8bit File Name Conversion",
+              "dst": "การแปลงชื่อไฟล์ 8 บิต"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Host Name", "dst": "ชื่อโฮสต์ SMTP"},
+            {"class_name": "Edit", "ctrl_id": 1526, "control_subtype": "Edit", "translate": false, "widen_by": 80}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Receive",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Periodical \"Collection and Delivery\"",
+              "dst": "\"รับและส่งหลายบัญชี\" ตามกำหนดเวลา"
+            },
+            {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "ตรวจเช็คทุก"},
+            {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "นาที"},
+            {"class_name": "Button", "ctrl_id": 1372, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "ตรวจเช็คเวลา"},
+            {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "เพิ่มเวลา"},
+            {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "ลบเวลา"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1152,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Only When Dialup is Active",
+              "dst": "ตรวจเช็คเฉพาะเมื่อเชื่อมต่อสายโทรศัพท์"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Backup Logs", "dst": "บันทึกสำรองข้อมูล"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Incoming Messages",
+              "dst": "สำรองจดหมายขาเข้า"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "ลบหลังจาก",
+              "widen_by": 8
+            },
+            {"class_name": "Edit", "ctrl_id": 1371, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "วัน (0=เก็บไว้)",
+              "widen_by": 12
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Outgoing Messages",
+              "dst": "สำรองจดหมายขาออก"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "ลบหลังจาก",
+              "widen_by": 8
+            },
+            {"class_name": "Edit", "ctrl_id": 1373, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "วัน (0=เก็บไว้)",
+              "widen_by": 12
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mirror (will not be deleted.)",
+              "dst": "ทำสำเนาเหมือน (ไม่ลบออก)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1157,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Sound on Arrival",
+              "dst": "เสียงเมื่อมีเมลเข้า"
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1158, "control_subtype": "PushButton", "translate": true, "src": "Play", "dst": "เล่น", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify arrival of new mail with a message box when Becky! is not active.",
+              "dst": "แจ้งเตือนด้วยกล่องข้อความเมื่อมีเมลใหม่ขณะที่ Becky! อยู่เบื้องหลัง"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use Toast instead of the message box. (Windows8 or later)",
+              "dst": "ใช้การแจ้งเตือน Toast แทนกล่องข้อความ (Windows 8 ขึ้นไป)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify \"No New Message\" with a message box.",
+              "dst": "แจ้งเตือน \"ไม่มีจดหมายใหม่\" ด้วยกล่องข้อความ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not send on Periodical Check.",
+              "dst": "ไม่ส่งเมลขณะตรวจเช็คตามกำหนดเวลา"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify when already received messages are found on the server.",
+              "dst": "แจ้งเตือนเมื่อพบจดหมายที่เคยรับแล้วบนเซิร์ฟเวอร์"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1145,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"What's New\" list",
+              "dst": "แสดงรายการ \"จดหมายมาใหม่\""
+            },
+            {"class_name": "Button", "ctrl_id": 1458, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ask User", "dst": "ถามผู้ใช้"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1459,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Respond Automatically",
+              "dst": "ตอบกลับอัตโนมัติ"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ignore", "dst": "ละเว้น"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "How to respond to a request for \"read receipt\"",
+              "dst": "วิธีตอบสนองต่อคำขอ \"ใบตอบรับการอ่าน\""
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "MIME",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1127,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "MIME Type", "dst": "ชนิด MIME"},
+                    {"translate": true, "src": "Action", "dst": "การทำงาน"},
+                    {"translate": true, "src": "File Type", "dst": "ประเภทไฟล์"}
+                  ]
+                }
+              ],
+              "column_data": [
+                {
+                  "column_name": "Action",
+                  "translate": true,
+                  "mode": "regex",
+                  "rules": [
+                    {"pattern": "^Open$", "replace": "เปิด"},
+                    {"pattern": "^Save$", "replace": "บันทึก"},
+                    {"pattern": "^Launch (.*)$", "replace": "เรียกใช้ $1"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "MIME Type/Subtype",
+              "dst": "ชนิด/ชนิดย่อย MIME"
+            },
+            {"class_name": "Edit", "ctrl_id": 1128, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add New Type", "dst": "เพิ่มชนิดใหม่"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "File Type (Extension)",
+              "dst": "ประเภทไฟล์ (นามสกุล)",
+              "widen_by": 16
+            },
+            {"class_name": "Edit", "ctrl_id": 1130, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1131, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open", "dst": "เปิด"},
+            {"class_name": "Button", "ctrl_id": 1132, "control_subtype": "AutoRadioButton", "translate": true, "src": "Save As", "dst": "บันทึกเป็น"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1133,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open With",
+              "dst": "เปิดด้วย",
+              "widen_by": 8
+            },
+            {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false, "widen_by": -8, "move_by": 8},
+            {"class_name": "Button", "ctrl_id": 1135, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Action", "dst": "การทำงาน"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Advanced",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Size of Each Mail Storage File",
+              "dst": "ขนาดของแต่ละไฟล์จัดเก็บจดหมาย"
+            },
+            {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "KB", "dst": "KB", "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "* Specify between 64k and 640k. Either too large or too little may cause serious performance problem.",
+              "dst": "* ระบุระหว่าง 64k ถึง 640k หากใหญ่หรือเล็กเกินไป\nอาจทำให้ประสิทธิภาพลดลงอย่างมาก"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Max IMAP Mail Item Cache",
+              "dst": "แคชรายการเมล IMAP สูงสุด"
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(0 = Unlimited)", "dst": "(0=ไม่จำกัด)"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Clear on Disconnecting",
+              "dst": "ล้างเมื่อตัดการเชื่อมต่อ"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keep for", "dst": "เก็บไว้"},
+            {"class_name": "Edit", "ctrl_id": 1568, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days. (0 = never delete)",
+              "dst": "วัน (0=ไม่ลบ)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Socket Options", "dst": "ตัวเลือก Socket"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Receiving Buffer (SO_RCVBUF=32768)",
+              "dst": "บัฟเฟอร์รับขนาดใหญ่ (SO_RCVBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Sending Buffer (SO_SNDBUF=32768)",
+              "dst": "บัฟเฟอร์ส่งขนาดใหญ่ (SO_SNDBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send without Delay (TCP_NODELAY) (Don't check unless you have a problem)",
+              "dst": "ส่งโดยไม่หน่วงเวลา (TCP_NODELAY) (เลือกเมื่อมีปัญหาเท่านั้น)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Set Timeout (SO_RCVTIMEO, SO_SNDTIMEO)",
+              "dst": "กำหนดหมดเวลา (SO_RCVTIMEO, SO_SNDTIMEO)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1080, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "วินาที"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check the size of the receiving data before receiving.",
+              "dst": "ตรวจสอบขนาดข้อมูลก่อนรับ"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Show text messages as HTML",
+              "dst": "แสดงจดหมายข้อความธรรมดาเป็น HTML"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1590,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Off", "dst": "ปิด"}, {"src": "With a screen reader", "dst": "เมื่อใช้โปรแกรมอ่านหน้าจอ"}, {"src": "Always", "dst": "เสมอ"}]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Default ANSI codepage",
+              "dst": "รหัสหน้า ANSI เริ่มต้น"
+            },
+            {"class_name": "Edit", "ctrl_id": 1230, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 for system default)",
+              "dst": "(0=ค่าเริ่มต้นระบบ)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Create composing window on an independent thread.",
+              "dst": "สร้างหน้าต่างเขียนจดหมายบนเธรดแยกอิสระ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Effective after Restarting Program",
+              "dst": "มีผลหลังเริ่มโปรแกรมใหม่"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "No dropdown menu on the toolbar.",
+              "dst": "ไม่แสดงเมนูแบบเลื่อนลงบนแถบเครื่องมือ"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "PushButton", "translate": true, "src": "Plug-ins", "dst": "ปลั๊กอิน"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save Attachments to Separate Data Files.",
+              "dst": "บันทึกไฟล์แนบแยกเป็นไฟล์ข้อมูลอิสระ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1575,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Touch friendly mode. (Bigger UI components.)",
+              "dst": "โหมดรองรับการสัมผัส (ขยายขนาดส่วนติดต่อผู้ใช้)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1587,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save mail password encrypted. (will be cleared when PC is changed)",
+              "dst": "เข้ารหัสรหัสผ่านอีเมล (จะถูกล้างเมื่อเปลี่ยนเครื่อง)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "HTML Rendering Engine",
+              "dst": "เอนจินแสดงผล HTML"
+            },
+            {"class_name": "ComboBox", "ctrl_id": 1584, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "UI Language", "dst": "ภาษาส่วนติดต่อผู้ใช้"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1589,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Auto (Windows setting)", "dst": "อัตโนมัติ (ตามค่า Windows)"},
+                {"src": "Japanese", "dst": "ญี่ปุ่น"},
+                {"src": "English", "dst": "อังกฤษ"}
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Custom OAuth2 Browser",
+              "dst": "เบราว์เซอร์ OAuth2 กำหนดเอง"
+            },
+            {"class_name": "Edit", "ctrl_id": 1586, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Browse", "dst": "เรียกดู", "widen_by": 8}
           ]
         }
       ]

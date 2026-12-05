@@ -76,62 +76,6 @@ PFN_SendDlgItemMessageW fpOrigSendDlgItemMessageW = nullptr;
 PFN_ExtTextOutW fpOrigExtTextOutW = nullptr;
 PFN_DrawTextA   fpOrigDrawTextA   = nullptr;
 
-// ===== ETO_GLYPH_INDEX 自绘弹出菜单（如 Compose 优先级菜单）=====
-// 弹出菜单模态期间的线程局部上下文：记录顶级窗口与其绑定的 WindowRule，并缓存当前字体的
-// glyph->wchar 反查表，供 ExtTextOutW 把字形索引还原为明文后再做数据驱动的正则替换。
-struct GlyphMenuContext {
-    bool active{false};
-    HWND top{nullptr};
-    const WindowRule* window_rule{nullptr};
-    HFONT cached_font{nullptr};
-    std::unordered_map<WORD, wchar_t> glyph_to_char;
-};
-thread_local GlyphMenuContext g_glyphMenuCtx;
-
-// 用当前 hdc 字体建立（或按 HFONT 复用）glyph->wchar 反向表，覆盖 ASCII 与 Latin-1。
-const std::unordered_map<WORD, wchar_t>* GetGlyphReverseMap(HDC hdc) {
-    if (!hdc) return nullptr;
-    auto* hFont = static_cast<HFONT>(::GetCurrentObject(hdc, OBJ_FONT));
-    if (!hFont) return nullptr;
-    if (g_glyphMenuCtx.cached_font == hFont && !g_glyphMenuCtx.glyph_to_char.empty()) {
-        return &g_glyphMenuCtx.glyph_to_char;
-    }
-
-    std::unordered_map<WORD, wchar_t> g2c;
-    wchar_t single[2] = {0, 0};
-    const auto collect = [&](wchar_t wc) {
-        single[0] = wc;
-        WORD glyph = 0;
-        if (::GetGlyphIndicesW(hdc, single, 1, &glyph, 0) != GDI_ERROR &&
-            glyph != 0xFFFF) {
-            g2c.emplace(glyph, wc);
-        }
-    };
-    for (wchar_t wc = 0x20; wc <= 0x7E; ++wc) collect(wc);
-    for (wchar_t wc = 0xA0; wc <= 0xFF; ++wc) collect(wc);
-
-    g_glyphMenuCtx.cached_font = hFont;
-    g_glyphMenuCtx.glyph_to_char = std::move(g2c);
-    return &g_glyphMenuCtx.glyph_to_char;
-}
-
-// 把 glyph 索引序列反解为明文；任一 glyph 无法映射则返回 nullopt（调用方原样放行）。
-std::optional<std::wstring> DecodeGlyphText(HDC hdc, LPCWSTR lpString, UINT count) {
-    if (count == 0 || !lpString) return std::nullopt;
-    const auto* g2c = GetGlyphReverseMap(hdc);
-    if (!g2c) return std::nullopt;
-
-    std::wstring plain;
-    plain.reserve(count);
-    for (UINT i = 0; i < count; ++i) {
-        auto it = g2c->find(static_cast<WORD>(lpString[i]));
-        if (it == g2c->end()) return std::nullopt;
-        plain.push_back(it->second);
-    }
-    return plain;
-}
-// ===== END glyph menu context =====
-
 struct HeaderItemTranslation {
     std::wstring text;
     bool is_full_line{false};  // true: To 菜单单行拼接模式；false: From/Subject/Date 左右分栏模式
@@ -152,12 +96,90 @@ WNDPROC g_origMailTabProc = nullptr;
 thread_local bool g_inMailTabPaint   = false;
 thread_local bool g_inDrawTextDetour = false;
 
-// rev14：gdi_patterns 自绘文本的作用域窗口缓存。窗口 DC 命中含 gdi_patterns 的控件规则时记录，
+// dynamic_data 动态绘制文本的作用域窗口缓存。窗口 DC 命中含 dynamic_data 的控件规则时记录，
 // 供同一绘制周期随后出现的双缓冲内存 DC（WindowFromDC=nullptr）复用规则；使用前以 IsWindow 惰性校验。
-HWND g_hGdiPatternWnd = nullptr;
+HWND g_hDynamicDataWnd = nullptr;
 
 // 左栏文本判定阈值（相对 rcItem.left）：自绘菜单左栏标签 x 偏移约为 16，右栏数据远大于此
 constexpr int kOwnerDrawLeftColumnLimit = 24;
+
+// rev18 颜色菜单识别：17 项全部 MFT_OWNERDRAW 且 wID 连续落在 40947..40963，与弹出窗口无关
+bool IsColorMenu(HMENU hMenu) {
+    if (!hMenu || ::GetMenuItemCount(hMenu) != 17) return false;
+    for (int i = 0; i < 17; ++i) {
+        MENUITEMINFOW mii{};
+        mii.cbSize = sizeof(mii);
+        mii.fMask = MIIM_FTYPE | MIIM_ID;
+        if (!::GetMenuItemInfoW(hMenu, i, TRUE, &mii)) return false;
+        if ((mii.fType & MFT_OWNERDRAW) == 0) return false;
+        if (mii.wID != static_cast<UINT>(40947 + i)) return false;
+    }
+    return true;
+}
+
+// 颜色菜单 owner 子类化：user32 直接把 WM_DRAWITEM 派给 owner 窗口过程、不经 CallWindowProcA 导出，
+// 故必须子类化 owner 才能在绘制瞬间拿到 DRAWITEMSTRUCT。再用 CallWindowProcW 转发原过程。
+thread_local WNDPROC g_origColorOwnerProc = nullptr;
+// 当前正在绘制的颜色菜单命令 cmd_id（WM_DRAWITEM 期间有效，0=非颜色绘制），供 DrawTextA 按 cmd_id 取 hint 译文
+thread_local UINT g_currentColorCmdId = 0;
+
+LRESULT CALLBACK ColorMenuOwnerSubclassProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+    // 菜单 WM_DRAWITEM 期间记录当前 cmd_id，宿主原过程内部的 DrawTextA 据此取译文；原过程返回后立即复位
+    if (uMsg == WM_DRAWITEM &&
+        is_valid_user_mode_ptr(lParam) &&
+        is_memory_readable(reinterpret_cast<const void*>(lParam), sizeof(DRAWITEMSTRUCT))) {
+        const auto* d = reinterpret_cast<const DRAWITEMSTRUCT*>(lParam);
+        if (d->CtlType == ODT_MENU) {
+            g_currentColorCmdId = static_cast<UINT>(d->itemID);
+            LRESULT ret = g_origColorOwnerProc
+                              ? ::CallWindowProcW(g_origColorOwnerProc, hWnd, uMsg, wParam, lParam)
+                              : ::DefWindowProcW(hWnd, uMsg, wParam, lParam);
+            g_currentColorCmdId = 0;
+            return ret;
+        }
+    }
+    return g_origColorOwnerProc
+               ? ::CallWindowProcW(g_origColorOwnerProc, hWnd, uMsg, wParam, lParam)
+               : ::DefWindowProcW(hWnd, uMsg, wParam, lParam);
+}
+
+// RAII 哨兵：仅在颜色菜单 TrackPopupMenu 模态期间子类化 owner，菜单关闭立即还原
+class ScopedColorMenuSubclass {
+public:
+    explicit ScopedColorMenuSubclass(HMENU hMenu, HWND hOwner) noexcept {
+        if (!IsColorMenu(hMenu) || !hOwner ||
+            g_origColorOwnerProc != nullptr) {
+            return;
+        }
+        WNDPROC cur = reinterpret_cast<WNDPROC>(::GetWindowLongPtrW(hOwner, GWLP_WNDPROC));
+        if (cur && cur != ColorMenuOwnerSubclassProc) {
+            hWnd_ = hOwner;
+            g_origColorOwnerProc = cur;
+            ::SetWindowLongPtrW(hOwner, GWLP_WNDPROC,
+                                reinterpret_cast<LONG_PTR>(ColorMenuOwnerSubclassProc));
+        }
+    }
+
+    ~ScopedColorMenuSubclass() noexcept {
+        if (hWnd_ && g_origColorOwnerProc) {
+            if (::IsWindow(hWnd_)) {
+                WNDPROC cur = reinterpret_cast<WNDPROC>(
+                    ::GetWindowLongPtrW(hWnd_, GWLP_WNDPROC));
+                if (cur == ColorMenuOwnerSubclassProc) {
+                    ::SetWindowLongPtrW(hWnd_, GWLP_WNDPROC,
+                                        reinterpret_cast<LONG_PTR>(g_origColorOwnerProc));
+                }
+            }
+            g_origColorOwnerProc = nullptr;
+        }
+    }
+
+    ScopedColorMenuSubclass(const ScopedColorMenuSubclass&) = delete;
+    ScopedColorMenuSubclass& operator=(const ScopedColorMenuSubclass&) = delete;
+
+private:
+    HWND hWnd_{nullptr};
+};
 
 // 判断菜单属主窗口是否为邮件头面板上的 From/Date/Subject/To 静态标签控件 (ctrl_id: 1006..1009)
 inline bool IsMailHeaderStaticOwner(HWND hWnd) noexcept {
@@ -198,20 +220,6 @@ inline bool IsMailTabLabelPattern(std::string_view sv) noexcept {
         if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') return false;
     }
     return true;
-}
-
-// rev14：gdi_patterns 自绘文本的热路径廉价预筛。仅用于避免对全局高频 DrawTextA 调用逐一查找
-// 控件规则；是否真正翻译仍由 JSON gdi_patterns 决定，且各作用域规则的强特征互不重叠（双重保险）。
-// 覆盖：①任务 pane 三行固定起始词；②邮件列表 Subject 头部的 {...} 任务类型小标签（独立绘制调用）。
-inline bool IsGdiPatternCandidate(std::string_view sv) noexcept {
-    if (sv.empty()) return false;
-    switch (sv.front()) {
-        case 'T': return sv.starts_with("Task:");
-        case 'D': return sv.starts_with("Deadline:");
-        case 'C': return sv.starts_with("Comment:");
-        case '{': return sv.starts_with("{Need") || sv.starts_with("{Follow");
-        default:  return false;
-    }
 }
 
 // 邮件头 Static 控件在弹出下拉菜单期间的临时子类化窗口过程
@@ -484,6 +492,9 @@ inline bool IsInterceptedMessageA(UINT msg) noexcept {
         case HDM_SETITEMA:
         case LVM_INSERTCOLUMNA:
         case LVM_SETCOLUMNA:
+        case LVM_INSERTITEMA:
+        case LVM_SETITEMA:
+        case LVM_SETITEMTEXTA:
         case TVM_INSERTITEMA:
         case TVM_DELETEITEM:
         case TVM_GETITEMA:
@@ -491,6 +502,8 @@ inline bool IsInterceptedMessageA(UINT msg) noexcept {
         case TCM_INSERTITEMA:
         case TCM_SETITEMA:
         case EM_REPLACESEL:
+        case CB_ADDSTRING:
+        case CB_INSERTSTRING:
             return true;
         default:
             return false;
@@ -510,8 +523,7 @@ inline bool IsInterceptedMessageW(UINT msg) noexcept {
 }
 
 // 窄范围判定：仅当目标窗口命中受管的 Edit 控件且存在 translate=true 的规则时才处理。
-inline bool IsTranslatableEdit(const std::vector<const ControlRule*>& rules) noexcept {
-    if (rules.empty() || rules.front()->class_name != "Edit") return false;
+inline bool IsTranslatableEdit(const std::vector<const ControlRule*>& rules) noexcept {    if (rules.empty() || rules.front()->class_name != "Edit") return false;
     for (const auto* r : rules) {
         if (r && r->translate) return true;
     }
@@ -667,6 +679,8 @@ std::optional<LRESULT> TryTranslateControlMessageA(HWND hWnd, UINT Msg, WPARAM w
             if ((pHdA->mask & HDI_TEXT) == 0 || !is_valid_user_mode_ptr(reinterpret_cast<LPARAM>(pHdA->pszText))) break;
 
             std::string u8Col = I18nManager::ansi_to_utf8(pHdA->pszText);
+            I18nManager::instance().remember_header_original_name(
+                hWnd, static_cast<int>(wParam), u8Col);
             if (auto trans = I18nManager::instance().translate_header_column(rules, u8Col)) {
                 ScopedHookGuard guard;
                 HDITEMW hdW{};
@@ -692,12 +706,72 @@ std::optional<LRESULT> TryTranslateControlMessageA(HWND hWnd, UINT Msg, WPARAM w
             if ((pColA->mask & LVCF_TEXT) == 0 || !is_valid_user_mode_ptr(reinterpret_cast<LPARAM>(pColA->pszText))) break;
 
             std::string u8Col = I18nManager::ansi_to_utf8(pColA->pszText);
+            I18nManager::instance().remember_header_original_name(
+                hHeader, static_cast<int>(wParam), u8Col);
             if (auto trans = I18nManager::instance().translate_header_column(rules, u8Col)) {
                 LVCOLUMNW colW{};
                 std::memcpy(&colW, pColA, sizeof(LVCOLUMNA));
                 colW.pszText = const_cast<LPWSTR>(trans->c_str());
                 UINT msgW = (Msg == LVM_INSERTCOLUMNA) ? LVM_INSERTCOLUMNW : LVM_SETCOLUMNW;
                 return ::SendMessageW(hWnd, msgW, wParam, reinterpret_cast<LPARAM>(&colW));
+            }
+            break;
+        }
+
+        case LVM_INSERTITEMA:
+        case LVM_SETITEMA:
+        case LVM_SETITEMTEXTA: {
+            ScopedHookGuard guard;
+
+            const auto* pItemA = reinterpret_cast<const LVITEMA*>(lParam);
+            if (!is_memory_readable(pItemA, sizeof(LVITEMA))) {
+                break;
+            }
+            // LVM_SETITEMTEXT 只使用 LVITEM 的 iSubItem/pszText，mask 字段无意义（可能是栈垃圾），
+            // 不做 mask 判定；INSERT/SETITEM 是完整 LVITEM，须带 LVIF_TEXT。
+            const bool isSetItemText = (Msg == LVM_SETITEMTEXTA);
+            if ((!isSetItemText && (pItemA->mask & LVIF_TEXT) == 0) ||
+                !is_valid_user_mode_ptr(reinterpret_cast<LPARAM>(pItemA->pszText))) {
+                break;
+            }
+
+            // column_data 挂在 ListView 节点本身
+            auto rules = I18nManager::instance().find_control_rules(hWnd);
+            if (rules.empty() || rules.front()->class_name != "SysListView32") {
+                break;
+            }
+
+            HWND hHeader = ::GetDlgItem(hWnd, 0);
+            if (!hHeader) {
+                break;
+            }
+
+            const int iSubItem = pItemA->iSubItem;
+            const int colCount = (int)::SendMessageA(hHeader, HDM_GETITEMCOUNT, 0, 0);
+            if (colCount <= 0 || iSubItem < 0 || iSubItem >= colCount) {
+                break;
+            }
+
+            // 逻辑 iSubItem 是列的稳定身份：列拖动只改显示顺序、不改逻辑 iSubItem。
+            // 英文原始列名在 header 翻译下发前已记录，按逻辑列直接反查，不读 header 当前文本
+            // （此时 header 可能已被翻译），从而与数据里的英文 column_name 对齐。
+            std::string columnName;
+            if (!I18nManager::instance().lookup_header_original_name(
+                    hHeader, iSubItem, columnName)) {
+                break;
+            }
+
+            const std::wstring wText = I18nManager::ansi_to_wide(pItemA->pszText);
+            if (auto trans = I18nManager::instance().translate_listview_cell(rules, columnName, wText)) {
+                LVITEMW itemW{};
+                std::memcpy(&itemW, pItemA, sizeof(LVITEMA));
+                itemW.pszText = const_cast<LPWSTR>(trans->c_str());
+                UINT msgW;
+                if (Msg == LVM_INSERTITEMA) msgW = LVM_INSERTITEMW;
+                else if (Msg == LVM_SETITEMA) msgW = LVM_SETITEMW;
+                else msgW = LVM_SETITEMTEXTW;
+                LRESULT rw = ::SendMessageW(hWnd, msgW, wParam, reinterpret_cast<LPARAM>(&itemW));
+                return rw;
             }
             break;
         }
@@ -836,6 +910,39 @@ std::optional<LRESULT> TryTranslateControlMessageA(HWND hWnd, UINT Msg, WPARAM w
                 tcW.pszText = const_cast<LPWSTR>(trans->c_str());
                 UINT msgW = (Msg == TCM_INSERTITEMA) ? TCM_INSERTITEMW : TCM_SETITEMW;
                 return ::SendMessageW(hWnd, msgW, wParam, reinterpret_cast<LPARAM>(&tcW));
+            }
+            break;
+        }
+
+        // 动态填充 ComboBox：在条目插入的瞬间即时翻译，不依赖 INITDIALOG/SHOWWINDOW 的快照时机，
+        // 彻底消除"宿主填充晚于翻译"的时序竞争（字体枚举慢的机器上快照会错过）。
+        case CB_ADDSTRING:
+        case CB_INSERTSTRING: {
+            // 廉价预筛：先看类名，非 ComboBox 直接放行，避免对无关控件做完整规则查找
+            char cls[32]{};
+            if (::GetClassNameA(hWnd, cls, sizeof(cls)) <= 0 ||
+                ::_stricmp(cls, "ComboBox") != 0) {
+                break;
+            }
+            if (lParam == 0 ||
+                !is_valid_user_mode_ptr(reinterpret_cast<const void*>(lParam))) break;
+
+            auto rules = I18nManager::instance().find_control_rules(hWnd);
+            if (rules.empty()) {
+                break;
+            }
+
+            std::string u8Src = I18nManager::ansi_to_utf8(
+                std::string_view(reinterpret_cast<const char*>(lParam)));
+            if (auto trans = I18nManager::instance().translate_combo_item(rules, u8Src)) {
+                ScopedHookGuard guard;
+                // 以 W 通道插入宽字符译文，避免 ANSI 代码页损失；wParam 索引语义保持不变
+                if (fpOrigSendMessageW) {
+                    return fpOrigSendMessageW(hWnd, Msg, wParam,
+                                              reinterpret_cast<LPARAM>(trans->c_str()));
+                }
+                return ::SendMessageW(hWnd, Msg, wParam,
+                                      reinterpret_cast<LPARAM>(trans->c_str()));
             }
             break;
         }
@@ -1032,35 +1139,14 @@ LRESULT WINAPI DetourDefWindowProcA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM l
     }
 }
 
-// 进入弹出菜单模态前建立 glyph 菜单上下文，退出（含异常）时复位，确保线程局部状态不泄漏。
-class ScopedGlyphMenuContext {
-public:
-    explicit ScopedGlyphMenuContext(HWND hOwner) {
-        HWND hTop = hOwner ? ::GetAncestor(hOwner, GA_ROOT) : nullptr;
-        const WindowRule* pRule = nullptr;
-        if (hTop && I18nManager::instance().is_active()) {
-            pRule = I18nManager::instance().find_or_bind_window_rule(hTop);
-        }
-        // 全部计算成功后最后再写入共享上下文，避免构造期异常留下半激活状态
-        g_glyphMenuCtx.active = true;
-        g_glyphMenuCtx.top = hTop;
-        g_glyphMenuCtx.window_rule = pRule;
-    }
-    ~ScopedGlyphMenuContext() {
-        g_glyphMenuCtx = GlyphMenuContext{};
-    }
-    ScopedGlyphMenuContext(const ScopedGlyphMenuContext&) = delete;
-    ScopedGlyphMenuContext& operator=(const ScopedGlyphMenuContext&) = delete;
-};
-
 BOOL WINAPI DetourTrackPopupMenu(HMENU hMenu, UINT uFlags, int x, int y, int nReserved, HWND hWnd, const RECT* prcRect) {
     try {
         if (hMenu && !ScopedHookGuard::in_hook() && I18nManager::instance().is_active()) {
             UiTranslator::translate_menu(hMenu, nullptr);
             PrescanHeaderOwnerdrawMenu(hMenu, hWnd);
         }
+        ScopedColorMenuSubclass colorSub(hMenu, hWnd);
         ScopedHeaderMenuSubclass headerSubclass(hWnd);
-        ScopedGlyphMenuContext glyphCtx(hWnd);
         return fpOrigTrackPopupMenu(hMenu, uFlags, x, y, nReserved, hWnd, prcRect);
     } catch (...) {
         BKI_LOG_ERROR("unhandled exception in TrackPopupMenu detour, fallback");
@@ -1074,8 +1160,8 @@ BOOL WINAPI DetourTrackPopupMenuEx(HMENU hMenu, UINT uFlags, int x, int y, HWND 
             UiTranslator::translate_menu(hMenu, nullptr);
             PrescanHeaderOwnerdrawMenu(hMenu, hWnd);
         }
+        ScopedColorMenuSubclass colorSub(hMenu, hWnd);
         ScopedHeaderMenuSubclass headerSubclass(hWnd);
-        ScopedGlyphMenuContext glyphCtx(hWnd);
         return fpOrigTrackPopupMenuEx(hMenu, uFlags, x, y, hWnd, lptpm);
     } catch (...) {
         BKI_LOG_ERROR("unhandled exception in TrackPopupMenuEx detour, fallback");
@@ -1205,27 +1291,10 @@ LRESULT WINAPI DetourSendDlgItemMessageW(HWND hDlg, int nIDDlgItem, UINT Msg,
     }
 }
 
-// ExtTextOutW 拦截，覆盖两条独立通道：
-//  1) ETO_GLYPH_INDEX 自绘弹出菜单（如 Compose 优先级菜单），由窗口级 glyph_menu 规则驱动；
-//  2) 邮件头 Static 1006..1009 处理 ODT_MENU 的 WM_DRAWITEM 期间的自绘菜单。
+// ExtTextOutW 拦截：邮件头 Static 1006..1009 处理 ODT_MENU 的 WM_DRAWITEM 期间的自绘菜单。
 BOOL WINAPI DetourExtTextOutW(HDC hdc, int x, int y, UINT options, const RECT* lprect,
                              LPCWSTR lpString, UINT c, const INT* lpDx) {
     try {
-        // ETO_GLYPH_INDEX 自绘弹出菜单（如 Compose 优先级菜单）：先把 glyph 反解为明文，
-        // 命中窗口级 glyph_menu 规则则去掉 GLYPH_INDEX，以正常字符输出译文。
-        if (g_glyphMenuCtx.active && c > 0 && g_glyphMenuCtx.window_rule != nullptr &&
-            (options & ETO_GLYPH_INDEX) != 0 && !ScopedHookGuard::in_hook()) {
-            if (auto plain = DecodeGlyphText(hdc, lpString, c)) {
-                if (auto translated = I18nManager::instance().translate_glyph_menu_text(
-                        *g_glyphMenuCtx.window_rule, *plain)) {
-                    ScopedHookGuard guard;
-                    const UINT plainOptions = options & ~static_cast<UINT>(ETO_GLYPH_INDEX);
-                    return fpOrigExtTextOutW(hdc, x, y, plainOptions, lprect,
-                                            translated->c_str(),
-                                            static_cast<UINT>(translated->size()), nullptr);
-                }
-            }
-        }
         if (g_inOwnerDrawDraw && !ScopedHookGuard::in_hook()) {
             // 1. 不论是否带 ETO_GLYPH_INDEX，只要单行拼接模式已输出整行译文，后续所有字符绘制一律吞除
             if (g_suppressRemainingDraws && c > 0) {
@@ -1301,8 +1370,9 @@ int WINAPI DetourDrawTextA(HDC hdc, LPCSTR lpchText, int cchText, LPRECT lprc, U
             }
         }
 
-        // rev14 通道二：控件 gdi_patterns 自绘文本（任务 pane 的 Task/Deadline/Comment 三行等）。
-        // 廉价前缀预筛后才解析 DC 窗口与规则；窗口 DC 命中即缓存作用域，供同周期随后的双缓冲内存 DC 复用。
+        // 通道二：控件 dynamic_data 动态绘制文本（任务 pane 的 Task/Deadline/Comment 三行等）。
+        // 直接解析 DC 窗口与规则，不做文本前缀预筛；窗口 DC 命中即缓存作用域，
+        // 供同周期随后的双缓冲内存 DC 复用。
         if (!g_inDrawTextDetour && !(format & DT_MODIFYSTRING) &&
             I18nManager::instance().is_active() &&
             is_valid_user_mode_ptr(reinterpret_cast<LPARAM>(lpchText)) &&
@@ -1316,47 +1386,67 @@ int WINAPI DetourDrawTextA(HDC hdc, LPCSTR lpchText, int cchText, LPRECT lprc, U
                 gsv = std::string_view(lpchText, static_cast<size_t>(cchText));
             }
 
-            if (!gsv.empty() && gsv.size() < 512 && IsGdiPatternCandidate(gsv)) {
-                HWND hDcWndGdi = hdc ? ::WindowFromDC(hdc) : nullptr;
+            if (!gsv.empty() && gsv.size() < 512) {
+                HWND hDcWnd = hdc ? ::WindowFromDC(hdc) : nullptr;
                 HWND hScope = nullptr;
-                std::vector<const ControlRule*> gdiRules;
+                std::vector<const ControlRule*> dynRules;
 
-                auto pickIfHasPatterns = [&](HWND hCandidate) -> bool {
+                auto pickIfHasDynamicData = [&](HWND hCandidate) -> bool {
                     if (!hCandidate || !::IsWindow(hCandidate)) return false;
                     auto rs = I18nManager::instance().find_control_rules(hCandidate);
                     if (std::any_of(rs.begin(), rs.end(),
                                     [](const ControlRule* r) noexcept {
-                                        return r != nullptr && !r->gdi_patterns.empty();
+                                        return r != nullptr &&
+                                               (!r->dynamic_data.empty() ||
+                                                !r->column_data.empty());
                                     })) {
-                        gdiRules = std::move(rs);
+                        dynRules = std::move(rs);
                         hScope = hCandidate;
                         return true;
                     }
                     return false;
                 };
 
-                if (hDcWndGdi != nullptr) {
+                if (hDcWnd != nullptr) {
                     // 窗口 DC：只匹配其所属控件，命中后记录作用域
-                    if (pickIfHasPatterns(hDcWndGdi)) {
-                        g_hGdiPatternWnd = hScope;
+                    if (pickIfHasDynamicData(hDcWnd)) {
+                        g_hDynamicDataWnd = hScope;
                     }
-                } else if (g_hGdiPatternWnd != nullptr) {
-                    // 双缓冲内存 DC：WindowFromDC 为空，回退到最近活动的任务 pane 作用域窗口
-                    if (!::IsWindow(g_hGdiPatternWnd) || !pickIfHasPatterns(g_hGdiPatternWnd)) {
-                        g_hGdiPatternWnd = nullptr;
+                } else if (g_hDynamicDataWnd != nullptr) {
+                    // 双缓冲内存 DC：WindowFromDC 为空，回退到最近活动的作用域窗口
+                    if (!::IsWindow(g_hDynamicDataWnd) || !pickIfHasDynamicData(g_hDynamicDataWnd)) {
+                        g_hDynamicDataWnd = nullptr;
                     }
                 }
 
-                if (hScope != nullptr && !gdiRules.empty()) {
-                    if (auto trans = I18nManager::instance().translate_gdi_pattern_text(gdiRules, gsv)) {
+                if (hScope != nullptr && !dynRules.empty()) {
+                    auto trans = I18nManager::instance().translate_dynamic_data_text(dynRules, gsv);
+                    if (!trans) {
+                        trans = I18nManager::instance().translate_column_data_drawtext(dynRules, gsv);
+                    }
+                    if (trans) {
                         g_inDrawTextDetour = true;
-                        const int gdiRet = ::DrawTextW(hdc, trans->c_str(),
+                        const int dynRet = ::DrawTextW(hdc, trans->c_str(),
                                                        static_cast<int>(trans->size()),
                                                        lprc, format);
                         g_inDrawTextDetour = false;
-                        return gdiRet;
+                        return dynRet;
                     }
                 }
+            }
+        }
+
+        // rev18：颜色菜单自绘项的颜色名。该 DrawTextA 发生在 owner 子类化的 WM_DRAWITEM 期间，
+        // g_currentColorCmdId 给出当前 cmd_id；按 cmd_id 取受 translate 控制的 hint 译文，用 DrawTextW 输出，未命中则落到末尾原样放行。
+        if (!g_inDrawTextDetour && g_currentColorCmdId != 0 &&
+            I18nManager::instance().is_active()) {
+            if (auto trans = I18nManager::instance().translate_fixed_cmd_hint(g_currentColorCmdId)) {
+                g_inDrawTextDetour = true;
+                const int colorRet = ::DrawTextW(hdc, trans->c_str(),
+                                                 static_cast<int>(trans->size()),
+                                                 lprc, format);
+                g_inDrawTextDetour = false;
+                return colorRet;
             }
         }
     } catch (...) {

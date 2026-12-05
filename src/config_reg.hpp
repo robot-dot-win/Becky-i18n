@@ -16,6 +16,7 @@
 #pragma once
 
 #include <windows.h>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <filesystem>
@@ -58,6 +59,26 @@ inline bool write_reg_locale(std::string_view locale_id) noexcept {
     );
     ::RegCloseKey(hKey);
     return status == ERROR_SUCCESS;
+}
+
+// 读取 B2 官方界面语言设置（UILanguage，REG_DWORD：0=跟随 Windows，1=英语，2=日语）。
+// 值不存在（低版本 B2）、类型不符或读取失败时返回 std::nullopt，调用方按"低版本 → 加载"处理。
+inline std::optional<DWORD> read_b2_ui_language() noexcept {
+    HKEY hKey = nullptr;
+    if (::RegOpenKeyExW(HKEY_CURRENT_USER, REG_BECKY_SETTINGS, 0, KEY_READ, &hKey) != ERROR_SUCCESS) {
+        return std::nullopt;
+    }
+    DWORD value = 0;
+    DWORD cbData = sizeof(value);
+    DWORD dwType = 0;
+    LSTATUS status = ::RegQueryValueExW(hKey, L"UILanguage", nullptr, &dwType,
+                                       reinterpret_cast<LPBYTE>(&value), &cbData);
+    ::RegCloseKey(hKey);
+
+    if (status != ERROR_SUCCESS || dwType != REG_DWORD || cbData != sizeof(DWORD)) {
+        return std::nullopt;
+    }
+    return value;
 }
 
 // 获取 PlugIns\locale\ 目录路径

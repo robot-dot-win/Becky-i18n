@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "vi_VN", "name": "Tiếng Việt (vi_VN)", "access_key": "$1(&2)$3", "version": "1.1.0", "author": "Gemini AI"},
+  "meta": {"locale": "vi_VN", "name": "Tiếng Việt (vi_VN)", "access_key": "$1(&2)$3", "version": "1.1.1", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -103,7 +103,7 @@
           {"src": "Resent Date:", "dst": "Ngày gửi lại:"},
           {"src": "Local Time:", "dst": "Giờ địa phương:"},
           {"src": "Time Difference:", "dst": "Chênh lệch múi giờ:"},
-          {"src": "** Clear All (To delete one by one, right click the item.) **", "dst": "** Xóa tất cả (Để xóa từng mục, hãy nhấp chuột phải vào mục đó.) **"}
+          {"src": "** Clear All (To delete one by one, right click the item.) **", "dst": "** Xóa tất cả (Để xóa từng mục, hãy nhấp chuột phải vào mục đó) **"}
         ]
       },
       {"cmd_id": 101, "translate": true, "src": "Display as Domestic Time", "dst": "Hiển thị theo giờ địa phương"},
@@ -460,6 +460,18 @@
           },
           {"src": "UI Language", "dst": "Ngôn ngữ giao diện", "hint_src": "Select the user interface language", "hint_dst": "Chọn ngôn ngữ giao diện"},
           {
+            "src": "Full-text Search",
+            "dst": "Tìm kiếm toàn văn",
+            "hint_src": "Searches the full text of messages",
+            "hint_dst": "Tìm kiếm trên toàn bộ nội dung thư"
+          },
+          {
+            "src": "Update Full-text Search Index",
+            "dst": "Cập nhật chỉ mục tìm kiếm toàn văn",
+            "hint_src": "Updates the full-text search index",
+            "hint_dst": "Cập nhật chỉ mục tìm kiếm toàn văn"
+          },
+          {
             "src": "Voice Attachment",
             "dst": "Đính kèm âm thanh",
             "hint_src": "Record your voice and attach it to the outgoing message.",
@@ -537,7 +549,7 @@
         "src": "Redirect",
         "dst": "Chuyển hướng nguyên trạng",
         "hint_src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact",
-        "hint_dst": "Chuyển hướng thư đã chọn nhưng vẫn giữ nguyên các trường \"Người gửi\", \"Người nhận\", v.v"
+        "hint_dst": "Chuyển hướng thư đã chọn nhưng vẫn giữ nguyên các trường \"Người gửi\", \"Người nhận\", v.v."
       },
       {
         "cmd_id": 32784,
@@ -773,6 +785,11 @@
         "hint_src": "Create HTML message",
         "hint_dst": "Tạo thư định dạng HTML"
       },
+      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: Cao"},
+      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: Hơi cao"},
+      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: Bình thường"},
+      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: Hơi thấp"},
+      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: Thấp"},
       {
         "cmd_id": 32856,
         "translate": true,
@@ -1032,11 +1049,11 @@
       {
         "cmd_id": 32933,
         "translate": true,
-        "dst": "Danh sách gửi thư liên quan(&R): $1",
         "hint_src": "Associate the folder with a mailing list",
         "hint_dst": "Liên kết thư mục này với một danh sách gửi thư",
         "mode": "regex",
-        "pattern": "^Related ML(?:: ?(.*))?$",
+        "pattern": "^Related ML(: ?.*)?$",
+        "replace": "Danh sách gửi thư liên quan(&R)$1",
         "as_is": true
       },
       {
@@ -1135,6 +1152,9 @@
         "hint_src": "Open all the message threads of the current folder",
         "hint_dst": "Mở rộng toàn bộ chuỗi hội thoại trong thư mục hiện tại"
       },
+      {"cmd_id": 32960, "translate": true, "src": "Compose To This Address", "dst": "Soạn thư tới địa chỉ này"},
+      {"cmd_id": 32961, "translate": true, "src": "Reply To This Address", "dst": "Trả lời tới địa chỉ này"},
+      {"cmd_id": 32962, "translate": true, "src": "Add To Address Book", "dst": "Thêm vào Sổ địa chỉ"},
       {
         "cmd_id": 32963,
         "translate": true,
@@ -1220,11 +1240,12 @@
       {
         "cmd_id": 32982,
         "translate": true,
-        "src": "Customize List Columns(Z)",
+        "src": "Customize List Columns",
         "dst": "Tùy chỉnh cột danh sách",
         "hint_src": "Customize the columns headers of the list view.",
         "hint_dst": "Tùy chỉnh các cột tiêu đề của khung danh sách thư"
       },
+      {"cmd_id": 32983, "translate": true, "src": "F: Flag", "dst": "Cờ đánh dấu"},
       {
         "cmd_id": 32984,
         "translate": true,
@@ -1364,7 +1385,7 @@
       {
         "cmd_id": 33004,
         "translate": true,
-        "src": "View Memo(D)",
+        "src": "View Memo",
         "dst": "Xem ghi chú đính kèm",
         "hint_src": "Write or view a memo associated to the current message.",
         "hint_dst": "Viết hoặc xem ghi chú gắn với thư hiện tại"
@@ -1377,16 +1398,18 @@
         "hint_src": "Go to the Headlines Search bar at the right top.",
         "hint_dst": "Di chuyển tới thanh Tìm kiếm tiêu đề ở góc trên bên phải"
       },
+      {"cmd_id": 33010, "translate": true, "src": "Copy", "dst": "Sao chép"},
       {
         "cmd_id": 33011,
         "translate": true,
-        "src": "Add Agent(Z)",
+        "src": "Add Agent",
         "dst": "Thêm tác vụ Agent",
         "hint_src": "Assign Agent to the selected messages.",
         "hint_dst": "Gán tác vụ Agent cho các thư đã chọn",
         "tooltip_src": "Assign Agent to this message and give him/her tasks",
         "tooltip_dst": "Gán tác vụ Agent cho thư này và thêm tác vụ cho agent"
       },
+      {"cmd_id": 33012, "translate": true, "src": "Copy with Field", "dst": "Sao chép kèm tên trường"},
       {
         "cmd_id": 33013,
         "translate": true,
@@ -1395,11 +1418,11 @@
         "hint_src": "Assign Agent with a \"Bookmark\" task to the selected messages.",
         "hint_dst": "Gán tác vụ \"Dấu trang\" cho các thư đã chọn"
       },
-      {"cmd_id": 33017, "translate": true, "src": "Headlines Search (K)", "dst": "Thanh tìm kiếm tiêu đề"},
+      {"cmd_id": 33017, "translate": true, "src": "Headlines Search", "dst": "Thanh tìm kiếm tiêu đề"},
       {
         "cmd_id": 33019,
         "translate": true,
-        "src": "Go Previous Folder (Y)",
+        "src": "Go Previous Folder",
         "dst": "Quay lại thư mục trước",
         "hint_src": "Select previously open folder.",
         "hint_dst": "Chọn lại thư mục đã mở trước đó"
@@ -1407,11 +1430,13 @@
       {
         "cmd_id": 33021,
         "translate": true,
-        "src": "Go Original Message (J)",
+        "src": "Go Original Message",
         "dst": "Đi tới thư gốc",
         "hint_src": "Open the original message this item links.",
         "hint_dst": "Mở thư gốc mà mục này liên kết tới"
       },
+      {"cmd_id": 33022, "translate": true, "src": "Headlines Search", "dst": "Tìm kiếm tiêu đề"},
+      {"cmd_id": 33023, "translate": true, "src": "Query", "dst": "Truy vấn"},
       {
         "cmd_id": 33024,
         "translate": true,
@@ -1454,6 +1479,23 @@
         "hint_src": "Opens Becky! data folder location",
         "hint_dst": "Mở vị trí thư mục dữ liệu của Becky! trong trình quản lý tệp"
       },
+      {"cmd_id": 40947, "translate": true, "hint_src": "(Automatic)", "hint_dst": "(Tự động)"},
+      {"cmd_id": 40948, "translate": true, "hint_src": "Maroon", "hint_dst": "Đỏ đậm"},
+      {"cmd_id": 40949, "translate": true, "hint_src": "Green", "hint_dst": "Xanh lục"},
+      {"cmd_id": 40950, "translate": true, "hint_src": "Olive", "hint_dst": "Ô liu"},
+      {"cmd_id": 40951, "translate": true, "hint_src": "Navy", "hint_dst": "Xanh hải quân"},
+      {"cmd_id": 40952, "translate": true, "hint_src": "Purple", "hint_dst": "Tím"},
+      {"cmd_id": 40953, "translate": true, "hint_src": "Teal", "hint_dst": "Xanh mòng két"},
+      {"cmd_id": 40954, "translate": true, "hint_src": "Gray", "hint_dst": "Xám"},
+      {"cmd_id": 40955, "translate": true, "hint_src": "Silver", "hint_dst": "Bạc"},
+      {"cmd_id": 40956, "translate": true, "hint_src": "Red", "hint_dst": "Đỏ"},
+      {"cmd_id": 40957, "translate": true, "hint_src": "Lime", "hint_dst": "Xanh chanh"},
+      {"cmd_id": 40958, "translate": true, "hint_src": "Yellow", "hint_dst": "Vàng"},
+      {"cmd_id": 40959, "translate": true, "hint_src": "Blue", "hint_dst": "Xanh lam"},
+      {"cmd_id": 40960, "translate": true, "hint_src": "Fuchsia", "hint_dst": "Hồng cánh sen"},
+      {"cmd_id": 40961, "translate": true, "hint_src": "Aqua", "hint_dst": "Xanh ngọc"},
+      {"cmd_id": 40962, "translate": true, "hint_src": "White", "hint_dst": "Trắng"},
+      {"cmd_id": 40963, "translate": true, "hint_src": "Others...", "hint_dst": "Khác..."},
       {"cmd_id": 42778, "translate": true, "src": "Address Book", "dst": "Sổ địa chỉ", "hint_src": "Open Address Book", "hint_dst": "Mở Sổ địa chỉ"},
       {
         "cmd_id": 42787,
@@ -1560,7 +1602,7 @@
           {"src": "Becky2! Multicolor Icons.", "dst": "Tiện ích biểu tượng đa sắc Becky2!"},
           {"src": "Becky! PGP Plug-In", "dst": "Tiện ích mã hóa PGP Becky!"},
           {"src": "Becky! Voice Message Plug-in", "dst": "Tiện ích thư thoại Becky!"},
-          {"src": "Becky! UI Inspector", "dst": "Tiện ích UI Inspector Becky!"},
+          {"src": "Becky! Full-text Search", "dst": "Tìm kiếm toàn văn Becky!"},
           {"src": "Becky! I18n", "dst": "Tiện ích đa ngôn ngữ Becky! I18n"}
         ]
       },
@@ -1718,6 +1760,21 @@
                   "control_subtype": "SysListView32",
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
+                  "column_data": [
+                    {
+                      "column_name": "Subject",
+                      "translate": true,
+                      "mode": "regex",
+                      "rules": [
+                        {"pattern": "\\{Need to Reply\\}", "replace": "{Cần trả lời}"},
+                        {"pattern": "\\{Need to Send\\}", "replace": "{Cần gửi}"},
+                        {"pattern": "\\{Need Action\\}", "replace": "{Cần xử lý}"},
+                        {"pattern": "\\{Watch for Reply\\}", "replace": "{Chờ trả lời}"},
+                        {"pattern": "\\{Follow the Topic\\}", "replace": "{Theo dõi chủ đề}"},
+                        {"pattern": "\\{Bookmark\\}", "replace": "{Dấu trang}"}
+                      ]
+                    }
+                  ],
                   "children": [
                     {
                       "class_name": "SysHeader32",
@@ -1732,6 +1789,7 @@
                         {"translate": true, "src": "Sent Date", "dst": "Ngày gửi"},
                         {"translate": true, "src": "Received Date", "dst": "Ngày nhận"},
                         {"translate": true, "src": "Delivered Date", "dst": "Ngày chuyển phát"},
+                        {"translate": true, "src": "Scheduled Date", "dst": "Ngày lên lịch"},
                         {"translate": true, "src": "Size", "dst": "Kích thước"},
                         {"translate": true, "src": "Deadline", "dst": "Hạn chót"},
                         {"translate": true, "src": "Comment", "dst": "Ghi chú"},
@@ -1745,10 +1803,6 @@
                         {"translate": true, "src": "SMTP Server", "dst": "Máy chủ gửi thư (SMTP)"}
                       ]
                     }
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "\\{Need to Reply\\}", "replace": "{Cần trả lời}"},
-                    {"pattern": "\\{Follow the Topic\\}", "replace": "{Theo dõi chủ đề}"}
                   ]
                 },
                 {
@@ -1756,6 +1810,24 @@
                   "ctrl_id": 59664,
                   "control_subtype": "ChildDialog",
                   "translate": false,
+                  "dynamic_data": [
+                    {"pattern": "^Task:\\s", "replace": "Tác vụ: "},
+                    {"pattern": "Need Action", "replace": "Cần xử lý"},
+                    {"pattern": "Until Read", "replace": "Đến khi đọc"},
+                    {"pattern": "Until Forwarded", "replace": "Đến khi chuyển tiếp"},
+                    {"pattern": "Until Deadline", "replace": "Đến hạn chót"},
+                    {"pattern": "Need to Reply", "replace": "Cần trả lời"},
+                    {"pattern": "Need to Send", "replace": "Cần gửi"},
+                    {"pattern": "Watch for Reply", "replace": "Chờ trả lời"},
+                    {"pattern": "Follow the Topic", "replace": "Theo dõi chủ đề"},
+                    {"pattern": "Bookmark", "replace": "Dấu trang"},
+                    {"pattern": "Done on\\s", "replace": "Xong ngày "},
+                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
+                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
+                    {"pattern": "^Deadline:", "replace": "Hạn chót:"},
+                    {"pattern": "more days?", "replace": "ngày"},
+                    {"pattern": "^Comment:", "replace": "Ghi chú:"}
+                  ],
                   "children": [
                     {"class_name": "Button", "ctrl_id": 148, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
                     {"class_name": "Button", "ctrl_id": 166, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
@@ -1784,28 +1856,48 @@
                       ],
                       "children": [{"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false}]
                     },
-                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From: ", "dst": "Từ: "},
+                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From", "dst": "Từ"},
                     {"class_name": "Edit", "ctrl_id": 1005, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To: ", "dst": "To: "},
+                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To", "dst": "To"},
                     {"class_name": "Edit", "ctrl_id": 115, "control_subtype": "Edit", "translate": true, "mode": "regex", "pattern": "Cc: ", "replace": "Cc: "},
-                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject: ", "dst": "Chủ đề: "},
+                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject", "dst": "Chủ đề"},
                     {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date: ", "dst": "Ngày: "},
+                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date", "dst": "Ngày"},
                     {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "Status"},
+                    {
+                      "class_name": "Static",
+                      "ctrl_id": 1544,
+                      "control_subtype": "TextStatic",
+                      "translate": true,
+                      "src": "Status",
+                      "dst": "Status",
+                      "widen_by": 0
+                    },
                     {
                       "class_name": "ComboBox",
                       "ctrl_id": 1532,
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
-                      "items": [
-                        {"index": 0, "src": "Active", "dst": "Đang thực hiện"},
-                        {"index": 1, "src": "Done", "dst": "Hoàn thành"},
-                        {"index": 2, "src": "Suspended", "dst": "Tạm hoãn"}
-                      ]
+                      "items": [{"src": "Active", "dst": "Đang thực hiện"}, {"src": "Done", "dst": "Hoàn thành"}, {"src": "Suspended", "dst": "Tạm hoãn"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Edit Task", "dst": "Sửa tác vụ"},
-                    {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete Task", "dst": "Xóa tác vụ"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Edit Task",
+                      "dst": "Sửa tác vụ",
+                      "widen_by": 8
+                    },
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1067,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Delete Task",
+                      "dst": "Xóa tác vụ",
+                      "widen_by": 4
+                    },
                     {
                       "class_name": "Button",
                       "ctrl_id": 1069,
@@ -1813,18 +1905,17 @@
                       "translate": true,
                       "rules": [{"src": "To Original", "dst": "Về bản gốc"}, {"src": "To \"Tasks\"", "dst": "Vào tác vụ"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1552, "control_subtype": "PushButton", "translate": true, "src": "Next->", "dst": "Tiếp->"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1552,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Next->",
+                      "dst": "&N-->",
+                      "as_is": true
+                    },
                     {"class_name": "Static", "ctrl_id": 1554, "control_subtype": "TextStatic", "translate": false, "src": "[99/99]"},
                     {"class_name": "EdgeBrowserHost", "ctrl_id": 105, "control_subtype": "EdgeBrowserHost", "translate": false}
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "^Task:\\s*Need to Reply", "replace": "Tác vụ: Cần trả lời"},
-                    {"pattern": "^Task:\\s*Follow the Topic", "replace": "Tác vụ: Theo dõi chủ đề"},
-                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
-                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
-                    {"pattern": "^Deadline:", "replace": "Hạn chót:"},
-                    {"pattern": "more days?", "replace": "ngày"},
-                    {"pattern": "^Comment:", "replace": "Ghi chú:"}
                   ]
                 }
               ]
@@ -1878,17 +1969,6 @@
             {"pattern": "^Compose - From:\\s*(.*)$", "replace": "Soạn thư - Từ: $1"},
             {"pattern": "^Reply - From:\\s*(.*)$", "replace": "Trả lời - Từ: $1"},
             {"pattern": "^Forward - From:\\s*(.*)$", "replace": "Chuyển tiếp - Từ: $1"}
-          ]
-        },
-        "glyph_menu": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^(\\d+:\\s*)High$", "replace": "$1Cao"},
-            {"pattern": "^(\\d+:\\s*)Middle High$", "replace": "$1Cao trung bình"},
-            {"pattern": "^(\\d+:\\s*)Normal$", "replace": "$1Bình thường"},
-            {"pattern": "^(\\d+:\\s*)Middle Low$", "replace": "$1Thấp trung bình"},
-            {"pattern": "^(\\d+:\\s*)Low$", "replace": "$1Thấp"}
           ]
         }
       },
@@ -2012,17 +2092,14 @@
               "translate": false,
               "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
             },
-            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "Đầu thư"},
+            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "Đầu thư", "widen_by": 4},
             {"class_name": "Static", "ctrl_id": 10537, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "Chữ ký"},
             {
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
               "translate": true,
-              "items": [
-                {"index": 0, "translate": true, "src": "(No Signature)", "dst": "(Không chữ ký)"},
-                {"index": 1, "translate": true, "src": "Default", "dst": "Mặc định"}
-              ]
+              "items": [{"src": "(No Signature)", "dst": "(Không chữ ký)"}, {"src": "Default", "dst": "Mặc định"}]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
             {"class_name": "Button", "ctrl_id": 10549, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -2075,8 +2152,16 @@
                     },
                     {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Thêm"},
                     {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Xóa"},
-                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "Nhập"},
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "Xóa trắng"},
+                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "Nhập", "widen_by": 4},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Clear",
+                      "dst": "Xóa trắng",
+                      "widen_by": 8
+                    },
                     {"class_name": "Button", "ctrl_id": 1177, "control_subtype": "PushButton", "translate": true, "src": "Up", "dst": "Lên"},
                     {"class_name": "Button", "ctrl_id": 1178, "control_subtype": "PushButton", "translate": true, "src": "Down", "dst": "Xuống"}
                   ]
@@ -2102,10 +2187,10 @@
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
                       "items": [
-                        {"index": 0, "translate": true, "src": "by Name", "dst": "Theo tên"},
-                        {"index": 1, "translate": true, "src": "by E-mail", "dst": "Theo e-mail"},
-                        {"index": 2, "translate": true, "src": "by Name & E-mail", "dst": "Theo tên và e-mail"},
-                        {"index": 3, "translate": true, "src": "by Note", "dst": "Theo ghi chú"}
+                        {"src": "by Name", "dst": "Theo tên"},
+                        {"src": "by E-mail", "dst": "Theo e-mail"},
+                        {"src": "by Name & E-mail", "dst": "Theo tên và e-mail"},
+                        {"src": "by Note", "dst": "Theo ghi chú"}
                       ]
                     },
                     {"class_name": "Button", "ctrl_id": 1305, "control_subtype": "PushButton", "translate": true, "src": "Search", "dst": "Tìm kiếm"},
@@ -2169,7 +2254,7 @@
                       "dst": "Điện thoại cơ quan"
                     },
                     {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Fax"},
+                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Fax", "widen_by": 0},
                     {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
                     {
                       "class_name": "Static",
@@ -2236,6 +2321,2293 @@
               "dst": "Để nhập địa chỉ e-mail vào thư đang soạn, hãy nhấp vào nút \"Soạn thư\"."
             },
             {"index": 1, "translate": true, "mode": "regex", "pattern": "^Addresses:\\s*(.*?)\\s*$", "replace": "Số lượng: $1"}
+          ]
+        }
+      ]
+    },
+    "#32770:General Setup": {
+      "class_name": "#32770",
+      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "Thiết lập chung"}},
+      "children": [
+        {
+          "class_name": "SysTabControl32",
+          "ctrl_id": 12320,
+          "control_subtype": "SysTabControl32",
+          "translate": true,
+          "tabs": [
+            {"index": 0, "translate": true, "src": "General", "dst": "Chung"},
+            {"index": 1, "translate": true, "src": "Tree/List", "dst": "Cây/Danh sách"},
+            {"index": 2, "translate": true, "src": "Message View", "dst": "Xem thư"},
+            {"index": 3, "translate": true, "src": "Editor", "dst": "Soạn thảo"},
+            {"index": 4, "translate": true, "src": "Citation", "dst": "Trích dẫn"},
+            {"index": 5, "translate": true, "src": "Languages", "dst": "Ngôn ngữ"},
+            {"index": 6, "translate": true, "src": "Shortcut Keys", "dst": "Phím tắt"},
+            {"index": 7, "translate": true, "src": "Keywords", "dst": "Từ khóa"},
+            {"index": 8, "translate": true, "src": "Send", "dst": "Gửi thư"},
+            {"index": 9, "translate": true, "src": "Receive", "dst": "Nhận thư"},
+            {"index": 10, "translate": true, "src": "MIME", "dst": "MIME"},
+            {"index": 11, "translate": true, "src": "Advanced", "dst": "Nâng cao"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "General",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Startup", "dst": "Khi khởi động"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1166,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Collection and Delivery\".",
+              "dst": "Chạy \"Gửi và nhận nhiều hộp thư\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Send and Receive\".",
+              "dst": "Chạy \"Gửi và nhận\""
+            },
+            {"class_name": "Button", "ctrl_id": 1167, "control_subtype": "AutoCheckBox", "translate": true, "src": "Minimize.", "dst": "Thu nhỏ cửa sổ"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Exit", "dst": "Khi thoát"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Empty Trashbox.",
+              "dst": "Dọn sạch Thùng rác"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn unsent messages in Outbox.",
+              "dst": "Cảnh báo thư chưa gửi trong Hộp thư đi"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Sort messages to folders.",
+              "dst": "Phân loại thư vào thư mục"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Warning", "dst": "Cảnh báo"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1132,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn opening these types of attachments",
+              "dst": "Cảnh báo khi mở các loại tệp đính kèm này"
+            },
+            {"class_name": "Edit", "ctrl_id": 1133, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1134,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not allow executing these types",
+              "dst": "Không cho phép chạy các loại tệp này"
+            },
+            {"class_name": "Edit", "ctrl_id": 1135, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1495,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn outgoing attachments, too.",
+              "dst": "Cảnh báo cả với tệp đính kèm gửi đi"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm posting to mailing lists.",
+              "dst": "Xác nhận khi đăng lên danh sách gửi thư"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1458,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm trashing mail items.",
+              "dst": "Xác nhận khi chuyển thư vào Thùng rác"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1469,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn External Link.",
+              "dst": "Cảnh báo liên kết ngoài"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1488,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn drag and drop to Outbox.",
+              "dst": "Cảnh báo khi kéo thả vào Hộp thư đi"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1489,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn reediting a message if \"From\" is not me.",
+              "dst": "Cảnh báo khi sửa lại nếu \"Người gửi\" không phải tôi"
+            },
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Others", "dst": "Khác"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Instant Lock", "dst": "Khóa nhanh"},
+            {"class_name": "Button", "ctrl_id": 1354, "control_subtype": "AutoCheckBox", "translate": true, "src": "Unlocking word", "dst": "Mật khẩu mở khóa"},
+            {"class_name": "Button", "ctrl_id": 1355, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "Đổi"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Need when restoring from minimized window.",
+              "dst": "Yêu cầu khi khôi phục từ trạng thái thu nhỏ"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Misc.", "dst": "Khác"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show only on tasktray when minimized.",
+              "dst": "Chỉ hiện ở khay hệ thống khi thu nhỏ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show network error on the statusbar instead of a message box.",
+              "dst": "Hiện lỗi mạng trên thanh trạng thái thay vì hộp thoại"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1517,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Delete History for Search, etc.",
+              "dst": "Xóa lịch sử tìm kiếm, v.v."
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1524,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Make it \"Default\" mail program.",
+              "dst": "Đặt làm trình gửi thư mặc định"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Tree/List",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Tree View", "dst": "Cây thư mục"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Bring up the current mailbox on top.",
+              "dst": "Đưa hộp thư hiện tại lên đầu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show unread number.",
+              "dst": "Hiện số lượng thư chưa đọc"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Collapse tree items that were expanded while D&D.",
+              "dst": "Thu gọn mục đã mở rộng khi kéo thả"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Folders",
+              "dst": "Khi chuyển thư mục"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "Không làm gì"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select Last Read Message",
+              "dst": "Chọn thư đọc sau cùng"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select First Unread Message",
+              "dst": "Chọn thư chưa đọc đầu tiên"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Mailboxes",
+              "dst": "Khi chuyển hộp thư"
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "Không làm gì"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 112,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\"",
+              "dst": "Chọn \"Hộp thư đến\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Tasks\"",
+              "dst": "Chọn \"Tác vụ\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 121,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\" if \"Tasks\" is empty",
+              "dst": "\"Hộp thư đến\" nếu \"Tác vụ\" trống"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "\"Tasks\" folder",
+              "dst": "Thư mục \"Tác vụ\""
+            },
+            {"class_name": "Button", "ctrl_id": 122, "control_subtype": "AutoCheckBox", "translate": true, "src": "Always Visible.", "dst": "Luôn hiển thị"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1097,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Delete \"Done\" tasks after",
+              "dst": "Xóa tác vụ đã xong sau"
+            },
+            {"class_name": "Edit", "ctrl_id": 1552, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 1553, "control_subtype": "TextStatic", "translate": true, "src": "days.", "dst": "ngày"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"Green\" tasks' count.",
+              "dst": "Hiện số tác vụ màu \"xanh\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1554,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add task name to Subject.",
+              "dst": "Thêm tên tác vụ vào Chủ đề"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "List View", "dst": "Danh sách thư"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Message Orders", "dst": "Thứ tự thư"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1072,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember Until Exit",
+              "dst": "Nhớ đến khi thoát"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1073,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember After Exit",
+              "dst": "Nhớ cả sau khi thoát"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1074,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do not Remember",
+              "dst": "Không ghi nhớ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "If \"From\" is me, show \"--> To\" instead.",
+              "dst": "Nếu \"Người gửi\" là tôi, hiện \"--> Người nhận\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting priority items (Priority 1 or 2).",
+              "dst": "Cấm xóa thư ưu tiên cao (mức 1 hoặc 2)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting flagged items.",
+              "dst": "Cấm xóa thư đã gắn cờ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting tasked items outside \"Tasks\".",
+              "dst": "Cấm xóa thư có tác vụ ngoài \"Tác vụ\""
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Unread Browsing", "dst": "Duyệt thư chưa đọc"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Keep current item in the middle.",
+              "dst": "Giữ mục hiện tại ở giữa khung"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Pause at the last message in a folder.",
+              "dst": "Dừng ở thư cuối cùng của thư mục"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Double click to view a message.",
+              "dst": "Nhấp đúp để xem thư"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1557,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disallow dropping to outbox.",
+              "dst": "Không cho kéo thả vào Hộp thư đi"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tree items\nspacing",
+              "dst": "Giãn dòng\ncây"
+            },
+            {"class_name": "Edit", "ctrl_id": 1571, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "List items\nspacing",
+              "dst": "Giãn dòng\ndanh sách"
+            },
+            {"class_name": "Edit", "ctrl_id": 1572, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Size%", "dst": "Cỡ%"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false, "move_by": 6},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1573,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "(default font)", "dst": "(phông mặc định)"}]
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Message View",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Action for URL/E-mail",
+              "dst": "Thao tác với URL/E-mail"
+            },
+            {"class_name": "Button", "ctrl_id": 1099, "control_subtype": "AutoRadioButton", "translate": true, "src": "Single Click", "dst": "Nhấp đơn"},
+            {"class_name": "Button", "ctrl_id": 1100, "control_subtype": "AutoRadioButton", "translate": true, "src": "Double Click", "dst": "Nhấp đúp"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "URL", "dst": "URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1094,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open with Browser",
+              "dst": "Mở bằng trình duyệt"
+            },
+            {"class_name": "Button", "ctrl_id": 1095, "control_subtype": "AutoRadioButton", "translate": true, "src": "Copy URL", "dst": "Sao chép URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1096,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do Nothing Special",
+              "dst": "Không làm gì"
+            },
+            {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use DDE", "dst": "Dùng DDE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "E-mail", "widen_by": 4},
+            {"class_name": "Button", "ctrl_id": 1090, "control_subtype": "AutoRadioButton", "translate": true, "src": "Compose E-mail", "dst": "Soạn e-mail"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Add to Address Book",
+              "dst": "Thêm vào Sổ địa chỉ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1092,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Copy E-mail address",
+              "dst": "Sao chép địa chỉ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1093,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do Nothing Special",
+              "dst": "Không làm gì"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Scroll Mode", "dst": "Kiểu cuộn"},
+            {"class_name": "Button", "ctrl_id": 1087, "control_subtype": "AutoRadioButton", "translate": true, "src": "Smooth", "dst": "Mượt"},
+            {"class_name": "Button", "ctrl_id": 1088, "control_subtype": "AutoRadioButton", "translate": true, "src": "Skip", "dst": "Nhảy bước"},
+            {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "by Half Page", "dst": "Nửa trang"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wheel amount", "dst": "Số dòng cuộn"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0=Windows default)",
+              "dst": "(0=mặc định Windows)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Color", "dst": "Màu"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Target", "dst": "Đối tượng"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Text", "dst": "Văn bản"},
+                {"src": "Background", "dst": "Nền"},
+                {"src": "Cited Lines", "dst": "Dòng trích dẫn"},
+                {"src": "Signature", "dst": "Chữ ký"},
+                {"src": "URL and E-mail", "dst": "URL và E-mail"},
+                {"src": "CRLF", "dst": "Xuống dòng (CRLF)"},
+                {"src": "Tabs", "dst": "Tab"},
+                {"src": "Control Codes", "dst": "Mã điều khiển"},
+                {"src": "Ruler", "dst": "Thước kẻ"},
+                {"src": "Ruler Background", "dst": "Nền thước kẻ"},
+                {"src": "Marked Lines", "dst": "Dòng đánh dấu"},
+                {"src": "Changed Mark", "dst": "Dấu thay đổi"},
+                {"src": "UnderLine", "dst": "Gạch chân"},
+                {"src": "Unread Count in TreeView", "dst": "Số chưa đọc trên cây"},
+                {"src": "Attention:Red Background", "dst": "Chú ý: Nền đỏ"},
+                {"src": "Attention:Green Background", "dst": "Chú ý: Nền xanh lục"},
+                {"src": "Attention:Yellow Background", "dst": "Chú ý: Nền vàng"},
+                {"src": "Attention:Text", "dst": "Chú ý: Chữ"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1098, "control_subtype": "OwnerDrawButton", "translate": true, "src": "Color", "dst": "Màu"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mark read immediately when opened.",
+              "dst": "Đánh dấu đã đọc ngay khi mở"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Wrap long lines to fit the window.",
+              "dst": "Tự xuống dòng vừa khung cửa sổ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Operate 4way button by the cursor key.",
+              "dst": "Điều khiển nút 4 chiều bằng phím mũi tên"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always wheel scroll when focused.",
+              "dst": "Luôn cuộn chuột khi khung được chọn"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1169,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat uuencode in body as an attachment.",
+              "dst": "Coi uuencode trong nội dung là tệp đính kèm"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1170,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat BinHex in body as an attachment.",
+              "dst": "Coi BinHex trong nội dung là tệp đính kèm"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1171,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Convert EUC messages.",
+              "dst": "Chuyển đổi thư EUC"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always show Tab Sheets.",
+              "dst": "Luôn hiện thanh thẻ nội dung"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1468,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Large icon view for attachments.",
+              "dst": "Hiện biểu tượng lớn cho tệp đính kèm"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1529,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "\"Save & Open\" attachments by default.",
+              "dst": "Mặc định \"Lưu và mở\" tệp đính kèm"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1566,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Extract attachments from ms-tnef",
+              "dst": "Trích xuất tệp đính kèm từ ms-tnef"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Spacing Between Lines",
+              "dst": "Khoảng cách dòng"
+            },
+            {"class_name": "Edit", "ctrl_id": 1234, "control_subtype": "Edit", "translate": false},
+            {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "dots", "dst": "px", "widen_by": 4},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "HTML View", "dst": "Xem HTML"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1474,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Convert to plain text",
+              "dst": "Đổi sang văn bản thuần"
+            },
+            {"class_name": "Button", "ctrl_id": 1475, "control_subtype": "AutoRadioButton", "translate": true, "src": "HTML View", "dst": "Xem HTML"},
+            {"class_name": "Button", "ctrl_id": 1476, "control_subtype": "AutoRadioButton", "translate": true, "src": "View Source", "dst": "Xem mã nguồn"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "(text/html) as attachments",
+              "dst": "(text/html) làm đính kèm"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use cache if offline",
+              "dst": "Dùng bộ đệm khi ngoại tuyến"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "View HTML prior to Text",
+              "dst": "Ưu tiên HTML hơn Text",
+              "widen_by": 8
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reply/Forward as HTML",
+              "dst": "Trả lời/Chuyển tiếp HTML"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1466,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable Scripts",
+              "dst": "Tắt tập lệnh (Script)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not download pictures",
+              "dst": "Không tải hình ảnh"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1585,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable GPU (needs reboot)",
+              "dst": "Tắt GPU (khởi động lại)"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Editor",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 1591, "control_subtype": "PushButton", "translate": true, "src": "Language", "dst": "Ngôn ngữ"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1592,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "mode": "regex",
+              "rules": [
+                {"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "Tự động: $1, Không rõ ($2)"},
+                {"pattern": "^Auto:", "replace": "Tự động:"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1282,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use inline HTML editor (MSHTML)",
+              "dst": "Dùng trình soạn HTML tích hợp (MSHTML)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1578,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Automatically show the touch keyboard in tablet mode.",
+              "dst": "Tự hiện bàn phím cảm ứng ở chế độ máy tính bảng"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1457,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Open IME Automatically. (if available)",
+              "dst": "Tự động bật bộ gõ IME (nếu có)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Max Columns", "dst": "Số cột tối đa"},
+            {"class_name": "Edit", "ctrl_id": 1123, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to fit the window)",
+              "dst": "(0=vừa cửa sổ)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Formatting Columns",
+              "dst": "Số cột tự định dạng"
+            },
+            {"class_name": "Edit", "ctrl_id": 1122, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tab Size",
+              "dst": "Độ rộng Tab",
+              "widen_by": 24
+            },
+            {"class_name": "Edit", "ctrl_id": 1127, "control_subtype": "Edit", "translate": false, "move_by": 20},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Editing Options", "dst": "Tùy chọn soạn thảo"},
+            {"class_name": "Button", "ctrl_id": 1119, "control_subtype": "AutoCheckBox", "translate": true, "src": "Auto Indent", "dst": "Tự động thụt lề"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Multibyte spaces, too",
+              "dst": "Bao gồm khoảng trắng đa byte"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Soft Tabs (uses spcs instead of a hardtab)",
+              "dst": "Tab mềm (dùng dấu cách thay cho Tab)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1125,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Permit Caret After End of Line",
+              "dst": "Cho phép con trỏ sau cuối dòng"
+            },
+            {"class_name": "Button", "ctrl_id": 1126, "control_subtype": "AutoCheckBox", "translate": true, "src": "Free Caret", "dst": "Con trỏ tự do"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Oidashi", "dst": "Oidashi"},
+            {"class_name": "Edit", "ctrl_id": 1137, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Burasage", "dst": "Burasage"},
+            {"class_name": "Edit", "ctrl_id": 1138, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Spelling Checker", "dst": "Kiểm tra chính tả"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1163,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Before Sending Message",
+              "dst": "Kiểm tra trước khi gửi thư"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Initial Font Size", "dst": "Cỡ chữ ban đầu"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1571,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "0 (unspecified)", "dst": "0 (không chỉ định)"},
+                {"src": "1 (smallest)", "dst": "1 (nhỏ nhất)"},
+                {"src": "4 (standard)", "dst": "4 (tiêu chuẩn)"},
+                {"src": "7 (largest)", "dst": "7 (lớn nhất)"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1283,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use auto complete for To, Cc, and Bcc fields.",
+              "dst": "Tự động điền cho các trường Đến, Cc và Bcc"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Backup Interval",
+              "dst": "Tự sao lưu sau"
+            },
+            {"class_name": "Edit", "ctrl_id": 1124, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "giây"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Display", "dst": "Hiển thị"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Changed Mark", "dst": "Dấu thay đổi"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Tab and CRLF",
+              "dst": "Tab và CRLF",
+              "widen_by": 10
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Underline", "dst": "Gạch chân"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoCheckBox", "translate": true, "src": "Line Pointer", "dst": "Chỉ báo dòng"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1570,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always focus to the editor when composing.",
+              "dst": "Luôn đặt con trỏ vào khung soạn khi viết thư"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1473,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "External Editors",
+              "dst": "Trình soạn thảo ngoài"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Citation",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Citation Prefix (for Replying)",
+              "dst": "Tiền tố trích dẫn (khi trả lời)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1353, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "With Name", "dst": "Kèm tên", "widen_by": 6},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1081,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Part of E-mail",
+              "dst": "Một phần e-mail"
+            },
+            {"class_name": "Button", "ctrl_id": 1082, "control_subtype": "AutoRadioButton", "translate": true, "src": "Name", "dst": "Tên"},
+            {"class_name": "Button", "ctrl_id": 1083, "control_subtype": "AutoRadioButton", "translate": true, "src": "Initial", "dst": "Chữ cái đầu"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Other Prefixes: (separate by , )",
+              "dst": "Tiền tố khác (cách nhau bởi , )"
+            },
+            {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add reply sequence number to Subject.",
+              "dst": "Thêm số thứ tự trả lời vào Chủ đề"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use template for replying.",
+              "dst": "Dùng mẫu thư khi trả lời"
+            },
+            {"class_name": "Edit", "ctrl_id": 1086, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show Reference View.",
+              "dst": "Hiện khung thư tham chiếu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use special template for forwarding.",
+              "dst": "Dùng mẫu thư riêng khi chuyển tiếp"
+            },
+            {"class_name": "Edit", "ctrl_id": 1167, "control_subtype": "Edit", "translate": false}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Languages",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Language Settings", "dst": "Cài đặt ngôn ngữ"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Language", "dst": "Ngôn ngữ"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "(Default)", "dst": "(Mặc định)"},
+                {"src": "US-ASCII (7bit ASCII)", "dst": "US-ASCII (7bit ASCII)"},
+                {"src": "ISO-8859-1 (Latin1)", "dst": "ISO-8859-1 (Latin1)"},
+                {"src": "ISO-8859-2 (Latin2)", "dst": "ISO-8859-2 (Latin2)"},
+                {"src": "ISO-8859-15 (Latin9)", "dst": "ISO-8859-15 (Latin9)"},
+                {"src": "ISO-2022-JP (Japanese)", "dst": "ISO-2022-JP (Tiếng Nhật)"},
+                {"src": "ks_c_5601-1987 (Korean UHC Windows)", "dst": "ks_c_5601-1987 (Tiếng Hàn UHC Windows)"},
+                {"src": "ISO-2022-KR (Korean RFC1557)", "dst": "ISO-2022-KR (Tiếng Hàn RFC1557)"},
+                {"src": "BIG5 (Chinese Traditional)", "dst": "BIG5 (Tiếng Trung Phồn thể)"},
+                {"src": "GB2312 (Chinese Simplified)", "dst": "GB2312 (Tiếng Trung Giản thể)"},
+                {"src": "GB18030 (Chinese National Standard)", "dst": "GB18030 (Tiêu chuẩn Quốc gia Trung Quốc)"},
+                {"src": "HZ-GB-2312 (Chinese Simplified HZ)", "dst": "HZ-GB-2312 (Tiếng Trung Giản thể HZ)"},
+                {"src": "koi8-r (Russian koi8)", "dst": "koi8-r (Tiếng Nga koi8)"},
+                {"src": "koi8-u (Ukrainian koi8)", "dst": "koi8-u (Tiếng Ukraina koi8)"},
+                {"src": "Windows-1251 (Cyrillic)", "dst": "Windows-1251 (Chữ Kirin)"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1078, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Thêm"},
+            {"class_name": "Button", "ctrl_id": 1079, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Xóa"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use for Composing",
+              "dst": "Dùng khi soạn thư"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Implicit Charset for Incoming Messages.",
+              "dst": "Bảng mã ngầm định cho thư đến"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Font", "dst": "Phông"},
+            {"class_name": "Static", "ctrl_id": 1365, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "Đổi"},
+            {"class_name": "Button", "ctrl_id": 1367, "control_subtype": "PushButton", "translate": true, "src": "Back to Default", "dst": "Mặc định"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Print Size", "dst": "Cỡ chữ in"},
+            {"class_name": "Edit", "ctrl_id": 1364, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Pt. (0 for default)",
+              "dst": "pt (0=mặc định)"
+            },
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "UNICODE font", "dst": "Phông UNICODE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "Bảng mã ký tự"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Encoding", "dst": "Mã hóa"},
+            {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "ANSI code page used by the editor",
+              "dst": "Trang mã ANSI dùng trong trình soạn"
+            },
+            {"class_name": "Edit", "ctrl_id": 1366, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to determine from the font)",
+              "dst": "(0=theo phông chữ)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "Ghi chú", "widen_by": 10},
+            {"class_name": "Edit", "ctrl_id": 1077, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not use MIME encoding in header. (not recommended)",
+              "dst": "Không dùng mã hóa MIME ở tiêu đề (không khuyến nghị)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Replying Foreign Language Mail",
+              "dst": "Trả lời thư tiếng nước ngoài"
+            },
+            {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "Mặc định"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "Dùng bảng mã gốc"
+            },
+            {"class_name": "Button", "ctrl_id": 1556, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Forwarding Foreign Language Mail",
+              "dst": "Chuyển tiếp thư tiếng nước ngoài"
+            },
+            {"class_name": "Button", "ctrl_id": 1557, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "Mặc định"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1558,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "Dùng bảng mã gốc"
+            },
+            {"class_name": "Button", "ctrl_id": 1559, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always use UTF-8(Unicode) for outgoing messages.",
+              "dst": "Luôn dùng UTF-8 (Unicode) cho thư gửi đi"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Shortcut Keys",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Mail Reader: Main Window", "dst": "Trình đọc thư: Cửa sổ chính"},
+                {"src": "Mail Reader: Composing Window", "dst": "Trình đọc thư: Cửa sổ soạn thư"},
+                {"src": "Editor: Caret Movement", "dst": "Trình soạn: Di chuyển con trỏ"},
+                {"src": "Editor: Line Edit", "dst": "Trình soạn: Sửa dòng"},
+                {"src": "Editor: Edit", "dst": "Trình soạn: Chỉnh sửa"},
+                {"src": "Editor: Scroll", "dst": "Trình soạn: Cuộn trang"},
+                {"src": "Editor: Find, Jump", "dst": "Trình soạn: Tìm và nhảy tới"}
+              ]
+            },
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1216,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [{"translate": true, "src": "Command Name", "dst": "Tên lệnh"}, {"translate": true, "src": "Comment", "dst": "Mô tả"}]
+                }
+              ],
+              "column_data": [
+                {"column_name": "Command Name", "translate": false, "items": []},
+                {
+                  "column_name": "Comment",
+                  "translate": true,
+                  "items": [
+                    {"src": "Delete Mail", "dst": "Xóa thư"},
+                    {"src": "Empty Trash", "dst": "Dọn sạch Thùng rác"},
+                    {"src": "Send Now", "dst": "Gửi ngay"},
+                    {"src": "Reminder", "dst": "Lời nhắc"},
+                    {"src": "Send And Receive", "dst": "Gửi và nhận"},
+                    {"src": "Receive New Mail", "dst": "Nhận thư mới"},
+                    {"src": "Send From Outbox", "dst": "Gửi thư từ Hộp thư đi"},
+                    {"src": "Remote Mailbox", "dst": "Hộp thư từ xa"},
+                    {"src": "Collection And Delivery", "dst": "Gửi và nhận nhiều hộp thư"},
+                    {"src": "Compose Mail", "dst": "Soạn thư mới"},
+                    {"src": "Compose To Reply Address", "dst": "Soạn thư tới địa chỉ trả lời"},
+                    {"src": "Compose To Addresses", "dst": "Soạn thư tới địa chỉ đã chọn"},
+                    {"src": "Reply", "dst": "Trả lời"},
+                    {"src": "Reply To All", "dst": "Trả lời tất cả"},
+                    {"src": "Reply To Selected Addresses", "dst": "Trả lời các địa chỉ đã chọn"},
+                    {"src": "Forward", "dst": "Chuyển tiếp"},
+                    {"src": "Redirect", "dst": "Chuyển hướng nguyên trạng"},
+                    {"src": "Forward As Attachment", "dst": "Chuyển tiếp dưới dạng đính kèm"},
+                    {"src": "Headlines Search", "dst": "Tìm kiếm tiêu đề"},
+                    {"src": "Mail Query", "dst": "Truy vấn thư"},
+                    {"src": "Reload Query Folder", "dst": "Làm mới thư mục truy vấn"},
+                    {"src": "View Related", "dst": "Xem các thư liên quan"},
+                    {"src": "Thread Mode", "dst": "Chế độ chuỗi hội thoại"},
+                    {"src": "Thread Tool", "dst": "Công cụ chuỗi hội thoại"},
+                    {"src": "Close Threads", "dst": "Thu gọn mọi chuỗi hội thoại"},
+                    {"src": "What's New", "dst": "Thư mới đến"},
+                    {"src": "Open Thread", "dst": "Mở rộng mọi chuỗi hội thoại"},
+                    {"src": "Toggle Flag", "dst": "Bật/tắt cờ đánh dấu"},
+                    {"src": "Assign Agent", "dst": "Gán tác vụ Agent"},
+                    {"src": "Need Reply", "dst": "Cần trả lời"},
+                    {"src": "Follow the Topic", "dst": "Theo dõi chủ đề này"},
+                    {"src": "Bookmark", "dst": "Dấu trang"},
+                    {"src": "View Source", "dst": "Xem mã nguồn"},
+                    {"src": "Show Headers", "dst": "Xem tiêu đề thư"},
+                    {"src": "Write Memo", "dst": "Viết/xem ghi chú"},
+                    {"src": "Mark Read", "dst": "Đánh dấu đã đọc"},
+                    {"src": "Mark Unread", "dst": "Đánh dấu chưa đọc"},
+                    {"src": "Direct Editing Mode", "dst": "Chế độ chỉnh sửa trực tiếp"},
+                    {"src": "Select Read", "dst": "Chọn thư đã đọc"},
+                    {"src": "Select Unread", "dst": "Chọn thư chưa đọc"},
+                    {"src": "Select Flagged", "dst": "Chọn thư gắn cờ"},
+                    {"src": "Rename Folder", "dst": "Đổi tên thư mục"},
+                    {"src": "Maximize View", "dst": "Phóng tối đa khung xem thư"},
+                    {"src": "Change Layout", "dst": "Đổi bố cục"},
+                    {"src": "Mailing Lists Manager", "dst": "Quản lý danh sách gửi thư"},
+                    {"src": "Filtering Manager", "dst": "Quản lý quy tắc lọc"},
+                    {"src": "Sort to Folder", "dst": "Phân loại vào thư mục"},
+                    {"src": "Sort Selected Items", "dst": "Phân loại thư đã chọn"},
+                    {"src": "Go Back", "dst": "Quay lại"},
+                    {"src": "Go Forward", "dst": "Tiến tới"},
+                    {"src": "Above Mail", "dst": "Thư phía trên"},
+                    {"src": "Below Mail", "dst": "Thư phía dưới"},
+                    {"src": "Scroll Down Mail", "dst": "Cuộn thư xuống dưới"},
+                    {"src": "Scroll Up Mail", "dst": "Cuộn thư lên trên"},
+                    {"src": "Previous Folder", "dst": "Thư mục trước"},
+                    {"src": "Go to Original", "dst": "Đi tới thư gốc"},
+                    {"src": "Quick Access", "dst": "Truy cập nhanh"},
+                    {"src": "General Setup", "dst": "Thiết lập chung"},
+                    {"src": "Mailbox Setup", "dst": "Thiết lập hộp thư"},
+                    {"src": "Save Message", "dst": "Lưu thư"},
+                    {"src": "Import", "dst": "Nhập"},
+                    {"src": "Export", "dst": "Xuất"},
+                    {"src": "Print", "dst": "In"},
+                    {"src": "Print Preview", "dst": "Xem trước khi in"},
+                    {"src": "Switch Mailbox", "dst": "Chuyển đổi hộp thư"},
+                    {"src": "Swtch Profiles", "dst": "Chuyển cấu hình"},
+                    {"src": "Go Next Mailbox", "dst": "Hộp thư tiếp theo"},
+                    {"src": "Go Previous Mailbox", "dst": "Hộp thư trước đó"},
+                    {"src": "Property", "dst": "Thuộc tính"},
+                    {"src": "Save To Outbox", "dst": "Lưu vào Hộp thư đi"},
+                    {"src": "Save To Draft", "dst": "Lưu vào Thư nháp"},
+                    {"src": "External Edit", "dst": "Chỉnh sửa bằng trình ngoài"},
+                    {"src": "Up", "dst": "Lên"},
+                    {"src": "Left", "dst": "Trái"},
+                    {"src": "Right", "dst": "Phải"},
+                    {"src": "Down", "dst": "Xuống"},
+                    {"src": "Word Left", "dst": "Qua trái một từ"},
+                    {"src": "Word Right", "dst": "Qua phải một từ"},
+                    {"src": "Top Of Line", "dst": "Đầu dòng"},
+                    {"src": "End Of Line", "dst": "Cuối dòng"},
+                    {"src": "Left Side", "dst": "Mép trái cửa sổ"},
+                    {"src": "Right Side", "dst": "Mép phải cửa sổ"},
+                    {"src": "Back Space", "dst": "Xóa lùi (Backspace)"},
+                    {"src": "Delete", "dst": "Xóa"},
+                    {"src": "Control Code", "dst": "Mã điều khiển"},
+                    {"src": "Tab", "dst": "Tab"},
+                    {"src": "Toggle Case", "dst": "Đổi chữ hoa/thường (từ)"},
+                    {"src": "Toggle Case Char", "dst": "Đổi chữ hoa/thường (ký tự)"},
+                    {"src": "Delete After", "dst": "Xóa đến cuối dòng"},
+                    {"src": "Delete Top", "dst": "Xóa đến đầu dòng"},
+                    {"src": "Word BS", "dst": "Xóa từ phía trước"},
+                    {"src": "Delete Word", "dst": "Xóa từ"},
+                    {"src": "Repeat", "dst": "Lặp lại"},
+                    {"src": "Paste Search String", "dst": "Chèn chuỗi tìm kiếm"},
+                    {"src": "Time Stamp", "dst": "Ngày và giờ"},
+                    {"src": "CRLF", "dst": "Xuống dòng (CRLF)"},
+                    {"src": "Delete Line", "dst": "Xóa dòng"},
+                    {"src": "Insert Below", "dst": "Chèn dòng phía dưới"},
+                    {"src": "Insert Above", "dst": "Chèn dòng phía trên"},
+                    {"src": "Duplicate Line", "dst": "Nhân đôi dòng"},
+                    {"src": "Mark Line", "dst": "Đánh dấu dòng"},
+                    {"src": "Pop Line", "dst": "Khôi phục dòng đã xóa"},
+                    {"src": "Insert/Overwrite", "dst": "Chèn/Ghi đè"},
+                    {"src": "Auto Formatting", "dst": "Định dạng tự động"},
+                    {"src": "Copy", "dst": "Sao chép"},
+                    {"src": "Cut", "dst": "Cắt"},
+                    {"src": "Paste", "dst": "Dán"},
+                    {"src": "Cite and Paste", "dst": "Dán kèm trích dẫn"},
+                    {"src": "Append Copy", "dst": "Sao chép nối thêm"},
+                    {"src": "Append Cut", "dst": "Cắt nối thêm"},
+                    {"src": "Undo", "dst": "Hoàn tác"},
+                    {"src": "Redo", "dst": "Làm lại"},
+                    {"src": "StepDo", "dst": "Hoàn tác/Làm lại theo bước"},
+                    {"src": "Begin Selection", "dst": "Bắt đầu chọn"},
+                    {"src": "Box Begin", "dst": "Chọn vùng khối"},
+                    {"src": "Paste Box", "dst": "Dán văn bản khối"},
+                    {"src": "Convert", "dst": "Chuyển đổi"},
+                    {"src": "Center", "dst": "Căn giữa"},
+                    {"src": "Sort", "dst": "Sắp xếp"},
+                    {"src": "Indent", "dst": "Tăng thụt lề"},
+                    {"src": "UnIndent", "dst": "Giảm thụt lề"},
+                    {"src": "Append String", "dst": "Nối chuỗi ký tự"},
+                    {"src": "Select All", "dst": "Chọn tất cả"},
+                    {"src": "Copy To File", "dst": "Sao chép vào tệp"},
+                    {"src": "Paste from File", "dst": "Dán từ tệp"},
+                    {"src": "Append To File", "dst": "Nối thêm vào tệp"},
+                    {"src": "Format", "dst": "Định dạng đoạn"},
+                    {"src": "Deformat", "dst": "Hủy định dạng đoạn"},
+                    {"src": "Discard Clipboard History", "dst": "Xóa khỏi lịch sử bộ nhớ tạm"},
+                    {"src": "Paste From History", "dst": "Dán từ lịch sử bộ nhớ tạm"},
+                    {"src": "Roll Up", "dst": "Cuộn lên"},
+                    {"src": "Roll Down", "dst": "Cuộn xuống"},
+                    {"src": "Roll Up Fixed", "dst": "Cuộn lên (giữ con trỏ)"},
+                    {"src": "Roll Down Fixed", "dst": "Cuộn xuống (giữ con trỏ)"},
+                    {"src": "Roll Up Fast", "dst": "Cuộn lên nhanh"},
+                    {"src": "Roll Down Fast", "dst": "Cuộn xuống nhanh"},
+                    {"src": "Rollup Reference", "dst": "Cuộn khung tham chiếu lên"},
+                    {"src": "Rolldown Reference", "dst": "Cuộn khung tham chiếu xuống"},
+                    {"src": "Rollup Both", "dst": "Cuộn cả hai khung lên"},
+                    {"src": "Rolldown Both", "dst": "Cuộn cả hai khung xuống"},
+                    {"src": "Page up", "dst": "Lên một trang"},
+                    {"src": "Page down", "dst": "Xuống một trang"},
+                    {"src": "Pageup Half", "dst": "Lên nửa trang"},
+                    {"src": "Pagedown Half", "dst": "Xuống nửa trang"},
+                    {"src": "Roll Left", "dst": "Cuộn sang trái"},
+                    {"src": "Roll Right", "dst": "Cuộn sang phải"},
+                    {"src": "Auto Rollup", "dst": "Tự động cuộn lên"},
+                    {"src": "Auto Rolldown", "dst": "Tự động cuộn xuống"},
+                    {"src": "Make Top", "dst": "Đưa dòng lên đầu khung"},
+                    {"src": "Make Bottom", "dst": "Đưa dòng xuống cuối khung"},
+                    {"src": "Make Middle", "dst": "Đưa dòng vào giữa khung"},
+                    {"src": "Top Of Text", "dst": "Đầu văn bản"},
+                    {"src": "End Of Text", "dst": "Cuối văn bản"},
+                    {"src": "Go To Line", "dst": "Đi tới dòng"},
+                    {"src": "Previous Position", "dst": "Vị trí trước đó"},
+                    {"src": "Next Mark", "dst": "Dấu tiếp theo"},
+                    {"src": "Prev Mark", "dst": "Dấu trước đó"},
+                    {"src": "Clear Marks", "dst": "Xóa hết dấu"},
+                    {"src": "Top Of Window", "dst": "Đầu cửa sổ"},
+                    {"src": "Bottom Of Window", "dst": "Cuối cửa sổ"},
+                    {"src": "The Other Paren", "dst": "Dấu ngoặc tương ứng"},
+                    {"src": "Find", "dst": "Tìm kiếm"},
+                    {"src": "Search Backward", "dst": "Tìm ngược lên"},
+                    {"src": "Find Next", "dst": "Tìm tiếp theo"},
+                    {"src": "Find Previous", "dst": "Tìm về trước"},
+                    {"src": "Replace", "dst": "Thay thế"},
+                    {"src": "Replace Again", "dst": "Thay thế lại"},
+                    {"src": "Get Search String", "dst": "Lấy chuỗi tìm kiếm"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key Assignment (up to two)",
+              "dst": "Phím đã gán (tối đa 2)",
+              "widen_by": 18
+            },
+            {"class_name": "ListBox", "ctrl_id": 1217, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Xóa"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key combination to Add",
+              "dst": "Tổ hợp phím cần thêm"
+            },
+            {"class_name": "Edit", "ctrl_id": 1231, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Thêm"},
+            {"class_name": "Button", "ctrl_id": 1220, "control_subtype": "PushButton", "translate": true, "src": "TAB", "dst": "TAB"},
+            {"class_name": "Button", "ctrl_id": 1221, "control_subtype": "PushButton", "translate": true, "src": "Enter", "dst": "Enter"},
+            {"class_name": "Button", "ctrl_id": 1222, "control_subtype": "PushButton", "translate": true, "src": "ESC", "dst": "ESC"},
+            {"class_name": "Button", "ctrl_id": 1223, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "Xóa trắng"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Description", "dst": "Chi tiết"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1224,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "rules": [
+                {"src": "Delete the selected message items", "dst": "Xóa các mục thư đã chọn"},
+                {"src": "Empty Trash box", "dst": "Làm trống toàn bộ Thùng rác"},
+                {"src": "Send the currently editing message immediately.", "dst": "Gửi ngay thư đang soạn thảo"},
+                {"src": "Save the current outgoing message as a \"Reminder\" for yourself.", "dst": "Lưu thư đang soạn thành một \"Lời nhắc\" cho chính bạn"},
+                {"src": "Send and receive messages", "dst": "Gửi và nhận thư"},
+                {"src": "Retrieve new messages from the server", "dst": "Nhận các thư mới từ máy chủ"},
+                {"src": "Send outgoing messages from Outbox", "dst": "Gửi các thư đang chờ trong Hộp thư đi"},
+                {"src": "List messages on the server", "dst": "Liệt kê các thư trên máy chủ từ xa"},
+                {"src": "Send and receive messages for multiple mailboxes", "dst": "Gửi và nhận thư đồng thời cho nhiều hộp thư"},
+                {"src": "Compose new message", "dst": "Soạn một thư điện tử mới"},
+                {"src": "Compose new message to the replying address of the selected message", "dst": "Soạn thư mới tới địa chỉ trả lời của thư đã chọn"},
+                {"src": "Compose to the selected addresses in the selected message", "dst": "Soạn thư mới tới các địa chỉ được chọn trong thư hiện tại"},
+                {"src": "Reply to the selected message", "dst": "Trả lời thư đã chọn"},
+                {
+                  "src": "Reply to not only the replying address but also the addresses in \"To\" and \"Cc\" field",
+                  "dst": "Trả lời cho cả người gửi lẫn mọi địa chỉ trong trường \"Người nhận (To)\" và \"Đồng gửi (Cc)\""
+                },
+                {"src": "Reply to the selected e-mail addresses", "dst": "Trả lời tới các địa chỉ e-mail được chọn"},
+                {"src": "Forward the selected message to others", "dst": "Chuyển tiếp thư đã chọn cho người khác"},
+                {
+                  "src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact",
+                  "dst": "Chuyển hướng thư đã chọn nhưng vẫn giữ nguyên các trường \"Người gửi\", \"Người nhận\", v.v."
+                },
+                {
+                  "src": "Forward the selected message as \"message/rfc822\" attachments",
+                  "dst": "Chuyển tiếp thư đã chọn dưới dạng tệp đính kèm \"message/rfc822\""
+                },
+                {"src": "Go to the Headlines Search bar at the right top.", "dst": "Di chuyển tới thanh Tìm kiếm tiêu đề ở góc trên bên phải"},
+                {
+                  "src": "Search the specified string in e-mail messages and show results",
+                  "dst": "Tìm kiếm chuỗi ký tự chỉ định trong các thư và hiển thị kết quả"
+                },
+                {
+                  "src": "Query again on the Query Result or a saved Query folder.",
+                  "dst": "Thực hiện truy vấn lại trên Kết quả truy vấn hoặc thư mục truy vấn đã lưu"
+                },
+                {"src": "View only the related messages to the current message", "dst": "Chỉ hiển thị các thư có liên quan đến thư hiện tại"},
+                {"src": "Toggle message-threading mode", "dst": "Bật/tắt chế độ hiển thị theo chuỗi hội thoại"},
+                {"src": "Associate a selected message to another as a child thread", "dst": "Liên kết thư đã chọn vào một thư khác làm nhánh hội thoại con"},
+                {"src": "Close all the message threads of the current folder", "dst": "Thu gọn toàn bộ chuỗi hội thoại trong thư mục hiện tại"},
+                {"src": "List recently arrived messages", "dst": "Liệt kê các thư mới nhận gần đây"},
+                {"src": "Open all the message threads of the current folder", "dst": "Mở rộng toàn bộ chuỗi hội thoại trong thư mục hiện tại"},
+                {"src": "Toggle Flag on the selected messages", "dst": "Bật/tắt cờ đánh dấu cho các thư đã chọn"},
+                {"src": "Assign Agent to the selected messages.", "dst": "Gán tác vụ Agent cho các thư đã chọn"},
+                {"src": "Mark as \"Need Reply\" Task.", "dst": "Đánh dấu làm tác vụ \"Cần trả lời\""},
+                {"src": "Mark as \"Follow the Topic\" Task.", "dst": "Đánh dấu làm tác vụ \"Theo dõi chủ đề này\""},
+                {"src": "Assign Agent with a \"Bookmark\" task to the selected messages.", "dst": "Gán tác vụ \"Dấu trang\" cho các thư đã chọn"},
+                {"src": "View a source of the current E-mail message", "dst": "Xem mã nguồn nguyên bản của thư điện tử hiện tại"},
+                {"src": "Show the header part of the message", "dst": "Hiển thị phần tiêu đề chi tiết (Header) của thư"},
+                {"src": "Write or view a memo associated to the current message.", "dst": "Viết hoặc xem ghi chú gắn với thư hiện tại"},
+                {"src": "Mark the selected messages read", "dst": "Đánh dấu các thư đã chọn là đã đọc"},
+                {"src": "Mark the selected messages unread", "dst": "Đánh dấu các thư đã chọn là chưa đọc"},
+                {"src": "Toggle direct editing mode", "dst": "Bật/tắt chế độ chỉnh sửa trực tiếp nội dung thư"},
+                {"src": "Select all the read messages in the folder", "dst": "Chọn toàn bộ các thư đã đọc trong thư mục"},
+                {"src": "Select all the unread messages in the folder.", "dst": "Chọn toàn bộ các thư chưa đọc trong thư mục"},
+                {"src": "Select all the flagged messages in the folder", "dst": "Chọn toàn bộ các thư được gắn cờ trong thư mục"},
+                {"src": "Change the name of the current folder", "dst": "Đổi tên thư mục hiện tại"},
+                {
+                  "src": "Toggle the size of the message view between maximized and normal",
+                  "dst": "Chuyển đổi kích thước khung xem thư giữa phóng tối đa và bình thường"
+                },
+                {"src": "Change the layout of the views.", "dst": "Thay đổi bố cục các khung nhìn"},
+                {"src": "Maintain subscription information of mailing lists", "dst": "Quản lý thông tin đăng ký của các danh sách gửi thư (Mailing Lists)"},
+                {"src": "Maintain sorting/filtering rules", "dst": "Quản lý các quy tắc phân loại và lọc thư"},
+                {
+                  "src": "Sort messages from Inbox and Sent box to folders according to the sorting rules",
+                  "dst": "Phân loại thư từ Hộp thư đến và Đã gửi vào các thư mục theo quy tắc lọc"
+                },
+                {
+                  "src": "Sort the selected message items to folders according to the sorting rules",
+                  "dst": "Phân loại các thư đã chọn vào thư mục theo quy tắc lọc"
+                },
+                {"src": "Go back to the previously read message", "dst": "Quay lại thư đã đọc trước đó"},
+                {"src": "Go forward to the next read message", "dst": "Tiến tới thư đã đọc tiếp theo"},
+                {"src": "Select above message in the list", "dst": "Chọn thư phía trên trong danh sách"},
+                {"src": "Select below message in the list", "dst": "Chọn thư phía dưới trong danh sách"},
+                {"src": "Scroll down the current message and mark read at the end", "dst": "Cuộn thư hiện tại xuống dưới và đánh dấu đã đọc ở cuối"},
+                {"src": "Scroll up the current message", "dst": "Cuộn thư hiện tại lên trên"},
+                {"src": "Select previously open folder.", "dst": "Chọn lại thư mục đã mở trước đó"},
+                {"src": "Open the original message this item links.", "dst": "Mở thư gốc mà mục này liên kết tới"},
+                {"src": "Open the message recently double-clicked or composed and saved.", "dst": "Mở lại thư vừa nhấp đúp xem hoặc vừa soạn và lưu gần đây"},
+                {"src": "Set up general preferences", "dst": "Thiết lập các tùy chọn chung của chương trình"},
+                {"src": "Set up mailbox preferences", "dst": "Thiết lập thông số cho hộp thư hiện tại"},
+                {"src": "Save the active message", "dst": "Lưu thư hiện hành"},
+                {"src": "Import e-mail messages from external files", "dst": "Nhập thư điện tử từ các tệp bên ngoài"},
+                {"src": "Export e-mail messages to external files", "dst": "Xuất thư điện tử ra các tệp bên ngoài"},
+                {"src": "Print the active document", "dst": "In tài liệu hiện hành"},
+                {"src": "Display full pages", "dst": "Hiển thị trang in toàn màn hình"},
+                {"src": "Switch to other mailboxes", "dst": "Chuyển sang hộp thư khác"},
+                {"src": "Switch to another profile in the current mailbox.", "dst": "Chuyển sang cấu hình khác trong hộp thư hiện tại"},
+                {"src": "Open next mailbox.", "dst": "Mở hộp thư tiếp theo"},
+                {"src": "Open previous mailbox.", "dst": "Mở hộp thư trước đó"},
+                {"src": "Show the property of the selected item", "dst": "Hiển thị thuộc tính của mục đã chọn"},
+                {"src": "Save the currently editing message to Outbox", "dst": "Lưu thư đang soạn vào Hộp thư đi"},
+                {"src": "Save the currently editing message to Draft box", "dst": "Lưu thư đang soạn vào thư mục Thư nháp"},
+                {"src": "Switch the mailbox that will be used to send this message.", "dst": "Chuyển đổi hộp thư sẽ dùng để gửi thư này"},
+                {"src": "Edit the current message by an external editor", "dst": "Chỉnh sửa thư hiện tại bằng trình soạn thảo bên ngoài"},
+                {"src": "Move the caret up", "dst": "Di chuyển con trỏ lên một dòng"},
+                {"src": "Move the caret left", "dst": "Di chuyển con trỏ sang trái một ký tự"},
+                {"src": "Move the caret right", "dst": "Di chuyển con trỏ sang phải một ký tự"},
+                {"src": "Move the caret down", "dst": "Di chuyển con trỏ xuống một dòng"},
+                {"src": "Move the caret left by word", "dst": "Di chuyển con trỏ sang trái một từ"},
+                {"src": "Move the caret right by word", "dst": "Di chuyển con trỏ sang phải một từ"},
+                {"src": "Move the caret to the top of a line", "dst": "Di chuyển con trỏ về đầu dòng"},
+                {"src": "Move the caret to the end of a line", "dst": "Di chuyển con trỏ đến cuối dòng"},
+                {"src": "Move the caret to the left side of the window", "dst": "Di chuyển con trỏ về mép trái cửa sổ"},
+                {"src": "Move the caret to the right side of the window", "dst": "Di chuyển con trỏ đến mép phải cửa sổ"},
+                {"src": "Delete a character before the caret", "dst": "Xóa một ký tự trước con trỏ"},
+                {"src": "Delete a character at the caret", "dst": "Xóa một ký tự tại vị trí con trỏ"},
+                {"src": "Input control code", "dst": "Nhập mã điều khiển"},
+                {"src": "Input Tab", "dst": "Chèn ký tự Tab"},
+                {
+                  "src": "Toggle upper/lower case the word where the caret is at or the selection.",
+                  "dst": "Đổi chữ hoa/thường cho từ tại vị trí con trỏ hoặc vùng đang chọn"
+                },
+                {"src": "Toggle upper/lower case the character where the caret is at", "dst": "Đổi chữ hoa/thường cho ký tự tại vị trí con trỏ"},
+                {"src": "Delete from the caret to EOL", "dst": "Xóa từ vị trí con trỏ đến cuối dòng"},
+                {"src": "Delete from the caret to TOL", "dst": "Xóa từ vị trí con trỏ về đầu dòng"},
+                {"src": "Delete a word before the caret.", "dst": "Xóa một từ trước con trỏ"},
+                {"src": "Delete a word at the caret", "dst": "Xóa một từ tại vị trí con trỏ"},
+                {"src": "Repeat the character at the caret", "dst": "Lặp lại ký tự tại vị trí con trỏ"},
+                {"src": "Insert the current search string at the caret", "dst": "Chèn chuỗi tìm kiếm hiện tại vào vị trí con trỏ"},
+                {"src": "Insert the current date  time at the caret", "dst": "Chèn ngày giờ hiện tại vào vị trí con trỏ"},
+                {"src": "Insert CRLF", "dst": "Chèn dấu xuống dòng (CRLF)"},
+                {"src": "Delete the current line", "dst": "Xóa dòng hiện tại"},
+                {"src": "Insert an empty line below the caret", "dst": "Chèn một dòng trống phía dưới con trỏ"},
+                {"src": "Insert an empty line above the caret", "dst": "Chèn một dòng trống phía trên con trỏ"},
+                {"src": "Duplicate the current line", "dst": "Nhân đôi dòng hiện tại"},
+                {"src": "Toggle the mark of the current line", "dst": "Bật/tắt đánh dấu dòng hiện tại"},
+                {"src": "Retrieve the deleted line from the stack", "dst": "Khôi phục dòng vừa xóa từ ngăn xếp"},
+                {"src": "Toggle Insert/Overwrite mode", "dst": "Chuyển đổi chế độ Chèn/Ghi đè"},
+                {"src": "Toggle Auto Formatting mode", "dst": "Bật/tắt chế độ định dạng tự động"},
+                {"src": "Copy the selection and put it on the Clipboard", "dst": "Sao chép vùng đã chọn và đưa vào Bộ nhớ tạm"},
+                {"src": "Cut the selection and put it on the Clipboard", "dst": "Cắt vùng đã chọn và đưa vào Bộ nhớ tạm"},
+                {"src": "Insert Clipboard contents", "dst": "Chèn nội dung từ Bộ nhớ tạm"},
+                {"src": "Paste text adding citation prefix at each top of a line", "dst": "Dán văn bản kèm tiền tố trích dẫn ở đầu mỗi dòng"},
+                {"src": "Delete the selection", "dst": "Xóa phần đã chọn"},
+                {"src": "Append the selection to the clipboard.", "dst": "Nối vùng đã chọn vào cuối Bộ nhớ tạm"},
+                {"src": "Cut and append the selection to the clipboard", "dst": "Cắt vùng đã chọn và nối vào cuối Bộ nhớ tạm"},
+                {"src": "Undo the last action", "dst": "Hoàn tác thao tác vừa thực hiện"},
+                {"src": "Redo the previously undone action", "dst": "Làm lại thao tác vừa hoàn tác"},
+                {"src": "Repeat the last action", "dst": "Lặp lại thao tác vừa thực hiện"},
+                {"src": "Undo/Redo by the specified steps", "dst": "Hoàn tác hoặc làm lại theo số bước chỉ định"},
+                {"src": "Begin the selection", "dst": "Bắt đầu chọn văn bản"},
+                {"src": "Begin the box selection", "dst": "Bắt đầu chọn vùng văn bản dạng khối"},
+                {"src": "Paste a box text previously copied or cut", "dst": "Dán văn bản khối đã sao chép hoặc cắt trước đó"},
+                {"src": "Convert the selection", "dst": "Chuyển đổi vùng văn bản đã chọn"},
+                {"src": "Bring the selection to the center", "dst": "Căn giữa vùng đã chọn"},
+                {"src": "Bring the selection to the left", "dst": "Căn lề trái vùng đã chọn"},
+                {"src": "Bring the selection to the right", "dst": "Căn lề phải vùng đã chọn"},
+                {"src": "Sort the selection", "dst": "Sắp xếp các dòng trong vùng đã chọn"},
+                {"src": "Indent the selection by one level", "dst": "Tăng thụt lề vùng đã chọn thêm một cấp"},
+                {"src": "UnIndent the selection by one level", "dst": "Giảm thụt lề vùng đã chọn đi một cấp"},
+                {"src": "Append specified string at the top/end of the selection", "dst": "Nối chuỗi ký tự chỉ định vào đầu hoặc cuối vùng đã chọn"},
+                {"src": "Select entirely", "dst": "Chọn toàn bộ"},
+                {"src": "Copy the selection to a file", "dst": "Sao chép vùng đã chọn vào một tệp"},
+                {"src": "Paste an existing text file at the caret position", "dst": "Chèn nội dung tệp văn bản vào vị trí con trỏ"},
+                {"src": "Append the selection to an existing file", "dst": "Nối vùng đã chọn vào cuối tệp hiện có"},
+                {
+                  "src": "Format the selection or a text block which ends with an empty line",
+                  "dst": "Định dạng vùng đã chọn hoặc khối văn bản kết thúc bằng dòng trống"
+                },
+                {
+                  "src": "Remove return codes from the selection or a text block which ends with an empty line",
+                  "dst": "Xóa ký tự xuống dòng khỏi vùng đã chọn hoặc khối văn bản kết thúc bằng dòng trống"
+                },
+                {"src": "Discard one entry from the clipboard history", "dst": "Xóa một mục khỏi lịch sử Bộ nhớ tạm"},
+                {"src": "Paste from the clipboard history", "dst": "Dán nội dung từ lịch sử bộ nhớ tạm"},
+                {"src": "Scroll up the window", "dst": "Cuộn cửa sổ lên trên"},
+                {"src": "Scroll down the window", "dst": "Cuộn cửa sổ xuống dưới"},
+                {"src": "Scroll up the window fixing the caret position", "dst": "Cuộn lên trên nhưng giữ nguyên vị trí con trỏ"},
+                {"src": "Scroll down the window fixing the caret position", "dst": "Cuộn xuống dưới nhưng giữ nguyên vị trí con trỏ"},
+                {"src": "Scroll up fast", "dst": "Cuộn nhanh lên trên"},
+                {"src": "Scroll down fast", "dst": "Cuộn nhanh xuống dưới"},
+                {"src": "Scroll up the reference window", "dst": "Cuộn cửa sổ tham chiếu lên trên"},
+                {"src": "Scroll down the reference window", "dst": "Cuộn cửa sổ tham chiếu xuống dưới"},
+                {"src": "Scroll up both the current window and the reference window", "dst": "Cuộn cùng lúc cả cửa sổ hiện tại và cửa sổ tham chiếu lên trên"},
+                {
+                  "src": "Scroll down both the current window and the reference window",
+                  "dst": "Cuộn cùng lúc cả cửa sổ hiện tại và cửa sổ tham chiếu xuống dưới"
+                },
+                {"src": "Page up", "dst": "Cuộn lên một trang"},
+                {"src": "Page down", "dst": "Cuộn xuống một trang"},
+                {"src": "Page up by a half of a page", "dst": "Cuộn lên nửa trang"},
+                {"src": "Page down by a half of a page", "dst": "Cuộn xuống nửa trang"},
+                {"src": "Scroll left", "dst": "Cuộn sang trái"},
+                {"src": "Scroll right", "dst": "Cuộn sang phải"},
+                {"src": "Scroll up slowly until any key is hit", "dst": "Cuộn chậm lên trên cho đến khi nhấn phím bất kỳ"},
+                {"src": "Bring the caret line top", "dst": "Đưa dòng chứa con trỏ lên đầu cửa sổ"},
+                {"src": "Bring the caret line bottom", "dst": "Đưa dòng chứa con trỏ xuống cuối cửa sổ"},
+                {"src": "Bring the caret line middle", "dst": "Đưa dòng chứa con trỏ vào giữa cửa sổ"},
+                {"src": "Go to the top of the text", "dst": "Đi tới đầu văn bản"},
+                {"src": "Go to the end of the text", "dst": "Đi tới cuối văn bản"},
+                {"src": "Go to the specified line number", "dst": "Đi tới số dòng chỉ định"},
+                {
+                  "src": "Go back to the position the caret was located before the last jumping command",
+                  "dst": "Quay lại vị trí con trỏ trước lệnh nhảy gần nhất"
+                },
+                {"src": "Go to the next marked line", "dst": "Đi tới dòng được đánh dấu tiếp theo"},
+                {"src": "Go to the previous marked line", "dst": "Đi tới dòng được đánh dấu trước đó"},
+                {"src": "Clear all the marks in the selection or in the entire text", "dst": "Xóa toàn bộ đánh dấu trong vùng chọn hoặc cả văn bản"},
+                {"src": "Move the caret to the top of the window", "dst": "Di chuyển con trỏ lên dòng đầu cửa sổ"},
+                {"src": "Move the caret to the bottom of the window", "dst": "Di chuyển con trỏ xuống dòng cuối cửa sổ"},
+                {"src": "Move the caret to the corresponding parenthesis", "dst": "Di chuyển con trỏ tới dấu ngoặc tương ứng"},
+                {"src": "Find the specified text", "dst": "Tìm văn bản chỉ định"},
+                {"src": "Search a specified string in backward direction", "dst": "Tìm chuỗi chỉ định theo chiều ngược lên"},
+                {"src": "Search next candidate", "dst": "Tìm kết quả phù hợp tiếp theo"},
+                {"src": "Search previous candidate", "dst": "Tìm kết quả phù hợp trước đó"},
+                {"src": "Replace specific text with different text", "dst": "Thay thế văn bản chỉ định bằng văn bản khác"},
+                {"src": "Repeat the last replacing operation", "dst": "Lặp lại thao tác thay thế vừa thực hiện"},
+                {
+                  "src": "Retrieve words from the caret position repeatedly and set it as a search string",
+                  "dst": "Lấy liên tiếp các từ tại vị trí con trỏ làm chuỗi tìm kiếm"
+                }
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Ctrl+", "dst": "Ctrl+"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Two stroke keys", "dst": "Phím tắt hai bước"},
+            {"class_name": "Edit", "ctrl_id": 1370, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1225, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show Menu After", "dst": "Hiện menu sau"},
+            {"class_name": "Edit", "ctrl_id": 1226, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "ms.", "dst": "ms"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Keywords",
+          "translate": false,
+          "children": [
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group", "dst": "Nhóm", "widen_by": 10},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Standard", "dst": "Tiêu chuẩn"}, {"src": "HTML tags", "dst": "Thẻ HTML"}, {"src": "HTML parameters", "dst": "Thuộc tính HTML"}]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Comment", "dst": "Mô tả"},
+            {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME type", "dst": "Loại MIME"},
+            {"class_name": "ComboBox", "ctrl_id": 1111, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Edit", "ctrl_id": 1079, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "Bảng mã ký tự"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords", "dst": "Từ khóa"},
+            {"class_name": "ListBox", "ctrl_id": 1369, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1102, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Thêm"},
+            {"class_name": "Button", "ctrl_id": 1103, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Xóa"},
+            {"class_name": "Button", "ctrl_id": 1104, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "Thay thế"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keyword", "dst": "Từ khóa", "widen_by": 10},
+            {"class_name": "Edit", "ctrl_id": 1368, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1108, "control_subtype": "AutoCheckBox", "translate": true, "src": "Color", "dst": "Màu", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Keyword",
+              "dst": "Màu của từ khóa",
+              "move_by": 6
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "In đậm"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Case Sensitive",
+              "dst": "Phân biệt chữ hoa/thường"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Comment Block", "dst": "Khối chú thích"},
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1101,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "Begin", "dst": "Bắt đầu"},
+                    {"translate": true, "src": "End", "dst": "Kết thúc"},
+                    {"translate": true, "src": "Col", "dst": "Màu"},
+                    {"translate": true, "src": "Bld", "dst": "Đậm"}
+                  ]
+                }
+              ],
+              "__COMMENT__": "Lưu ý: giá trị column_data phải bắt đầu bằng Y/N!",
+              "column_data": [
+                {"column_name": "Col", "translate": true, "items": [{"src": "Yes", "dst": "Y Có"}, {"src": "No", "dst": "N Không"}]},
+                {"column_name": "Bld", "translate": true, "items": [{"src": "Yes", "dst": "Y Có"}, {"src": "No", "dst": "N Không"}]}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1105, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Thêm"},
+            {"class_name": "Button", "ctrl_id": 1106, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Xóa"},
+            {"class_name": "Button", "ctrl_id": 1107, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "Thay thế"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Begin with", "dst": "Bắt đầu bằng"},
+            {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "End with", "dst": "Kết thúc bằng"},
+            {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Comment Block",
+              "dst": "Màu khối chú thích"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Keywords in Block",
+              "dst": "Từ khóa trong khối"
+            },
+            {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Colored", "dst": "Tô màu"},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "In đậm"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Send",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send from Outbox", "dst": "Gửi từ Hộp thư đi"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1138,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "(Disabled)Send from all Outboxes using the CURRENT mailbox's SMTP server. ",
+              "dst": "(Đã tắt) Gửi mọi hộp thư đi qua máy chủ SMTP HIỆN TẠI"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1139,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from all Outboxes using EACH mailbox's SMTP server.",
+              "dst": "Gửi mọi hộp thư đi qua máy chủ SMTP của TỪNG hộp thư"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1140,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from the current Outbox.",
+              "dst": "Chỉ gửi từ Hộp thư đi hiện tại"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send Now", "dst": "Gửi ngay"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1373,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send only the current message.",
+              "dst": "Chỉ gửi thư hiện tại"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1374,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox including the current one.",
+              "dst": "Gửi toàn bộ Hộp thư đi bao gồm thư hiện tại"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1375,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox then receive messages as well.",
+              "dst": "Gửi toàn bộ Hộp thư đi rồi nhận thư mới"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1232,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send large messages with \"message/partial\" MIME type.",
+              "dst": "Chia nhỏ thư dung lượng lớn (MIME \"message/partial\")"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Divide by", "dst": "Chia mỗi phần"},
+            {"class_name": "Edit", "ctrl_id": 1233, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "KB", "dst": "KB"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1234,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always confirm recipients before posting.",
+              "dst": "Luôn xác nhận người nhận trước khi gửi"
+            },
+            {"class_name": "Button", "ctrl_id": 1520, "control_subtype": "PushButton", "translate": true, "src": "--> Exceptions", "dst": "--> Ngoại lệ"},
+            {"class_name": "Button", "ctrl_id": 1562, "control_subtype": "AutoCheckBox", "translate": true, "src": "with Checkbox.", "dst": "kèm ô chọn"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1513,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit Group Mailing.",
+              "dst": "Cấm gửi thư theo nhóm"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Date\" Field",
+              "dst": "Bỏ qua trường \"Date\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Message-Id\" Field",
+              "dst": "Bỏ qua trường \"Message-Id\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1515,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reedit a message that caused a SMTP error.",
+              "dst": "Mở sửa lại thư gặp lỗi SMTP"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send after \"Send and Receive\".",
+              "dst": "Gửi sau lệnh \"Gửi và nhận\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1173,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "MIME (although it violates RFC2047, it is widely used.)",
+              "dst": "MIME (vi phạm RFC2047 nhưng được dùng phổ biến)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1174,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "RFC2231 (it is defined in RFC, but old mail readers may not support this)",
+              "dst": "RFC2231 (chuẩn RFC; trình thư cũ có thể không hỗ trợ)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1175,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Raw (file name may not be passed correctly through the Internet)",
+              "dst": "Nguyên bản (tên tệp có thể bị lỗi khi truyền qua mạng)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1176,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "ISO-2022-JP (for very old Japanese mail readers)",
+              "dst": "ISO-2022-JP (cho trình đọc thư tiếng Nhật rất cũ)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "8bit File Name Conversion",
+              "dst": "Chuyển đổi tên tệp 8-bit"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Host Name", "dst": "Tên máy chủ SMTP"},
+            {"class_name": "Edit", "ctrl_id": 1526, "control_subtype": "Edit", "translate": false, "widen_by": 80}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Receive",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Periodical \"Collection and Delivery\"",
+              "dst": "\"Gửi và nhận nhiều hộp thư\" định kỳ"
+            },
+            {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "Kiểm tra mỗi"},
+            {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "phút"},
+            {"class_name": "Button", "ctrl_id": 1372, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "Kiểm tra lúc"},
+            {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "Thêm giờ"},
+            {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "Xóa giờ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1152,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Only When Dialup is Active",
+              "dst": "Chỉ kiểm tra khi kết nối quay số đang bật"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Backup Logs", "dst": "Nhật ký sao lưu"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Incoming Messages",
+              "dst": "Sao lưu thư đến"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "Xóa sau",
+              "widen_by": 6
+            },
+            {"class_name": "Edit", "ctrl_id": 1371, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "ngày (0=giữ lại)",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Outgoing Messages",
+              "dst": "Sao lưu thư đi"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "Xóa sau",
+              "widen_by": 6
+            },
+            {"class_name": "Edit", "ctrl_id": 1373, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "ngày (0=giữ lại)",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mirror (will not be deleted.)",
+              "dst": "Bản sao gương (không xóa)"
+            },
+            {"class_name": "Button", "ctrl_id": 1157, "control_subtype": "PushButton", "translate": true, "src": "Sound on Arrival", "dst": "Âm báo thư đến"},
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1158, "control_subtype": "PushButton", "translate": true, "src": "Play", "dst": "Phát", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify arrival of new mail with a message box when Becky! is not active.",
+              "dst": "Hiện hộp thoại báo thư mới khi Becky! ở nền"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use Toast instead of the message box. (Windows8 or later)",
+              "dst": "Dùng thông báo Toast thay hộp thoại (Windows 8+)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify \"No New Message\" with a message box.",
+              "dst": "Hiện hộp thoại báo \"Không có thư mới\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not send on Periodical Check.",
+              "dst": "Không gửi thư khi kiểm tra định kỳ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify when already received messages are found on the server.",
+              "dst": "Thông báo khi thấy thư đã tải trên máy chủ"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1145,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"What's New\" list",
+              "dst": "Hiện danh sách \"Thư mới đến\""
+            },
+            {"class_name": "Button", "ctrl_id": 1458, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ask User", "dst": "Hỏi người dùng"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1459,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Respond Automatically",
+              "dst": "Tự động phản hồi"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ignore", "dst": "Bỏ qua"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "How to respond to a request for \"read receipt\"",
+              "dst": "Cách phản hồi yêu cầu \"xác nhận đã đọc\""
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "MIME",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1127,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "MIME Type", "dst": "Loại MIME"},
+                    {"translate": true, "src": "Action", "dst": "Thao tác"},
+                    {"translate": true, "src": "File Type", "dst": "Loại tệp"}
+                  ]
+                }
+              ],
+              "column_data": [
+                {
+                  "column_name": "Action",
+                  "translate": true,
+                  "mode": "regex",
+                  "rules": [{"pattern": "^Open$", "replace": "Mở"}, {"pattern": "^Save$", "replace": "Lưu"}, {"pattern": "^Launch (.*)$", "replace": "Chạy $1"}]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "MIME Type/Subtype",
+              "dst": "Loại/Loại phụ MIME"
+            },
+            {"class_name": "Edit", "ctrl_id": 1128, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add New Type", "dst": "Thêm loại mới"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "File Type (Extension)",
+              "dst": "Loại tệp (đuôi mở rộng)",
+              "widen_by": 20
+            },
+            {"class_name": "Edit", "ctrl_id": 1130, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1131, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open", "dst": "Mở"},
+            {"class_name": "Button", "ctrl_id": 1132, "control_subtype": "AutoRadioButton", "translate": true, "src": "Save As", "dst": "Lưu thành"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1133,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open With",
+              "dst": "Mở bằng",
+              "widen_by": 8
+            },
+            {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false, "widen_by": -8, "move_by": 8},
+            {"class_name": "Button", "ctrl_id": 1135, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Action", "dst": "Thao tác"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Advanced",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Size of Each Mail Storage File",
+              "dst": "Kích thước mỗi tệp lưu trữ thư"
+            },
+            {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "KB", "dst": "KB", "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "* Specify between 64k and 640k. Either too large or too little may cause serious performance problem.",
+              "dst": "* Chọn từ 64k đến 640k. Quá lớn hoặc quá nhỏ\ncó thể gây giảm hiệu năng nghiêm trọng."
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Max IMAP Mail Item Cache",
+              "dst": "Bộ đệm mục thư IMAP tối đa"
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 = Unlimited)",
+              "dst": "(0=Không giới hạn)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Clear on Disconnecting",
+              "dst": "Xóa khi ngắt kết nối"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keep for", "dst": "Giữ trong"},
+            {"class_name": "Edit", "ctrl_id": 1568, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days. (0 = never delete)",
+              "dst": "ngày (0=không xóa)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Socket Options", "dst": "Tùy chọn Socket"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Receiving Buffer (SO_RCVBUF=32768)",
+              "dst": "Bộ đệm nhận lớn hơn (SO_RCVBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Sending Buffer (SO_SNDBUF=32768)",
+              "dst": "Bộ đệm gửi lớn hơn (SO_SNDBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send without Delay (TCP_NODELAY) (Don't check unless you have a problem)",
+              "dst": "Gửi không trễ (TCP_NODELAY) (chỉ chọn khi gặp sự cố)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Set Timeout (SO_RCVTIMEO, SO_SNDTIMEO)",
+              "dst": "Đặt thời gian chờ (SO_RCVTIMEO, SO_SNDTIMEO)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1080, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "giây"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check the size of the receiving data before receiving.",
+              "dst": "Kiểm tra kích thước dữ liệu trước khi nhận"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Show text messages as HTML",
+              "dst": "Hiển thị thư văn bản dưới dạng HTML"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1590,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Off", "dst": "Tắt"},
+                {"src": "With a screen reader", "dst": "Khi dùng trình đọc màn hình"},
+                {"src": "Always", "dst": "Luôn luôn"}
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Default ANSI codepage",
+              "dst": "Trang mã ANSI mặc định"
+            },
+            {"class_name": "Edit", "ctrl_id": 1230, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 for system default)",
+              "dst": "(0=mặc định hệ thống)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Create composing window on an independent thread.",
+              "dst": "Tạo cửa sổ soạn thư trên luồng độc lập"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Effective after Restarting Program",
+              "dst": "Có hiệu lực sau khi khởi động lại chương trình"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "No dropdown menu on the toolbar.",
+              "dst": "Không hiện menu thả xuống trên thanh công cụ"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "PushButton", "translate": true, "src": "Plug-ins", "dst": "Tiện ích"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save Attachments to Separate Data Files.",
+              "dst": "Lưu tệp đính kèm vào tệp dữ liệu riêng"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1575,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Touch friendly mode. (Bigger UI components.)",
+              "dst": "Chế độ cảm ứng (giao diện phóng lớn hơn)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1587,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save mail password encrypted. (will be cleared when PC is changed)",
+              "dst": "Mã hóa mật khẩu thư (sẽ xóa khi đổi máy tính)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "HTML Rendering Engine",
+              "dst": "Công cụ hiển thị HTML"
+            },
+            {"class_name": "ComboBox", "ctrl_id": 1584, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "UI Language", "dst": "Ngôn ngữ giao diện"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1589,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Auto (Windows setting)", "dst": "Tự động (theo Windows)"},
+                {"src": "Japanese", "dst": "Tiếng Nhật"},
+                {"src": "English", "dst": "Tiếng Anh"}
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Custom OAuth2 Browser",
+              "dst": "Trình duyệt OAuth2 riêng"
+            },
+            {"class_name": "Edit", "ctrl_id": 1586, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Browse", "dst": "Duyệt", "widen_by": 8}
           ]
         }
       ]

@@ -78,6 +78,8 @@ struct MenuCommandRule {
     bool is_regex{false};
     bool as_is{false};
     std::wstring raw_dst_utf16;
+    // regex 模式专用替换模板（JSON replace，含 $1 反向引用）；regex 节点不读 dst，与普通译文分离
+    std::wstring replace_utf16;
     std::optional<std::wregex> regex_pattern;
     // 多规则固定命令（同 cmd_id 不同措辞，如 57604 Save As... / Save To Folder...）：
     // 按去 & 后的实时 src 在 variants 中选 dst；为空表示单 dst，直接用 raw_dst_utf16。
@@ -100,6 +102,15 @@ struct ComboItemRule {
     int index{-1};
     std::string src;
     std::wstring dst;
+};
+
+// SysListView32 单列单元格内容翻译规则（JSON column_data 元素），以英文列名锚定
+struct ColumnDataRule {
+    std::string column_name;                  // APP 原始英文列名，列的唯一标识
+    bool translate{true};
+    bool is_regex{false};                     // mode == "regex"
+    std::vector<TextPair> items;              // 精确模式：src/dst
+    std::vector<CompiledRegexRule> rules;     // 正则模式：pattern/replace
 };
 
 // SysTabControl32 单个页签规则（按 index 定位，rules 内支持同一页签的多文本变体）
@@ -134,6 +145,8 @@ struct MenuNodeRule {
     std::string dst;
     std::wstring raw_dst_utf16;
     std::wstring dst_utf16;
+    // regex 模式专用替换模板（JSON replace）；regex 节点不读 dst
+    std::wstring replace_utf16;
     std::optional<std::wregex> regex_pattern;
     std::string hint_src;
     std::wstring hint_dst_utf16;
@@ -155,6 +168,10 @@ struct ControlRule {
     int ctrl_id{0};
     std::string control_subtype;
     std::string active_tab_page;
+    // 该控件所属属性页的 tab_page 值（加载后沿控件树由页面节点向子孙传播）。
+    // 页面节点自身等于其 active_tab_page；非页面内控件（TabControl、顶层按钮等）为空。
+    // 运行时翻译据此与当前活动页比对，把候选收窄到该页，不依赖窗口可见性或数组顺序。
+    std::string owner_tab_page;
     bool translate{false};
     bool is_regex{false};
     // 条目级 as_is：命中后无视全局 access key，跳过 apply_access_key_format 原样输出
@@ -174,19 +191,27 @@ struct ControlRule {
     // 运行时动态分配图像索引、无法纳入静态 image_indices 的特殊节点（如 Query Result）。
     std::vector<TextPair> root_nodes;
 
-    // 自绘 GDI 文本（DrawTextA 等无独立窗口控件的绘制）正则替换规则（JSON gdi_patterns）。
+    // 运行期动态绘制文本（DrawTextA 等无独立窗口控件的绘制）正则替换规则（JSON dynamic_data）。
     // 挂在承载该绘制的父对话框/控件节点下；数组非空即生效，不受节点顶层 translate 标志限制
     // （宿主常把该容器标为 translate=false，仅通过 children 翻译真实子控件）。
-    std::vector<CompiledRegexRule> gdi_patterns;
+    std::vector<CompiledRegexRule> dynamic_data;
 
     // SysHeader32 列名映射 (src_utf8 -> dst_wide)
     std::unordered_map<std::string, std::wstring> header_columns;
+
+    // SysListView32 按列的单元格内容翻译（JSON column_data），以英文列名锚定；
+    // 数组非空即生效，不受节点顶层 translate 限制（ListView 本身 translate=false）。
+    std::vector<ColumnDataRule> column_data;
 
     // SysTabControl32 页签名映射 (src_utf8 -> dst_wide)，旧写法
     std::unordered_map<std::string, std::wstring> tab_items;
 
     // SysTabControl32 按 index 的页签规则（新写法，rules 内支持多文本变体）
     std::vector<TabItemRule> tab_rules;
+
+    // SysTabControl32 逻辑索引 -> 英文页名。仅用于把运行时 TCM_GETCURSEL 索引映射到
+    // 对应属性页（按 active_tab_page 字段匹配），不参与文本翻译；不依赖任何数组顺序。
+    std::unordered_map<int, std::string> tab_index_names;
 
     // ToolbarWindow32 按钮映射
     std::vector<ToolbarButtonRule> toolbar_buttons;
@@ -196,6 +221,14 @@ struct ControlRule {
 
     // msctls_statusbar32 分格映射 (pane_index -> StatusPaneRule)
     std::unordered_map<int, StatusPaneRule> status_panes;
+
+    // 控件窗口宽度调整像素数（JSON widen_by），0 表示不调整；正值向右加宽、负值向右边界收窄，
+    // 仅改宽度，不动位置与 Z 序
+    int widen_by{0};
+
+    // 整体平移像素数（JSON move_by；move 适用对象额外含 Edit）：正值向右、负值向左，
+    // 只改位置不改宽度，0 表示不移动。与 widen_by 正交。
+    int move_by{0};
 
     // 子控件树
     std::vector<ControlRule> children;
@@ -218,10 +251,6 @@ struct WindowRule {
     std::string title_src;
     std::wstring title_dst;
     std::vector<CompiledRegexRule> title_regex_rules;
-
-    // ETO_GLYPH_INDEX 自绘弹出菜单（如 Compose 优先级菜单）：运行时反解 glyph 后按正则替换
-    bool translate_glyph_menu{false};
-    std::vector<CompiledRegexRule> glyph_menu_regex_rules;
 
     // 顶级窗口的子控件树
     std::vector<ControlRule> children;
@@ -255,6 +284,14 @@ public:
     // api_hooks 动态 WM_SETTEXT detour 必须共用此判定（#131）。
     static bool supports_caption_access_keys(std::string_view normClass) noexcept;
 
+    // 仅这些 Win32 控件类允许按 widen_by 调整宽度（加宽或收窄；含 Edit，GroupBox 类名同为 "Button"）。
+    // 集合封闭，未知类即使数据填了 widen_by 也不调整几何。
+    static bool supports_widen(std::string_view normClass) noexcept;
+
+    // 仅这些 Win32 控件类允许按 move_by 整体平移，白名单与 widen 一致。
+    // 集合封闭，未知类不移动。
+    static bool supports_move(std::string_view normClass) noexcept;
+
     // caption 文本是否含单个助记符 '&'（"&&" 为转义的字面 &，不计入）
     static bool has_mnemonic_amp(std::wstring_view text) noexcept;
 
@@ -276,6 +313,9 @@ public:
     // 根据菜单命令 ID 查找翻译（以 cmd_id 为唯一索引，保留原快捷键后缀 \t...）
     std::optional<std::wstring> translate_menu_command(UINT cmdId, std::string_view rawAnsiOrUtf8Text, bool isUtf8 = false) const;
 
+    // rev18：按固定 cmd_id 取自绘命令的 hint 译文（仅 translate=true 且 hint 成对的节点命中），供颜色菜单 DrawTextA 调用
+    std::optional<std::wstring> translate_fixed_cmd_hint(UINT cmdId) const;
+
     // 翻译邮件头自绘弹出菜单 (FromToSubjDate_popup_menu, cmd_id: 1..100) 的左栏标签或前缀行。
     // 入参为 UTF-8 明文（由图元文件离屏重放提取），命中返回完整宽字符译文，未命中返回 nullopt。
     std::optional<std::wstring> translate_ownerdraw_menu_text(std::string_view utf8Text) const;
@@ -283,10 +323,30 @@ public:
     // 翻译邮件内容面板底部自绘页签条 (AfxWnd, ctrl_id: 12562) 的页签标题，自动保留序号、MIME 前缀与首尾空格
     std::optional<std::wstring> translate_mail_tab_text(std::string_view rawAnsiText) const;
 
-    // 对 DrawTextA 自绘文本应用所属控件规则的 gdi_patterns。ANSI 入参先按系统代码页转宽字符，
+    // 对 DrawTextA 动态绘制文本应用所属控件规则的 dynamic_data。ANSI 入参先按系统代码页转宽字符，
     // 再顺序做 regex 子串替换（仅改动 pattern 命中的固定标签，保留日期/数字/用户正文）；无变化返回 nullopt。
-    std::optional<std::wstring> translate_gdi_pattern_text(const std::vector<const ControlRule*>& rules,
-                                                           std::string_view rawAnsiText) const;
+    std::optional<std::wstring> translate_dynamic_data_text(const std::vector<const ControlRule*>& rules,
+                                                             std::string_view rawAnsiText) const;
+
+    // 对 DrawTextA 自绘文本应用所属控件 column_data 的 regex 规则。DrawTextA 不携带列序号，
+    // 故遍历该控件所有列的 regex 规则顺序替换；仅处理 regex 列，无变化返回 nullopt。
+    std::optional<std::wstring> translate_column_data_drawtext(
+        const std::vector<const ControlRule*>& rules,
+        std::string_view rawAnsiText) const;
+
+    // SysListView32 单元格翻译：按英文列名在 column_data 定位列规则，精确模式按 src 匹配、
+    // 正则模式顺序 regex 替换；无命中返回 nullopt。
+    std::optional<std::wstring> translate_listview_cell(
+        const std::vector<const ControlRule*>& rules,
+        const std::string& columnName,
+        std::wstring_view rawWideText) const;
+
+    // header 列名在翻译下发前，记录逻辑列 index 对应的 APP 原始英文列名；
+    // 单元格写入时按逻辑 iSubItem 取回英文原名，避免读到已翻译的列名。
+    void remember_header_original_name(HWND hHeader, int colIndex,
+                                       const std::string& englishName);
+    bool lookup_header_original_name(HWND hHeader, int colIndex,
+                                     std::string& out) const;
 
     // 根据弹出菜单标题查找匹配的菜单树节点
     const MenuNodeRule* find_popup_menu_node(std::string_view baseUtf8Text,
@@ -307,6 +367,19 @@ public:
     // 窗口销毁通知：仅清除与该 HWND 一一对应的顶级/控件/caption 缓存（精确失效）。
     // 不会因某个顶级窗口销毁而清空跨窗口共享的树节点缓存，避免误伤仍存活的主窗口文件夹树。
     void on_window_destroyed(HWND hWnd);
+
+    // 当前活动属性页状态（以运行时 TabControl HWND 为键，值为数据 tab_page 英文名）。
+    // 切换分支在 WM_INITDIALOG / TCN_SELCHANGE 调用 refresh 更新；翻译分支用 get 读取，
+    // 把候选控件收窄到该页，不依赖窗口可见性。
+    void refresh_active_tab_page(HWND hParent);
+    std::string get_active_tab_page(HWND hTab) const;
+    HWND get_active_page_hwnd(HWND hTab) const;
+    void erase_active_tab_page(HWND hTab);
+
+    // 几何幂等：同一控件的 move/widen 只允许应用一次，避免 WM_INITDIALOG 与 TCN_SELCHANGE
+    // 多次整树处理导致重复累加。claim 首次返回 true（执行），之后返回 false（跳过）。
+    bool claim_geometry_applied(HWND hWnd);
+    void clear_geometry_applied(HWND hWnd);
 
     // 文件夹树控件自身 WM_NCDESTROY 时调用：该树全部 HTREEITEM 随之失效，
     // 清空以 HTREEITEM 为键的树节点原文/状态缓存；其他窗口（Compose/对话框）销毁不得调用。
@@ -369,10 +442,6 @@ public:
     std::optional<std::wstring> translate_window_title(const WindowRule& winRule,
                                                        std::wstring_view wideTitle) const;
 
-    // 翻译 ETO_GLYPH_INDEX 自绘弹出菜单的反解明文（如 Compose 优先级菜单）
-    std::optional<std::wstring> translate_glyph_menu_text(const WindowRule& winRule,
-                                                          std::wstring_view wideText) const;
-
     // 字符集与类名工具函数
     static std::string normalize_class_name(std::string_view rawClass);
     // 校验 locale 标识是否匹配白名单 ^[A-Za-z0-9_-]{1,32}$（零分配，防路径穿越）
@@ -388,7 +457,15 @@ public:
 private:
     I18nManager() = default;
 
-    bool load_locale_json(const std::filesystem::path& jsonPath);
+    // 语言包加载结果：不可用（文件缺失/无法打开）与数据错误（语法/结构/限额问题）语义不同，
+    // 日志须区分，不能笼统称为 unavailable。
+    enum class LocaleLoadStatus {
+        Success,
+        Unavailable,
+        DataError
+    };
+
+    LocaleLoadStatus load_locale_json(const std::filesystem::path& jsonPath);
 
     MenuNodeRule parse_menu_node(const nlohmann::json& j, unsigned depth, bool defaultIsPopup = false) const;
     ControlRule parse_control_node(const nlohmann::json& j, unsigned depth) const;
@@ -429,6 +506,10 @@ private:
     // 菜单项状态栏提示 (Menu Hint: hint_src -> hint_dst_wide)
     std::unordered_map<std::string, std::wstring> menu_hint_map_;
 
+    // rev18：固定 cmd_id 自绘命令的 hint 译文（仅收录 translate=true 且 hint 成对的节点）。
+    // 供 DrawTextA 在颜色菜单 WM_DRAWITEM 作用域内按 cmd_id 取用；与 menu_hint_map_ 互相独立、受 translate 控制。
+    std::unordered_map<UINT, std::wstring> fixed_cmd_hint_by_cmd_id_;
+
     // 工具栏按钮悬浮提示 (Tooltip: cmd_id / tooltip_src -> tooltip_dst_wide)
     std::unordered_map<UINT, std::vector<TextPair>> tooltip_by_cmd_id_;
     std::unordered_map<std::string, std::wstring> tooltip_by_src_;
@@ -447,6 +528,26 @@ private:
     // HWND -> caption 控件最近一次成功翻译时的原始带 & 文本（改造四兜底）
     mutable std::mutex caption_raw_mutex_;
     std::unordered_map<HWND, std::wstring> caption_raw_cache_;
+
+    // 运行时 TabControl HWND -> 当前活动页 tab_page 值。切换分支写、翻译分支读，
+    // 独立于窗口可见性，故页面首次创建尚未显示时也能正确收敛。
+    mutable std::mutex active_tab_mutex_;
+    std::unordered_map<HWND, std::string> active_tab_page_;
+    // 运行时 TabControl HWND -> 当前活动页 #32770 窗口 HWND。页面层据此精确拒绝非活动页，
+    // 避免 class/id 相同的多个页面在节点匹配时被张冠李戴。
+    std::unordered_map<HWND, HWND> active_page_hwnd_;
+    // 页面 #32770 HWND -> 其 tab_page 名。页面 WM_INITDIALOG 时按当时 curSel 建立，
+    // 仅依赖显式索引语义、不依赖窗口可见性，从根本上消除切换瞬间的时序竞争。
+    std::unordered_map<HWND, std::string> page_hwnd_to_name_;
+
+    // header HWND -> (逻辑列 index -> APP 原始英文列名)。列名翻译下发前记录，
+    // 供单元格写入按逻辑 iSubItem 反查英文列名，不依赖 header 当前显示文本。
+    mutable std::mutex header_original_mutex_;
+    std::unordered_map<HWND, std::unordered_map<int, std::string>> header_original_names_;
+
+    // 已应用几何调整的控件 HWND 集合，保证 move/widen 对同一控件只执行一次。
+    mutable std::mutex geometry_applied_mutex_;
+    std::unordered_set<HWND> geometry_applied_;
 };
 
 } // namespace bki18n

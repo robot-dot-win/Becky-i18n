@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "pl_PL", "name": "Polski (pl_PL)", "access_key": "$1(&2)$3", "version": "1.0.2", "author": "Gemini AI"},
+  "meta": {"locale": "pl_PL", "name": "Polski (pl_PL)", "access_key": "$1(&2)$3", "version": "1.1.1", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -105,7 +105,7 @@
           {"src": "Time Difference:", "dst": "Różnica czasu:"},
           {
             "src": "** Clear All (To delete one by one, right click the item.) **",
-            "dst": "** Wyczyść wszystko (Aby usunąć pojedynczo, kliknij element prawym przyciskiem myszy.) **"
+            "dst": "** Wyczyść wszystko (Aby usunąć pojedynczo, kliknij element prawym przyciskiem myszy) **"
           }
         ]
       },
@@ -537,6 +537,18 @@
             "hint_dst": "Wybiera język interfejsu użytkownika"
           },
           {
+            "src": "Full-text Search",
+            "dst": "Wyszukiwanie pełnotekstowe",
+            "hint_src": "Searches the full text of messages",
+            "hint_dst": "Przeszukuje pełną treść wiadomości"
+          },
+          {
+            "src": "Update Full-text Search Index",
+            "dst": "Aktualizuj indeks pełnotekstowy",
+            "hint_src": "Updates the full-text search index",
+            "hint_dst": "Aktualizuje indeks wyszukiwania pełnotekstowego"
+          },
+          {
             "src": "Voice Attachment",
             "dst": "Załącznik głosowy",
             "hint_src": "Record your voice and attach it to the outgoing message.",
@@ -843,6 +855,11 @@
         "hint_src": "Create HTML message",
         "hint_dst": "Tworzy wiadomość w formacie HTML"
       },
+      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: Wysoki"},
+      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: Średnio wysoki"},
+      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: Normalny"},
+      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: Średnio niski"},
+      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: Niski"},
       {
         "cmd_id": 32856,
         "translate": true,
@@ -1106,11 +1123,11 @@
       {
         "cmd_id": 32933,
         "translate": true,
-        "dst": "Powiązana lista(&R): $1",
         "hint_src": "Associate the folder with a mailing list",
         "hint_dst": "Powiązuje folder z listą dyskusyjną",
         "mode": "regex",
-        "pattern": "^Related ML(?:: ?(.*))?$",
+        "pattern": "^Related ML(: ?.*)?$",
+        "replace": "Powiązana lista(&R)$1",
         "as_is": true
       },
       {
@@ -1209,6 +1226,9 @@
         "hint_src": "Open all the message threads of the current folder",
         "hint_dst": "Rozwija wszystkie wątki dyskusji w bieżącym folderze"
       },
+      {"cmd_id": 32960, "translate": true, "src": "Compose To This Address", "dst": "Napisz na ten adres"},
+      {"cmd_id": 32961, "translate": true, "src": "Reply To This Address", "dst": "Odpowiedz na ten adres"},
+      {"cmd_id": 32962, "translate": true, "src": "Add To Address Book", "dst": "Dodaj do książki adresowej"},
       {
         "cmd_id": 32963,
         "translate": true,
@@ -1294,11 +1314,12 @@
       {
         "cmd_id": 32982,
         "translate": true,
-        "src": "Customize List Columns(Z)",
+        "src": "Customize List Columns",
         "dst": "Dostosuj kolumny listy",
         "hint_src": "Customize the columns headers of the list view.",
         "hint_dst": "Dostosowuje nagłówki kolumn na liście wiadomości"
       },
+      {"cmd_id": 32983, "translate": true, "src": "F: Flag", "dst": "Flaga"},
       {
         "cmd_id": 32984,
         "translate": true,
@@ -1438,7 +1459,7 @@
       {
         "cmd_id": 33004,
         "translate": true,
-        "src": "View Memo(D)",
+        "src": "View Memo",
         "dst": "Pokaż notatkę",
         "hint_src": "Write or view a memo associated to the current message.",
         "hint_dst": "Tworzy lub wyświetla notatkę powiązaną z bieżącą wiadomością"
@@ -1451,16 +1472,18 @@
         "hint_src": "Go to the Headlines Search bar at the right top.",
         "hint_dst": "Przechodzi do paska wyszukiwania nagłówków w prawym górnym rogu"
       },
+      {"cmd_id": 33010, "translate": true, "src": "Copy", "dst": "Kopiuj"},
       {
         "cmd_id": 33011,
         "translate": true,
-        "src": "Add Agent(Z)",
+        "src": "Add Agent",
         "dst": "Przypisz zadanie Agenta",
         "hint_src": "Assign Agent to the selected messages.",
         "hint_dst": "Przypisuje zadanie Agenta do zaznaczonych wiadomości",
         "tooltip_src": "Assign Agent to this message and give him/her tasks",
         "tooltip_dst": "Przypisz Agenta do tej wiadomości i przydziel mu zadania"
       },
+      {"cmd_id": 33012, "translate": true, "src": "Copy with Field", "dst": "Kopiuj z nazwą pola"},
       {
         "cmd_id": 33013,
         "translate": true,
@@ -1469,11 +1492,11 @@
         "hint_src": "Assign Agent with a \"Bookmark\" task to the selected messages.",
         "hint_dst": "Przypisuje zaznaczonym wiadomościom zadanie „Zakładka”"
       },
-      {"cmd_id": 33017, "translate": true, "src": "Headlines Search (K)", "dst": "Pasek wyszukiwania nagłówków"},
+      {"cmd_id": 33017, "translate": true, "src": "Headlines Search", "dst": "Pasek wyszukiwania nagłówków"},
       {
         "cmd_id": 33019,
         "translate": true,
-        "src": "Go Previous Folder (Y)",
+        "src": "Go Previous Folder",
         "dst": "Poprzedni folder",
         "hint_src": "Select previously open folder.",
         "hint_dst": "Wybiera poprzednio otwarty folder"
@@ -1481,11 +1504,13 @@
       {
         "cmd_id": 33021,
         "translate": true,
-        "src": "Go Original Message (J)",
+        "src": "Go Original Message",
         "dst": "Przejdź do oryginału",
         "hint_src": "Open the original message this item links.",
         "hint_dst": "Otwiera oryginalną wiadomość, do której prowadzi ten odnośnik"
       },
+      {"cmd_id": 33022, "translate": true, "src": "Headlines Search", "dst": "Szukaj w nagłówkach"},
+      {"cmd_id": 33023, "translate": true, "src": "Query", "dst": "Wyszukaj"},
       {
         "cmd_id": 33024,
         "translate": true,
@@ -1528,6 +1553,23 @@
         "hint_src": "Opens Becky! data folder location",
         "hint_dst": "Otwiera lokalizację folderu danych Becky! w Eksploratorze"
       },
+      {"cmd_id": 40947, "translate": true, "hint_src": "(Automatic)", "hint_dst": "(Automatyczny)"},
+      {"cmd_id": 40948, "translate": true, "hint_src": "Maroon", "hint_dst": "Bordowy"},
+      {"cmd_id": 40949, "translate": true, "hint_src": "Green", "hint_dst": "Zielony"},
+      {"cmd_id": 40950, "translate": true, "hint_src": "Olive", "hint_dst": "Oliwkowy"},
+      {"cmd_id": 40951, "translate": true, "hint_src": "Navy", "hint_dst": "Granatowy"},
+      {"cmd_id": 40952, "translate": true, "hint_src": "Purple", "hint_dst": "Fioletowy"},
+      {"cmd_id": 40953, "translate": true, "hint_src": "Teal", "hint_dst": "Morski"},
+      {"cmd_id": 40954, "translate": true, "hint_src": "Gray", "hint_dst": "Szary"},
+      {"cmd_id": 40955, "translate": true, "hint_src": "Silver", "hint_dst": "Srebrny"},
+      {"cmd_id": 40956, "translate": true, "hint_src": "Red", "hint_dst": "Czerwony"},
+      {"cmd_id": 40957, "translate": true, "hint_src": "Lime", "hint_dst": "Limonkowy"},
+      {"cmd_id": 40958, "translate": true, "hint_src": "Yellow", "hint_dst": "Żółty"},
+      {"cmd_id": 40959, "translate": true, "hint_src": "Blue", "hint_dst": "Niebieski"},
+      {"cmd_id": 40960, "translate": true, "hint_src": "Fuchsia", "hint_dst": "Fuksja"},
+      {"cmd_id": 40961, "translate": true, "hint_src": "Aqua", "hint_dst": "Błękitny"},
+      {"cmd_id": 40962, "translate": true, "hint_src": "White", "hint_dst": "Biały"},
+      {"cmd_id": 40963, "translate": true, "hint_src": "Others...", "hint_dst": "Inne..."},
       {
         "cmd_id": 42778,
         "translate": true,
@@ -1641,7 +1683,7 @@
           {"src": "Becky2! Multicolor Icons.", "dst": "Wielokolorowe ikony Becky2!"},
           {"src": "Becky! PGP Plug-In", "dst": "Wtyczka szyfrowania PGP Becky!"},
           {"src": "Becky! Voice Message Plug-in", "dst": "Wtyczka poczty głosowej Becky!"},
-          {"src": "Becky! UI Inspector", "dst": "Inspektor interfejsu (UI) Becky!"},
+          {"src": "Becky! Full-text Search", "dst": "Wyszukiwanie pełnotekstowe Becky!"},
           {"src": "Becky! I18n", "dst": "Wtyczka języka interfejsu Becky!"}
         ]
       },
@@ -1792,9 +1834,20 @@
                   "control_subtype": "SysListView32",
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
-                  "gdi_patterns": [
-                    {"pattern": "\\{Need to Reply\\}", "replace": "{Wymaga odpowiedzi}"},
-                    {"pattern": "\\{Follow the Topic\\}", "replace": "{Śledź wątek}"}
+                  "column_data": [
+                    {
+                      "column_name": "Subject",
+                      "translate": true,
+                      "mode": "regex",
+                      "rules": [
+                        {"pattern": "\\{Need to Reply\\}", "replace": "{Wymaga odpowiedzi}"},
+                        {"pattern": "\\{Need to Send\\}", "replace": "{Do wysłania}"},
+                        {"pattern": "\\{Need Action\\}", "replace": "{Wymaga działania}"},
+                        {"pattern": "\\{Watch for Reply\\}", "replace": "{Oczekuje na odpowiedź}"},
+                        {"pattern": "\\{Follow the Topic\\}", "replace": "{Śledź wątek}"},
+                        {"pattern": "\\{Bookmark\\}", "replace": "{Zakładka}"}
+                      ]
+                    }
                   ],
                   "children": [
                     {
@@ -1810,6 +1863,7 @@
                         {"translate": true, "src": "Sent Date", "dst": "Data wysłania"},
                         {"translate": true, "src": "Received Date", "dst": "Data odebrania"},
                         {"translate": true, "src": "Delivered Date", "dst": "Data dostarczenia"},
+                        {"translate": true, "src": "Scheduled Date", "dst": "Data zaplanowana"},
                         {"translate": true, "src": "Size", "dst": "Rozmiar"},
                         {"translate": true, "src": "Deadline", "dst": "Termin"},
                         {"translate": true, "src": "Comment", "dst": "Komentarz"},
@@ -1830,9 +1884,18 @@
                   "ctrl_id": 59664,
                   "control_subtype": "ChildDialog",
                   "translate": false,
-                  "gdi_patterns": [
-                    {"pattern": "^Task:\\s*Need to Reply", "replace": "Zadanie: Wymaga odpowiedzi"},
-                    {"pattern": "^Task:\\s*Follow the Topic", "replace": "Zadanie: Śledź wątek"},
+                  "dynamic_data": [
+                    {"pattern": "^Task:\\s", "replace": "Zadanie: "},
+                    {"pattern": "Need Action", "replace": "Wymaga działania"},
+                    {"pattern": "Until Read", "replace": "Do przeczytania"},
+                    {"pattern": "Until Forwarded", "replace": "Do przekazania"},
+                    {"pattern": "Until Deadline", "replace": "Do terminu"},
+                    {"pattern": "Need to Reply", "replace": "Wymaga odpowiedzi"},
+                    {"pattern": "Need to Send", "replace": "Do wysłania"},
+                    {"pattern": "Watch for Reply", "replace": "Oczekuje na odpowiedź"},
+                    {"pattern": "Follow the Topic", "replace": "Śledź wątek"},
+                    {"pattern": "Bookmark", "replace": "Zakładka"},
+                    {"pattern": "Done on\\s", "replace": "Zakończono "},
                     {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
                     {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
                     {"pattern": "^Deadline:", "replace": "Termin:"},
@@ -1867,28 +1930,48 @@
                       ],
                       "children": [{"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false}]
                     },
-                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From: ", "dst": "Od: "},
+                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From", "dst": "Od"},
                     {"class_name": "Edit", "ctrl_id": 1005, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To: ", "dst": "Do: "},
+                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To", "dst": "Do"},
                     {"class_name": "Edit", "ctrl_id": 115, "control_subtype": "Edit", "translate": true, "mode": "regex", "pattern": "Cc: ", "replace": "Dw: "},
-                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject: ", "dst": "Temat: "},
+                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject", "dst": "Temat"},
                     {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date: ", "dst": "Data: "},
+                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date", "dst": "Data"},
                     {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "Status"},
+                    {
+                      "class_name": "Static",
+                      "ctrl_id": 1544,
+                      "control_subtype": "TextStatic",
+                      "translate": true,
+                      "src": "Status",
+                      "dst": "Status",
+                      "widen_by": 0
+                    },
                     {
                       "class_name": "ComboBox",
                       "ctrl_id": 1532,
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
-                      "items": [
-                        {"index": 0, "src": "Active", "dst": "Aktywne"},
-                        {"index": 1, "src": "Done", "dst": "Zakończone"},
-                        {"index": 2, "src": "Suspended", "dst": "Wstrzymane"}
-                      ]
+                      "items": [{"src": "Active", "dst": "Aktywne"}, {"src": "Done", "dst": "Zakończone"}, {"src": "Suspended", "dst": "Wstrzymane"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Edit Task", "dst": "Edytuj zadanie"},
-                    {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete Task", "dst": "Usuń zadanie"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Edit Task",
+                      "dst": "Edytuj zadanie",
+                      "widen_by": 8
+                    },
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1067,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Delete Task",
+                      "dst": "Usuń zadanie",
+                      "widen_by": 4
+                    },
                     {
                       "class_name": "Button",
                       "ctrl_id": 1069,
@@ -1896,7 +1979,15 @@
                       "translate": true,
                       "rules": [{"src": "To Original", "dst": "Do oryginału"}, {"src": "To \"Tasks\"", "dst": "Do „Zadań”"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1552, "control_subtype": "PushButton", "translate": true, "src": "Next->", "dst": "Nast.->"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1552,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Next->",
+                      "dst": "&N-->",
+                      "as_is": true
+                    },
                     {"class_name": "Static", "ctrl_id": 1554, "control_subtype": "TextStatic", "translate": false, "src": "[99/99]"},
                     {"class_name": "EdgeBrowserHost", "ctrl_id": 105, "control_subtype": "EdgeBrowserHost", "translate": false}
                   ]
@@ -1952,17 +2043,6 @@
             {"pattern": "^Compose - From:\\s*(.*)$", "replace": "Nowa wiadomość - Od: $1"},
             {"pattern": "^Reply - From:\\s*(.*)$", "replace": "Odpowiedz - Od: $1"},
             {"pattern": "^Forward - From:\\s*(.*)$", "replace": "Prześlij dalej - Od: $1"}
-          ]
-        },
-        "glyph_menu": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^(\\d+:\\s*)High$", "replace": "$1Wysoki"},
-            {"pattern": "^(\\d+:\\s*)Middle High$", "replace": "$1Średnio wysoki"},
-            {"pattern": "^(\\d+:\\s*)Normal$", "replace": "$1Normalny"},
-            {"pattern": "^(\\d+:\\s*)Middle Low$", "replace": "$1Średnio niski"},
-            {"pattern": "^(\\d+:\\s*)Low$", "replace": "$1Niski"}
           ]
         }
       },
@@ -2095,17 +2175,14 @@
               "translate": false,
               "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
             },
-            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "Nagł."},
+            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "Nagł.", "widen_by": 2},
             {"class_name": "Static", "ctrl_id": 10537, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "Podpis"},
             {
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
               "translate": true,
-              "items": [
-                {"index": 0, "translate": true, "src": "(No Signature)", "dst": "(Brak podpisu)"},
-                {"index": 1, "translate": true, "src": "Default", "dst": "Domyślny"}
-              ]
+              "items": [{"src": "(No Signature)", "dst": "(Brak podpisu)"}, {"src": "Default", "dst": "Domyślny"}]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
             {"class_name": "Button", "ctrl_id": 10549, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -2158,8 +2235,24 @@
                     },
                     {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Dodaj"},
                     {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Usuń"},
-                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "Wprowadź"},
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "Wyczyść"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1466,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Input",
+                      "dst": "Wprowadź",
+                      "widen_by": 6
+                    },
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Clear",
+                      "dst": "Wyczyść",
+                      "widen_by": 6
+                    },
                     {"class_name": "Button", "ctrl_id": 1177, "control_subtype": "PushButton", "translate": true, "src": "Up", "dst": "W górę"},
                     {"class_name": "Button", "ctrl_id": 1178, "control_subtype": "PushButton", "translate": true, "src": "Down", "dst": "W dół"}
                   ]
@@ -2185,10 +2278,10 @@
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
                       "items": [
-                        {"index": 0, "translate": true, "src": "by Name", "dst": "Wg nazwy"},
-                        {"index": 1, "translate": true, "src": "by E-mail", "dst": "Wg e-mail"},
-                        {"index": 2, "translate": true, "src": "by Name & E-mail", "dst": "Wg nazwy i e-mail"},
-                        {"index": 3, "translate": true, "src": "by Note", "dst": "Wg notatki"}
+                        {"src": "by Name", "dst": "Wg nazwy"},
+                        {"src": "by E-mail", "dst": "Wg e-mail"},
+                        {"src": "by Name & E-mail", "dst": "Wg nazwy i e-mail"},
+                        {"src": "by Note", "dst": "Wg notatki"}
                       ]
                     },
                     {"class_name": "Button", "ctrl_id": 1305, "control_subtype": "PushButton", "translate": true, "src": "Search", "dst": "Szukaj"},
@@ -2259,7 +2352,7 @@
                       "dst": "Telefon służbowy"
                     },
                     {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Faks"},
+                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Faks", "widen_by": 4},
                     {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
                     {
                       "class_name": "Static",
@@ -2326,6 +2419,2334 @@
               "dst": "Aby wprowadzić adresy e-mail do wiadomości wychodzącej, kliknij przycisk „Nowa wiadomość”."
             },
             {"index": 1, "translate": true, "mode": "regex", "pattern": "^Addresses:\\s*(.*?)\\s*$", "replace": "Liczba: $1"}
+          ]
+        }
+      ]
+    },
+    "#32770:General Setup": {
+      "class_name": "#32770",
+      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "Ustawienia ogólne"}},
+      "children": [
+        {
+          "class_name": "SysTabControl32",
+          "ctrl_id": 12320,
+          "control_subtype": "SysTabControl32",
+          "translate": true,
+          "tabs": [
+            {"index": 0, "translate": true, "src": "General", "dst": "Ogólne"},
+            {"index": 1, "translate": true, "src": "Tree/List", "dst": "Drzewo/Lista"},
+            {"index": 2, "translate": true, "src": "Message View", "dst": "Podgląd"},
+            {"index": 3, "translate": true, "src": "Editor", "dst": "Edytor"},
+            {"index": 4, "translate": true, "src": "Citation", "dst": "Cytowanie"},
+            {"index": 5, "translate": true, "src": "Languages", "dst": "Języki"},
+            {"index": 6, "translate": true, "src": "Shortcut Keys", "dst": "Skróty"},
+            {"index": 7, "translate": true, "src": "Keywords", "dst": "Słowa kluczowe"},
+            {"index": 8, "translate": true, "src": "Send", "dst": "Wysyłanie"},
+            {"index": 9, "translate": true, "src": "Receive", "dst": "Odbieranie"},
+            {"index": 10, "translate": true, "src": "MIME", "dst": "MIME"},
+            {"index": 11, "translate": true, "src": "Advanced", "dst": "Zaawansowane"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "General",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Startup", "dst": "Przy uruchomieniu"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1166,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Collection and Delivery\".",
+              "dst": "Wykonaj „Zbiorcze wysyłanie i odbieranie”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Send and Receive\".",
+              "dst": "Wykonaj „Wyślij i odbierz”"
+            },
+            {"class_name": "Button", "ctrl_id": 1167, "control_subtype": "AutoCheckBox", "translate": true, "src": "Minimize.", "dst": "Minimalizuj okno"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Exit", "dst": "Przy zamykaniu"},
+            {"class_name": "Button", "ctrl_id": 1115, "control_subtype": "AutoCheckBox", "translate": true, "src": "Empty Trashbox.", "dst": "Opróżnij Kosz"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn unsent messages in Outbox.",
+              "dst": "Ostrzegaj o niewysłanych w Skrzynce nadawczej"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Sort messages to folders.",
+              "dst": "Filtruj wiadomości do folderów"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Warning", "dst": "Ostrzeżenia"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1132,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn opening these types of attachments",
+              "dst": "Ostrzegaj przed otwarciem tych załączników"
+            },
+            {"class_name": "Edit", "ctrl_id": 1133, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1134,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not allow executing these types",
+              "dst": "Blokuj uruchamianie tych typów plików"
+            },
+            {"class_name": "Edit", "ctrl_id": 1135, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1495,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn outgoing attachments, too.",
+              "dst": "Ostrzegaj też dla załączników wychodzących"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm posting to mailing lists.",
+              "dst": "Potwierdzaj wysyłkę na listy dyskusyjne"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1458,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm trashing mail items.",
+              "dst": "Potwierdzaj przenoszenie do Kosza"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1469,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn External Link.",
+              "dst": "Ostrzegaj przed linkami zewnętrznymi"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1488,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn drag and drop to Outbox.",
+              "dst": "Ostrzegaj przy upuszczaniu do Skrzynki nadawczej"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1489,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn reediting a message if \"From\" is not me.",
+              "dst": "Ostrzegaj przy edycji, jeśli „Od” to nie ja"
+            },
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Others", "dst": "Inne"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Instant Lock", "dst": "Szybka blokada"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1354,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Unlocking word",
+              "dst": "Hasło odblokowania"
+            },
+            {"class_name": "Button", "ctrl_id": 1355, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "Zmień"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Need when restoring from minimized window.",
+              "dst": "Wymagaj przy przywracaniu z minimalizacji"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Misc.", "dst": "Różne"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show only on tasktray when minimized.",
+              "dst": "Minimalizuj tylko do zasobnika systemowego"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show network error on the statusbar instead of a message box.",
+              "dst": "Pokazuj błędy sieci na pasku stanu zamiast w oknie"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1517,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Delete History for Search, etc.",
+              "dst": "Usuń historię wyszukiwania itp."
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1524,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Make it \"Default\" mail program.",
+              "dst": "Ustaw jako domyślny program pocztowy"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Tree/List",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Tree View", "dst": "Drzewo folderów"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Bring up the current mailbox on top.",
+              "dst": "Przenoś bieżącą skrzynkę na górę"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show unread number.",
+              "dst": "Pokazuj liczbę nieprzeczytanych"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Collapse tree items that were expanded while D&D.",
+              "dst": "Zwijaj foldery rozwinięte podczas przeciągania"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Folders",
+              "dst": "Przy zmianie folderu"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "Nic nie rób"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select Last Read Message",
+              "dst": "Zaznacz ostatnio czytaną"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select First Unread Message",
+              "dst": "Zaznacz pierwszą nieprzeczytaną"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Mailboxes",
+              "dst": "Przy zmianie skrzynki"
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "Nic nie rób"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 112,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\"",
+              "dst": "Zaznacz „Odebrane”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Tasks\"",
+              "dst": "Zaznacz „Zadania”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 121,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\" if \"Tasks\" is empty",
+              "dst": "„Odebrane”, jeśli „Zadania” puste"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "\"Tasks\" folder", "dst": "Folder „Zadania”"},
+            {"class_name": "Button", "ctrl_id": 122, "control_subtype": "AutoCheckBox", "translate": true, "src": "Always Visible.", "dst": "Zawsze widoczny"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1097,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Delete \"Done\" tasks after",
+              "dst": "Usuń zakończone zadania po"
+            },
+            {"class_name": "Edit", "ctrl_id": 1552, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 1553, "control_subtype": "TextStatic", "translate": true, "src": "days.", "dst": "dniach"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"Green\" tasks' count.",
+              "dst": "Pokazuj liczbę „zielonych” zadań"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1554,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add task name to Subject.",
+              "dst": "Dodaj nazwę zadania do Tematu"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "List View", "dst": "Lista wiadomości"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Message Orders",
+              "dst": "Kolejność wiadomości"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1072,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember Until Exit",
+              "dst": "Zapamiętaj do zamknięcia"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1073,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember After Exit",
+              "dst": "Zapamiętaj po zamknięciu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1074,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do not Remember",
+              "dst": "Nie zapamiętuj"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "If \"From\" is me, show \"--> To\" instead.",
+              "dst": "Gdy „Od” to ja, pokazuj „--> Do”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting priority items (Priority 1 or 2).",
+              "dst": "Chroń priorytetowe przed usunięciem (1 lub 2)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting flagged items.",
+              "dst": "Chroń oflagowane przed usunięciem"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting tasked items outside \"Tasks\".",
+              "dst": "Chroń zadania poza folderem „Zadania”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Unread Browsing",
+              "dst": "Przeglądanie nieprzeczytanych"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Keep current item in the middle.",
+              "dst": "Utrzymuj bieżący element na środku"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Pause at the last message in a folder.",
+              "dst": "Zatrzymuj na ostatniej wiadomości w folderze"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Double click to view a message.",
+              "dst": "Dwuklik otwiera wiadomość"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1557,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disallow dropping to outbox.",
+              "dst": "Blokuj upuszczanie do Skrzynki nadawczej"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tree items\nspacing",
+              "dst": "Odstęp\ndrzewa"
+            },
+            {"class_name": "Edit", "ctrl_id": 1571, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "List items\nspacing",
+              "dst": "Odstęp\nlisty"
+            },
+            {"class_name": "Edit", "ctrl_id": 1572, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Size%", "dst": "Rozm.%"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false, "move_by": 6},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1573,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "(default font)", "dst": "(czcionka domyślna)"}]
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Message View",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Action for URL/E-mail",
+              "dst": "Akcja dla URL/E-mail"
+            },
+            {"class_name": "Button", "ctrl_id": 1099, "control_subtype": "AutoRadioButton", "translate": true, "src": "Single Click", "dst": "Pojedynczy klik"},
+            {"class_name": "Button", "ctrl_id": 1100, "control_subtype": "AutoRadioButton", "translate": true, "src": "Double Click", "dst": "Dwuklik"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "URL", "dst": "URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1094,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open with Browser",
+              "dst": "Otwórz w przeglądarce"
+            },
+            {"class_name": "Button", "ctrl_id": 1095, "control_subtype": "AutoRadioButton", "translate": true, "src": "Copy URL", "dst": "Kopiuj URL"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1096,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do Nothing Special",
+              "dst": "Brak akcji"
+            },
+            {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use DDE", "dst": "Użyj DDE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "E-mail", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Compose E-mail",
+              "dst": "Napisz wiadomość"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Add to Address Book",
+              "dst": "Dodaj do książki"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1092,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Copy E-mail address",
+              "dst": "Kopiuj adres"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1093,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Do Nothing Special",
+              "dst": "Brak akcji"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Scroll Mode", "dst": "Przewijanie"},
+            {"class_name": "Button", "ctrl_id": 1087, "control_subtype": "AutoRadioButton", "translate": true, "src": "Smooth", "dst": "Płynne"},
+            {"class_name": "Button", "ctrl_id": 1088, "control_subtype": "AutoRadioButton", "translate": true, "src": "Skip", "dst": "Skokowe"},
+            {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "by Half Page", "dst": "O pół strony"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wheel amount", "dst": "Linie rolki"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0=Windows default)",
+              "dst": "(0=domyślne Windows)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Color", "dst": "Kolor"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Target", "dst": "Element"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Text", "dst": "Tekst"},
+                {"src": "Background", "dst": "Tło"},
+                {"src": "Cited Lines", "dst": "Cytowane wiersze"},
+                {"src": "Signature", "dst": "Podpis"},
+                {"src": "URL and E-mail", "dst": "URL i e-mail"},
+                {"src": "CRLF", "dst": "Koniec wiersza (CRLF)"},
+                {"src": "Tabs", "dst": "Tabulatory"},
+                {"src": "Control Codes", "dst": "Znaki sterujące"},
+                {"src": "Ruler", "dst": "Linijka"},
+                {"src": "Ruler Background", "dst": "Tło linijki"},
+                {"src": "Marked Lines", "dst": "Oznaczone wiersze"},
+                {"src": "Changed Mark", "dst": "Znacznik zmian"},
+                {"src": "UnderLine", "dst": "Podkreślenie"},
+                {"src": "Unread Count in TreeView", "dst": "Licznik nieprzeczytanych"},
+                {"src": "Attention:Red Background", "dst": "Uwaga: Czerwone tło"},
+                {"src": "Attention:Green Background", "dst": "Uwaga: Zielone tło"},
+                {"src": "Attention:Yellow Background", "dst": "Uwaga: Żółte tło"},
+                {"src": "Attention:Text", "dst": "Uwaga: Tekst"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1098, "control_subtype": "OwnerDrawButton", "translate": true, "src": "Color", "dst": "Kolor"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mark read immediately when opened.",
+              "dst": "Oznacz jako przeczytaną zaraz po otwarciu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Wrap long lines to fit the window.",
+              "dst": "Zawijaj długie wiersze do szerokości okna"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Operate 4way button by the cursor key.",
+              "dst": "Obsługuj przycisk 4-kierunkowy strzałkami"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always wheel scroll when focused.",
+              "dst": "Zawsze przewijaj kółkiem w aktywnym oknie"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1169,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat uuencode in body as an attachment.",
+              "dst": "Traktuj uuencode w treści jako załącznik"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1170,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat BinHex in body as an attachment.",
+              "dst": "Traktuj BinHex w treści jako załącznik"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1171,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Convert EUC messages.",
+              "dst": "Konwertuj wiadomości EUC"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always show Tab Sheets.",
+              "dst": "Zawsze pokazuj zakładki"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1468,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Large icon view for attachments.",
+              "dst": "Duże ikony dla załączników"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1529,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "\"Save & Open\" attachments by default.",
+              "dst": "Domyślnie „Zapisz i otwórz” załączniki"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1566,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Extract attachments from ms-tnef",
+              "dst": "Wyodrębnij załączniki z ms-tnef"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Spacing Between Lines", "dst": "Interlinia"},
+            {"class_name": "Edit", "ctrl_id": 1234, "control_subtype": "Edit", "translate": false},
+            {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "dots", "dst": "px", "widen_by": 4},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "HTML View", "dst": "Widok HTML"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1474,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Convert to plain text",
+              "dst": "Konwertuj na zwykły tekst"
+            },
+            {"class_name": "Button", "ctrl_id": 1475, "control_subtype": "AutoRadioButton", "translate": true, "src": "HTML View", "dst": "Widok HTML"},
+            {"class_name": "Button", "ctrl_id": 1476, "control_subtype": "AutoRadioButton", "translate": true, "src": "View Source", "dst": "Pokaż źródło"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "(text/html) as attachments",
+              "dst": "(text/html) jako załącznik"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use cache if offline",
+              "dst": "Użyj bufora offline"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "View HTML prior to Text",
+              "dst": "HTML przed tekstem",
+              "widen_by": 6
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reply/Forward as HTML",
+              "dst": "Odp./Prześlij jako HTML"
+            },
+            {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "AutoCheckBox", "translate": true, "src": "Disable Scripts", "dst": "Wyłącz skrypty"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not download pictures",
+              "dst": "Nie pobieraj obrazów"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1585,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable GPU (needs reboot)",
+              "dst": "Wył. GPU (wymaga restartu)"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Editor",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 1591, "control_subtype": "PushButton", "translate": true, "src": "Language", "dst": "Język"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1592,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "mode": "regex",
+              "rules": [{"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "Auto: $1, Nieznany ($2)"}, {"pattern": "^Auto:", "replace": "Auto:"}]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1282,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use inline HTML editor (MSHTML)",
+              "dst": "Używaj wbudowanego edytora HTML (MSHTML)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1578,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Automatically show the touch keyboard in tablet mode.",
+              "dst": "Pokazuj klawiaturę dotykową w trybie tabletu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1457,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Open IME Automatically. (if available)",
+              "dst": "Otwieraj IME automatycznie (jeśli dostępne)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Max Columns", "dst": "Maks. kolumn"},
+            {"class_name": "Edit", "ctrl_id": 1123, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to fit the window)",
+              "dst": "(0=szer. okna)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Formatting Columns",
+              "dst": "Kol. autoformatowania"
+            },
+            {"class_name": "Edit", "ctrl_id": 1122, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Tab Size",
+              "dst": "Rozm. tab.",
+              "widen_by": 24
+            },
+            {"class_name": "Edit", "ctrl_id": 1127, "control_subtype": "Edit", "translate": false, "move_by": 20},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Editing Options", "dst": "Opcje edycji"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Auto Indent",
+              "dst": "Automatyczne wcięcie"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Multibyte spaces, too",
+              "dst": "Uwzględnij spacje wielobajtowe"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Soft Tabs (uses spcs instead of a hardtab)",
+              "dst": "Miękkie tabulatory (spacje zamiast Tab)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1125,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Permit Caret After End of Line",
+              "dst": "Kursor za końcem wiersza"
+            },
+            {"class_name": "Button", "ctrl_id": 1126, "control_subtype": "AutoCheckBox", "translate": true, "src": "Free Caret", "dst": "Swobodny kursor"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Oidashi", "dst": "Oidashi"},
+            {"class_name": "Edit", "ctrl_id": 1137, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Burasage", "dst": "Burasage"},
+            {"class_name": "Edit", "ctrl_id": 1138, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Spelling Checker",
+              "dst": "Sprawdzanie pisowni"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1163,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Before Sending Message",
+              "dst": "Sprawdzaj przed wysłaniem"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Initial Font Size",
+              "dst": "Początkowy rozmiar czcionki"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1571,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "0 (unspecified)", "dst": "0 (nieokreślony)"},
+                {"src": "1 (smallest)", "dst": "1 (najmniejszy)"},
+                {"src": "4 (standard)", "dst": "4 (standardowy)"},
+                {"src": "7 (largest)", "dst": "7 (największy)"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1283,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use auto complete for To, Cc, and Bcc fields.",
+              "dst": "Autouzupełnianie pól Do, Dw i Udw"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Backup Interval",
+              "dst": "Autozapis co"
+            },
+            {"class_name": "Edit", "ctrl_id": 1124, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "sek."},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Display", "dst": "Wyświetlanie"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Changed Mark", "dst": "Znacznik zmian"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Tab and CRLF",
+              "dst": "Tab i CRLF",
+              "widen_by": 10
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Underline", "dst": "Podkreślenie"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoCheckBox", "translate": true, "src": "Line Pointer", "dst": "Wskaźnik wiersza"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1570,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always focus to the editor when composing.",
+              "dst": "Zawsze aktywuj edytor przy pisaniu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1473,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "External Editors",
+              "dst": "Edytory zewnętrzne"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Citation",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Citation Prefix (for Replying)",
+              "dst": "Prefiks cytatu (w odpowiedziach)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1353, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "With Name", "dst": "Z nazwą", "widen_by": 6},
+            {"class_name": "Button", "ctrl_id": 1081, "control_subtype": "AutoRadioButton", "translate": true, "src": "Part of E-mail", "dst": "Część e-maila"},
+            {"class_name": "Button", "ctrl_id": 1082, "control_subtype": "AutoRadioButton", "translate": true, "src": "Name", "dst": "Nazwa"},
+            {"class_name": "Button", "ctrl_id": 1083, "control_subtype": "AutoRadioButton", "translate": true, "src": "Initial", "dst": "Inicjały"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Other Prefixes: (separate by , )",
+              "dst": "Inne prefiksy (oddzielone , )"
+            },
+            {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add reply sequence number to Subject.",
+              "dst": "Dodaj numer odpowiedzi do Tematu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use template for replying.",
+              "dst": "Użyj szablonu odpowiedzi"
+            },
+            {"class_name": "Edit", "ctrl_id": 1086, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show Reference View.",
+              "dst": "Pokaż okno odniesienia"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use special template for forwarding.",
+              "dst": "Użyj osobnego szablonu przy przesyłaniu dalej"
+            },
+            {"class_name": "Edit", "ctrl_id": 1167, "control_subtype": "Edit", "translate": false}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Languages",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Language Settings",
+              "dst": "Ustawienia językowe"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Language", "dst": "Język"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "(Default)", "dst": "(Domyślny)"},
+                {"src": "US-ASCII (7bit ASCII)", "dst": "US-ASCII (7-bit ASCII)"},
+                {"src": "ISO-8859-1 (Latin1)", "dst": "ISO-8859-1 (Latin1)"},
+                {"src": "ISO-8859-2 (Latin2)", "dst": "ISO-8859-2 (Latin2)"},
+                {"src": "ISO-8859-15 (Latin9)", "dst": "ISO-8859-15 (Latin9)"},
+                {"src": "ISO-2022-JP (Japanese)", "dst": "ISO-2022-JP (Japoński)"},
+                {"src": "ks_c_5601-1987 (Korean UHC Windows)", "dst": "ks_c_5601-1987 (Koreański UHC Windows)"},
+                {"src": "ISO-2022-KR (Korean RFC1557)", "dst": "ISO-2022-KR (Koreański RFC1557)"},
+                {"src": "BIG5 (Chinese Traditional)", "dst": "BIG5 (Chiński tradycyjny)"},
+                {"src": "GB2312 (Chinese Simplified)", "dst": "GB2312 (Chiński uproszczony)"},
+                {"src": "GB18030 (Chinese National Standard)", "dst": "GB18030 (Chiński standard państwowy)"},
+                {"src": "HZ-GB-2312 (Chinese Simplified HZ)", "dst": "HZ-GB-2312 (Chiński uproszczony HZ)"},
+                {"src": "koi8-r (Russian koi8)", "dst": "koi8-r (Rosyjski koi8)"},
+                {"src": "koi8-u (Ukrainian koi8)", "dst": "koi8-u (Ukraiński koi8)"},
+                {"src": "Windows-1251 (Cyrillic)", "dst": "Windows-1251 (Cyrylica)"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1078, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Dodaj"},
+            {"class_name": "Button", "ctrl_id": 1079, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Usuń"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use for Composing",
+              "dst": "Używaj do pisania"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Implicit Charset for Incoming Messages.",
+              "dst": "Domyślny zestaw znaków dla przychodzących"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Font", "dst": "Czcionka"},
+            {"class_name": "Static", "ctrl_id": 1365, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "Zmień"},
+            {"class_name": "Button", "ctrl_id": 1367, "control_subtype": "PushButton", "translate": true, "src": "Back to Default", "dst": "Domyślna"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Print Size", "dst": "Rozm. druku"},
+            {"class_name": "Edit", "ctrl_id": 1364, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Pt. (0 for default)",
+              "dst": "pkt (0=domyślny)"
+            },
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "UNICODE font", "dst": "Czcionka UNICODE"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "Zestaw znaków"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Encoding", "dst": "Kodowanie"},
+            {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "ANSI code page used by the editor",
+              "dst": "Strona kodowa ANSI edytora"
+            },
+            {"class_name": "Edit", "ctrl_id": 1366, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to determine from the font)",
+              "dst": "(0=wg czcionki)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "Uwaga", "widen_by": 8},
+            {"class_name": "Edit", "ctrl_id": 1077, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not use MIME encoding in header. (not recommended)",
+              "dst": "Nie koduj nagłówka w MIME (niezalecane)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Replying Foreign Language Mail",
+              "dst": "Odpowiedź na pocztę w obcym języku"
+            },
+            {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "Domyślny"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "Zestaw oryginalny"
+            },
+            {"class_name": "Button", "ctrl_id": 1556, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Forwarding Foreign Language Mail",
+              "dst": "Przesyłanie dalej poczty w obcym języku"
+            },
+            {"class_name": "Button", "ctrl_id": 1557, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "Domyślny"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1558,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "Zestaw oryginalny"
+            },
+            {"class_name": "Button", "ctrl_id": 1559, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always use UTF-8(Unicode) for outgoing messages.",
+              "dst": "Zawsze używaj UTF-8 (Unicode) dla wychodzących"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Shortcut Keys",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Mail Reader: Main Window", "dst": "Poczta: Okno główne"},
+                {"src": "Mail Reader: Composing Window", "dst": "Poczta: Okno tworzenia"},
+                {"src": "Editor: Caret Movement", "dst": "Edytor: Ruch kursora"},
+                {"src": "Editor: Line Edit", "dst": "Edytor: Edycja wiersza"},
+                {"src": "Editor: Edit", "dst": "Edytor: Edycja"},
+                {"src": "Editor: Scroll", "dst": "Edytor: Przewijanie"},
+                {"src": "Editor: Find, Jump", "dst": "Edytor: Szukaj i skocz"}
+              ]
+            },
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1216,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [{"translate": true, "src": "Command Name", "dst": "Polecenie"}, {"translate": true, "src": "Comment", "dst": "Opis"}]
+                }
+              ],
+              "column_data": [
+                {"column_name": "Command Name", "translate": false, "items": []},
+                {
+                  "column_name": "Comment",
+                  "translate": true,
+                  "items": [
+                    {"src": "Delete Mail", "dst": "Usuń wiadomość"},
+                    {"src": "Empty Trash", "dst": "Opróżnij Kosz"},
+                    {"src": "Send Now", "dst": "Wyślij teraz"},
+                    {"src": "Reminder", "dst": "Przypomnienie"},
+                    {"src": "Send And Receive", "dst": "Wyślij i odbierz"},
+                    {"src": "Receive New Mail", "dst": "Odbierz nową pocztę"},
+                    {"src": "Send From Outbox", "dst": "Wyślij ze Skrzynki nadawczej"},
+                    {"src": "Remote Mailbox", "dst": "Zdalna skrzynka pocztowa"},
+                    {"src": "Collection And Delivery", "dst": "Zbiorcze wysyłanie i odbieranie"},
+                    {"src": "Compose Mail", "dst": "Nowa wiadomość"},
+                    {"src": "Compose To Reply Address", "dst": "Napisz na adres zwrotny"},
+                    {"src": "Compose To Addresses", "dst": "Napisz na wybrane adresy"},
+                    {"src": "Reply", "dst": "Odpowiedz"},
+                    {"src": "Reply To All", "dst": "Odpowiedz wszystkim"},
+                    {"src": "Reply To Selected Addresses", "dst": "Odpowiedz na wybrane adresy"},
+                    {"src": "Forward", "dst": "Prześlij dalej"},
+                    {"src": "Redirect", "dst": "Przekieruj"},
+                    {"src": "Forward As Attachment", "dst": "Prześlij dalej jako załącznik"},
+                    {"src": "Headlines Search", "dst": "Szukaj w nagłówkach"},
+                    {"src": "Mail Query", "dst": "Wyszukiwanie wiadomości"},
+                    {"src": "Reload Query Folder", "dst": "Odśwież folder wyszukiwania"},
+                    {"src": "View Related", "dst": "Pokaż powiązane wiadomości"},
+                    {"src": "Thread Mode", "dst": "Tryb wątków"},
+                    {"src": "Thread Tool", "dst": "Narzędzie wątkowania"},
+                    {"src": "Close Threads", "dst": "Zwiń wszystkie wątki"},
+                    {"src": "What's New", "dst": "Nowości"},
+                    {"src": "Open Thread", "dst": "Rozwiń wszystkie wątki"},
+                    {"src": "Toggle Flag", "dst": "Przełącz flagę"},
+                    {"src": "Assign Agent", "dst": "Przypisz zadanie Agenta"},
+                    {"src": "Need Reply", "dst": "Wymaga odpowiedzi"},
+                    {"src": "Follow the Topic", "dst": "Śledź wątek"},
+                    {"src": "Bookmark", "dst": "Zakładka"},
+                    {"src": "View Source", "dst": "Pokaż źródło"},
+                    {"src": "Show Headers", "dst": "Pokaż nagłówki"},
+                    {"src": "Write Memo", "dst": "Zapisz/pokaż notatkę"},
+                    {"src": "Mark Read", "dst": "Oznacz jako przeczytane"},
+                    {"src": "Mark Unread", "dst": "Oznacz jako nieprzeczytane"},
+                    {"src": "Direct Editing Mode", "dst": "Tryb edycji bezpośredniej"},
+                    {"src": "Select Read", "dst": "Zaznacz przeczytane"},
+                    {"src": "Select Unread", "dst": "Zaznacz nieprzeczytane"},
+                    {"src": "Select Flagged", "dst": "Zaznacz oflagowane"},
+                    {"src": "Rename Folder", "dst": "Zmień nazwę folderu"},
+                    {"src": "Maximize View", "dst": "Maksymalizuj podgląd"},
+                    {"src": "Change Layout", "dst": "Zmień układ"},
+                    {"src": "Mailing Lists Manager", "dst": "Menedżer list dyskusyjnych"},
+                    {"src": "Filtering Manager", "dst": "Menedżer reguł filtrowania"},
+                    {"src": "Sort to Folder", "dst": "Filtruj do folderów"},
+                    {"src": "Sort Selected Items", "dst": "Filtruj zaznaczone"},
+                    {"src": "Go Back", "dst": "Wstecz"},
+                    {"src": "Go Forward", "dst": "Dalej"},
+                    {"src": "Above Mail", "dst": "Poprzednia wiadomość"},
+                    {"src": "Below Mail", "dst": "Następna wiadomość"},
+                    {"src": "Scroll Down Mail", "dst": "Przewiń wiadomość w dół"},
+                    {"src": "Scroll Up Mail", "dst": "Przewiń wiadomość w górę"},
+                    {"src": "Previous Folder", "dst": "Poprzedni folder"},
+                    {"src": "Go to Original", "dst": "Przejdź do oryginału"},
+                    {"src": "Quick Access", "dst": "Szybki dostęp"},
+                    {"src": "General Setup", "dst": "Ustawienia ogólne"},
+                    {"src": "Mailbox Setup", "dst": "Ustawienia skrzynki"},
+                    {"src": "Save Message", "dst": "Zapisz wiadomość"},
+                    {"src": "Import", "dst": "Importuj"},
+                    {"src": "Export", "dst": "Eksportuj"},
+                    {"src": "Print", "dst": "Drukuj"},
+                    {"src": "Print Preview", "dst": "Podgląd wydruku"},
+                    {"src": "Switch Mailbox", "dst": "Przełącz skrzynkę"},
+                    {"src": "Swtch Profiles", "dst": "Przełącz profil"},
+                    {"src": "Go Next Mailbox", "dst": "Następna skrzynka"},
+                    {"src": "Go Previous Mailbox", "dst": "Poprzednia skrzynka"},
+                    {"src": "Property", "dst": "Właściwości"},
+                    {"src": "Save To Outbox", "dst": "Zapisz w Skrzynce nadawczej"},
+                    {"src": "Save To Draft", "dst": "Zapisz w Szkicach"},
+                    {"src": "External Edit", "dst": "Edytor zewnętrzny"},
+                    {"src": "Up", "dst": "W górę"},
+                    {"src": "Left", "dst": "W lewo"},
+                    {"src": "Right", "dst": "W prawo"},
+                    {"src": "Down", "dst": "W dół"},
+                    {"src": "Word Left", "dst": "Słowo w lewo"},
+                    {"src": "Word Right", "dst": "Słowo w prawo"},
+                    {"src": "Top Of Line", "dst": "Początek wiersza"},
+                    {"src": "End Of Line", "dst": "Koniec wiersza"},
+                    {"src": "Left Side", "dst": "Lewa krawędź"},
+                    {"src": "Right Side", "dst": "Prawa krawędź"},
+                    {"src": "Back Space", "dst": "Backspace"},
+                    {"src": "Delete", "dst": "Usuń"},
+                    {"src": "Control Code", "dst": "Kod sterujący"},
+                    {"src": "Tab", "dst": "Tabulator"},
+                    {"src": "Toggle Case", "dst": "Zmień wielkość liter (słowo)"},
+                    {"src": "Toggle Case Char", "dst": "Zmień wielkość liter (znak)"},
+                    {"src": "Delete After", "dst": "Usuń do końca wiersza"},
+                    {"src": "Delete Top", "dst": "Usuń do początku wiersza"},
+                    {"src": "Word BS", "dst": "Usuń słowo przed kursorem"},
+                    {"src": "Delete Word", "dst": "Usuń słowo"},
+                    {"src": "Repeat", "dst": "Powtórz"},
+                    {"src": "Paste Search String", "dst": "Wstaw szukany tekst"},
+                    {"src": "Time Stamp", "dst": "Data i godzina"},
+                    {"src": "CRLF", "dst": "Nowy wiersz (CRLF)"},
+                    {"src": "Delete Line", "dst": "Usuń wiersz"},
+                    {"src": "Insert Below", "dst": "Wstaw wiersz poniżej"},
+                    {"src": "Insert Above", "dst": "Wstaw wiersz powyżej"},
+                    {"src": "Duplicate Line", "dst": "Powiel wiersz"},
+                    {"src": "Mark Line", "dst": "Oznacz wiersz"},
+                    {"src": "Pop Line", "dst": "Przywróć usunięty wiersz"},
+                    {"src": "Insert/Overwrite", "dst": "Wstawianie/Nadpisywanie"},
+                    {"src": "Auto Formatting", "dst": "Autoformatowanie"},
+                    {"src": "Copy", "dst": "Kopiuj"},
+                    {"src": "Cut", "dst": "Wytnij"},
+                    {"src": "Paste", "dst": "Wklej"},
+                    {"src": "Cite and Paste", "dst": "Wklej jako cytat"},
+                    {"src": "Append Copy", "dst": "Kopiuj i dopisz do schowka"},
+                    {"src": "Append Cut", "dst": "Wytnij i dopisz do schowka"},
+                    {"src": "Undo", "dst": "Cofnij"},
+                    {"src": "Redo", "dst": "Ponów"},
+                    {"src": "StepDo", "dst": "Krokowe Cofnij/Ponów"},
+                    {"src": "Begin Selection", "dst": "Rozpocznij zaznaczanie"},
+                    {"src": "Box Begin", "dst": "Zaznaczanie blokowe"},
+                    {"src": "Paste Box", "dst": "Wklej blok tekstu"},
+                    {"src": "Convert", "dst": "Konwertuj"},
+                    {"src": "Center", "dst": "Wyśrodkuj"},
+                    {"src": "Sort", "dst": "Sortuj"},
+                    {"src": "Indent", "dst": "Zwiększ wcięcie"},
+                    {"src": "UnIndent", "dst": "Zmniejsz wcięcie"},
+                    {"src": "Append String", "dst": "Dołącz ciąg"},
+                    {"src": "Select All", "dst": "Zaznacz wszystko"},
+                    {"src": "Copy To File", "dst": "Kopiuj do pliku"},
+                    {"src": "Paste from File", "dst": "Wklej z pliku"},
+                    {"src": "Append To File", "dst": "Dołącz do pliku"},
+                    {"src": "Format", "dst": "Formatuj akapit"},
+                    {"src": "Deformat", "dst": "Usuń formatowanie"},
+                    {"src": "Discard Clipboard History", "dst": "Usuń z historii schowka"},
+                    {"src": "Paste From History", "dst": "Wklej z historii schowka"},
+                    {"src": "Roll Up", "dst": "Przewiń w górę"},
+                    {"src": "Roll Down", "dst": "Przewiń w dół"},
+                    {"src": "Roll Up Fixed", "dst": "Przewiń w górę (stały kursor)"},
+                    {"src": "Roll Down Fixed", "dst": "Przewiń w dół (stały kursor)"},
+                    {"src": "Roll Up Fast", "dst": "Szybkie przewijanie w górę"},
+                    {"src": "Roll Down Fast", "dst": "Szybkie przewijanie w dół"},
+                    {"src": "Rollup Reference", "dst": "Przewiń odniesienie w górę"},
+                    {"src": "Rolldown Reference", "dst": "Przewiń odniesienie w dół"},
+                    {"src": "Rollup Both", "dst": "Przewiń oba okna w górę"},
+                    {"src": "Rolldown Both", "dst": "Przewiń oba okna w dół"},
+                    {"src": "Page up", "dst": "Strona w górę"},
+                    {"src": "Page down", "dst": "Strona w dół"},
+                    {"src": "Pageup Half", "dst": "Pół strony w górę"},
+                    {"src": "Pagedown Half", "dst": "Pół strony w dół"},
+                    {"src": "Roll Left", "dst": "Przewiń w lewo"},
+                    {"src": "Roll Right", "dst": "Przewiń w prawo"},
+                    {"src": "Auto Rollup", "dst": "Autoprzewijanie w górę"},
+                    {"src": "Auto Rolldown", "dst": "Autoprzewijanie w dół"},
+                    {"src": "Make Top", "dst": "Wiersz na górę okna"},
+                    {"src": "Make Bottom", "dst": "Wiersz na dół okna"},
+                    {"src": "Make Middle", "dst": "Wyśrodkuj wiersz"},
+                    {"src": "Top Of Text", "dst": "Początek tekstu"},
+                    {"src": "End Of Text", "dst": "Koniec tekstu"},
+                    {"src": "Go To Line", "dst": "Przejdź do wiersza"},
+                    {"src": "Previous Position", "dst": "Poprzednia pozycja"},
+                    {"src": "Next Mark", "dst": "Następny znacznik"},
+                    {"src": "Prev Mark", "dst": "Poprzedni znacznik"},
+                    {"src": "Clear Marks", "dst": "Wyczyść znaczniki"},
+                    {"src": "Top Of Window", "dst": "Góra okna"},
+                    {"src": "Bottom Of Window", "dst": "Dół okna"},
+                    {"src": "The Other Paren", "dst": "Pasujący nawias"},
+                    {"src": "Find", "dst": "Znajdź"},
+                    {"src": "Search Backward", "dst": "Szukaj wstecz"},
+                    {"src": "Find Next", "dst": "Znajdź następny"},
+                    {"src": "Find Previous", "dst": "Znajdź poprzedni"},
+                    {"src": "Replace", "dst": "Zamień"},
+                    {"src": "Replace Again", "dst": "Zamień ponownie"},
+                    {"src": "Get Search String", "dst": "Pobierz tekst do szukania"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key Assignment (up to two)",
+              "dst": "Przypisane klawisze (maks. 2)",
+              "widen_by": 20
+            },
+            {"class_name": "ListBox", "ctrl_id": 1217, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Usuń"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key combination to Add",
+              "dst": "Kombinacja do dodania"
+            },
+            {"class_name": "Edit", "ctrl_id": 1231, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Dodaj"},
+            {"class_name": "Button", "ctrl_id": 1220, "control_subtype": "PushButton", "translate": true, "src": "TAB", "dst": "TAB"},
+            {"class_name": "Button", "ctrl_id": 1221, "control_subtype": "PushButton", "translate": true, "src": "Enter", "dst": "Enter"},
+            {"class_name": "Button", "ctrl_id": 1222, "control_subtype": "PushButton", "translate": true, "src": "ESC", "dst": "ESC"},
+            {"class_name": "Button", "ctrl_id": 1223, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "Wyczyść"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Description", "dst": "Szczegóły"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1224,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "rules": [
+                {"src": "Delete the selected message items", "dst": "Usuwa zaznaczone wiadomości"},
+                {"src": "Empty Trash box", "dst": "Opróżnia folder Kosz"},
+                {"src": "Send the currently editing message immediately.", "dst": "Natychmiast wysyła edytowaną wiadomość"},
+                {
+                  "src": "Save the current outgoing message as a \"Reminder\" for yourself.",
+                  "dst": "Zapisuje bieżącą wiadomość wychodzącą jako „Przypomnienie” dla siebie"
+                },
+                {"src": "Send and receive messages", "dst": "Wysyła i odbiera wiadomości"},
+                {"src": "Retrieve new messages from the server", "dst": "Pobiera nowe wiadomości z serwera"},
+                {"src": "Send outgoing messages from Outbox", "dst": "Wysyła oczekujące wiadomości ze Skrzynki nadawczej"},
+                {"src": "List messages on the server", "dst": "Wyświetla listę wiadomości na serwerze zdalnym"},
+                {"src": "Send and receive messages for multiple mailboxes", "dst": "Wysyła i odbiera wiadomości dla wielu skrzynek pocztowych jednocześnie"},
+                {"src": "Compose new message", "dst": "Tworzy nową wiadomość e-mail"},
+                {
+                  "src": "Compose new message to the replying address of the selected message",
+                  "dst": "Tworzy nową wiadomość na adres zwrotny zaznaczonej wiadomości"
+                },
+                {"src": "Compose to the selected addresses in the selected message", "dst": "Tworzy wiadomość na adresy zaznaczone w bieżącej wiadomości"},
+                {"src": "Reply to the selected message", "dst": "Odpowiada na zaznaczoną wiadomość"},
+                {
+                  "src": "Reply to not only the replying address but also the addresses in \"To\" and \"Cc\" field",
+                  "dst": "Odpowiada nadawcy oraz wszystkim adresatom z pól „Do” i „Dw”"
+                },
+                {"src": "Reply to the selected e-mail addresses", "dst": "Odpowiada na zaznaczone adresy e-mail"},
+                {"src": "Forward the selected message to others", "dst": "Przesyła zaznaczoną wiadomość dalej do innych odbiorców"},
+                {
+                  "src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact",
+                  "dst": "Przekierowuje zaznaczoną wiadomość z zachowaniem oryginalnych pól „Od”, „Do” itp."
+                },
+                {
+                  "src": "Forward the selected message as \"message/rfc822\" attachments",
+                  "dst": "Przesyła zaznaczoną wiadomość dalej jako załącznik „message/rfc822”"
+                },
+                {"src": "Go to the Headlines Search bar at the right top.", "dst": "Przechodzi do paska wyszukiwania nagłówków w prawym górnym rogu"},
+                {
+                  "src": "Search the specified string in e-mail messages and show results",
+                  "dst": "Wyszukuje podany ciąg znaków w wiadomościach i wyświetla wyniki"
+                },
+                {
+                  "src": "Query again on the Query Result or a saved Query folder.",
+                  "dst": "Ponawia wyszukiwanie w folderze Wyniki wyszukiwania lub zapisanym folderze zapytań"
+                },
+                {"src": "View only the related messages to the current message", "dst": "Wyświetla wyłącznie wiadomości powiązane z bieżącą wiadomością"},
+                {"src": "Toggle message-threading mode", "dst": "Przełącza tryb wyświetlania wątków dyskusji"},
+                {"src": "Associate a selected message to another as a child thread", "dst": "Łączy zaznaczoną wiadomość z inną jako wątek podrzędny"},
+                {"src": "Close all the message threads of the current folder", "dst": "Zwija wszystkie wątki dyskusji w bieżącym folderze"},
+                {"src": "List recently arrived messages", "dst": "Wyświetla listę ostatnio odebranych wiadomości"},
+                {"src": "Open all the message threads of the current folder", "dst": "Rozwija wszystkie wątki dyskusji w bieżącym folderze"},
+                {"src": "Toggle Flag on the selected messages", "dst": "Przełącza flagę dla zaznaczonych wiadomości"},
+                {"src": "Assign Agent to the selected messages.", "dst": "Przypisuje zadanie Agenta do zaznaczonych wiadomości"},
+                {"src": "Mark as \"Need Reply\" Task.", "dst": "Oznacza jako zadanie „Wymaga odpowiedzi”"},
+                {"src": "Mark as \"Follow the Topic\" Task.", "dst": "Oznacza jako zadanie „Śledź wątek”"},
+                {"src": "Assign Agent with a \"Bookmark\" task to the selected messages.", "dst": "Przypisuje zaznaczonym wiadomościom zadanie „Zakładka”"},
+                {"src": "View a source of the current E-mail message", "dst": "Wyświetla oryginalny kod źródłowy bieżącej wiadomości"},
+                {"src": "Show the header part of the message", "dst": "Wyświetla pełne nagłówki techniczne wiadomości"},
+                {"src": "Write or view a memo associated to the current message.", "dst": "Tworzy lub wyświetla notatkę powiązaną z bieżącą wiadomością"},
+                {"src": "Mark the selected messages read", "dst": "Oznacza zaznaczone wiadomości jako przeczytane"},
+                {"src": "Mark the selected messages unread", "dst": "Oznacza zaznaczone wiadomości jako nieprzeczytane"},
+                {"src": "Toggle direct editing mode", "dst": "Przełącza tryb bezpośredniej edycji treści wiadomości"},
+                {"src": "Select all the read messages in the folder", "dst": "Zaznacza wszystkie przeczytane wiadomości w bieżącym folderze"},
+                {"src": "Select all the unread messages in the folder.", "dst": "Zaznacza wszystkie nieprzeczytane wiadomości w bieżącym folderze"},
+                {"src": "Select all the flagged messages in the folder", "dst": "Zaznacza wszystkie oflagowane wiadomości w bieżącym folderze"},
+                {"src": "Change the name of the current folder", "dst": "Zmienia nazwę bieżącego folderu"},
+                {
+                  "src": "Toggle the size of the message view between maximized and normal",
+                  "dst": "Przełącza rozmiar panelu podglądu wiadomości między zmaksymalizowanym a normalnym"
+                },
+                {"src": "Change the layout of the views.", "dst": "Zmienia układ paneli okna"},
+                {"src": "Maintain subscription information of mailing lists", "dst": "Zarządza informacjami o subskrypcji list dyskusyjnych"},
+                {"src": "Maintain sorting/filtering rules", "dst": "Zarządza regułami sortowania i filtrowania poczty"},
+                {
+                  "src": "Sort messages from Inbox and Sent box to folders according to the sorting rules",
+                  "dst": "Sortuje wiadomości z folderów Odebrane i Wysłane według reguł filtrowania"
+                },
+                {
+                  "src": "Sort the selected message items to folders according to the sorting rules",
+                  "dst": "Sortuje zaznaczone wiadomości do folderów według reguł filtrowania"
+                },
+                {"src": "Go back to the previously read message", "dst": "Wraca do poprzednio czytanej wiadomości"},
+                {"src": "Go forward to the next read message", "dst": "Przechodzi do następnej czytanej wiadomości"},
+                {"src": "Select above message in the list", "dst": "Zaznacza wiadomość powyżej na liście"},
+                {"src": "Select below message in the list", "dst": "Zaznacza wiadomość poniżej na liście"},
+                {
+                  "src": "Scroll down the current message and mark read at the end",
+                  "dst": "Przewija bieżącą wiadomość w dół i oznacza jako przeczytaną na końcu"
+                },
+                {"src": "Scroll up the current message", "dst": "Przewija bieżącą wiadomość w górę"},
+                {"src": "Select previously open folder.", "dst": "Wybiera poprzednio otwarty folder"},
+                {"src": "Open the original message this item links.", "dst": "Otwiera oryginalną wiadomość, do której prowadzi ten odnośnik"},
+                {
+                  "src": "Open the message recently double-clicked or composed and saved.",
+                  "dst": "Otwiera ostatnio przeglądaną lub utworzoną i zapisaną wiadomość"
+                },
+                {"src": "Set up general preferences", "dst": "Konfiguruje ogólne ustawienia programu"},
+                {"src": "Set up mailbox preferences", "dst": "Konfiguruje ustawienia bieżącej skrzynki pocztowej"},
+                {"src": "Save the active message", "dst": "Zapisuje aktywną wiadomość"},
+                {"src": "Import e-mail messages from external files", "dst": "Importuje wiadomości e-mail z plików zewnętrznych"},
+                {"src": "Export e-mail messages to external files", "dst": "Eksportuje wiadomości e-mail do plików zewnętrznych"},
+                {"src": "Print the active document", "dst": "Drukuje aktywny dokument"},
+                {"src": "Display full pages", "dst": "Wyświetla pełne strony na podglądzie wydruku"},
+                {"src": "Switch to other mailboxes", "dst": "Przełącza na inną skrzynkę pocztową"},
+                {"src": "Switch to another profile in the current mailbox.", "dst": "Przełącza na inny profil w bieżącej skrzynce pocztowej"},
+                {"src": "Open next mailbox.", "dst": "Otwiera następną skrzynkę pocztową"},
+                {"src": "Open previous mailbox.", "dst": "Otwiera poprzednią skrzynkę pocztową"},
+                {"src": "Show the property of the selected item", "dst": "Wyświetla właściwości zaznaczonego elementu"},
+                {"src": "Save the currently editing message to Outbox", "dst": "Zapisuje edytowaną wiadomość w Skrzynce nadawczej"},
+                {"src": "Save the currently editing message to Draft box", "dst": "Zapisuje edytowaną wiadomość w folderze Szkice"},
+                {"src": "Switch the mailbox that will be used to send this message.", "dst": "Zmienia skrzynkę pocztową używaną do wysłania tej wiadomości"},
+                {"src": "Edit the current message by an external editor", "dst": "Edytuje bieżącą wiadomość w zewnętrznym edytorze tekstu"},
+                {"src": "Move the caret up", "dst": "Przesuwa kursor o wiersz w górę"},
+                {"src": "Move the caret left", "dst": "Przesuwa kursor o znak w lewo"},
+                {"src": "Move the caret right", "dst": "Przesuwa kursor o znak w prawo"},
+                {"src": "Move the caret down", "dst": "Przesuwa kursor o wiersz w dół"},
+                {"src": "Move the caret left by word", "dst": "Przesuwa kursor o słowo w lewo"},
+                {"src": "Move the caret right by word", "dst": "Przesuwa kursor o słowo w prawo"},
+                {"src": "Move the caret to the top of a line", "dst": "Przesuwa kursor na początek wiersza"},
+                {"src": "Move the caret to the end of a line", "dst": "Przesuwa kursor na koniec wiersza"},
+                {"src": "Move the caret to the left side of the window", "dst": "Przesuwa kursor do lewej krawędzi okna"},
+                {"src": "Move the caret to the right side of the window", "dst": "Przesuwa kursor do prawej krawędzi okna"},
+                {"src": "Delete a character before the caret", "dst": "Usuwa znak przed kursorem"},
+                {"src": "Delete a character at the caret", "dst": "Usuwa znak w pozycji kursora"},
+                {"src": "Input control code", "dst": "Wstawia kod sterujący"},
+                {"src": "Input Tab", "dst": "Wstawia znak tabulacji"},
+                {
+                  "src": "Toggle upper/lower case the word where the caret is at or the selection.",
+                  "dst": "Zmienia wielkość liter w słowie pod kursorem lub zaznaczeniu"
+                },
+                {"src": "Toggle upper/lower case the character where the caret is at", "dst": "Zmienia wielkość litery w pozycji kursora"},
+                {"src": "Delete from the caret to EOL", "dst": "Usuwa tekst od kursora do końca wiersza"},
+                {"src": "Delete from the caret to TOL", "dst": "Usuwa tekst od kursora do początku wiersza"},
+                {"src": "Delete a word before the caret.", "dst": "Usuwa słowo przed kursorem"},
+                {"src": "Delete a word at the caret", "dst": "Usuwa słowo w pozycji kursora"},
+                {"src": "Repeat the character at the caret", "dst": "Powtarza znak w pozycji kursora"},
+                {"src": "Insert the current search string at the caret", "dst": "Wstawia bieżący szukany tekst w pozycji kursora"},
+                {"src": "Insert the current date  time at the caret", "dst": "Wstawia bieżącą datę i godzinę w pozycji kursora"},
+                {"src": "Insert CRLF", "dst": "Wstawia znak końca wiersza (CRLF)"},
+                {"src": "Delete the current line", "dst": "Usuwa bieżący wiersz"},
+                {"src": "Insert an empty line below the caret", "dst": "Wstawia pusty wiersz poniżej kursora"},
+                {"src": "Insert an empty line above the caret", "dst": "Wstawia pusty wiersz powyżej kursora"},
+                {"src": "Duplicate the current line", "dst": "Powiela bieżący wiersz"},
+                {"src": "Toggle the mark of the current line", "dst": "Przełącza oznaczenie bieżącego wiersza"},
+                {"src": "Retrieve the deleted line from the stack", "dst": "Przywraca ostatnio usunięty wiersz ze stosu"},
+                {"src": "Toggle Insert/Overwrite mode", "dst": "Przełącza tryb Wstawianie/Nadpisywanie"},
+                {"src": "Toggle Auto Formatting mode", "dst": "Przełącza tryb automatycznego formatowania akapitów"},
+                {"src": "Copy the selection and put it on the Clipboard", "dst": "Kopiuje zaznaczenie i umieszcza je w schowku"},
+                {"src": "Cut the selection and put it on the Clipboard", "dst": "Wycina zaznaczenie i umieszcza je w schowku"},
+                {"src": "Insert Clipboard contents", "dst": "Wstawia zawartość schowka"},
+                {
+                  "src": "Paste text adding citation prefix at each top of a line",
+                  "dst": "Wkleja tekst z dodaniem prefiksu cytowania na początku każdego wiersza"
+                },
+                {"src": "Delete the selection", "dst": "Usuwa zaznaczony fragment"},
+                {"src": "Append the selection to the clipboard.", "dst": "Dopisuje zaznaczenie na końcu schowka"},
+                {"src": "Cut and append the selection to the clipboard", "dst": "Wycina zaznaczenie i dopisuje je na końcu schowka"},
+                {"src": "Undo the last action", "dst": "Cofa ostatnią czynność"},
+                {"src": "Redo the previously undone action", "dst": "Ponawia wcześniej cofniętą czynność"},
+                {"src": "Repeat the last action", "dst": "Powtarza ostatnią czynność"},
+                {"src": "Undo/Redo by the specified steps", "dst": "Cofa lub ponawia operacje o określoną liczbę kroków"},
+                {"src": "Begin the selection", "dst": "Rozpoczyna zaznaczanie tekstu"},
+                {"src": "Begin the box selection", "dst": "Rozpoczyna prostokątne zaznaczanie blokowe tekstu"},
+                {"src": "Paste a box text previously copied or cut", "dst": "Wkleja wcześniej skopiowany lub wycięty blok tekstu"},
+                {"src": "Convert the selection", "dst": "Konwertuje zaznaczony tekst"},
+                {"src": "Bring the selection to the center", "dst": "Wyśrodkowuje zaznaczony tekst"},
+                {"src": "Bring the selection to the left", "dst": "Wyrównuje zaznaczony tekst do lewej krawędzi"},
+                {"src": "Bring the selection to the right", "dst": "Wyrównuje zaznaczony tekst do prawej krawędzi"},
+                {"src": "Sort the selection", "dst": "Sortuje zaznaczone wiersze"},
+                {"src": "Indent the selection by one level", "dst": "Zwiększa wcięcie zaznaczonego tekstu o jeden poziom"},
+                {"src": "UnIndent the selection by one level", "dst": "Zmniejsza wcięcie zaznaczonego tekstu o jeden poziom"},
+                {"src": "Append specified string at the top/end of the selection", "dst": "Dodaje określony ciąg znaków na początku lub końcu zaznaczenia"},
+                {"src": "Select entirely", "dst": "Zaznacza cały tekst"},
+                {"src": "Copy the selection to a file", "dst": "Kopiuje zaznaczony fragment do pliku"},
+                {"src": "Paste an existing text file at the caret position", "dst": "Wstawia zawartość pliku tekstowego w pozycji kursora"},
+                {"src": "Append the selection to an existing file", "dst": "Dopisuje zaznaczony fragment na końcu istniejącego pliku"},
+                {
+                  "src": "Format the selection or a text block which ends with an empty line",
+                  "dst": "Formatuje zaznaczenie lub blok tekstu zakończony pustym wierszem"
+                },
+                {
+                  "src": "Remove return codes from the selection or a text block which ends with an empty line",
+                  "dst": "Usuwa znaki podziału wiersza z zaznaczenia lub bloku tekstu zakończonego pustym wierszem"
+                },
+                {"src": "Discard one entry from the clipboard history", "dst": "Usuwa jeden wpis z historii schowka"},
+                {"src": "Paste from the clipboard history", "dst": "Wkleja zawartość z historii schowka"},
+                {"src": "Scroll up the window", "dst": "Przewija okno w górę"},
+                {"src": "Scroll down the window", "dst": "Przewija okno w dół"},
+                {"src": "Scroll up the window fixing the caret position", "dst": "Przewija w górę z zachowaniem pozycji kursora"},
+                {"src": "Scroll down the window fixing the caret position", "dst": "Przewija w dół z zachowaniem pozycji kursora"},
+                {"src": "Scroll up fast", "dst": "Szybko przewija okno w górę"},
+                {"src": "Scroll down fast", "dst": "Szybko przewija okno w dół"},
+                {"src": "Scroll up the reference window", "dst": "Przewija okno odniesienia w górę"},
+                {"src": "Scroll down the reference window", "dst": "Przewija okno odniesienia w dół"},
+                {"src": "Scroll up both the current window and the reference window", "dst": "Przewija razem bieżące okno oraz okno odniesienia w górę"},
+                {"src": "Scroll down both the current window and the reference window", "dst": "Przewija razem bieżące okno oraz okno odniesienia w dół"},
+                {"src": "Page up", "dst": "Przewija o jedną stronę w górę"},
+                {"src": "Page down", "dst": "Przewija o jedną stronę w dół"},
+                {"src": "Page up by a half of a page", "dst": "Przewija o pół strony w górę"},
+                {"src": "Page down by a half of a page", "dst": "Przewija o pół strony w dół"},
+                {"src": "Scroll left", "dst": "Przewija w lewo"},
+                {"src": "Scroll right", "dst": "Przewija w prawo"},
+                {"src": "Scroll up slowly until any key is hit", "dst": "Powoli przewija w górę aż do naciśnięcia klawisza"},
+                {"src": "Bring the caret line top", "dst": "Przesuwa wiersz kursora na górę okna"},
+                {"src": "Bring the caret line bottom", "dst": "Przesuwa wiersz kursora na dół okna"},
+                {"src": "Bring the caret line middle", "dst": "Wyśrodkowuje wiersz kursora w oknie"},
+                {"src": "Go to the top of the text", "dst": "Przechodzi na początek tekstu"},
+                {"src": "Go to the end of the text", "dst": "Przechodzi na koniec tekstu"},
+                {"src": "Go to the specified line number", "dst": "Przechodzi do podanego numeru wiersza"},
+                {
+                  "src": "Go back to the position the caret was located before the last jumping command",
+                  "dst": "Wraca do pozycji kursora przed ostatnim skokiem"
+                },
+                {"src": "Go to the next marked line", "dst": "Przechodzi do następnego oznaczonego wiersza"},
+                {"src": "Go to the previous marked line", "dst": "Przechodzi do poprzedniego oznaczonego wiersza"},
+                {"src": "Clear all the marks in the selection or in the entire text", "dst": "Czyści wszystkie znaczniki w zaznaczeniu lub całym tekście"},
+                {"src": "Move the caret to the top of the window", "dst": "Przesuwa kursor na górę okna"},
+                {"src": "Move the caret to the bottom of the window", "dst": "Przesuwa kursor na dół okna"},
+                {"src": "Move the caret to the corresponding parenthesis", "dst": "Przesuwa kursor do pasującego nawiasu"},
+                {"src": "Find the specified text", "dst": "Wyszukuje podany tekst"},
+                {"src": "Search a specified string in backward direction", "dst": "Wyszukuje podany ciąg znaków wstecz"},
+                {"src": "Search next candidate", "dst": "Wyszukuje następne dopasowanie"},
+                {"src": "Search previous candidate", "dst": "Wyszukuje poprzednie dopasowanie"},
+                {"src": "Replace specific text with different text", "dst": "Zastępuje określony tekst innym tekstem"},
+                {"src": "Repeat the last replacing operation", "dst": "Powtarza ostatnią operację zamiany"},
+                {
+                  "src": "Retrieve words from the caret position repeatedly and set it as a search string",
+                  "dst": "Pobiera kolejne słowa od pozycji kursora jako tekst do szukania"
+                }
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Ctrl+", "dst": "Ctrl+"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Two stroke keys",
+              "dst": "Skróty dwuklawiszowe"
+            },
+            {"class_name": "Edit", "ctrl_id": 1370, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1225, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show Menu After", "dst": "Pokaż menu po"},
+            {"class_name": "Edit", "ctrl_id": 1226, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "ms.", "dst": "ms"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Keywords",
+          "translate": false,
+          "children": [
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group", "dst": "Grupa", "widen_by": 10},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Standard", "dst": "Standardowe"},
+                {"src": "HTML tags", "dst": "Znaczniki HTML"},
+                {"src": "HTML parameters", "dst": "Parametry HTML"}
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Comment", "dst": "Opis"},
+            {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME type", "dst": "Typ MIME"},
+            {"class_name": "ComboBox", "ctrl_id": 1111, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Edit", "ctrl_id": 1079, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "Zestaw znaków"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords", "dst": "Słowa kluczowe"},
+            {"class_name": "ListBox", "ctrl_id": 1369, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1102, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Dodaj"},
+            {"class_name": "Button", "ctrl_id": 1103, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Usuń"},
+            {"class_name": "Button", "ctrl_id": 1104, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "Zamień"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keyword", "dst": "Słowo", "widen_by": 10},
+            {"class_name": "Edit", "ctrl_id": 1368, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1108, "control_subtype": "AutoCheckBox", "translate": true, "src": "Color", "dst": "Kolor", "widen_by": 8},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Keyword",
+              "dst": "Kolor słowa kluczowego",
+              "move_by": 10
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "Pogrubienie"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Case Sensitive",
+              "dst": "Rozróżniaj wielkość liter"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Comment Block", "dst": "Blok komentarza"},
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1101,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "Begin", "dst": "Początek"},
+                    {"translate": true, "src": "End", "dst": "Koniec"},
+                    {"translate": true, "src": "Col", "dst": "Kol."},
+                    {"translate": true, "src": "Bld", "dst": "Pogr."}
+                  ]
+                }
+              ],
+              "__COMMENT__": "Uwaga: column_data musi zaczynać się od Y/N!",
+              "column_data": [
+                {"column_name": "Col", "translate": true, "items": [{"src": "Yes", "dst": "Y Tak"}, {"src": "No", "dst": "N Nie"}]},
+                {"column_name": "Bld", "translate": true, "items": [{"src": "Yes", "dst": "Y Tak"}, {"src": "No", "dst": "N Nie"}]}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1105, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Dodaj"},
+            {"class_name": "Button", "ctrl_id": 1106, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Usuń"},
+            {"class_name": "Button", "ctrl_id": 1107, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "Zamień"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Begin with", "dst": "Zaczyna się od"},
+            {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "End with", "dst": "Kończy się na"},
+            {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Comment Block",
+              "dst": "Kolor bloku"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords in Block", "dst": "Słowa w bloku"},
+            {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Colored", "dst": "Kolorowe"},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "Pogrubienie"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Send",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Send from Outbox",
+              "dst": "Wysyłanie ze Skrzynki nadawczej"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1138,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "(Disabled)Send from all Outboxes using the CURRENT mailbox's SMTP server. ",
+              "dst": "(Wył.) Wyślij ze wszystkich przez BIEŻĄCY serwer SMTP"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1139,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from all Outboxes using EACH mailbox's SMTP server.",
+              "dst": "Wyślij ze wszystkich przez serwer SMTP KAŻDEJ skrzynki"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1140,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from the current Outbox.",
+              "dst": "Wyślij tylko z bieżącej Skrzynki nadawczej"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send Now", "dst": "Wyślij teraz"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1373,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send only the current message.",
+              "dst": "Wyślij tylko bieżącą wiadomość"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1374,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox including the current one.",
+              "dst": "Wyślij całą Skrzynkę nadawczą wraz z bieżącą"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1375,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox then receive messages as well.",
+              "dst": "Wyślij całą Skrzynkę nadawczą i odbierz pocztę"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1232,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send large messages with \"message/partial\" MIME type.",
+              "dst": "Dziel duże wiadomości z typem MIME „message/partial”"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Divide by", "dst": "Podziel co"},
+            {"class_name": "Edit", "ctrl_id": 1233, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "KB", "dst": "KB"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1234,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always confirm recipients before posting.",
+              "dst": "Zawsze potwierdzaj odbiorców przed wysłaniem"
+            },
+            {"class_name": "Button", "ctrl_id": 1520, "control_subtype": "PushButton", "translate": true, "src": "--> Exceptions", "dst": "--> Wyjątki"},
+            {"class_name": "Button", "ctrl_id": 1562, "control_subtype": "AutoCheckBox", "translate": true, "src": "with Checkbox.", "dst": "z polem wyboru"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1513,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit Group Mailing.",
+              "dst": "Blokuj wysyłkę grupową"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Date\" Field",
+              "dst": "Pomiń pole „Date”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Message-Id\" Field",
+              "dst": "Pomiń pole „Message-Id”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1515,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reedit a message that caused a SMTP error.",
+              "dst": "Edytuj ponownie wiadomość po błędzie SMTP"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send after \"Send and Receive\".",
+              "dst": "Wyślij po „Wyślij i odbierz”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1173,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "MIME (although it violates RFC2047, it is widely used.)",
+              "dst": "MIME (niezgodne z RFC2047, lecz powszechne)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1174,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "RFC2231 (it is defined in RFC, but old mail readers may not support this)",
+              "dst": "RFC2231 (norma RFC; starsze programy mogą nie obsłużyć)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1175,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Raw (file name may not be passed correctly through the Internet)",
+              "dst": "Surowa (nazwa pliku może ulec zniekształceniu)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1176,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "ISO-2022-JP (for very old Japanese mail readers)",
+              "dst": "ISO-2022-JP (dla bardzo starych klientów japońskich)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "8bit File Name Conversion",
+              "dst": "Konwersja 8-bitowych nazw plików"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Host Name", "dst": "Nazwa hosta SMTP"},
+            {"class_name": "Edit", "ctrl_id": 1526, "control_subtype": "Edit", "translate": false, "widen_by": 80}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Receive",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Periodical \"Collection and Delivery\"",
+              "dst": "Okresowe „Zbiorcze wysyłanie i odbieranie”"
+            },
+            {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "Sprawdzaj co"},
+            {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "min"},
+            {"class_name": "Button", "ctrl_id": 1372, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "Sprawdzaj o"},
+            {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "Dodaj"},
+            {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "Usuń"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1152,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Only When Dialup is Active",
+              "dst": "Tylko gdy połączenie telefoniczne jest aktywne"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Backup Logs", "dst": "Dzienniki kopii"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Incoming Messages",
+              "dst": "Kopia odebranych"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "Usuń po",
+              "widen_by": 8
+            },
+            {"class_name": "Edit", "ctrl_id": 1371, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "dn.(0=zachowaj)",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Outgoing Messages",
+              "dst": "Kopia wysłanych"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "Usuń po",
+              "widen_by": 8
+            },
+            {"class_name": "Edit", "ctrl_id": 1373, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "dn.(0=zachowaj)",
+              "widen_by": 14
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mirror (will not be deleted.)",
+              "dst": "Lustro (bez usuwania)"
+            },
+            {"class_name": "Button", "ctrl_id": 1157, "control_subtype": "PushButton", "translate": true, "src": "Sound on Arrival", "dst": "Dźwięk odbioru"},
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1158, "control_subtype": "PushButton", "translate": true, "src": "Play", "dst": "Odtw.", "widen_by": 6},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify arrival of new mail with a message box when Becky! is not active.",
+              "dst": "Powiadamiaj o nowej poczcie oknem, gdy Becky! w tle"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use Toast instead of the message box. (Windows8 or later)",
+              "dst": "Używaj powiadomień Toast zamiast okna (Windows 8+)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify \"No New Message\" with a message box.",
+              "dst": "Informuj oknem o „Braku nowych wiadomości”"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not send on Periodical Check.",
+              "dst": "Nie wysyłaj przy okresowym sprawdzaniu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify when already received messages are found on the server.",
+              "dst": "Informuj, gdy na serwerze są już pobrane wiadomości"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1145,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"What's New\" list",
+              "dst": "Pokaż listę „Nowości”"
+            },
+            {"class_name": "Button", "ctrl_id": 1458, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ask User", "dst": "Zapytaj"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1459,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Respond Automatically",
+              "dst": "Odpowiedz automatycznie"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ignore", "dst": "Ignoruj"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "How to respond to a request for \"read receipt\"",
+              "dst": "Reakcja na żądanie „potwierdzenia przeczytania”"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "MIME",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1127,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "MIME Type", "dst": "Typ MIME"},
+                    {"translate": true, "src": "Action", "dst": "Akcja"},
+                    {"translate": true, "src": "File Type", "dst": "Typ pliku"}
+                  ]
+                }
+              ],
+              "column_data": [
+                {
+                  "column_name": "Action",
+                  "translate": true,
+                  "mode": "regex",
+                  "rules": [
+                    {"pattern": "^Open$", "replace": "Otwórz"},
+                    {"pattern": "^Save$", "replace": "Zapisz"},
+                    {"pattern": "^Launch (.*)$", "replace": "Uruchom $1"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "MIME Type/Subtype",
+              "dst": "Typ/Podtyp MIME"
+            },
+            {"class_name": "Edit", "ctrl_id": 1128, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add New Type", "dst": "Dodaj nowy typ"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "File Type (Extension)",
+              "dst": "Typ pliku (rozsz.)",
+              "widen_by": 12
+            },
+            {"class_name": "Edit", "ctrl_id": 1130, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1131, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open", "dst": "Otwórz"},
+            {"class_name": "Button", "ctrl_id": 1132, "control_subtype": "AutoRadioButton", "translate": true, "src": "Save As", "dst": "Zapisz jako"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1133,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open With",
+              "dst": "Otwórz za pomocą",
+              "widen_by": 24
+            },
+            {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false, "widen_by": -24, "move_by": 24},
+            {"class_name": "Button", "ctrl_id": 1135, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Action", "dst": "Akcja"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Advanced",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Size of Each Mail Storage File",
+              "dst": "Rozmiar pliku magazynu poczty"
+            },
+            {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "KB", "dst": "KB", "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "* Specify between 64k and 640k. Either too large or too little may cause serious performance problem.",
+              "dst": "* Podaj od 64k do 640k. Zbyt duża lub mała wartość\nmoże poważnie obniżyć wydajność."
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Max IMAP Mail Item Cache",
+              "dst": "Maks. bufor elementów IMAP"
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(0 = Unlimited)", "dst": "(0=Bez limitu)"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Clear on Disconnecting",
+              "dst": "Wyczyść przy rozłączeniu"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keep for", "dst": "Zachowaj"},
+            {"class_name": "Edit", "ctrl_id": 1568, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days. (0 = never delete)",
+              "dst": "dni (0=nigdy nie usuw.)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Socket Options",
+              "dst": "Opcje gniazd (Socket)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Receiving Buffer (SO_RCVBUF=32768)",
+              "dst": "Większy bufor odbioru (SO_RCVBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Sending Buffer (SO_SNDBUF=32768)",
+              "dst": "Większy bufor wysyłania (SO_SNDBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send without Delay (TCP_NODELAY) (Don't check unless you have a problem)",
+              "dst": "Wysyłaj bez opóźnień (TCP_NODELAY) (tylko w razie problemów)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Set Timeout (SO_RCVTIMEO, SO_SNDTIMEO)",
+              "dst": "Ustaw limit czasu (SO_RCVTIMEO, SO_SNDTIMEO)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1080, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "sek."},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check the size of the receiving data before receiving.",
+              "dst": "Sprawdzaj rozmiar danych przed pobraniem"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Show text messages as HTML",
+              "dst": "Wyświetlaj wiadomości tekstowe jako HTML"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1590,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Off", "dst": "Wyłączone"}, {"src": "With a screen reader", "dst": "Z czytnikiem ekranu"}, {"src": "Always", "dst": "Zawsze"}]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Default ANSI codepage",
+              "dst": "Domyślna strona ANSI"
+            },
+            {"class_name": "Edit", "ctrl_id": 1230, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 for system default)",
+              "dst": "(0=domyślna systemu)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Create composing window on an independent thread.",
+              "dst": "Twórz okno pisania w osobnym wątku"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Effective after Restarting Program",
+              "dst": "Działa po ponownym uruchomieniu programu"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "No dropdown menu on the toolbar.",
+              "dst": "Bez menu rozwijanego na pasku narzędzi"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "PushButton", "translate": true, "src": "Plug-ins", "dst": "Wtyczki"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save Attachments to Separate Data Files.",
+              "dst": "Zapisuj załączniki w osobnych plikach danych"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1575,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Touch friendly mode. (Bigger UI components.)",
+              "dst": "Tryb dotykowy (większe elementy interfejsu)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1587,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save mail password encrypted. (will be cleared when PC is changed)",
+              "dst": "Szyfruj hasło poczty (zostanie usunięte po zmianie PC)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "HTML Rendering Engine",
+              "dst": "Silnik renderowania HTML"
+            },
+            {"class_name": "ComboBox", "ctrl_id": 1584, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "UI Language", "dst": "Język interfejsu"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1589,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Auto (Windows setting)", "dst": "Auto (ustawienie Windows)"},
+                {"src": "Japanese", "dst": "Japoński"},
+                {"src": "English", "dst": "Angielski"}
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Custom OAuth2 Browser",
+              "dst": "Własna przeglądarka OAuth2"
+            },
+            {"class_name": "Edit", "ctrl_id": 1586, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Browse", "dst": "Przeglądaj", "widen_by": 16}
           ]
         }
       ]

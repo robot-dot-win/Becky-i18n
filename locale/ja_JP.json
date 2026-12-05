@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "ja_JP", "name": "日本語 (ja_JP)", "access_key": "$1(&2)$3", "version": "1.1.0", "author": "Gemini AI"},
+  "meta": {"locale": "ja_JP", "name": "日本語 (ja_JP)", "access_key": "$1(&2)$3", "version": "1.1.1", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -324,6 +324,8 @@
           {"src": "PGP: Sign And Encrypt", "dst": "PGP: 署名および暗号化", "hint_src": "Encrypt And Sign with PGP", "hint_dst": "PGPで暗号化および電子署名"},
           {"src": "PGP: Attach Public Key", "dst": "PGP: 公開鍵添付", "hint_src": "Attach a PGP public key", "hint_dst": "PGP公開鍵を添付"},
           {"src": "UI Language", "dst": "表示言語", "hint_src": "Select the user interface language", "hint_dst": "表示言語を選択"},
+          {"src": "Full-text Search", "dst": "全文検索", "hint_src": "Searches the full text of messages", "hint_dst": "メール本文の全文を検索"},
+          {"src": "Update Full-text Search Index", "dst": "全文検索索引の更新", "hint_src": "Updates the full-text search index", "hint_dst": "全文検索の索引を更新"},
           {"src": "Voice Attachment", "dst": "音声ファイル添付", "hint_src": "Record your voice and attach it to the outgoing message.", "hint_dst": "音声を録音し送信メールへ添付"}
         ]
       },
@@ -549,6 +551,11 @@
       {"cmd_id": 32836, "translate": true, "src": "Delete Mail", "dst": "メール削除", "hint_src": "Delete the selected message items", "hint_dst": "選択メールを削除"},
       {"cmd_id": 32838, "translate": true, "src": "Empty Trash", "dst": "塵箱を空にする", "hint_src": "Empty Trash box", "hint_dst": "塵箱を空にする"},
       {"cmd_id": 32839, "translate": true, "src": "Write HTML Message", "dst": "HTMLメール作成", "hint_src": "Create HTML message", "hint_dst": "HTML形式のメールを作成"},
+      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: 高"},
+      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: やや高"},
+      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: 標準"},
+      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: やや低"},
+      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: 低"},
       {
         "cmd_id": 32856,
         "translate": true,
@@ -759,11 +766,11 @@
       {
         "cmd_id": 32933,
         "translate": true,
-        "dst": "関連ML(&R)：$1",
         "hint_src": "Associate the folder with a mailing list",
         "hint_dst": "フォルダをメーリングリストと関連付け",
         "mode": "regex",
-        "pattern": "^Related ML(?:: ?(.*))?$",
+        "pattern": "^Related ML(: ?.*)?$",
+        "replace": "関連ML(&R)$1",
         "as_is": true
       },
       {
@@ -841,6 +848,9 @@
         "hint_src": "Open all the message threads of the current folder",
         "hint_dst": "現在のフォルダ内の全スレッドを展開"
       },
+      {"cmd_id": 32960, "translate": true, "src": "Compose To This Address", "dst": "このアドレスへ作成"},
+      {"cmd_id": 32961, "translate": true, "src": "Reply To This Address", "dst": "このアドレスへ返信"},
+      {"cmd_id": 32962, "translate": true, "src": "Add To Address Book", "dst": "住所録へ追加"},
       {
         "cmd_id": 32963,
         "translate": true,
@@ -912,11 +922,12 @@
       {
         "cmd_id": 32982,
         "translate": true,
-        "src": "Customize List Columns(Z)",
+        "src": "Customize List Columns",
         "dst": "一覧表示項目設定",
         "hint_src": "Customize the columns headers of the list view.",
         "hint_dst": "一覧画面の列項目を設定"
       },
+      {"cmd_id": 32983, "translate": true, "src": "F: Flag", "dst": "フラグ"},
       {
         "cmd_id": 32984,
         "translate": true,
@@ -1035,7 +1046,7 @@
       {
         "cmd_id": 33004,
         "translate": true,
-        "src": "View Memo(D)",
+        "src": "View Memo",
         "dst": "メモ表示",
         "hint_src": "Write or view a memo associated to the current message.",
         "hint_dst": "現在のメールに関連付けられたメモを記入・閲覧"
@@ -1048,16 +1059,18 @@
         "hint_src": "Go to the Headlines Search bar at the right top.",
         "hint_dst": "右上の見出し検索欄へ移動"
       },
+      {"cmd_id": 33010, "translate": true, "src": "Copy", "dst": "複写"},
       {
         "cmd_id": 33011,
         "translate": true,
-        "src": "Add Agent(Z)",
+        "src": "Add Agent",
         "dst": "エージェント課題追加",
         "hint_src": "Assign Agent to the selected messages.",
         "hint_dst": "選択メールにエージェント課題を割当",
         "tooltip_src": "Assign Agent to this message and give him/her tasks",
-        "tooltip_dst": "このメッセージにエージェント課題を割り当て、課題を追加します"
+        "tooltip_dst": "このメッセージにエージェント課題を割り当て、課題を追加"
       },
+      {"cmd_id": 33012, "translate": true, "src": "Copy with Field", "dst": "項目名付き複写"},
       {
         "cmd_id": 33013,
         "translate": true,
@@ -1066,11 +1079,11 @@
         "hint_src": "Assign Agent with a \"Bookmark\" task to the selected messages.",
         "hint_dst": "選択メールに「栞 (Bookmark)」課題を割当"
       },
-      {"cmd_id": 33017, "translate": true, "src": "Headlines Search (K)", "dst": "見出し検索欄"},
+      {"cmd_id": 33017, "translate": true, "src": "Headlines Search", "dst": "見出し検索欄"},
       {
         "cmd_id": 33019,
         "translate": true,
-        "src": "Go Previous Folder (Y)",
+        "src": "Go Previous Folder",
         "dst": "前のフォルダへ戻る",
         "hint_src": "Select previously open folder.",
         "hint_dst": "前回開いていたフォルダを選択"
@@ -1078,11 +1091,13 @@
       {
         "cmd_id": 33021,
         "translate": true,
-        "src": "Go Original Message (J)",
+        "src": "Go Original Message",
         "dst": "元メールへ移動",
         "hint_src": "Open the original message this item links.",
         "hint_dst": "この項目が参照する元メールを開く"
       },
+      {"cmd_id": 33022, "translate": true, "src": "Headlines Search", "dst": "見出し検索"},
+      {"cmd_id": 33023, "translate": true, "src": "Query", "dst": "検索"},
       {
         "cmd_id": 33024,
         "translate": true,
@@ -1111,6 +1126,23 @@
         "hint_src": "Opens Becky! data folder location",
         "hint_dst": "エクスプローラで Becky! データ保存先を開く"
       },
+      {"cmd_id": 40947, "translate": true, "hint_src": "(Automatic)", "hint_dst": "（自動）"},
+      {"cmd_id": 40948, "translate": true, "hint_src": "Maroon", "hint_dst": "茶色"},
+      {"cmd_id": 40949, "translate": true, "hint_src": "Green", "hint_dst": "緑"},
+      {"cmd_id": 40950, "translate": true, "hint_src": "Olive", "hint_dst": "オリーブ"},
+      {"cmd_id": 40951, "translate": true, "hint_src": "Navy", "hint_dst": "濃紺"},
+      {"cmd_id": 40952, "translate": true, "hint_src": "Purple", "hint_dst": "紫"},
+      {"cmd_id": 40953, "translate": true, "hint_src": "Teal", "hint_dst": "青緑"},
+      {"cmd_id": 40954, "translate": true, "hint_src": "Gray", "hint_dst": "灰色"},
+      {"cmd_id": 40955, "translate": true, "hint_src": "Silver", "hint_dst": "銀色"},
+      {"cmd_id": 40956, "translate": true, "hint_src": "Red", "hint_dst": "赤"},
+      {"cmd_id": 40957, "translate": true, "hint_src": "Lime", "hint_dst": "黄緑"},
+      {"cmd_id": 40958, "translate": true, "hint_src": "Yellow", "hint_dst": "黄"},
+      {"cmd_id": 40959, "translate": true, "hint_src": "Blue", "hint_dst": "青"},
+      {"cmd_id": 40960, "translate": true, "hint_src": "Fuchsia", "hint_dst": "赤紫"},
+      {"cmd_id": 40961, "translate": true, "hint_src": "Aqua", "hint_dst": "水色"},
+      {"cmd_id": 40962, "translate": true, "hint_src": "White", "hint_dst": "白"},
+      {"cmd_id": 40963, "translate": true, "hint_src": "Others...", "hint_dst": "その他..."},
       {"cmd_id": 42778, "translate": true, "src": "Address Book", "dst": "住所録", "hint_src": "Open Address Book", "hint_dst": "住所録を開く"},
       {"cmd_id": 42787, "translate": true, "src": "New Mailbox", "dst": "新規メールボックス作成", "hint_src": "Create a new mailbox", "hint_dst": "新規メールボックスを作成"},
       {
@@ -1176,7 +1208,7 @@
         "cmd_id_end": 56099,
         "translate": true,
         "rules": [
-          {"src": "(no dialup)", "dst": "(ダイヤルアップ接続なし)", "hint_src": "Connect to the Internet using dialup network", "hint_dst": "ダイヤルアップ接続でインターネットへ接続"}
+          {"src": "(no dialup)", "dst": "（ダイヤルアップ接続なし）", "hint_src": "Connect to the Internet using dialup network", "hint_dst": "ダイヤルアップ接続でインターネットへ接続"}
         ]
       },
       {
@@ -1188,7 +1220,7 @@
           {"src": "Becky2! Multicolor Icons.", "dst": "多色アイコンプラグイン"},
           {"src": "Becky! PGP Plug-In", "dst": "PGP暗号化プラグイン"},
           {"src": "Becky! Voice Message Plug-in", "dst": "音声メールプラグイン"},
-          {"src": "Becky! UI Inspector", "dst": "UI検査プラグイン"},
+          {"src": "Becky! Full-text Search", "dst": "全文検索プラグイン"},
           {"src": "Becky! I18n", "dst": "多言語化プラグイン"}
         ]
       },
@@ -1304,6 +1336,21 @@
                   "control_subtype": "SysListView32",
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
+                  "column_data": [
+                    {
+                      "column_name": "Subject",
+                      "translate": true,
+                      "mode": "regex",
+                      "rules": [
+                        {"pattern": "\\{Need to Reply\\}", "replace": "{要返信}"},
+                        {"pattern": "\\{Need to Send\\}", "replace": "{要送信}"},
+                        {"pattern": "\\{Need Action\\}", "replace": "{要対応}"},
+                        {"pattern": "\\{Watch for Reply\\}", "replace": "{返信待ち}"},
+                        {"pattern": "\\{Follow the Topic\\}", "replace": "{話題を追跡}"},
+                        {"pattern": "\\{Bookmark\\}", "replace": "{ブックマーク}"}
+                      ]
+                    }
+                  ],
                   "children": [
                     {
                       "class_name": "SysHeader32",
@@ -1318,6 +1365,7 @@
                         {"translate": true, "src": "Sent Date", "dst": "送信日時"},
                         {"translate": true, "src": "Received Date", "dst": "受信日時"},
                         {"translate": true, "src": "Delivered Date", "dst": "配信日時"},
+                        {"translate": true, "src": "Scheduled Date", "dst": "予定日時"},
                         {"translate": true, "src": "Size", "dst": "サイズ"},
                         {"translate": true, "src": "Deadline", "dst": "締切"},
                         {"translate": true, "src": "Comment", "dst": "コメント"},
@@ -1331,14 +1379,31 @@
                         {"translate": true, "src": "SMTP Server", "dst": "送信サーバ (SMTP)"}
                       ]
                     }
-                  ],
-                  "gdi_patterns": [{"pattern": "\\{Need to Reply\\}", "replace": "{要返信}"}, {"pattern": "\\{Follow the Topic\\}", "replace": "{話題を追跡}"}]
+                  ]
                 },
                 {
                   "class_name": "#32770",
                   "ctrl_id": 59664,
                   "control_subtype": "ChildDialog",
                   "translate": false,
+                  "dynamic_data": [
+                    {"pattern": "^Task:\\s", "replace": "課題: "},
+                    {"pattern": "Need Action", "replace": "要対応"},
+                    {"pattern": "Until Read", "replace": "既読まで"},
+                    {"pattern": "Until Forwarded", "replace": "転送まで"},
+                    {"pattern": "Until Deadline", "replace": "締切まで"},
+                    {"pattern": "Need to Reply", "replace": "要返信"},
+                    {"pattern": "Need to Send", "replace": "要送信"},
+                    {"pattern": "Watch for Reply", "replace": "返信待ち"},
+                    {"pattern": "Follow the Topic", "replace": "話題を追跡"},
+                    {"pattern": "Bookmark", "replace": "ブックマーク"},
+                    {"pattern": "Done on\\s", "replace": "完了日: "},
+                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
+                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
+                    {"pattern": "^Deadline:", "replace": "締切:"},
+                    {"pattern": "more days?", "replace": "日後"},
+                    {"pattern": "^Comment:", "replace": "コメント:"}
+                  ],
                   "children": [
                     {"class_name": "Button", "ctrl_id": 148, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
                     {"class_name": "Button", "ctrl_id": 166, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
@@ -1367,28 +1432,40 @@
                       ],
                       "children": [{"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false}]
                     },
-                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From: ", "dst": "差出: "},
+                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From", "dst": "差出"},
                     {"class_name": "Edit", "ctrl_id": 1005, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To: ", "dst": "宛: "},
+                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To", "dst": "宛"},
                     {"class_name": "Edit", "ctrl_id": 115, "control_subtype": "Edit", "translate": true, "mode": "regex", "pattern": "Cc: ", "replace": "Cc: "},
-                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject: ", "dst": "件名: "},
+                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject", "dst": "件名"},
                     {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date: ", "dst": "日時: "},
+                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date", "dst": "日時"},
                     {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "状態"},
+                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "状態", "widen_by": 6},
                     {
                       "class_name": "ComboBox",
                       "ctrl_id": 1532,
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
-                      "items": [
-                        {"index": 0, "src": "Active", "dst": "進行中"},
-                        {"index": 1, "src": "Done", "dst": "完了"},
-                        {"index": 2, "src": "Suspended", "dst": "保留中"}
-                      ]
+                      "items": [{"src": "Active", "dst": "進行中"}, {"src": "Done", "dst": "完了"}, {"src": "Suspended", "dst": "保留中"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Edit Task", "dst": "課題編集"},
-                    {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete Task", "dst": "課題削除"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Edit Task",
+                      "dst": "課題編集",
+                      "widen_by": 6
+                    },
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1067,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Delete Task",
+                      "dst": "課題削除",
+                      "widen_by": 4
+                    },
                     {
                       "class_name": "Button",
                       "ctrl_id": 1069,
@@ -1396,18 +1473,17 @@
                       "translate": true,
                       "rules": [{"src": "To Original", "dst": "元の位置へ"}, {"src": "To \"Tasks\"", "dst": "課題に追加"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1552, "control_subtype": "PushButton", "translate": true, "src": "Next->", "dst": "次へ->"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1552,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Next->",
+                      "dst": "&N-->",
+                      "as_is": true
+                    },
                     {"class_name": "Static", "ctrl_id": 1554, "control_subtype": "TextStatic", "translate": false, "src": "[99/99]"},
                     {"class_name": "EdgeBrowserHost", "ctrl_id": 105, "control_subtype": "EdgeBrowserHost", "translate": false}
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "^Task:\\s*Need to Reply", "replace": "課題: 要返信"},
-                    {"pattern": "^Task:\\s*Follow the Topic", "replace": "課題: 話題を追跡"},
-                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
-                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
-                    {"pattern": "^Deadline:", "replace": "締切:"},
-                    {"pattern": "more days?", "replace": "日後"},
-                    {"pattern": "^Comment:", "replace": "コメント:"}
                   ]
                 }
               ]
@@ -1461,17 +1537,6 @@
             {"pattern": "^Compose - From:\\s*(.*)$", "replace": "作成 - 差出人: $1"},
             {"pattern": "^Reply - From:\\s*(.*)$", "replace": "返信 - 差出人: $1"},
             {"pattern": "^Forward - From:\\s*(.*)$", "replace": "転送 - 差出人: $1"}
-          ]
-        },
-        "glyph_menu": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^(\\d+:\\s*)High$", "replace": "$1高"},
-            {"pattern": "^(\\d+:\\s*)Middle High$", "replace": "$1中高"},
-            {"pattern": "^(\\d+:\\s*)Normal$", "replace": "$1通常"},
-            {"pattern": "^(\\d+:\\s*)Middle Low$", "replace": "$1中低"},
-            {"pattern": "^(\\d+:\\s*)Low$", "replace": "$1低"}
           ]
         }
       },
@@ -1580,17 +1645,14 @@
               "translate": false,
               "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
             },
-            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "ヘッダ"},
+            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "ヘッダ", "widen_by": 16},
             {"class_name": "Static", "ctrl_id": 10537, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "署名"},
             {
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
               "translate": true,
-              "items": [
-                {"index": 0, "translate": true, "src": "(No Signature)", "dst": "（署名なし）"},
-                {"index": 1, "translate": true, "src": "Default", "dst": "既定"}
-              ]
+              "items": [{"src": "(No Signature)", "dst": "（署名なし）"}, {"src": "Default", "dst": "既定"}]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
             {"class_name": "Button", "ctrl_id": 10549, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -1643,8 +1705,8 @@
                     },
                     {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "追加"},
                     {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "削除"},
-                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "入力"},
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "クリア"},
+                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "入力", "widen_by": 8},
+                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "クリア", "widen_by": 12},
                     {"class_name": "Button", "ctrl_id": 1177, "control_subtype": "PushButton", "translate": true, "src": "Up", "dst": "上へ"},
                     {"class_name": "Button", "ctrl_id": 1178, "control_subtype": "PushButton", "translate": true, "src": "Down", "dst": "下へ"}
                   ]
@@ -1670,10 +1732,10 @@
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
                       "items": [
-                        {"index": 0, "translate": true, "src": "by Name", "dst": "名前順"},
-                        {"index": 1, "translate": true, "src": "by E-mail", "dst": "メール順"},
-                        {"index": 2, "translate": true, "src": "by Name & E-mail", "dst": "名前とメール"},
-                        {"index": 3, "translate": true, "src": "by Note", "dst": "メモ順"}
+                        {"src": "by Name", "dst": "名前順"},
+                        {"src": "by E-mail", "dst": "メール順"},
+                        {"src": "by Name & E-mail", "dst": "名前とメール"},
+                        {"src": "by Note", "dst": "メモ順"}
                       ]
                     },
                     {"class_name": "Button", "ctrl_id": 1305, "control_subtype": "PushButton", "translate": true, "src": "Search", "dst": "検索"},
@@ -1723,7 +1785,7 @@
                     {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
                     {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Work phone", "dst": "勤務先電話"},
                     {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "ファクス"},
+                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "ファクス", "widen_by": 10},
                     {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
                     {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Postal Address", "dst": "郵便住所"},
                     {"class_name": "Edit", "ctrl_id": 1301, "control_subtype": "Edit", "translate": false},
@@ -1776,6 +1838,1985 @@
               "dst": "作成中のメッセージにメールアドレスを入力するには、「作成」ボタンをクリックしてください。"
             },
             {"index": 1, "translate": true, "mode": "regex", "pattern": "^Addresses:\\s*(.*?)\\s*$", "replace": "件数: $1"}
+          ]
+        }
+      ]
+    },
+    "#32770:General Setup": {
+      "class_name": "#32770",
+      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "全般設定"}},
+      "children": [
+        {
+          "class_name": "SysTabControl32",
+          "ctrl_id": 12320,
+          "control_subtype": "SysTabControl32",
+          "translate": true,
+          "tabs": [
+            {"index": 0, "translate": true, "src": "General", "dst": "一般"},
+            {"index": 1, "translate": true, "src": "Tree/List", "dst": "ツリー/一覧"},
+            {"index": 2, "translate": true, "src": "Message View", "dst": "本文表示"},
+            {"index": 3, "translate": true, "src": "Editor", "dst": "エディタ"},
+            {"index": 4, "translate": true, "src": "Citation", "dst": "引用"},
+            {"index": 5, "translate": true, "src": "Languages", "dst": "言語"},
+            {"index": 6, "translate": true, "src": "Shortcut Keys", "dst": "ショートカット"},
+            {"index": 7, "translate": true, "src": "Keywords", "dst": "キーワード"},
+            {"index": 8, "translate": true, "src": "Send", "dst": "送信"},
+            {"index": 9, "translate": true, "src": "Receive", "dst": "受信"},
+            {"index": 10, "translate": true, "src": "MIME", "dst": "MIME"},
+            {"index": 11, "translate": true, "src": "Advanced", "dst": "高度"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "General",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Startup", "dst": "起動時"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1166,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Collection and Delivery\".",
+              "dst": "「一括送受信」を実行"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Send and Receive\".",
+              "dst": "「送受信」を実行"
+            },
+            {"class_name": "Button", "ctrl_id": 1167, "control_subtype": "AutoCheckBox", "translate": true, "src": "Minimize.", "dst": "最小化"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Exit", "dst": "終了時"},
+            {"class_name": "Button", "ctrl_id": 1115, "control_subtype": "AutoCheckBox", "translate": true, "src": "Empty Trashbox.", "dst": "塵箱を空にする"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn unsent messages in Outbox.",
+              "dst": "送信箱に未送信メールがある場合に警告"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Sort messages to folders.",
+              "dst": "メールをフォルダに振り分け"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Warning", "dst": "警告"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1132,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn opening these types of attachments",
+              "dst": "以下の種類の添付ファイルを開くときに警告"
+            },
+            {"class_name": "Edit", "ctrl_id": 1133, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1134,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not allow executing these types",
+              "dst": "以下の種類の実行を許可しない"
+            },
+            {"class_name": "Edit", "ctrl_id": 1135, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1495,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn outgoing attachments, too.",
+              "dst": "送信時の添付ファイルにも警告"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm posting to mailing lists.",
+              "dst": "メーリングリストへの投稿を確認"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1458,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm trashing mail items.",
+              "dst": "メールを塵箱へ移すときに確認"
+            },
+            {"class_name": "Button", "ctrl_id": 1469, "control_subtype": "AutoCheckBox", "translate": true, "src": "Warn External Link.", "dst": "外部リンクを警告"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1488,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn drag and drop to Outbox.",
+              "dst": "送信箱へのドラッグ＆ドロップ時に警告"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1489,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn reediting a message if \"From\" is not me.",
+              "dst": "「差出人」が自分以外の再編集時に警告"
+            },
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Others", "dst": "その他"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Instant Lock", "dst": "インスタントロック"},
+            {"class_name": "Button", "ctrl_id": 1354, "control_subtype": "AutoCheckBox", "translate": true, "src": "Unlocking word", "dst": "解除パスワード"},
+            {"class_name": "Button", "ctrl_id": 1355, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "変更"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Need when restoring from minimized window.",
+              "dst": "最小化からの復元時にも要求"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Misc.", "dst": "その他"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show only on tasktray when minimized.",
+              "dst": "最小化時はタスクトレイのみに表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show network error on the statusbar instead of a message box.",
+              "dst": "通信エラーをダイアログではなくステータスバーに表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1517,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Delete History for Search, etc.",
+              "dst": "検索履歴などを削除"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1524,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Make it \"Default\" mail program.",
+              "dst": "「既定の」メールソフトに設定"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Tree/List",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Tree View", "dst": "ツリービュー"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Bring up the current mailbox on top.",
+              "dst": "現在のメールボックスを最上部に表示"
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show unread number.", "dst": "未読数を表示"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Collapse tree items that were expanded while D&D.",
+              "dst": "D&D中に展開されたツリー項目を閉じる"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Folders",
+              "dst": "フォルダ切替時の動作"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "何もしない"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select Last Read Message",
+              "dst": "最後に読んだメールを選択"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select First Unread Message",
+              "dst": "最初の未読メールを選択"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Mailboxes",
+              "dst": "メールボックス切替時の動作"
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "何もしない"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoRadioButton", "translate": true, "src": "Select \"Inbox\"", "dst": "「受信箱」を選択"},
+            {"class_name": "Button", "ctrl_id": 120, "control_subtype": "AutoRadioButton", "translate": true, "src": "Select \"Tasks\"", "dst": "「課題」を選択"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 121,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\" if \"Tasks\" is empty",
+              "dst": "「課題」が空なら「受信箱」を選択"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "\"Tasks\" folder", "dst": "「課題」フォルダ"},
+            {"class_name": "Button", "ctrl_id": 122, "control_subtype": "AutoCheckBox", "translate": true, "src": "Always Visible.", "dst": "常に表示"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1097,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Delete \"Done\" tasks after",
+              "dst": "「完了」課題を自動削除"
+            },
+            {"class_name": "Edit", "ctrl_id": 1552, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 1553, "control_subtype": "TextStatic", "translate": true, "src": "days.", "dst": "日後"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"Green\" tasks' count.",
+              "dst": "「緑」課題の件数を表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1554,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add task name to Subject.",
+              "dst": "件名に課題名を追加"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "List View", "dst": "リストビュー"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Message Orders", "dst": "メールの並び順"},
+            {"class_name": "Button", "ctrl_id": 1072, "control_subtype": "AutoRadioButton", "translate": true, "src": "Remember Until Exit", "dst": "終了時まで記憶"},
+            {"class_name": "Button", "ctrl_id": 1073, "control_subtype": "AutoRadioButton", "translate": true, "src": "Remember After Exit", "dst": "終了後も記憶"},
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do not Remember", "dst": "記憶しない"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "If \"From\" is me, show \"--> To\" instead.",
+              "dst": "「差出人」が自分の場合「--> 宛先」を表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting priority items (Priority 1 or 2).",
+              "dst": "重要メール（優先度1・2）の削除を禁止"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting flagged items.",
+              "dst": "フラグ付きメールの削除を禁止"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting tasked items outside \"Tasks\".",
+              "dst": "「課題」フォルダ外での課題付きメール削除を禁止"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Unread Browsing", "dst": "未読ブラウズ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Keep current item in the middle.",
+              "dst": "現在の項目を常に中央に表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Pause at the last message in a folder.",
+              "dst": "フォルダの最後のメールで一時停止"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Double click to view a message.",
+              "dst": "ダブルクリックでメールを表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1557,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disallow dropping to outbox.",
+              "dst": "送信箱へのドロップを禁止"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Tree items\nspacing", "dst": "ツリー項目\n間隔"},
+            {"class_name": "Edit", "ctrl_id": 1571, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "List items\nspacing", "dst": "一覧項目\n間隔"},
+            {"class_name": "Edit", "ctrl_id": 1572, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Size%", "dst": "サイズ%"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false, "move_by": 6},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1573,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "(default font)", "dst": "（標準フォント）"}]
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Message View",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Action for URL/E-mail",
+              "dst": "URL/メールアドレスの操作"
+            },
+            {"class_name": "Button", "ctrl_id": 1099, "control_subtype": "AutoRadioButton", "translate": true, "src": "Single Click", "dst": "シングルクリック"},
+            {"class_name": "Button", "ctrl_id": 1100, "control_subtype": "AutoRadioButton", "translate": true, "src": "Double Click", "dst": "ダブルクリック"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "URL", "dst": "URL"},
+            {"class_name": "Button", "ctrl_id": 1094, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open with Browser", "dst": "ブラウザで開く"},
+            {"class_name": "Button", "ctrl_id": 1095, "control_subtype": "AutoRadioButton", "translate": true, "src": "Copy URL", "dst": "URLを複写"},
+            {"class_name": "Button", "ctrl_id": 1096, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing Special", "dst": "何もしない"},
+            {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use DDE", "dst": "DDEを使用"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "メール", "widen_by": 10},
+            {"class_name": "Button", "ctrl_id": 1090, "control_subtype": "AutoRadioButton", "translate": true, "src": "Compose E-mail", "dst": "新規メール作成"},
+            {"class_name": "Button", "ctrl_id": 1091, "control_subtype": "AutoRadioButton", "translate": true, "src": "Add to Address Book", "dst": "住所録へ追加"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1092,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Copy E-mail address",
+              "dst": "メールアドレスを複写"
+            },
+            {"class_name": "Button", "ctrl_id": 1093, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing Special", "dst": "何もしない"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Scroll Mode", "dst": "スクロールモード"},
+            {"class_name": "Button", "ctrl_id": 1087, "control_subtype": "AutoRadioButton", "translate": true, "src": "Smooth", "dst": "スムーズ"},
+            {"class_name": "Button", "ctrl_id": 1088, "control_subtype": "AutoRadioButton", "translate": true, "src": "Skip", "dst": "スキップ"},
+            {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "by Half Page", "dst": "半ページ単位"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wheel amount", "dst": "ホイール量"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0=Windows default)",
+              "dst": "（0=Windows標準）"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Color", "dst": "色"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Target", "dst": "対象"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Text", "dst": "テキスト"},
+                {"src": "Background", "dst": "背景"},
+                {"src": "Cited Lines", "dst": "引用行"},
+                {"src": "Signature", "dst": "署名"},
+                {"src": "URL and E-mail", "dst": "URLとメール"},
+                {"src": "CRLF", "dst": "改行（CRLF）"},
+                {"src": "Tabs", "dst": "タブ"},
+                {"src": "Control Codes", "dst": "制御コード"},
+                {"src": "Ruler", "dst": "ルーラー"},
+                {"src": "Ruler Background", "dst": "ルーラー背景"},
+                {"src": "Marked Lines", "dst": "マーク行"},
+                {"src": "Changed Mark", "dst": "変更マーク"},
+                {"src": "UnderLine", "dst": "下線"},
+                {"src": "Unread Count in TreeView", "dst": "ツリーの未読数"},
+                {"src": "Attention:Red Background", "dst": "注目：赤背景"},
+                {"src": "Attention:Green Background", "dst": "注目：緑背景"},
+                {"src": "Attention:Yellow Background", "dst": "注目：黄背景"},
+                {"src": "Attention:Text", "dst": "注目：テキスト"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1098, "control_subtype": "OwnerDrawButton", "translate": true, "src": "Color", "dst": "色"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mark read immediately when opened.",
+              "dst": "開いたらすぐに既読にする"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Wrap long lines to fit the window.",
+              "dst": "長い行をウィンドウ幅で折り返す"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Operate 4way button by the cursor key.",
+              "dst": "カーソルキーで4方向ボタンを操作"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always wheel scroll when focused.",
+              "dst": "フォーカス時は常にホイールスクロール"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1169,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat uuencode in body as an attachment.",
+              "dst": "本文中のuuencodeを添付ファイルとして扱う"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1170,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat BinHex in body as an attachment.",
+              "dst": "本文中のBinHexを添付ファイルとして扱う"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1171,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Convert EUC messages.",
+              "dst": "EUCメッセージを自動変換"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always show Tab Sheets.",
+              "dst": "タブシートを常に表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1468,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Large icon view for attachments.",
+              "dst": "添付ファイルを大きいアイコンで表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1529,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "\"Save & Open\" attachments by default.",
+              "dst": "添付ファイルを既定で「保存して開く」"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1566,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Extract attachments from ms-tnef",
+              "dst": "ms-tnefから添付ファイルを抽出"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Spacing Between Lines", "dst": "行間"},
+            {"class_name": "Edit", "ctrl_id": 1234, "control_subtype": "Edit", "translate": false},
+            {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "dots", "dst": "ドット", "widen_by": 14},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "HTML View", "dst": "HTML表示"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1474,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Convert to plain text",
+              "dst": "プレーンテキストに変換"
+            },
+            {"class_name": "Button", "ctrl_id": 1475, "control_subtype": "AutoRadioButton", "translate": true, "src": "HTML View", "dst": "HTML表示"},
+            {"class_name": "Button", "ctrl_id": 1476, "control_subtype": "AutoRadioButton", "translate": true, "src": "View Source", "dst": "ソース表示"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "(text/html) as attachments",
+              "dst": "（text/html）を添付として扱う"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use cache if offline",
+              "dst": "オフライン時はキャッシュを使用"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "View HTML prior to Text",
+              "dst": "テキストよりHTMLを優先",
+              "widen_by": 8
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reply/Forward as HTML",
+              "dst": "HTML形式で返信/転送"
+            },
+            {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "AutoCheckBox", "translate": true, "src": "Disable Scripts", "dst": "スクリプトを無効化"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not download pictures",
+              "dst": "画像をダウンロードしない"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1585,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable GPU (needs reboot)",
+              "dst": "GPUを無効化（要再起動）"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Editor",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 1591, "control_subtype": "PushButton", "translate": true, "src": "Language", "dst": "言語"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1592,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "mode": "regex",
+              "rules": [{"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "自動: $1, 不明($2)"}, {"pattern": "^Auto:", "replace": "自動:"}]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1282,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use inline HTML editor (MSHTML)",
+              "dst": "インラインHTMLエディタを使用（MSHTML）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1578,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Automatically show the touch keyboard in tablet mode.",
+              "dst": "タブレットモード時にタッチキーボードを自動表示"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1457,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Open IME Automatically. (if available)",
+              "dst": "IMEを自動的にオンにする（利用可能な場合）"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Max Columns", "dst": "最大桁数"},
+            {"class_name": "Edit", "ctrl_id": 1123, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to fit the window)",
+              "dst": "（0=ウィンドウ幅に合わせる）"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Auto Formatting Columns", "dst": "自動整形桁数"},
+            {"class_name": "Edit", "ctrl_id": 1122, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Tab Size", "dst": "タブ幅", "widen_by": 24},
+            {"class_name": "Edit", "ctrl_id": 1127, "control_subtype": "Edit", "translate": false, "move_by": 20},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Editing Options", "dst": "編集オプション"},
+            {"class_name": "Button", "ctrl_id": 1119, "control_subtype": "AutoCheckBox", "translate": true, "src": "Auto Indent", "dst": "オートインデント"},
+            {"class_name": "Button", "ctrl_id": 1121, "control_subtype": "AutoCheckBox", "translate": true, "src": "Multibyte spaces, too", "dst": "全角スペースも対象"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Soft Tabs (uses spcs instead of a hardtab)",
+              "dst": "ソフトタブ（タブの代わりに空白を使用）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1125,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Permit Caret After End of Line",
+              "dst": "行末以降のカーソル移動を許可"
+            },
+            {"class_name": "Button", "ctrl_id": 1126, "control_subtype": "AutoCheckBox", "translate": true, "src": "Free Caret", "dst": "フリーカーソル"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Oidashi", "dst": "追い出し禁則"},
+            {"class_name": "Edit", "ctrl_id": 1137, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Burasage", "dst": "ぶら下げ禁則"},
+            {"class_name": "Edit", "ctrl_id": 1138, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Spelling Checker", "dst": "スペルチェッカー"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1163,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Before Sending Message",
+              "dst": "送信前にスペルチェック"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Initial Font Size", "dst": "初期フォントサイズ"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1571,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "0 (unspecified)", "dst": "0（指定なし）"},
+                {"src": "1 (smallest)", "dst": "1（最小）"},
+                {"src": "4 (standard)", "dst": "4（標準）"},
+                {"src": "7 (largest)", "dst": "7（最大）"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1283,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use auto complete for To, Cc, and Bcc fields.",
+              "dst": "宛先・Cc・Bcc欄でオートコンプリートを使用"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Auto Backup Interval", "dst": "自動バックアップ間隔"},
+            {"class_name": "Edit", "ctrl_id": 1124, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "秒"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Display", "dst": "表示"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Changed Mark", "dst": "変更マーク"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Tab and CRLF",
+              "dst": "タブと改行",
+              "widen_by": 12
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Underline", "dst": "下線"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoCheckBox", "translate": true, "src": "Line Pointer", "dst": "行ポインタ"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1570,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always focus to the editor when composing.",
+              "dst": "作成時は常にエディタにフォーカス"
+            },
+            {"class_name": "Button", "ctrl_id": 1473, "control_subtype": "PushButton", "translate": true, "src": "External Editors", "dst": "外部エディタ"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Citation",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Citation Prefix (for Replying)",
+              "dst": "引用符（返信時）"
+            },
+            {"class_name": "Edit", "ctrl_id": 1353, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "With Name", "dst": "名前を付加", "widen_by": 8},
+            {"class_name": "Button", "ctrl_id": 1081, "control_subtype": "AutoRadioButton", "translate": true, "src": "Part of E-mail", "dst": "アドレスの一部"},
+            {"class_name": "Button", "ctrl_id": 1082, "control_subtype": "AutoRadioButton", "translate": true, "src": "Name", "dst": "名前"},
+            {"class_name": "Button", "ctrl_id": 1083, "control_subtype": "AutoRadioButton", "translate": true, "src": "Initial", "dst": "イニシャル"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Other Prefixes: (separate by , )",
+              "dst": "その他の引用符（, で区切る）"
+            },
+            {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add reply sequence number to Subject.",
+              "dst": "件名に返信連番を付加"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use template for replying.",
+              "dst": "返信時に定型文を使用"
+            },
+            {"class_name": "Edit", "ctrl_id": 1086, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show Reference View.", "dst": "参照ビューを表示"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use special template for forwarding.",
+              "dst": "転送時に専用定型文を使用"
+            },
+            {"class_name": "Edit", "ctrl_id": 1167, "control_subtype": "Edit", "translate": false}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Languages",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Language Settings", "dst": "言語設定"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Language", "dst": "言語"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "(Default)", "dst": "（既定）"},
+                {"src": "US-ASCII (7bit ASCII)", "dst": "US-ASCII（7bit ASCII）"},
+                {"src": "ISO-8859-1 (Latin1)", "dst": "ISO-8859-1（Latin1）"},
+                {"src": "ISO-8859-2 (Latin2)", "dst": "ISO-8859-2（Latin2）"},
+                {"src": "ISO-8859-15 (Latin9)", "dst": "ISO-8859-15（Latin9）"},
+                {"src": "ISO-2022-JP (Japanese)", "dst": "ISO-2022-JP（日本語）"},
+                {"src": "ks_c_5601-1987 (Korean UHC Windows)", "dst": "ks_c_5601-1987（韓国語 UHC Windows）"},
+                {"src": "ISO-2022-KR (Korean RFC1557)", "dst": "ISO-2022-KR（韓国語 RFC1557）"},
+                {"src": "BIG5 (Chinese Traditional)", "dst": "BIG5（中国語繁体字）"},
+                {"src": "GB2312 (Chinese Simplified)", "dst": "GB2312（中国語簡体字）"},
+                {"src": "GB18030 (Chinese National Standard)", "dst": "GB18030（中国国家標準）"},
+                {"src": "HZ-GB-2312 (Chinese Simplified HZ)", "dst": "HZ-GB-2312（中国語簡体字 HZ）"},
+                {"src": "koi8-r (Russian koi8)", "dst": "koi8-r（ロシア語 koi8）"},
+                {"src": "koi8-u (Ukrainian koi8)", "dst": "koi8-u（ウクライナ語 koi8）"},
+                {"src": "Windows-1251 (Cyrillic)", "dst": "Windows-1251（キリル文字）"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1078, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "追加"},
+            {"class_name": "Button", "ctrl_id": 1079, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "削除"},
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use for Composing", "dst": "作成時に使用"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Implicit Charset for Incoming Messages.",
+              "dst": "受信メールの既定文字セット"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Font", "dst": "フォント"},
+            {"class_name": "Static", "ctrl_id": 1365, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "変更"},
+            {"class_name": "Button", "ctrl_id": 1367, "control_subtype": "PushButton", "translate": true, "src": "Back to Default", "dst": "既定に戻す"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Print Size", "dst": "印刷サイズ"},
+            {"class_name": "Edit", "ctrl_id": 1364, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Pt. (0 for default)", "dst": "Pt.（0=既定）"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "UNICODE font", "dst": "Unicodeフォント"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "文字セット"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Encoding", "dst": "エンコード"},
+            {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "ANSI code page used by the editor",
+              "dst": "エディタが使用するANSIコードページ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1366, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to determine from the font)",
+              "dst": "（0=フォントから自動判別）"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "備考", "widen_by": 4},
+            {"class_name": "Edit", "ctrl_id": 1077, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not use MIME encoding in header. (not recommended)",
+              "dst": "ヘッダにMIMEエンコードを使用しない（非推奨）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Replying Foreign Language Mail",
+              "dst": "外国語メールへの返信"
+            },
+            {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "既定"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "元の文字セットを使用"
+            },
+            {"class_name": "Button", "ctrl_id": 1556, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Forwarding Foreign Language Mail",
+              "dst": "外国語メールの転送"
+            },
+            {"class_name": "Button", "ctrl_id": 1557, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "既定"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1558,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "元の文字セットを使用"
+            },
+            {"class_name": "Button", "ctrl_id": 1559, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always use UTF-8(Unicode) for outgoing messages.",
+              "dst": "送信メールには常にUTF-8（Unicode）を使用"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Shortcut Keys",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Mail Reader: Main Window", "dst": "メーラー：メインウィンドウ"},
+                {"src": "Mail Reader: Composing Window", "dst": "メーラー：作成ウィンドウ"},
+                {"src": "Editor: Caret Movement", "dst": "エディタ：カーソル移動"},
+                {"src": "Editor: Line Edit", "dst": "エディタ：行編集"},
+                {"src": "Editor: Edit", "dst": "エディタ：編集"},
+                {"src": "Editor: Scroll", "dst": "エディタ：スクロール"},
+                {"src": "Editor: Find, Jump", "dst": "エディタ：検索・ジャンプ"}
+              ]
+            },
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1216,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [{"translate": true, "src": "Command Name", "dst": "コマンド名"}, {"translate": true, "src": "Comment", "dst": "コメント"}]
+                }
+              ],
+              "column_data": [
+                {"column_name": "Command Name", "translate": false, "items": []},
+                {
+                  "column_name": "Comment",
+                  "translate": true,
+                  "items": [
+                    {"src": "Delete Mail", "dst": "メール削除"},
+                    {"src": "Empty Trash", "dst": "塵箱を空にする"},
+                    {"src": "Send Now", "dst": "直ちに送信"},
+                    {"src": "Reminder", "dst": "リマインダ保存"},
+                    {"src": "Send And Receive", "dst": "送受信"},
+                    {"src": "Receive New Mail", "dst": "新着メール受信"},
+                    {"src": "Send From Outbox", "dst": "送信箱から送信"},
+                    {"src": "Remote Mailbox", "dst": "遠隔メールボックス管理"},
+                    {"src": "Collection And Delivery", "dst": "一括送受信"},
+                    {"src": "Compose Mail", "dst": "新規メール作成"},
+                    {"src": "Compose To Reply Address", "dst": "返信先へ新規作成"},
+                    {"src": "Compose To Addresses", "dst": "選択宛先へ新規作成"},
+                    {"src": "Reply", "dst": "返信"},
+                    {"src": "Reply To All", "dst": "全員へ返信"},
+                    {"src": "Reply To Selected Addresses", "dst": "選択宛先へ返信"},
+                    {"src": "Forward", "dst": "転送"},
+                    {"src": "Redirect", "dst": "そのまま転送"},
+                    {"src": "Forward As Attachment", "dst": "添付形式で転送"},
+                    {"src": "Headlines Search", "dst": "見出し検索"},
+                    {"src": "Mail Query", "dst": "メール検索"},
+                    {"src": "Reload Query Folder", "dst": "検索フォルダ再実行"},
+                    {"src": "View Related", "dst": "関連メール表示"},
+                    {"src": "Thread Mode", "dst": "スレッド表示"},
+                    {"src": "Thread Tool", "dst": "スレッド関連付けツール"},
+                    {"src": "Close Threads", "dst": "全スレッド折畳"},
+                    {"src": "What's New", "dst": "新着一覧"},
+                    {"src": "Open Thread", "dst": "全スレッド展開"},
+                    {"src": "Toggle Flag", "dst": "フラグ切替"},
+                    {"src": "Assign Agent", "dst": "エージェント課題追加"},
+                    {"src": "Need Reply", "dst": "要返信"},
+                    {"src": "Follow the Topic", "dst": "この話題を追跡"},
+                    {"src": "Bookmark", "dst": "ブックマーク"},
+                    {"src": "View Source", "dst": "ソース表示"},
+                    {"src": "Show Headers", "dst": "ヘッダ表示"},
+                    {"src": "Write Memo", "dst": "メモ記入・表示"},
+                    {"src": "Mark Read", "dst": "既読にする"},
+                    {"src": "Mark Unread", "dst": "未読にする"},
+                    {"src": "Direct Editing Mode", "dst": "直接編集モード"},
+                    {"src": "Select Read", "dst": "既読メール選択"},
+                    {"src": "Select Unread", "dst": "未読メール選択"},
+                    {"src": "Select Flagged", "dst": "フラグ付きメール選択"},
+                    {"src": "Rename Folder", "dst": "フォルダ名変更"},
+                    {"src": "Maximize View", "dst": "閲覧枠最大化"},
+                    {"src": "Change Layout", "dst": "画面配置変更"},
+                    {"src": "Mailing Lists Manager", "dst": "メーリングリスト管理"},
+                    {"src": "Filtering Manager", "dst": "振分規則管理"},
+                    {"src": "Sort to Folder", "dst": "フォルダへ振分"},
+                    {"src": "Sort Selected Items", "dst": "選択メール振分"},
+                    {"src": "Go Back", "dst": "前へ戻る"},
+                    {"src": "Go Forward", "dst": "次へ進む"},
+                    {"src": "Above Mail", "dst": "上のメールへ"},
+                    {"src": "Below Mail", "dst": "下のメールへ"},
+                    {"src": "Scroll Down Mail", "dst": "メールを下へスクロール"},
+                    {"src": "Scroll Up Mail", "dst": "メールを上へスクロール"},
+                    {"src": "Previous Folder", "dst": "前のフォルダへ戻る"},
+                    {"src": "Go to Original", "dst": "元メールへ移動"},
+                    {"src": "Quick Access", "dst": "クイックアクセス"},
+                    {"src": "General Setup", "dst": "全般設定"},
+                    {"src": "Mailbox Setup", "dst": "メールボックス設定"},
+                    {"src": "Save Message", "dst": "メール保存"},
+                    {"src": "Import", "dst": "取込"},
+                    {"src": "Export", "dst": "書出"},
+                    {"src": "Print", "dst": "印刷"},
+                    {"src": "Print Preview", "dst": "印刷プレビュー"},
+                    {"src": "Switch Mailbox", "dst": "メールボックス切替"},
+                    {"src": "Swtch Profiles", "dst": "プロファイル切替"},
+                    {"src": "Go Next Mailbox", "dst": "次のメールボックスへ"},
+                    {"src": "Go Previous Mailbox", "dst": "前のメールボックスへ"},
+                    {"src": "Property", "dst": "プロパティ"},
+                    {"src": "Save To Outbox", "dst": "送信箱へ保存"},
+                    {"src": "Save To Draft", "dst": "下書箱へ保存"},
+                    {"src": "External Edit", "dst": "外部エディタ起動"},
+                    {"src": "Up", "dst": "上"},
+                    {"src": "Left", "dst": "左"},
+                    {"src": "Right", "dst": "右"},
+                    {"src": "Down", "dst": "下"},
+                    {"src": "Word Left", "dst": "左の単語へ"},
+                    {"src": "Word Right", "dst": "右の単語へ"},
+                    {"src": "Top Of Line", "dst": "行頭"},
+                    {"src": "End Of Line", "dst": "行末"},
+                    {"src": "Left Side", "dst": "ウィンドウ左端"},
+                    {"src": "Right Side", "dst": "ウィンドウ右端"},
+                    {"src": "Back Space", "dst": "バックスペース"},
+                    {"src": "Delete", "dst": "削除"},
+                    {"src": "Control Code", "dst": "制御コード入力"},
+                    {"src": "Tab", "dst": "タブ入力"},
+                    {"src": "Toggle Case", "dst": "単語の大小文字切替"},
+                    {"src": "Toggle Case Char", "dst": "文字の大小文字切替"},
+                    {"src": "Delete After", "dst": "行末まで削除"},
+                    {"src": "Delete Top", "dst": "行頭まで削除"},
+                    {"src": "Word BS", "dst": "直前の単語を削除"},
+                    {"src": "Delete Word", "dst": "単語を削除"},
+                    {"src": "Repeat", "dst": "繰り返し"},
+                    {"src": "Paste Search String", "dst": "検索文字列を貼付"},
+                    {"src": "Time Stamp", "dst": "日時を挿入"},
+                    {"src": "CRLF", "dst": "改行を挿入"},
+                    {"src": "Delete Line", "dst": "現在行を削除"},
+                    {"src": "Insert Below", "dst": "下に空行を挿入"},
+                    {"src": "Insert Above", "dst": "上に空行を挿入"},
+                    {"src": "Duplicate Line", "dst": "現在行を複製"},
+                    {"src": "Mark Line", "dst": "行マーク切替"},
+                    {"src": "Pop Line", "dst": "削除行を復元"},
+                    {"src": "Insert/Overwrite", "dst": "挿入/上書"},
+                    {"src": "Auto Formatting", "dst": "自動整形"},
+                    {"src": "Copy", "dst": "複写"},
+                    {"src": "Cut", "dst": "切り取り"},
+                    {"src": "Paste", "dst": "貼り付け"},
+                    {"src": "Cite and Paste", "dst": "引用記号付き貼付"},
+                    {"src": "Append Copy", "dst": "追記複写"},
+                    {"src": "Append Cut", "dst": "追記切り取り"},
+                    {"src": "Undo", "dst": "元に戻す"},
+                    {"src": "Redo", "dst": "やり直し"},
+                    {"src": "StepDo", "dst": "段階取消/再実行"},
+                    {"src": "Begin Selection", "dst": "選択開始"},
+                    {"src": "Box Begin", "dst": "矩形選択開始"},
+                    {"src": "Paste Box", "dst": "矩形貼付"},
+                    {"src": "Convert", "dst": "文字変換"},
+                    {"src": "Center", "dst": "中央揃え"},
+                    {"src": "Sort", "dst": "並べ替え"},
+                    {"src": "Indent", "dst": "字下げ追加"},
+                    {"src": "UnIndent", "dst": "字下げ解除"},
+                    {"src": "Append String", "dst": "文字列付加"},
+                    {"src": "Select All", "dst": "すべて選択"},
+                    {"src": "Copy To File", "dst": "ファイルへ複写"},
+                    {"src": "Paste from File", "dst": "ファイルから貼付"},
+                    {"src": "Append To File", "dst": "ファイルへ追記"},
+                    {"src": "Format", "dst": "段落整形"},
+                    {"src": "Deformat", "dst": "整形解除"},
+                    {"src": "Discard Clipboard History", "dst": "クリップボード履歴を1件削除"},
+                    {"src": "Paste From History", "dst": "履歴から貼付"},
+                    {"src": "Roll Up", "dst": "上へスクロール"},
+                    {"src": "Roll Down", "dst": "下へスクロール"},
+                    {"src": "Roll Up Fixed", "dst": "カーソル固定で上スクロール"},
+                    {"src": "Roll Down Fixed", "dst": "カーソル固定で下スクロール"},
+                    {"src": "Roll Up Fast", "dst": "高速上スクロール"},
+                    {"src": "Roll Down Fast", "dst": "高速下スクロール"},
+                    {"src": "Rollup Reference", "dst": "参照枠を上スクロール"},
+                    {"src": "Rolldown Reference", "dst": "参照枠を下スクロール"},
+                    {"src": "Rollup Both", "dst": "両方を上スクロール"},
+                    {"src": "Rolldown Both", "dst": "両方を下スクロール"},
+                    {"src": "Page up", "dst": "上へ改頁"},
+                    {"src": "Page down", "dst": "下へ改頁"},
+                    {"src": "Pageup Half", "dst": "半ページ上へ"},
+                    {"src": "Pagedown Half", "dst": "半ページ下へ"},
+                    {"src": "Roll Left", "dst": "左へスクロール"},
+                    {"src": "Roll Right", "dst": "右へスクロール"},
+                    {"src": "Auto Rollup", "dst": "自動上スクロール"},
+                    {"src": "Auto Rolldown", "dst": "自動下スクロール"},
+                    {"src": "Make Top", "dst": "カーソル行を先頭へ"},
+                    {"src": "Make Bottom", "dst": "カーソル行を末尾へ"},
+                    {"src": "Make Middle", "dst": "カーソル行を中央へ"},
+                    {"src": "Top Of Text", "dst": "文頭へ"},
+                    {"src": "End Of Text", "dst": "文末へ"},
+                    {"src": "Go To Line", "dst": "指定行へ移動"},
+                    {"src": "Previous Position", "dst": "前の位置へ戻る"},
+                    {"src": "Next Mark", "dst": "次のマーク行へ"},
+                    {"src": "Prev Mark", "dst": "前のマーク行へ"},
+                    {"src": "Clear Marks", "dst": "マーク全解除"},
+                    {"src": "Top Of Window", "dst": "ウィンドウ上端へ"},
+                    {"src": "Bottom Of Window", "dst": "ウィンドウ下端へ"},
+                    {"src": "The Other Paren", "dst": "対応する括弧へ"},
+                    {"src": "Find", "dst": "検索"},
+                    {"src": "Search Backward", "dst": "上方向検索"},
+                    {"src": "Find Next", "dst": "次を検索"},
+                    {"src": "Find Previous", "dst": "前を検索"},
+                    {"src": "Replace", "dst": "置換"},
+                    {"src": "Replace Again", "dst": "再置換"},
+                    {"src": "Get Search String", "dst": "検索文字列を取得"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key Assignment (up to two)",
+              "dst": "キー割当（最大2つ）",
+              "widen_by": 24
+            },
+            {"class_name": "ListBox", "ctrl_id": 1217, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "削除"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key combination to Add",
+              "dst": "追加するキーの組合せ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1231, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "追加"},
+            {"class_name": "Button", "ctrl_id": 1220, "control_subtype": "PushButton", "translate": true, "src": "TAB", "dst": "TAB"},
+            {"class_name": "Button", "ctrl_id": 1221, "control_subtype": "PushButton", "translate": true, "src": "Enter", "dst": "Enter"},
+            {"class_name": "Button", "ctrl_id": 1222, "control_subtype": "PushButton", "translate": true, "src": "ESC", "dst": "ESC"},
+            {"class_name": "Button", "ctrl_id": 1223, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "クリア"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Description", "dst": "説明"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1224,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "rules": [
+                {"src": "Delete the selected message items", "dst": "選択メールを削除"},
+                {"src": "Empty Trash box", "dst": "塵箱を空にする"},
+                {"src": "Send the currently editing message immediately.", "dst": "編集中のメールを直ちに送信"},
+                {"src": "Save the current outgoing message as a \"Reminder\" for yourself.", "dst": "作成中のメールを自分宛の「備忘録」として保存"},
+                {"src": "Send and receive messages", "dst": "メールを送受信"},
+                {"src": "Retrieve new messages from the server", "dst": "サーバから新着メールを受信"},
+                {"src": "Send outgoing messages from Outbox", "dst": "送信箱内の未送信メールを送信"},
+                {"src": "List messages on the server", "dst": "サーバ上のメール一覧を表示・管理"},
+                {"src": "Send and receive messages for multiple mailboxes", "dst": "複数メールボックスの送受信を一括実行"},
+                {"src": "Compose new message", "dst": "新規メールを作成"},
+                {"src": "Compose new message to the replying address of the selected message", "dst": "選択メールの返信先へ新規メールを作成"},
+                {"src": "Compose to the selected addresses in the selected message", "dst": "選択メール内の指定宛先へ新規メールを作成"},
+                {"src": "Reply to the selected message", "dst": "選択メールに返信"},
+                {"src": "Reply to not only the replying address but also the addresses in \"To\" and \"Cc\" field", "dst": "差出人および「宛先」「同報(Cc)」の全宛先へ返信"},
+                {"src": "Reply to the selected e-mail addresses", "dst": "指定したメールアドレスへ返信"},
+                {"src": "Forward the selected message to others", "dst": "選択メールを第三者へ転送"},
+                {"src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact", "dst": "差出人・宛先等のヘッダを維持したまま別宛先へ再送"},
+                {"src": "Forward the selected message as \"message/rfc822\" attachments", "dst": "選択メールを「message/rfc822」添付形式で転送"},
+                {"src": "Go to the Headlines Search bar at the right top.", "dst": "右上の見出し検索欄へ移動"},
+                {"src": "Search the specified string in e-mail messages and show results", "dst": "メール内の指定文字列を検索し結果を表示"},
+                {"src": "Query again on the Query Result or a saved Query folder.", "dst": "検索結果または保存済検索フォルダで再検索を実行"},
+                {"src": "View only the related messages to the current message", "dst": "現在のメールに関連するメールのみを表示"},
+                {"src": "Toggle message-threading mode", "dst": "スレッド表示モードを切替"},
+                {"src": "Associate a selected message to another as a child thread", "dst": "選択メールを別メールの子スレッドとして関連付け"},
+                {"src": "Close all the message threads of the current folder", "dst": "現在のフォルダ内の全スレッドを折りたたむ"},
+                {"src": "List recently arrived messages", "dst": "最近到着した新着メールを一覧表示"},
+                {"src": "Open all the message threads of the current folder", "dst": "現在のフォルダ内の全スレッドを展開"},
+                {"src": "Toggle Flag on the selected messages", "dst": "選択メールのフラグを切替"},
+                {"src": "Assign Agent to the selected messages.", "dst": "選択メールにエージェント課題を割当"},
+                {"src": "Mark as \"Need Reply\" Task.", "dst": "「要返信」課題に設定"},
+                {"src": "Mark as \"Follow the Topic\" Task.", "dst": "「この話題を追跡」課題に設定"},
+                {"src": "Assign Agent with a \"Bookmark\" task to the selected messages.", "dst": "選択メールに「栞 (Bookmark)」課題を割当"},
+                {"src": "View a source of the current E-mail message", "dst": "現在のメールのソースを表示"},
+                {"src": "Show the header part of the message", "dst": "メールのヘッダ部分を表示"},
+                {"src": "Write or view a memo associated to the current message.", "dst": "現在のメールに関連付けられたメモを記入・閲覧"},
+                {"src": "Mark the selected messages read", "dst": "選択メールを既読に設定"},
+                {"src": "Mark the selected messages unread", "dst": "選択メールを未読に設定"},
+                {"src": "Toggle direct editing mode", "dst": "メール本文の直接編集モードを切替"},
+                {"src": "Select all the read messages in the folder", "dst": "フォルダ内の全既読メールを選択"},
+                {"src": "Select all the unread messages in the folder.", "dst": "フォルダ内の全未読メールを選択"},
+                {"src": "Select all the flagged messages in the folder", "dst": "フォルダ内の全フラグ付きメールを選択"},
+                {"src": "Change the name of the current folder", "dst": "現在のフォルダ名を変更"},
+                {"src": "Toggle the size of the message view between maximized and normal", "dst": "メール本文枠の最大化と通常表示を切替"},
+                {"src": "Change the layout of the views.", "dst": "画面配置を切替"},
+                {"src": "Maintain subscription information of mailing lists", "dst": "メーリングリスト購読情報を管理"},
+                {"src": "Maintain sorting/filtering rules", "dst": "メール振分規則を管理"},
+                {"src": "Sort messages from Inbox and Sent box to folders according to the sorting rules", "dst": "振分規則に従い受信箱と送信済のメールを各フォルダへ自動振分"},
+                {"src": "Sort the selected message items to folders according to the sorting rules", "dst": "振分規則に従い選択メールを各フォルダへ自動振分"},
+                {"src": "Go back to the previously read message", "dst": "前に閲覧したメールへ戻る"},
+                {"src": "Go forward to the next read message", "dst": "次に閲覧したメールへ進む"},
+                {"src": "Select above message in the list", "dst": "一覧で1つ上のメールを選択"},
+                {"src": "Select below message in the list", "dst": "一覧で1つ下のメールを選択"},
+                {"src": "Scroll down the current message and mark read at the end", "dst": "現在のメールを下へスクロールし末尾で既読にする"},
+                {"src": "Scroll up the current message", "dst": "現在のメールを上へスクロール"},
+                {"src": "Select previously open folder.", "dst": "前回開いていたフォルダを選択"},
+                {"src": "Open the original message this item links.", "dst": "この項目が参照する元メールを開く"},
+                {"src": "Open the message recently double-clicked or composed and saved.", "dst": "最近開いたメールまたは作成・保存したメールを開く"},
+                {"src": "Set up general preferences", "dst": "全体的な基本設定を構成"},
+                {"src": "Set up mailbox preferences", "dst": "現在のメールボックスの設定を変更"},
+                {"src": "Save the active message", "dst": "現在のメールを保存"},
+                {"src": "Import e-mail messages from external files", "dst": "外部ファイルからメールを取込"},
+                {"src": "Export e-mail messages to external files", "dst": "メールを外部ファイルへ書出"},
+                {"src": "Print the active document", "dst": "現在のメールを印刷"},
+                {"src": "Display full pages", "dst": "印刷プレビューを表示"},
+                {"src": "Switch to other mailboxes", "dst": "別のメールボックスへ切替"},
+                {"src": "Switch to another profile in the current mailbox.", "dst": "現在のメールボックス内の別プロファイルへ切替"},
+                {"src": "Open next mailbox.", "dst": "次のメールボックスを開く"},
+                {"src": "Open previous mailbox.", "dst": "前のメールボックスを開く"},
+                {"src": "Show the property of the selected item", "dst": "選択項目のプロパティを表示"},
+                {"src": "Save the currently editing message to Outbox", "dst": "編集中のメールを送信箱へ保存"},
+                {"src": "Save the currently editing message to Draft box", "dst": "編集中のメールを下書箱へ保存"},
+                {"src": "Switch the mailbox that will be used to send this message.", "dst": "このメールの送信に使用するメールボックスを切替"},
+                {"src": "Edit the current message by an external editor", "dst": "外部エディタで現在のメールを編集"},
+                {"src": "Move the caret up", "dst": "カーソルを上へ移動"},
+                {"src": "Move the caret left", "dst": "カーソルを左へ移動"},
+                {"src": "Move the caret right", "dst": "カーソルを右へ移動"},
+                {"src": "Move the caret down", "dst": "カーソルを下へ移動"},
+                {"src": "Move the caret left by word", "dst": "カーソルを1単語左へ移動"},
+                {"src": "Move the caret right by word", "dst": "カーソルを1単語右へ移動"},
+                {"src": "Move the caret to the top of a line", "dst": "カーソルを行頭へ移動"},
+                {"src": "Move the caret to the end of a line", "dst": "カーソルを行末へ移動"},
+                {"src": "Move the caret to the left side of the window", "dst": "カーソルをウィンドウ左端へ移動"},
+                {"src": "Move the caret to the right side of the window", "dst": "カーソルをウィンドウ右端へ移動"},
+                {"src": "Delete a character before the caret", "dst": "カーソル直前の1文字を削除"},
+                {"src": "Delete a character at the caret", "dst": "カーソル位置の1文字を削除"},
+                {"src": "Input control code", "dst": "制御コードを入力"},
+                {"src": "Input Tab", "dst": "タブ文字を入力"},
+                {"src": "Toggle upper/lower case the word where the caret is at or the selection.", "dst": "カーソル位置の単語または選択範囲の大文字/小文字を切替"},
+                {"src": "Toggle upper/lower case the character where the caret is at", "dst": "カーソル位置の1文字の大文字/小文字を切替"},
+                {"src": "Delete from the caret to EOL", "dst": "カーソル位置から行末までを削除"},
+                {"src": "Delete from the caret to TOL", "dst": "カーソル位置から行頭までを削除"},
+                {"src": "Delete a word before the caret.", "dst": "カーソル直前の1単語を削除"},
+                {"src": "Delete a word at the caret", "dst": "カーソル位置の1単語を削除"},
+                {"src": "Repeat the character at the caret", "dst": "カーソル位置の文字を繰り返し入力"},
+                {"src": "Insert the current search string at the caret", "dst": "カーソル位置に現在の検索文字列を挿入"},
+                {"src": "Insert the current date  time at the caret", "dst": "カーソル位置に現在の日時を挿入"},
+                {"src": "Insert CRLF", "dst": "改行コードを挿入"},
+                {"src": "Delete the current line", "dst": "現在行を削除"},
+                {"src": "Insert an empty line below the caret", "dst": "カーソル行の下に空行を挿入"},
+                {"src": "Insert an empty line above the caret", "dst": "カーソル行の上に空行を挿入"},
+                {"src": "Duplicate the current line", "dst": "現在行を複製"},
+                {"src": "Toggle the mark of the current line", "dst": "現在行のマーク状態を切替"},
+                {"src": "Retrieve the deleted line from the stack", "dst": "スタックから削除済みの行を復元"},
+                {"src": "Toggle Insert/Overwrite mode", "dst": "挿入/上書モードを切替"},
+                {"src": "Toggle Auto Formatting mode", "dst": "自動段落整形モードを切替"},
+                {"src": "Copy the selection and put it on the Clipboard", "dst": "選択範囲をクリップボードへ複写"},
+                {"src": "Cut the selection and put it on the Clipboard", "dst": "選択範囲を切り取りクリップボードへ格納"},
+                {"src": "Insert Clipboard contents", "dst": "クリップボードの内容を貼付"},
+                {"src": "Paste text adding citation prefix at each top of a line", "dst": "各行頭に引用記号を付けて貼付"},
+                {"src": "Delete the selection", "dst": "選択範囲を削除"},
+                {"src": "Append the selection to the clipboard.", "dst": "選択範囲をクリップボードへ追記"},
+                {"src": "Cut and append the selection to the clipboard", "dst": "選択範囲を切り取りクリップボードへ追記"},
+                {"src": "Undo the last action", "dst": "直前の操作を元に戻す"},
+                {"src": "Redo the previously undone action", "dst": "元に戻した操作をやり直す"},
+                {"src": "Repeat the last action", "dst": "直前の操作を繰り返す"},
+                {"src": "Undo/Redo by the specified steps", "dst": "指定段階数だけ元に戻す/やり直す"},
+                {"src": "Begin the selection", "dst": "範囲選択を開始"},
+                {"src": "Begin the box selection", "dst": "矩形範囲選択を開始"},
+                {"src": "Paste a box text previously copied or cut", "dst": "複写または切り取った矩形文字列を貼付"},
+                {"src": "Convert the selection", "dst": "選択範囲の文字列を変換"},
+                {"src": "Bring the selection to the center", "dst": "選択範囲を中央揃え"},
+                {"src": "Bring the selection to the left", "dst": "選択範囲を左寄せ"},
+                {"src": "Bring the selection to the right", "dst": "選択範囲を右寄せ"},
+                {"src": "Sort the selection", "dst": "選択範囲の行を並べ替え"},
+                {"src": "Indent the selection by one level", "dst": "選択範囲を1段階字下げ"},
+                {"src": "UnIndent the selection by one level", "dst": "選択範囲の字下げを1段階解除"},
+                {"src": "Append specified string at the top/end of the selection", "dst": "選択範囲の先頭または末尾に指定文字列を付加"},
+                {"src": "Select entirely", "dst": "すべて選択"},
+                {"src": "Copy the selection to a file", "dst": "選択範囲をファイルへ複写"},
+                {"src": "Paste an existing text file at the caret position", "dst": "カーソル位置にテキストファイルを挿入"},
+                {"src": "Append the selection to an existing file", "dst": "選択範囲を既存ファイルへ追記"},
+                {"src": "Format the selection or a text block which ends with an empty line", "dst": "選択範囲または空行で終わる段落を整形"},
+                {"src": "Remove return codes from the selection or a text block which ends with an empty line", "dst": "選択範囲または空行で終わる段落の改行を除去"},
+                {"src": "Discard one entry from the clipboard history", "dst": "クリップボード履歴から1件削除"},
+                {"src": "Paste from the clipboard history", "dst": "クリップボード履歴から貼付"},
+                {"src": "Scroll up the window", "dst": "ウィンドウを上へスクロール"},
+                {"src": "Scroll down the window", "dst": "ウィンドウを下へスクロール"},
+                {"src": "Scroll up the window fixing the caret position", "dst": "カーソル位置を固定してウィンドウを上へスクロール"},
+                {"src": "Scroll down the window fixing the caret position", "dst": "カーソル位置を固定してウィンドウを下へスクロール"},
+                {"src": "Scroll up fast", "dst": "高速で上へスクロール"},
+                {"src": "Scroll down fast", "dst": "高速で下へスクロール"},
+                {"src": "Scroll up the reference window", "dst": "参照枠を上へスクロール"},
+                {"src": "Scroll down the reference window", "dst": "参照枠を下へスクロール"},
+                {"src": "Scroll up both the current window and the reference window", "dst": "現在の枠と参照枠を同時に上へスクロール"},
+                {"src": "Scroll down both the current window and the reference window", "dst": "現在の枠と参照枠を同時に下へスクロール"},
+                {"src": "Page up", "dst": "1ページ上へ移動"},
+                {"src": "Page down", "dst": "1ページ下へ移動"},
+                {"src": "Page up by a half of a page", "dst": "半ページ上へ移動"},
+                {"src": "Page down by a half of a page", "dst": "半ページ下へ移動"},
+                {"src": "Scroll left", "dst": "左へスクロール"},
+                {"src": "Scroll right", "dst": "右へスクロール"},
+                {"src": "Scroll up slowly until any key is hit", "dst": "キーが押されるまでゆっくり上へスクロール"},
+                {"src": "Bring the caret line top", "dst": "カーソル行をウィンドウ上端へ表示"},
+                {"src": "Bring the caret line bottom", "dst": "カーソル行をウィンドウ下端へ表示"},
+                {"src": "Bring the caret line middle", "dst": "カーソル行をウィンドウ中央へ表示"},
+                {"src": "Go to the top of the text", "dst": "文頭へ移動"},
+                {"src": "Go to the end of the text", "dst": "文末へ移動"},
+                {"src": "Go to the specified line number", "dst": "指定した行番号へ移動"},
+                {"src": "Go back to the position the caret was located before the last jumping command", "dst": "直前のジャンプ前のカーソル位置へ戻る"},
+                {"src": "Go to the next marked line", "dst": "次のマーク行へ移動"},
+                {"src": "Go to the previous marked line", "dst": "前のマーク行へ移動"},
+                {"src": "Clear all the marks in the selection or in the entire text", "dst": "選択範囲または全文のマークをすべて解除"},
+                {"src": "Move the caret to the top of the window", "dst": "カーソルをウィンドウ上端へ移動"},
+                {"src": "Move the caret to the bottom of the window", "dst": "カーソルをウィンドウ下端へ移動"},
+                {"src": "Move the caret to the corresponding parenthesis", "dst": "対応する括弧へカーソルを移動"},
+                {"src": "Find the specified text", "dst": "指定文字列を検索"},
+                {"src": "Search a specified string in backward direction", "dst": "指定文字列を上方向へ検索"},
+                {"src": "Search next candidate", "dst": "次の該当箇所を検索"},
+                {"src": "Search previous candidate", "dst": "前の該当箇所を検索"},
+                {"src": "Replace specific text with different text", "dst": "指定文字列を別の文字列に置換"},
+                {"src": "Repeat the last replacing operation", "dst": "直前の置換操作を繰り返す"},
+                {"src": "Retrieve words from the caret position repeatedly and set it as a search string", "dst": "カーソル位置から単語を連続取得して検索文字列に設定"}
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Ctrl+", "dst": "Ctrl+"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Two stroke keys", "dst": "2ストロークキー"},
+            {"class_name": "Edit", "ctrl_id": 1370, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1225, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show Menu After", "dst": "メニュー表示遅延"},
+            {"class_name": "Edit", "ctrl_id": 1226, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "ms.", "dst": "ミリ秒", "widen_by": 10}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Keywords",
+          "translate": false,
+          "children": [
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group", "dst": "グループ", "widen_by": 16},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Standard", "dst": "標準"}, {"src": "HTML tags", "dst": "HTMLタグ"}, {"src": "HTML parameters", "dst": "HTMLパラメータ"}]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Comment", "dst": "コメント"},
+            {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME type", "dst": "MIMEタイプ"},
+            {"class_name": "ComboBox", "ctrl_id": 1111, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Edit", "ctrl_id": 1079, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "文字セット"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords", "dst": "キーワード"},
+            {"class_name": "ListBox", "ctrl_id": 1369, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1102, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "追加"},
+            {"class_name": "Button", "ctrl_id": 1103, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "削除"},
+            {"class_name": "Button", "ctrl_id": 1104, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "置換"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keyword", "dst": "キーワード", "widen_by": 16},
+            {"class_name": "Edit", "ctrl_id": 1368, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1108, "control_subtype": "AutoCheckBox", "translate": true, "src": "Color", "dst": "色", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Keyword",
+              "dst": "キーワードの色",
+              "move_by": 6
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "太字"},
+            {"class_name": "Button", "ctrl_id": 114, "control_subtype": "AutoCheckBox", "translate": true, "src": "Case Sensitive", "dst": "大文字/小文字を区別"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Comment Block", "dst": "コメントブロック"},
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1101,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "Begin", "dst": "開始"},
+                    {"translate": true, "src": "End", "dst": "終了"},
+                    {"translate": true, "src": "Col", "dst": "色"},
+                    {"translate": true, "src": "Bld", "dst": "太字"}
+                  ]
+                }
+              ],
+              "__COMMENT__": "注意：column_dataはY/Nで始まる必要があります！",
+              "column_data": [
+                {"column_name": "Col", "translate": true, "items": [{"src": "Yes", "dst": "Y有"}, {"src": "No", "dst": "N無"}]},
+                {"column_name": "Bld", "translate": true, "items": [{"src": "Yes", "dst": "Y有"}, {"src": "No", "dst": "N無"}]}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1105, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "追加"},
+            {"class_name": "Button", "ctrl_id": 1106, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "削除"},
+            {"class_name": "Button", "ctrl_id": 1107, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "置換"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Begin with", "dst": "開始文字列"},
+            {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "End with", "dst": "終了文字列"},
+            {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Comment Block",
+              "dst": "コメントブロックの色"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords in Block", "dst": "ブロック内のキーワード"},
+            {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Colored", "dst": "色付き"},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "太字"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Send",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send from Outbox", "dst": "送信箱から送信"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1138,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "(Disabled)Send from all Outboxes using the CURRENT mailbox's SMTP server. ",
+              "dst": "（無効）現在のメールボックスのSMTPサーバで全送信箱から送信"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1139,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from all Outboxes using EACH mailbox's SMTP server.",
+              "dst": "各メールボックスのSMTPサーバで全送信箱から送信"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1140,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from the current Outbox.",
+              "dst": "現在の送信箱から送信"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send Now", "dst": "直ちに送信"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1373,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send only the current message.",
+              "dst": "現在のメールのみ送信"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1374,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox including the current one.",
+              "dst": "現在のメールを含む送信箱の全メールを送信"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1375,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox then receive messages as well.",
+              "dst": "送信箱の全メールを送信後、受信も実行"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1232,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send large messages with \"message/partial\" MIME type.",
+              "dst": "大きなメールを「message/partial」MIME形式で分割送信"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Divide by", "dst": "分割サイズ"},
+            {"class_name": "Edit", "ctrl_id": 1233, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "KB", "dst": "KB"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1234,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always confirm recipients before posting.",
+              "dst": "送信前に常に宛先を確認"
+            },
+            {"class_name": "Button", "ctrl_id": 1520, "control_subtype": "PushButton", "translate": true, "src": "--> Exceptions", "dst": "--> 例外"},
+            {"class_name": "Button", "ctrl_id": 1562, "control_subtype": "AutoCheckBox", "translate": true, "src": "with Checkbox.", "dst": "チェックボックス付き"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1513,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit Group Mailing.",
+              "dst": "グループ送信を禁止"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Date\" Field",
+              "dst": "「Date」フィールドを省略"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Message-Id\" Field",
+              "dst": "「Message-Id」フィールドを省略"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1515,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reedit a message that caused a SMTP error.",
+              "dst": "SMTPエラーが発生したメールを再編集"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send after \"Send and Receive\".",
+              "dst": "「送受信」の後に送信を実行"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1173,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "MIME (although it violates RFC2047, it is widely used.)",
+              "dst": "MIME（RFC2047違反だが広く使用）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1174,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "RFC2231 (it is defined in RFC, but old mail readers may not support this)",
+              "dst": "RFC2231（RFC準拠だが古いメーラーは未対応の場合あり）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1175,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Raw (file name may not be passed correctly through the Internet)",
+              "dst": "無変換（インターネット経由でファイル名が正しく伝わらない可能性あり）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1176,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "ISO-2022-JP (for very old Japanese mail readers)",
+              "dst": "ISO-2022-JP（非常に古い日本語メーラー向け）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "8bit File Name Conversion",
+              "dst": "8bitファイル名の変換方式"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Host Name", "dst": "SMTPホスト名"},
+            {"class_name": "Edit", "ctrl_id": 1526, "control_subtype": "Edit", "translate": false, "widen_by": 80}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Receive",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Periodical \"Collection and Delivery\"",
+              "dst": "定期的な「一括送受信」"
+            },
+            {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "間隔"},
+            {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "分ごと"},
+            {"class_name": "Button", "ctrl_id": 1372, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "指定時刻"},
+            {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "時刻追加"},
+            {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "時刻削除"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1152,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Only When Dialup is Active",
+              "dst": "ダイヤルアップ接続中のみ確認"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Backup Logs", "dst": "バックアップ記録"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Backup Incoming Messages", "dst": "受信メール"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Delete After", "dst": "削除期限", "widen_by": 6},
+            {"class_name": "Edit", "ctrl_id": 1371, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "日後(0=保持)",
+              "widen_by": 8
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Backup Outgoing Messages", "dst": "送信メール"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Delete After", "dst": "削除期限", "widen_by": 6},
+            {"class_name": "Edit", "ctrl_id": 1373, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "日後(0=保持)",
+              "widen_by": 8
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mirror (will not be deleted.)",
+              "dst": "ミラー（自動削除しない）"
+            },
+            {"class_name": "Button", "ctrl_id": 1157, "control_subtype": "PushButton", "translate": true, "src": "Sound on Arrival", "dst": "着信音"},
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1158, "control_subtype": "PushButton", "translate": true, "src": "Play", "dst": "再生", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify arrival of new mail with a message box when Becky! is not active.",
+              "dst": "Becky!が非アクティブ時にメッセージボックスで新着通知"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use Toast instead of the message box. (Windows8 or later)",
+              "dst": "メッセージボックスの代わりにトースト通知を使用（Windows8以降）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify \"No New Message\" with a message box.",
+              "dst": "「新着メールなし」をメッセージボックスで通知"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not send on Periodical Check.",
+              "dst": "定期確認時は送信を行わない"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify when already received messages are found on the server.",
+              "dst": "受信済メールがサーバ上に残っている場合に通知"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1145,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"What's New\" list",
+              "dst": "「新着一覧」を表示"
+            },
+            {"class_name": "Button", "ctrl_id": 1458, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ask User", "dst": "ユーザーに確認"},
+            {"class_name": "Button", "ctrl_id": 1459, "control_subtype": "AutoRadioButton", "translate": true, "src": "Respond Automatically", "dst": "自動的に応答"},
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ignore", "dst": "無視"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "How to respond to a request for \"read receipt\"",
+              "dst": "「開封確認」要求への応答方法"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "MIME",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1127,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "MIME Type", "dst": "MIMEタイプ"},
+                    {"translate": true, "src": "Action", "dst": "動作"},
+                    {"translate": true, "src": "File Type", "dst": "ファイル種類"}
+                  ]
+                }
+              ],
+              "column_data": [
+                {
+                  "column_name": "Action",
+                  "translate": true,
+                  "mode": "regex",
+                  "rules": [{"pattern": "^Open$", "replace": "開く"}, {"pattern": "^Save$", "replace": "保存"}, {"pattern": "^Launch (.*)$", "replace": "起動 $1"}]
+                }
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME Type/Subtype", "dst": "MIMEタイプ/サブタイプ"},
+            {"class_name": "Edit", "ctrl_id": 1128, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add New Type", "dst": "新規タイプ追加"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "File Type (Extension)",
+              "dst": "ファイル種類（拡張子）",
+              "widen_by": 18
+            },
+            {"class_name": "Edit", "ctrl_id": 1130, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1131, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open", "dst": "開く"},
+            {"class_name": "Button", "ctrl_id": 1132, "control_subtype": "AutoRadioButton", "translate": true, "src": "Save As", "dst": "名前を付けて保存"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1133,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open With",
+              "dst": "指定して開く",
+              "widen_by": 18
+            },
+            {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false, "widen_by": -18, "move_by": 18},
+            {"class_name": "Button", "ctrl_id": 1135, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Action", "dst": "動作"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Advanced",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Size of Each Mail Storage File",
+              "dst": "メール格納ファイルサイズ"
+            },
+            {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "KB", "dst": "KB", "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "* Specify between 64k and 640k. Either too large or too little may cause serious performance problem.",
+              "dst": "* 64k～640kの間で指定してください。\n大きすぎても小さすぎても性能が低下します。"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Max IMAP Mail Item Cache",
+              "dst": "IMAPメール最大キャッシュ数"
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(0 = Unlimited)", "dst": "（0=無制限）"},
+            {"class_name": "Button", "ctrl_id": 118, "control_subtype": "AutoCheckBox", "translate": true, "src": "Clear on Disconnecting", "dst": "切断時にクリア"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keep for", "dst": "保持期間"},
+            {"class_name": "Edit", "ctrl_id": 1568, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days. (0 = never delete)",
+              "dst": "日（0=削除しない）"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Socket Options", "dst": "ソケットオプション"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Receiving Buffer (SO_RCVBUF=32768)",
+              "dst": "受信バッファを拡大（SO_RCVBUF=32768）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Sending Buffer (SO_SNDBUF=32768)",
+              "dst": "送信バッファを拡大（SO_SNDBUF=32768）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send without Delay (TCP_NODELAY) (Don't check unless you have a problem)",
+              "dst": "遅延なしで送信（TCP_NODELAY）（問題時のみチェック）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Set Timeout (SO_RCVTIMEO, SO_SNDTIMEO)",
+              "dst": "タイムアウトを設定（SO_RCVTIMEO, SO_SNDTIMEO）"
+            },
+            {"class_name": "Edit", "ctrl_id": 1080, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "秒"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check the size of the receiving data before receiving.",
+              "dst": "受信前に受信データサイズを確認"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Show text messages as HTML",
+              "dst": "テキストメールをHTMLとして表示"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1590,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Off", "dst": "オフ"}, {"src": "With a screen reader", "dst": "スクリーンリーダー使用時"}, {"src": "Always", "dst": "常に"}]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Default ANSI codepage",
+              "dst": "既定のANSIコードページ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1230, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 for system default)",
+              "dst": "（0=システム既定）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Create composing window on an independent thread.",
+              "dst": "メール作成ウィンドウを独立スレッドで作成"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Effective after Restarting Program",
+              "dst": "プログラム再起動後に有効"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "No dropdown menu on the toolbar.",
+              "dst": "ツールバーにドロップダウンメニューを表示しない"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "PushButton", "translate": true, "src": "Plug-ins", "dst": "プラグイン"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save Attachments to Separate Data Files.",
+              "dst": "添付ファイルを別のデータファイルに保存"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1575,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Touch friendly mode. (Bigger UI components.)",
+              "dst": "タッチ操作向けモード（UI部品を大きく表示）"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1587,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save mail password encrypted. (will be cleared when PC is changed)",
+              "dst": "メールパスワードを暗号化して保存（PC変更時はクリア）"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "HTML Rendering Engine",
+              "dst": "HTMLレンダリングエンジン"
+            },
+            {"class_name": "ComboBox", "ctrl_id": 1584, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "UI Language", "dst": "UI言語"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1589,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Auto (Windows setting)", "dst": "自動（Windows設定）"}, {"src": "Japanese", "dst": "日本語"}, {"src": "English", "dst": "英語"}]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Custom OAuth2 Browser",
+              "dst": "カスタムOAuth2ブラウザ"
+            },
+            {"class_name": "Edit", "ctrl_id": 1586, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Browse", "dst": "参照", "widen_by": 2}
           ]
         }
       ]

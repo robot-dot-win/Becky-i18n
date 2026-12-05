@@ -71,6 +71,8 @@ public:
 
 private:
     static void translate_tree_item_recursive(HWND hTree, HTREEITEM hItem, const std::vector<const ControlRule*>& rules);
+    // 按规则调整控件几何（像素）：widen_by 带符号调宽（正加宽、负收窄）、move_by 带符号整体平移；Z 序与激活态不变
+    static void apply_control_geometry(HWND hWnd, const std::vector<const ControlRule*>& rules);
     static BOOL CALLBACK enum_child_proc(HWND hWndChild, LPARAM lParam);
     static LRESULT CALLBACK call_wnd_ret_proc(int nCode, WPARAM wParam, LPARAM lParam);
 

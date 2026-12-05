@@ -46,7 +46,102 @@ inline bool IsAccessKeyFormatAsIs(std::wstring_view fmt) noexcept {
            _wcsicmp(std::wstring(fmt).c_str(), L"as is") == 0;
 }
 
-// 从原文提取热键字母（&2）；尾部标点（"..." / ":"）由 ExtractTrailingSuffixW 单独负责。
+// 无 ID 控件（GroupBox/TextStatic，IDC_STATIC）的 GWL_ID 在标准 16 位对话框模板下为
+// 65535(0x0000FFFF)、扩展 32 位模板下为 -1(0xFFFFFFFF)，两者语义相同。数据保留真实值、
+// 不强制统一，匹配时把这两个无 ID 表示视为等价；有真实 ID 的控件按原值比较。
+inline bool ctrl_id_equal(int a, int b) noexcept {
+    if ((a == 65535 || a == -1) && (b == 65535 || b == -1)) return true;
+    return a == b;
+}
+
+// 是否为无 ID（IDC_STATIC）表示
+inline bool is_noid_ctrl(int id) noexcept {
+    return id == 65535 || id == -1;
+}
+
+// 归一化定义在本匿名命名空间后文，此处先声明以供控件文本读取使用
+std::wstring NormalizeCaptionW(std::wstring_view input);
+
+// 读取控件当前文本，并按与文本翻译通道完全相同的归一化输出（数据 TextPair.src 即该口径）
+std::string read_normalized_control_caption(HWND hWnd) {
+    wchar_t buf[512]{};
+    const int len = ::GetWindowTextW(hWnd, buf, 511);
+    if (len <= 0) return {};
+    return I18nManager::wide_to_utf8(
+        NormalizeCaptionW(std::wstring_view(buf, static_cast<size_t>(len))));
+}
+
+// 同一页面内存在多个无 ID 同 class 节点时锁定当前控件对应的唯一节点。
+// 优先用语义身份：以控件当前文本（与文本翻译同一归一）匹配节点 src，src 在页内唯一时直接
+// 锚定、不依赖任何顺序。仅当同 tab 内同 ID（无 ID）且同 src、语义无法区分时（如 Receive 页
+// 两个 "Delete After"），才按顺序兜底：运行时控件在父容器同 class 无 ID 直接子窗口中的页内
+// 枚举序号，对应到按 JSON 顺序排列的候选节点。页内枚举顺序由对话框创建顺序决定、不随属性页
+// 切换改变，与 JSON 抓取顺序同源；语言开发者若发现错位，调整 JSON 节点顺序即可。
+// 文本为空、无 src 匹配、序号越界或 src 校验失败时返回 nullptr。
+const ControlRule* resolve_noid_by_caption(
+    HWND hParent, HWND hWnd,
+    const std::vector<const ControlRule*>& candidates) {
+    const std::string norm = read_normalized_control_caption(hWnd);
+    if (norm.empty() || candidates.empty()) return nullptr;
+
+    // 先收集 src 与当前文本匹配的候选（语义身份）
+    std::vector<const ControlRule*> srcMatches;
+    for (const auto* node : candidates) {
+        for (const auto& tp : node->texts) {
+            if (tp.src == norm) {
+                srcMatches.push_back(node);
+                break;
+            }
+        }
+    }
+    if (srcMatches.empty()) return nullptr;
+    if (srcMatches.size() == 1) return srcMatches.front();
+
+    // 页内 src 重复：用控件在同 class 无 ID 兄弟（GW 顺序）中的全局序号定位
+    const std::string targetClass = candidates.front()->class_name;
+    int globalIdx = 0;
+    bool found = false;
+    for (HWND h = ::GetWindow(hParent, GW_CHILD); h != nullptr;
+         h = ::GetWindow(h, GW_HWNDNEXT)) {
+        if (::GetAncestor(h, GA_PARENT) != hParent) continue;
+        char cls[64]{};
+        if (::GetClassNameA(h, cls, sizeof(cls)) <= 0 ||
+            std::string(cls) != targetClass) {
+            continue;
+        }
+        if (!is_noid_ctrl(::GetDlgCtrlID(h))) continue;
+        if (h == hWnd) {
+            found = true;
+            break;
+        }
+        ++globalIdx;
+    }
+    if (!found || globalIdx >= static_cast<int>(candidates.size())) return nullptr;
+
+    const ControlRule* node = candidates[globalIdx];
+    for (const auto& tp : node->texts) {
+        if (tp.src == norm) return node;
+    }
+    return nullptr;
+}
+
+// 加载完成后向控件树传播 owner_tab_page：页面节点（active_tab_page 非空）以其页名为起点，
+// 递归把同一页名赋给全部子孙；非页面内顶层控件（TabControl、确定按钮等）inherited 为空、
+// 保持空。纯结构遍历，不依赖任何运行时窗口状态。
+void propagate_owner_tab_page(std::vector<ControlRule>& nodes,
+                              const std::string& inherited) {
+    for (auto& node : nodes) {
+        if (!node.active_tab_page.empty()) {
+            node.owner_tab_page = node.active_tab_page;
+            propagate_owner_tab_page(node.children, node.owner_tab_page);
+        } else {
+            node.owner_tab_page = inherited;
+            propagate_owner_tab_page(node.children, inherited);
+        }
+    }
+}
+
+// 从原文提取热键字母（&2）；尾部标点与括号图示由 NormalizeCaptionW / ExtractRawTailW 负责。
 wchar_t ExtractSrcAccessKeyW(std::wstring_view rawSrc) noexcept {
     for (size_t i = 0; i + 1 < rawSrc.size(); ++i) {
         if (rawSrc[i] == L'&') {
@@ -81,38 +176,133 @@ std::wstring_view StripTrailingSuffixW(std::wstring_view sv) noexcept {
     return sv;
 }
 
-// 返回实时 src 最末尾命中的标点串（"..." 或 ":"），无命中则空串。
-// 与 kTrailingSuffixesW 同口径：全角冒号不识别、尾随空格不识别；集合按长度降序，
-// 一个文本至多命中一个，故取首个命中即可。
-std::wstring_view ExtractTrailingSuffixW(std::wstring_view sv) noexcept {
-    for (std::wstring_view suffix : kTrailingSuffixesW) {
-        if (sv.size() >= suffix.size() && sv.ends_with(suffix)) {
-            return suffix;
-        }
-    }
-    return {};
+// 去除两端 ASCII 空格（仅 0x20），保留内部空格与其他空白（制表/换行）。宽字符版。
+std::wstring_view TrimAsciiSpacesW(std::wstring_view sv) noexcept {
+    size_t begin = 0;
+    while (begin < sv.size() && sv[begin] == L' ') ++begin;
+    size_t end = sv.size();
+    while (end > begin && sv[end - 1] == L' ') --end;
+    return sv.substr(begin, end - begin);
 }
 
-// 存储/匹配规范化（与 inspector normalize_caption_text 完全对齐）：
-// 先剥离尾部常量串（"..." / ":"），再处理 &——单 & 助记符删除、"&&" 折叠为字面 &，
-// 保留大小写与其余空白。对已规范化文本幂等，可安全用于实时文本归一与数据 src 两侧。
-std::wstring NormalizeCaptionW(std::wstring_view input) {
-    const std::wstring_view sv = StripTrailingSuffixW(input);
+// 仅去除前导 ASCII 空格（仅 0x20），保留尾部与内部的所有字符。宽字符版。
+std::wstring_view TrimLeadingAsciiSpacesW(std::wstring_view sv) noexcept {
+    size_t begin = 0;
+    while (begin < sv.size() && sv[begin] == L' ') ++begin;
+    return sv.substr(begin);
+}
 
+// 去除两端 ASCII 空格（仅 0x20），保留内部空格与其他空白。UTF-8 版，返回新串。
+std::string TrimAsciiSpaces(std::string_view sv) {
+    size_t begin = 0;
+    while (begin < sv.size() && sv[begin] == ' ') ++begin;
+    size_t end = sv.size();
+    while (end > begin && sv[end - 1] == ' ') --end;
+    return std::string(sv.substr(begin, end - begin));
+}
+
+// 判断 sv 最末尾是否为带 & 的括号访问键图示 "(&X)"（4 字符）：X 为单个非括号、非 &、
+// 非空白字符。必须在处理 & 之前判定，靠原始的 '&' 精确识别；普通括号（无 '&'）不会命中。
+bool EndsWithMnemonicParenW(std::wstring_view sv) noexcept {
+    if (sv.size() < 4) return false;
+    const size_t closePos = sv.size() - 1;
+    if (sv[closePos] != L')') return false;
+    if (sv[closePos - 3] != L'(') return false;
+    if (sv[closePos - 2] != L'&') return false;
+    const wchar_t key = sv[closePos - 1];
+    return key != L'(' && key != L')' && key != L'&' &&
+           key != L' ' && key != L'\t' && key != L'\r' && key != L'\n';
+}
+
+// 存储/匹配规范化（宽字符版）：
+// 先循环剥离尾部——"去末尾 ASCII 空格 → 剥尾部常量串（"..." / ":"）→ 剥带 & 括号图示
+// "(&X)"（4 字符）"，使被标点/空格包裹的图示也能暴露到末尾；尾部剥净后再处理 &——
+// 单 & 助记符删除、"&&" 折叠为字面 &。括号判定先于 & 处理，依据原始 '&' 精确识别，
+// 不靠外形猜测，普通括号（如 "(D)"、"(Mail)"）不会被误剥。保留原始大小写与其余空白（含换行）。
+// 对已规范化文本幂等，可用于实时文本与数据 src 两侧。
+std::wstring NormalizeCaptionW(std::wstring_view input) {
+    std::wstring s(input);
+
+    // 1) 循环剥离尾部：尾空格 → 尾部常量串（"..." / ":"）→ 带 & 括号图示 "(&X)"
+    bool changed = true;
+    while (changed) {
+        changed = false;
+
+        while (!s.empty() && s.back() == L' ') {
+            s.pop_back();
+            changed = true;
+        }
+
+        const std::wstring_view sv(s);
+        const std::wstring_view stripped = StripTrailingSuffixW(sv);
+        if (stripped.size() < sv.size()) {
+            s.resize(stripped.size());
+            changed = true;
+            continue;
+        }
+
+        if (EndsWithMnemonicParenW(s)) {
+            s.resize(s.size() - 4);
+            changed = true;
+            continue;
+        }
+    }
+
+    // 2) 尾部剥净后再处理 &：单 & 助记符删除，"&&" 折叠为字面 &
     std::wstring out;
-    out.reserve(sv.size());
-    for (size_t i = 0; i < sv.size(); ++i) {
-        if (sv[i] == L'&') {
-            if (i + 1 < sv.size() && sv[i + 1] == L'&') {
+    out.reserve(s.size());
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == L'&') {
+            if (i + 1 < s.size() && s[i + 1] == L'&') {
                 out.push_back(L'&'); // "&&" -> 字面 &
                 ++i;
             }
             // 单个 &（助记符）直接丢弃
         } else {
-            out.push_back(sv[i]);
+            out.push_back(s[i]);
         }
     }
-    return out;
+
+    // 3) 最后对结果两端去 ASCII 空格，宽容编辑人员的手工输入
+    return std::wstring(TrimAsciiSpacesW(out));
+}
+
+// 在 rawSrc 中按顺序匹配纯正文 body 的每个字符（正确处理单 & 助记符跳过与 "&&" 折叠为字面 &），
+// 返回 body 之后的原始尾部片段（含括号里的 &、冒号、空格等）。匹配异常时返回空视图。
+std::wstring_view ExtractRawTailW(std::wstring_view rawSrc, std::wstring_view body) noexcept {
+    size_t ri = 0;
+    // body 经 NormalizeCaptionW 已去掉前导 ASCII 空格，这里同步跳过，保证起始对齐
+    while (ri < rawSrc.size() && rawSrc[ri] == L' ') ++ri;
+    size_t bi = 0;
+    while (bi < body.size()) {
+        if (ri >= rawSrc.size()) return {};
+        if (rawSrc[ri] == L'&') {
+            if (ri + 1 < rawSrc.size() && rawSrc[ri + 1] == L'&') {
+                // "&&" -> 字面 &，应匹配 body 中的一个 &
+                if (body[bi] != L'&') return {};
+                ++bi;
+                ri += 2;
+                continue;
+            }
+            // 单个 &：助记符，跳过
+            ++ri;
+            continue;
+        }
+        if (rawSrc[ri] != body[bi]) return {};
+        ++bi;
+        ++ri;
+    }
+    return rawSrc.substr(ri);
+}
+
+// 判断 sv 是否以带 & 的括号访问键图示 "(&X)" 开头（4 字符）：X 为单个非括号、非 &、
+// 非空白字符。在处理 & 之前的原始尾部上判定，普通括号（无 '&'）不会命中。
+bool StartsWithMnemonicParenW(std::wstring_view sv) noexcept {
+    if (sv.size() < 4) return false;
+    if (sv[0] != L'(' || sv[1] != L'&' || sv[3] != L')') return false;
+    const wchar_t key = sv[2];
+    return key != L'(' && key != L')' && key != L'&' &&
+           key != L' ' && key != L'\t' && key != L'\r' && key != L'\n';
 }
 
 // 匹配模式下，dst 规范化正文里的所有 & 都是字面 &（助记符已在数据端删除），
@@ -198,6 +388,51 @@ std::wstring SafeRegexReplace(const std::wregex& re,
         return std::regex_replace(input, re, fmt);
     } catch (...) {
         return input;
+    }
+}
+
+// B2 官方 UILanguage 注册表枚举值（REG_DWORD）
+constexpr DWORD kB2UiLangFollowWindows = 0;
+constexpr DWORD kB2UiLangJapanese = 1;
+constexpr DWORD kB2UiLangEnglish = 2;
+
+// "跟随 Windows"（UILanguage=0）模式下，B2 官方能自动本地化的非英语语言集合。
+// 每项含系统 locale 名与其对应的 UILanguage 枚举值；目前仅日语一项，将来官方扩语言时在此追加。
+struct BuiltInLocaleEntry {
+    const wchar_t* locale_name;
+    DWORD ui_language_value;
+};
+constexpr BuiltInLocaleEntry kBuiltInNonEnglishLocales[] = {
+    {L"ja-JP", kB2UiLangJapanese},
+};
+
+// 读取当前用户默认 locale 名（如 L"ja-JP"、L"zh-CN"）；失败返回空串。
+std::wstring read_user_locale_name() noexcept {
+    wchar_t buf[LOCALE_NAME_MAX_LENGTH]{};
+    if (::GetUserDefaultLocaleName(buf, LOCALE_NAME_MAX_LENGTH) <= 0) return {};
+    return std::wstring(buf);
+}
+
+// 判定宿主 B2 是否会以官方非英语界面呈现：返回 true 表示本插件不应加载。
+// 调用前提：本插件 Locale 不是 en_US（en_US 在 init 中已优先拦截）。
+bool host_presents_native_ui(const std::optional<DWORD>& uiLanguage) noexcept {
+    if (!uiLanguage.has_value()) return false;  // UILanguage 缺失：低版本 B2，加载
+
+    switch (*uiLanguage) {
+        case kB2UiLangEnglish:
+            return false;  // 显式英语：加载
+        case kB2UiLangJapanese:
+            return true;   // 显式日语：不加载
+        case kB2UiLangFollowWindows: {
+            // 跟随系统：系统命中官方内置非英语（日语）则不加载，否则 B2 回退英语、加载
+            const std::wstring sysLocale = read_user_locale_name();
+            for (const auto& e : kBuiltInNonEnglishLocales) {
+                if (sysLocale == e.locale_name) return true;
+            }
+            return false;
+        }
+        default:
+            return true;  // 未知更高值：保守按官方非英语处理，不加载
     }
 }
 
@@ -303,86 +538,86 @@ std::wstring I18nManager::apply_access_key_format(std::wstring_view rawSrcWide, 
         return std::wstring(rawDstWide);
     }
 
-    // 1. 从实时 src 提取助记符字母与尾部标点。数据 src/dst 均为无标点纯文本，
-    //    尾部标点（"..." / ":"）一律以实时 src 为准，翻译后恢复
+    // 1. 剥离实时 src：得到纯正文 body、访问键 accessKey，并定位原始尾部 rawTail
     const wchar_t accessKey = ExtractSrcAccessKeyW(rawSrcWide);
-    const std::wstring trailingSuffix(ExtractTrailingSuffixW(rawSrcWide));
+    const std::wstring body = NormalizeCaptionW(rawSrcWide);
+    const std::wstring_view rawTail = ExtractRawTailW(rawSrcWide, body);
 
-    // 2. dst 是无标点纯正文：防御性剥掉可能残留的尾部标点（不恢复，标点以 src 为准）
-    std::wstring_view bodyView = rawDstWide;
-    if (bodyView.ends_with(L"...")) {
-        bodyView.remove_suffix(3);
-    }
-    if (bodyView.ends_with(L":")) {
-        bodyView.remove_suffix(1);
-    }
+    // 2. 计算尾巴 t（$3）：去前导空格后若以括号访问键 "(&X)" 开头，t 为括号之后的部分；
+    //    否则整体 rawTail 即标点尾部（"..." / ":" / 空）
+    const std::wstring_view tailTrimmed = TrimLeadingAsciiSpacesW(rawTail);
+    const std::wstring_view t = StartsWithMnemonicParenW(tailTrimmed)
+                                    ? tailTrimmed.substr(4)
+                                    : rawTail;
 
-    // 3. 计算正文（不含任何尾部标点）
-    std::wstring bodyResult;
-
-    // 实时 src 无热键：仅转义字面 &，不插助记符
-    if (accessKey == L'\0') {
-        bodyResult = EscapeLiteralAmpersandsW(bodyView);
-    } else {
-        // 在规范化正文（未转义）里定位 key 字母位置，忽略大小写，取第一个匹配
-        size_t keyPos = std::wstring_view::npos;
-        for (size_t i = 0; i < bodyView.size(); ++i) {
-            if (EqualsIgnoreCaseAsciiW(bodyView[i], accessKey)) {
-                keyPos = i;
-                break;
-            }
-        }
-
-        if (keyPos != std::wstring_view::npos) {
-            // 正文命中 key：一次遍历同时完成"字面 & 转义 &&"与"key 前插助记符 &"
-            bodyResult.reserve(bodyView.size() + 2);
-            for (size_t i = 0; i < bodyView.size(); ++i) {
-                if (i == keyPos) {
-                    bodyResult.push_back(L'&'); // 助记符
-                }
-                if (bodyView[i] == L'&') {
-                    bodyResult.push_back(L'&');
-                    bodyResult.push_back(L'&');
-                } else {
-                    bodyResult.push_back(bodyView[i]);
-                }
-            }
-        } else {
-            // 正文找不到 key：按 access_key 模板（$1=正文、&2=助记符、$3 尾部标点统一恢复）
-            const std::wstring escapedBody = EscapeLiteralAmpersandsW(bodyView);
-            bodyResult.reserve(escapedBody.size() + access_key_pattern_.size() + 4);
-
-            const std::wstring& tpl = access_key_pattern_;
-            for (size_t i = 0; i < tpl.size(); ++i) {
-                if (tpl[i] == L'$' && i + 1 < tpl.size()) {
-                    if (tpl[i + 1] == L'1') {
-                        bodyResult += escapedBody;
-                        ++i;
-                        continue;
-                    }
-                    if (tpl[i + 1] == L'2') {
-                        bodyResult.push_back(accessKey);
-                        ++i;
-                        continue;
-                    }
-                    if (tpl[i + 1] == L'3') {
-                        // 尾部标点（"..." / ":"）在函数末尾按实时 src 统一恢复，此处不输出
-                        ++i;
-                        continue;
-                    }
-                } else if (tpl[i] == L'&' && i + 1 < tpl.size() && tpl[i + 1] == L'2') {
-                    bodyResult.push_back(L'&');
-                    bodyResult.push_back(accessKey);
+    // 模板渲染：$1=转义正文、$2/&2=访问键、$3=尾巴
+    auto renderTemplate = [&](std::wstring_view tplSuffix) -> std::wstring {
+        const std::wstring escapedBody = EscapeLiteralAmpersandsW(rawDstWide);
+        std::wstring result;
+        result.reserve(escapedBody.size() + access_key_pattern_.size() + tplSuffix.size() + 4);
+        const std::wstring& tpl = access_key_pattern_;
+        for (size_t i = 0; i < tpl.size(); ++i) {
+            if (tpl[i] == L'$' && i + 1 < tpl.size()) {
+                if (tpl[i + 1] == L'1') {
+                    result += escapedBody;
                     ++i;
                     continue;
                 }
-                bodyResult.push_back(tpl[i]);
+                if (tpl[i + 1] == L'2') {
+                    result.push_back(accessKey);
+                    ++i;
+                    continue;
+                }
+                if (tpl[i + 1] == L'3') {
+                    result += tplSuffix;
+                    ++i;
+                    continue;
+                }
+            } else if (tpl[i] == L'&' && i + 1 < tpl.size() && tpl[i + 1] == L'2') {
+                result.push_back(L'&');
+                result.push_back(accessKey);
+                ++i;
+                continue;
             }
+            result.push_back(tpl[i]);
+        }
+        return result;
+    };
+
+    // 3. 实时 src 无访问键：仅转义 dst 字面 &，末尾恢复尾巴
+    if (accessKey == L'\0') {
+        return EscapeLiteralAmpersandsW(rawDstWide) + std::wstring(t);
+    }
+
+    // 4. 在 dst 里定位访问键字母，忽略大小写，取第一个
+    size_t keyPos = std::wstring_view::npos;
+    for (size_t i = 0; i < rawDstWide.size(); ++i) {
+        if (EqualsIgnoreCaseAsciiW(rawDstWide[i], accessKey)) {
+            keyPos = i;
+            break;
         }
     }
 
-    // 4. 统一恢复从实时 src 提取的尾部标点（"..." 或 ":"，二者互斥）
-    return bodyResult + trailingSuffix;
+    // 5. dst 找不到访问键：按 meta.access_key 模板三段拼接，尾巴由 $3 恢复
+    if (keyPos == std::wstring_view::npos) {
+        return renderTemplate(t);
+    }
+
+    // 6. 命中访问键：一次遍历同时完成"字面 & 转义 &&"与"键前插助记符 &"，末尾恢复尾巴
+    std::wstring bodyResult;
+    bodyResult.reserve(rawDstWide.size() + t.size() + 2);
+    for (size_t i = 0; i < rawDstWide.size(); ++i) {
+        if (i == keyPos) {
+            bodyResult.push_back(L'&'); // 助记符
+        }
+        if (rawDstWide[i] == L'&') {
+            bodyResult.push_back(L'&');
+            bodyResult.push_back(L'&');
+        } else {
+            bodyResult.push_back(rawDstWide[i]);
+        }
+    }
+    return bodyResult + std::wstring(t);
 }
 
 std::string I18nManager::normalize_class_name(std::string_view rawClass) {
@@ -417,16 +652,36 @@ void I18nManager::init(HINSTANCE hDll) {
         return;
     }
 
+    // B2 官方多语言（rev19）：根据 UILanguage 与系统 locale 判定宿主是否已以官方非英语界面呈现。
+    // 这是策略选择而非错误，不回写 Locale 注册表；判定不加载时直接停用、不加载 JSON。
+    const auto uiLanguage = read_b2_ui_language();
+    const std::string sysLocale = wide_to_utf8(read_user_locale_name());
+    if (host_presents_native_ui(uiLanguage)) {
+        BKI_LOG_INFO("host native UI active, skip translation: UILanguage=" << *uiLanguage
+                     << " systemLocale=" << sysLocale);
+        active_ = false;
+        return;
+    }
+    BKI_LOG_INFO("translation enabled: UILanguage="
+                 << (uiLanguage.has_value() ? std::to_string(*uiLanguage) : std::string("absent"))
+                 << " systemLocale=" << sysLocale);
+
     const auto localeDir = get_locale_dir(hDll);
     const auto targetJson = localeDir / (startup_locale_ + ".json");
-    if (load_locale_json(targetJson)) {
+    const auto loadStatus = load_locale_json(targetJson);
+    if (loadStatus == LocaleLoadStatus::Success) {
         active_ = true;
         return;
     }
 
-    // 当前语言包缺失或无法加载：回退内置英文，并把注册表同步为 en_US，
-    // 避免注册表与实际生效语言长期不一致（active_meta_ 还原为默认 en_US）。
-    BKI_LOG_WARN("selected locale pack unavailable, fallback to en_US: " << startup_locale_);
+    // 加载失败：区分"包不可用（文件缺失/打不开）"与"数据错误（语法/结构/限额）"。
+    // 二者都回退内置英文并把注册表同步为 en_US，避免注册表与实际生效语言长期不一致
+    // （active_meta_ 还原为默认 en_US）。
+    if (loadStatus == LocaleLoadStatus::Unavailable) {
+        BKI_LOG_WARN("selected locale pack unavailable, fallback to en_US: " << startup_locale_);
+    } else {
+        BKI_LOG_ERROR("selected locale pack data error, fallback to en_US: " << startup_locale_);
+    }
     startup_locale_ = "en_US";
     active_meta_ = LocaleMeta{
         "en_US",
@@ -588,11 +843,18 @@ MenuNodeRule I18nManager::parse_menu_node(const nlohmann::json& j, unsigned dept
         throw LoadError("menu cmd_id_end is less than cmd_id");
     }
     node.translate = j.value("translate", false);
-    node.src = j.value("src", "");
-    node.dst = j.value("dst", "");
+    node.src = TrimAsciiSpaces(j.value("src", ""));
     CheckString(node.src, "menu.src");
-    CheckString(node.dst, "menu.dst");
-    node.raw_dst_utf16 = utf8_to_wide(node.dst);
+    if (node.is_regex) {
+        // regex 模式只认 replace 替换模板，不读 dst；数据保留真实值，不做 dst 兜底
+        std::string replace = j.value("replace", "");
+        CheckString(replace, "menu.replace");
+        node.replace_utf16 = utf8_to_wide(replace);
+    } else {
+        node.dst = j.value("dst", "");
+        CheckString(node.dst, "menu.dst");
+        node.raw_dst_utf16 = utf8_to_wide(node.dst);
+    }
 
     if (j.contains("rules") && j["rules"].is_array()) {
         // 含 rules 的节点（动态区间 / ownerdraw / 多规则固定命令）：子项文本按 src 匹配，
@@ -602,7 +864,7 @@ MenuNodeRule I18nManager::parse_menu_node(const nlohmann::json& j, unsigned dept
         for (const auto& r : rulesArray) {
             if (!r.is_object()) continue;
             if (!r.value("translate", true)) continue;
-            std::string rSrc = r.value("src", "");
+            std::string rSrc = TrimAsciiSpaces(r.value("src", ""));
             std::string rDst = r.value("dst", "");
             CheckString(rSrc, "menu.rules.src");
             CheckString(rDst, "menu.rules.dst");
@@ -629,7 +891,7 @@ MenuNodeRule I18nManager::parse_menu_node(const nlohmann::json& j, unsigned dept
         } else if (!pat.empty()) {
             BKI_LOG_WARN("menu regex pattern rejected: " << pat);
         }
-        node.dst_utf16 = node.raw_dst_utf16;
+        // 替换模板已在上方从 replace 读取进 replace_utf16，regex 不使用 dst_utf16
     } else if (!node.is_dynamic_range() && !node.is_ownerdraw) {
         // 普通固定命令（单节点）：数据已去 &，dst_utf16 仅存无 & 原始译文；
         // access key 无法在加载期得知（数据 src 无 &），延后到运行时用实时文本应用。
@@ -680,12 +942,24 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
     CheckString(ctrl.class_name, "control.class_name");
     ctrl.ctrl_id = j.value("ctrl_id", 0);
     ctrl.control_subtype = j.value("control_subtype", "");
-    ctrl.active_tab_page = j.value("active_tab_page", "");
+    ctrl.active_tab_page = j.value("tab_page", "");
     CheckString(ctrl.control_subtype, "control.control_subtype");
     CheckString(ctrl.active_tab_page, "control.active_tab_page");
     ctrl.translate = j.value("translate", false);
     ctrl.is_regex = (j.value("mode", "") == "regex");
     ctrl.as_is = j.value("as_is", false);
+    // widen_by：带符号，接受 [-kMax, kMax]，越界直接忽略、保持 0；正值向右加宽、负值向右边界收窄
+    const int rawWiden = j.value("widen_by", 0);
+    if (rawWiden >= -limits::kMaxGeometryAdjustPixels &&
+        rawWiden <= limits::kMaxGeometryAdjustPixels) {
+        ctrl.widen_by = rawWiden;
+    }
+    // move_by：仅接受 [-kMax, kMax]，越界直接忽略、保持 0；正值向右、负值向左
+    const int rawMove = j.value("move_by", 0);
+    if (rawMove >= -limits::kMaxGeometryAdjustPixels &&
+        rawMove <= limits::kMaxGeometryAdjustPixels) {
+        ctrl.move_by = rawMove;
+    }
 
     if (ctrl.is_regex) {
         parse_regex_rules(j, ctrl.regex_rules);
@@ -696,7 +970,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
         for (const auto& r : ruleArray) {
             if (!r.is_object()) continue;
             if (!r.value("translate", true)) continue;
-            std::string src = r.value("src", r.value("pattern", ""));
+            std::string src = TrimAsciiSpaces(r.value("src", r.value("pattern", "")));
             std::string dst = r.value("dst", r.value("replace", ""));
             CheckString(src, "control.rules.src");
             CheckString(dst, "control.rules.dst");
@@ -723,7 +997,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
         for (const auto& rn : rootArray) {
             if (!rn.is_object()) continue;
             if (!rn.value("translate", true)) continue;
-            std::string src = rn.value("src", "");
+            std::string src = TrimAsciiSpaces(rn.value("src", ""));
             std::string dst = rn.value("dst", "");
             CheckString(src, "control.root_nodes.src");
             CheckString(dst, "control.root_nodes.dst");
@@ -733,36 +1007,91 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
         }
     }
 
-    // 自绘 GDI 文本正则规则（JSON gdi_patterns，与 children 同级）：作用于该窗口 DC 及其
+    // 动态绘制文本正则规则（JSON dynamic_data，与 children 同级）：作用于该窗口 DC 及其
     // 双缓冲内存 DC 上的 DrawTextA 文本；每条独立启用，编译失败的 pattern 跳过并告警。
-    if (j.contains("gdi_patterns") && j["gdi_patterns"].is_array()) {
-        const auto& gdiArray = j["gdi_patterns"];
-        CheckArraySize(gdiArray.size(), "control.gdi_patterns");
-        for (const auto& gp : gdiArray) {
-            if (!gp.is_object()) continue;
-            if (!gp.value("translate", true)) continue;
-            const std::string pat = gp.value("pattern", "");
-            const std::string rep = gp.value("replace", "");
-            CheckString(pat, "control.gdi_patterns.pattern");
-            CheckString(rep, "control.gdi_patterns.replace");
+    if (j.contains("dynamic_data") && j["dynamic_data"].is_array()) {
+        const auto& dynArray = j["dynamic_data"];
+        CheckArraySize(dynArray.size(), "control.dynamic_data");
+        for (const auto& dp : dynArray) {
+            if (!dp.is_object()) continue;
+            if (!dp.value("translate", true)) continue;
+            const std::string pat = dp.value("pattern", "");
+            const std::string rep = dp.value("replace", "");
+            CheckString(pat, "control.dynamic_data.pattern");
+            CheckString(rep, "control.dynamic_data.replace");
             if (pat.empty()) continue;
 
             auto compiled = CompileRegexChecked(pat);
             if (!compiled) {
-                BKI_LOG_WARN("gdi pattern rejected: " << pat);
+                BKI_LOG_WARN("dynamic data pattern rejected: " << pat);
                 continue;
             }
             CompiledRegexRule cr;
             cr.pattern = std::move(*compiled);
             cr.replace = utf8_to_wide(rep);
-            ctrl.gdi_patterns.push_back(std::move(cr));
+            ctrl.dynamic_data.push_back(std::move(cr));
+        }
+    }
+
+    // SysListView32 单元格内容翻译（JSON column_data，与 children 同级）：以英文列名锚定，
+    // 每列严格二选一——缺省精确模式用 items(src/dst)，mode:"regex" 用 rules(pattern/replace)。
+    if (j.contains("column_data") && j["column_data"].is_array()) {
+        const auto& cdArray = j["column_data"];
+        CheckArraySize(cdArray.size(), "control.column_data");
+        for (const auto& cd : cdArray) {
+            if (!cd.is_object()) continue;
+            ColumnDataRule cdr;
+            cdr.column_name = cd.value("column_name", "");
+            cdr.translate = cd.value("translate", true);
+            CheckString(cdr.column_name, "control.column_data.column_name");
+            if (cdr.column_name.empty()) continue;
+
+            cdr.is_regex = (cd.value("mode", "") == "regex");
+            if (cdr.is_regex) {
+                if (cd.contains("rules") && cd["rules"].is_array()) {
+                    const auto& rArr = cd["rules"];
+                    CheckArraySize(rArr.size(), "control.column_data.rules");
+                    for (const auto& rn : rArr) {
+                        if (!rn.is_object()) continue;
+                        const std::string pat = rn.value("pattern", "");
+                        const std::string rep = rn.value("replace", "");
+                        CheckString(pat, "control.column_data.rules.pattern");
+                        CheckString(rep, "control.column_data.rules.replace");
+                        if (pat.empty()) continue;
+                        auto compiled = CompileRegexChecked(pat);
+                        if (!compiled) {
+                            BKI_LOG_WARN("column_data regex rejected: " << pat);
+                            continue;
+                        }
+                        CompiledRegexRule cr;
+                        cr.pattern = std::move(*compiled);
+                        cr.replace = utf8_to_wide(rep);
+                        cdr.rules.push_back(std::move(cr));
+                    }
+                }
+            } else if (cd.contains("items") && cd["items"].is_array()) {
+                const auto& iArr = cd["items"];
+                CheckArraySize(iArr.size(), "control.column_data.items");
+                for (const auto& it : iArr) {
+                    if (!it.is_object()) continue;
+                    if (!it.value("translate", true)) continue;
+                    std::string src = TrimAsciiSpaces(it.value("src", ""));
+                    std::string dst = it.value("dst", "");
+                    CheckString(src, "control.column_data.items.src");
+                    CheckString(dst, "control.column_data.items.dst");
+                    if (!src.empty() && !dst.empty()) {
+                        cdr.items.push_back(TextPair{src, utf8_to_wide(dst)});
+                    }
+                }
+            }
+            ctrl.column_data.push_back(std::move(cdr));
         }
     }
 
     // 单文本与多文本 (texts / nodes)：对话框控件经实测不设 access key，dst 原样使用，
     // 避免字面 '&' 与尾部 '...' 被误剥离（access key 模板仅保留给菜单与工具栏按钮）
     if (j.contains("src") && j["src"].is_string() && j.contains("dst") && j["dst"].is_string()) {
-        std::string src = j["src"].get<std::string>();
+        std::string src = TrimAsciiSpaces(j["src"].get<std::string>());
         std::string dst = j["dst"].get<std::string>();
         CheckString(src, "control.src");
         CheckString(dst, "control.dst");
@@ -777,7 +1106,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
             for (const auto& t : textArray) {
                 if (!t.is_object()) continue;
                 if (!t.value("translate", true)) continue;
-                std::string src = t.value("src", "");
+                std::string src = TrimAsciiSpaces(t.value("src", ""));
                 std::string dst = t.value("dst", "");
                 CheckString(src, "control.texts.src");
                 CheckString(dst, "control.texts.dst");
@@ -795,7 +1124,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
         for (const auto& col : colArray) {
             if (!col.is_object()) continue;
             if (!col.value("translate", false)) continue;
-            std::string src = col.value("src", "");
+            std::string src = TrimAsciiSpaces(col.value("src", ""));
             std::string dst = col.value("dst", "");
             CheckString(src, "control.columns.src");
             CheckString(dst, "control.columns.dst");
@@ -821,7 +1150,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
                 tabRule.translate = true;
                 for (const auto& r : ruleArray) {
                     if (!r.is_object()) continue;
-                    std::string s = r.value("src", "");
+                    std::string s = TrimAsciiSpaces(r.value("src", ""));
                     std::string d = r.value("dst", "");
                     CheckString(s, "control.tabs.rules.src");
                     CheckString(d, "control.tabs.rules.dst");
@@ -830,15 +1159,17 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
                     }
                 }
                 if (tabIndex >= 0 && !tabRule.variants.empty()) {
+                    ctrl.tab_index_names[tabIndex] = tabRule.variants.front().src;
                     ctrl.tab_rules.push_back(std::move(tabRule));
                 }
             } else {
-                std::string src = tab.value("src", "");
+                std::string src = TrimAsciiSpaces(tab.value("src", ""));
                 std::string dst = tab.value("dst", "");
                 CheckString(src, "control.tabs.src");
                 CheckString(dst, "control.tabs.dst");
                 if (!src.empty() && !dst.empty()) {
                     ctrl.tab_items[src] = utf8_to_wide(dst);
+                    if (tabIndex >= 0) ctrl.tab_index_names[tabIndex] = src;
                 }
             }
         }
@@ -854,7 +1185,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
             ToolbarButtonRule bRule;
             bRule.cmd_id = btn.value("cmd_id", 0);
             bRule.translate = btn.value("translate", false);
-            bRule.src = btn.value("src", "");
+            bRule.src = TrimAsciiSpaces(btn.value("src", ""));
             CheckString(bRule.src, "control.buttons.src");
             std::string rawBtnDst = btn.value("dst", "");
             CheckString(rawBtnDst, "control.buttons.dst");
@@ -888,7 +1219,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
         for (const auto& item : itemArray) {
             if (!item.is_object()) continue;
             if (!item.value("translate", true)) continue;
-            std::string src = item.value("src", "");
+            std::string src = TrimAsciiSpaces(item.value("src", ""));
             std::string dst = item.value("dst", "");
             CheckString(src, "control.items.src");
             CheckString(dst, "control.items.dst");
@@ -920,7 +1251,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
             if (pRule.is_regex) {
                 parse_regex_rules(pane, pRule.regex_rules);
             } else {
-                pRule.src = pane.value("src", "");
+                pRule.src = TrimAsciiSpaces(pane.value("src", ""));
                 std::string paneDst = pane.value("dst", "");
                 CheckString(pRule.src, "control.panes.src");
                 CheckString(paneDst, "control.panes.dst");
@@ -931,7 +1262,7 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
                 CheckArraySize(paneTexts.size(), "control.panes.texts");
                 for (const auto& t : paneTexts) {
                     if (!t.is_object() || !t.value("translate", true)) continue;
-                    std::string s = t.value("src", "");
+                    std::string s = TrimAsciiSpaces(t.value("src", ""));
                     std::string d = t.value("dst", "");
                     CheckString(s, "control.panes.texts.src");
                     CheckString(d, "control.panes.texts.dst");
@@ -1010,12 +1341,15 @@ void I18nManager::index_menu_tree_recursive(const std::vector<MenuNodeRule>& nod
             // 固定命令（非区间、非 popup）：按 cmd_id 精确索引
             if (!node.is_dynamic_range() && node.translate && node.cmd_id != 0) {
                 const bool hasVariants = !node.dynamic_texts.empty();
-                if (hasVariants || !node.raw_dst_utf16.empty()) {
+                const bool hasRegexReplace = node.is_regex && !node.replace_utf16.empty();
+                if (hasVariants || hasRegexReplace ||
+                    (!node.is_regex && !node.raw_dst_utf16.empty())) {
                     MenuCommandRule cmdRule;
                     cmdRule.cmd_id = node.cmd_id;
                     cmdRule.is_regex = node.is_regex;
                     cmdRule.as_is = node.as_is;
                     cmdRule.raw_dst_utf16 = node.raw_dst_utf16;
+                    cmdRule.replace_utf16 = node.replace_utf16;
                     cmdRule.regex_pattern = node.regex_pattern;
                     if (hasVariants) {
                         // 多规则固定命令：按去 & 实时文本在 variants 中选 dst
@@ -1023,6 +1357,12 @@ void I18nManager::index_menu_tree_recursive(const std::vector<MenuNodeRule>& nod
                     }
                     menu_cmd_map_[node.cmd_id].push_back(std::move(cmdRule));
                 }
+            }
+
+            // rev18：固定 cmd_id 自绘命令的 hint 译文（translate=true 且 hint 成对），按 cmd_id 索引供 DrawTextA 取用
+            if (!node.is_dynamic_range() && node.translate && node.cmd_id != 0 &&
+                !node.hint_dst_utf16.empty()) {
+                fixed_cmd_hint_by_cmd_id_[node.cmd_id] = node.hint_dst_utf16;
             }
         }
         if (!node.children.empty()) {
@@ -1062,22 +1402,22 @@ void I18nManager::index_control_tree_recursive(const std::vector<ControlRule>& c
     }
 }
 
-bool I18nManager::load_locale_json(const std::filesystem::path& jsonPath) {
+I18nManager::LocaleLoadStatus I18nManager::load_locale_json(const std::filesystem::path& jsonPath) {
     std::error_code ec;
     if (!std::filesystem::exists(jsonPath, ec)) {
-        return false;
+        return LocaleLoadStatus::Unavailable;
     }
     // 前置文件大小检查：超限直接拒绝，不打开不解析
     if (const auto fileSize = std::filesystem::file_size(jsonPath, ec);
         !ec && fileSize > limits::kMaxJsonFileBytes) {
         BKI_LOG_WARN("reject locale file, size exceeds limit: " << jsonPath.filename().string());
-        return false;
+        return LocaleLoadStatus::DataError;
     }
 
     nlohmann::json root;
     try {
         std::ifstream ifs(jsonPath, std::ios::binary);
-        if (!ifs) return false;
+        if (!ifs) return LocaleLoadStatus::Unavailable;
 
         // 解析深度限制：超过 kMaxNestingDepth 时抛异常中止解析。
         // 注意：parse_event_t 必须通过 basic_json 的嵌套类型 json::parse_event_t 访问——
@@ -1095,9 +1435,18 @@ bool I18nManager::load_locale_json(const std::filesystem::path& jsonPath) {
         };
 
         root = nlohmann::json::parse(ifs, depthCallback, false);
-        if (root.is_discarded() || !root.is_object()) return false;
+        if (root.is_discarded() || !root.is_object()) {
+            BKI_LOG_ERROR("failed to parse locale JSON, invalid syntax or root not an object: "
+                          << jsonPath.filename().string());
+            return LocaleLoadStatus::DataError;
+        }
+    } catch (const std::exception& e) {
+        BKI_LOG_ERROR("exception while parsing locale JSON: " << e.what());
+        return LocaleLoadStatus::DataError;
     } catch (...) {
-        return false;
+        BKI_LOG_ERROR("unknown exception while parsing locale JSON: "
+                      << jsonPath.filename().string());
+        return LocaleLoadStatus::DataError;
     }
 
     // 规则构建期任何限额触发（LoadError）或异常都在此收口，拒绝整个语言包
@@ -1154,7 +1503,8 @@ bool I18nManager::load_locale_json(const std::filesystem::path& jsonPath) {
     }
 
     if (!root.contains("windows") || !root["windows"].is_object()) {
-        return false;
+        BKI_LOG_ERROR("locale JSON missing windows object: " << jsonPath.filename().string());
+        return LocaleLoadStatus::DataError;
     }
     CheckArraySize(root["windows"].size(), "windows");
     CheckArraySize(root["meta"].is_object() ? root["meta"].size() : 0, "meta");
@@ -1182,19 +1532,12 @@ bool I18nManager::load_locale_json(const std::filesystem::path& jsonPath) {
                     if (wRule.title_is_regex) {
                         parse_regex_rules(jTitle, wRule.title_regex_rules);
                     } else {
-                        wRule.title_src = jTitle.value("src", "");
+                        wRule.title_src = TrimAsciiSpaces(jTitle.value("src", ""));
                         std::string titleDst = jTitle.value("dst", "");
                         CheckString(wRule.title_src, "window.title_src");
                         CheckString(titleDst, "window.title_dst");
                         wRule.title_dst = utf8_to_wide(titleDst);
                     }
-                }
-            }
-            if (jProps.contains("glyph_menu") && jProps["glyph_menu"].is_object()) {
-                const auto& jGlyph = jProps["glyph_menu"];
-                wRule.translate_glyph_menu = jGlyph.value("translate", false);
-                if (wRule.translate_glyph_menu && jGlyph.value("mode", "") == "regex") {
-                    parse_regex_rules(jGlyph, wRule.glyph_menu_regex_rules);
                 }
             }
         }
@@ -1214,7 +1557,8 @@ bool I18nManager::load_locale_json(const std::filesystem::path& jsonPath) {
 
     // ---- 顶层 menus（rev12 已从窗口上移）：popups 三窗口骨架 + commands 全局池 ----
     if (!root.contains("menus") || !root["menus"].is_object()) {
-        return false;
+        BKI_LOG_ERROR("locale JSON missing menus object: " << jsonPath.filename().string());
+        return LocaleLoadStatus::DataError;
     }
     const auto& jMenus = root["menus"];
     CheckArraySize(jMenus.size(), "menus");
@@ -1257,16 +1601,25 @@ bool I18nManager::load_locale_json(const std::filesystem::path& jsonPath) {
         index_control_tree_recursive(wRule.children);
     }
 
-    return !windows_.empty();
+    // 4) 向各控件树传播 owner_tab_page（页面名由页面节点向子孙递归），供翻译分支按活动页收窄
+    for (auto& [winKey, wRule] : windows_) {
+        propagate_owner_tab_page(wRule.children, "");
+    }
+
+    if (windows_.empty()) {
+        BKI_LOG_ERROR("locale JSON contains no usable windows: " << jsonPath.filename().string());
+        return LocaleLoadStatus::DataError;
+    }
+    return LocaleLoadStatus::Success;
     } catch (const LoadError& e) {
         BKI_LOG_ERROR("locale load rejected by limit: " << e.what());
-        return false;
+        return LocaleLoadStatus::DataError;
     } catch (const std::exception& e) {
         BKI_LOG_ERROR("locale load rejected: " << e.what());
-        return false;
+        return LocaleLoadStatus::DataError;
     } catch (...) {
         BKI_LOG_ERROR("locale load rejected: unknown error");
-        return false;
+        return LocaleLoadStatus::DataError;
     }
 }
 
@@ -1299,6 +1652,14 @@ const std::vector<MenuNodeRule>* I18nManager::find_window_popup_tree(HWND hOwner
     return &it->second;
 }
 
+// rev18：按固定 cmd_id 取自绘命令 hint 译文；未收录（translate=false 或无 hint）返回 nullopt，由调用方原样放行
+std::optional<std::wstring> I18nManager::translate_fixed_cmd_hint(UINT cmdId) const {
+    if (!active_ || cmdId == 0) return std::nullopt;
+    auto it = fixed_cmd_hint_by_cmd_id_.find(cmdId);
+    if (it == fixed_cmd_hint_by_cmd_id_.end()) return std::nullopt;
+    return it->second;
+}
+
 std::optional<std::wstring> I18nManager::translate_menu_command(UINT cmdId, std::string_view rawText, bool isUtf8) const {
     if (!active_ || cmdId == 0) return std::nullopt;
 
@@ -1323,10 +1684,10 @@ std::optional<std::wstring> I18nManager::translate_menu_command(UINT cmdId, std:
     if (it != menu_cmd_map_.end() && !it->second.empty()) {
         for (const auto& rule : it->second) {
             if (rule.is_regex && rule.regex_pattern.has_value()) {
-                // regex 作用于规范化串（与控件统一）
+                // regex 作用于规范化串（与控件统一），替换模板取 replace 字段
                 if (SafeRegexMatch(*rule.regex_pattern, wNorm)) {
                     std::wstring replaced =
-                        SafeRegexReplace(*rule.regex_pattern, wNorm, rule.raw_dst_utf16);
+                        SafeRegexReplace(*rule.regex_pattern, wNorm, rule.replace_utf16);
                     if (replaced == wNorm) continue;
                     // as_is：跳过 access key 加工，作者显式写就的 & 原样保留；
                     // 否则从原始实时文本（带 &）提取 key
@@ -1366,6 +1727,8 @@ std::optional<std::wstring> I18nManager::translate_menu_command(UINT cmdId, std:
     return std::nullopt;
 }
 
+// 自绘命令（ownerdraw，cmd 1–100 邮件头标签）专用匹配：直接对原始串做整词/行首前缀比较，
+// 不经过 NormalizeCaptionW、也不做尾部恢复，故 src/dst 里的冒号必须显式写出（如 "From:"→"发件:"）。
 std::optional<std::wstring> I18nManager::translate_ownerdraw_menu_text(std::string_view utf8Text) const {
     if (!active_ || utf8Text.empty() || ownerdraw_menu_rules_.empty()) {
         return std::nullopt;
@@ -1455,7 +1818,9 @@ std::optional<std::wstring> I18nManager::translate_mail_tab_text(std::string_vie
     return std::nullopt;
 }
 
-std::optional<std::wstring> I18nManager::translate_gdi_pattern_text(
+// 动态绘制文本（dynamic_data）：直接对原始宽串顺序做正则子串替换，不经过 NormalizeCaptionW
+// （行首锚点与用户注释正文必须保留），故 pattern/replace 里的冒号必须显式写出（如 "^Task:"→"任务:"）。
+std::optional<std::wstring> I18nManager::translate_dynamic_data_text(
     const std::vector<const ControlRule*>& rules,
     std::string_view rawAnsiText) const {
     if (!active_ || rawAnsiText.empty()) return std::nullopt;
@@ -1467,8 +1832,8 @@ std::optional<std::wstring> I18nManager::translate_gdi_pattern_text(
 
     bool changed = false;
     for (const auto* rule : rules) {
-        if (!rule || rule->gdi_patterns.empty()) continue;
-        for (const auto& rx : rule->gdi_patterns) {
+        if (!rule || rule->dynamic_data.empty()) continue;
+        for (const auto& rx : rule->dynamic_data) {
             std::wstring replaced = SafeRegexReplace(rx.pattern, wCur, rx.replace);
             if (replaced != wCur) {
                 wCur = std::move(replaced);
@@ -1479,6 +1844,91 @@ std::optional<std::wstring> I18nManager::translate_gdi_pattern_text(
 
     if (!changed) return std::nullopt;
     return wCur;
+}
+
+std::optional<std::wstring> I18nManager::translate_column_data_drawtext(
+    const std::vector<const ControlRule*>& rules,
+    std::string_view rawAnsiText) const {
+    if (!active_ || rawAnsiText.empty()) return std::nullopt;
+
+    std::wstring wCur = ansi_to_wide(rawAnsiText);
+    if (wCur.empty()) return std::nullopt;
+
+    bool changed = false;
+    for (const auto* rule : rules) {
+        if (!rule || rule->column_data.empty()) continue;
+        for (const auto& col : rule->column_data) {
+            if (!col.translate || !col.is_regex) continue;
+            for (const auto& rx : col.rules) {
+                std::wstring replaced = SafeRegexReplace(rx.pattern, wCur, rx.replace);
+                if (replaced != wCur) {
+                    wCur = std::move(replaced);
+                    changed = true;
+                }
+            }
+        }
+    }
+
+    if (!changed) return std::nullopt;
+    return wCur;
+}
+
+std::optional<std::wstring> I18nManager::translate_listview_cell(
+    const std::vector<const ControlRule*>& rules,
+    const std::string& columnName,
+    std::wstring_view rawWideText) const {
+    if (!active_ || columnName.empty() || rawWideText.empty()) return std::nullopt;
+
+    const std::wstring wCur(rawWideText);
+
+    for (const auto* rule : rules) {
+        if (!rule || rule->column_data.empty()) continue;
+        for (const auto& col : rule->column_data) {
+            if (!col.translate || col.column_name != columnName) continue;
+
+            if (col.is_regex) {
+                // 正则模式：顺序 regex 替换，有变化才返回
+                std::wstring cur = wCur;
+                bool changed = false;
+                for (const auto& rx : col.rules) {
+                    std::wstring replaced = SafeRegexReplace(rx.pattern, cur, rx.replace);
+                    if (replaced != cur) {
+                        cur = std::move(replaced);
+                        changed = true;
+                    }
+                }
+                if (changed) return cur;
+            } else {
+                // 精确模式：宽串直接相等，不做 caption 归一（单元格无助记符/尾冒号）
+                for (const auto& pair : col.items) {
+                    const std::wstring wSrc = utf8_to_wide(pair.src);
+                    if (wSrc == wCur) {
+                        return pair.dst;
+                    }
+                }
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+void I18nManager::remember_header_original_name(HWND hHeader, int colIndex,
+                                                const std::string& englishName) {
+    if (!hHeader || colIndex < 0 || englishName.empty()) return;
+    std::lock_guard<std::mutex> lk(header_original_mutex_);
+    header_original_names_[hHeader][colIndex] = englishName;
+}
+
+bool I18nManager::lookup_header_original_name(HWND hHeader, int colIndex,
+                                              std::string& out) const {
+    if (!hHeader || colIndex < 0) return false;
+    std::lock_guard<std::mutex> lk(header_original_mutex_);
+    auto it = header_original_names_.find(hHeader);
+    if (it == header_original_names_.end()) return false;
+    auto jt = it->second.find(colIndex);
+    if (jt == it->second.end()) return false;
+    out = jt->second;
+    return true;
 }
 
 const MenuNodeRule* I18nManager::find_popup_menu_node(std::string_view baseUtf8Text,
@@ -1706,6 +2156,42 @@ std::vector<const ControlRule*> I18nManager::compute_control_rules(HWND hWnd) {
     if (curr != hTop || chain.empty()) return {};
     std::reverse(chain.begin(), chain.end());
 
+    // 当前活动页名与活动页 HWND：找运行时 TabControl，读切换分支维护的状态。非属性表窗口无
+    // TabControl，activePage 保持空、activePageHwnd 为空，不做页面过滤（其控件 owner 也均为空）。
+    std::string activePage;
+    HWND activePageHwnd = nullptr;
+    bool hasTabControl = false;
+    HWND hTabFound = nullptr;
+    for (HWND h = ::GetWindow(hTop, GW_CHILD); h != nullptr;
+         h = ::GetWindow(h, GW_HWNDNEXT)) {
+        if (::GetAncestor(h, GA_PARENT) != hTop) continue;
+        char cls[64]{};
+        if (::GetClassNameA(h, cls, sizeof(cls)) > 0 &&
+            std::strcmp(cls, "SysTabControl32") == 0) {
+            hasTabControl = true;
+            hTabFound = h;
+            break;
+        }
+    }
+    // 数据插入瞬间以 TabControl 实时选中为权威活动页，不依赖可能滞后的事后缓存。
+    std::string liveName;
+    if (hasTabControl && hTabFound) {
+        int liveSel = static_cast<int>(::SendMessageW(hTabFound, TCM_GETCURSEL, 0, 0));
+        for (const auto& c : winRule->children) {
+            if (c.class_name == "SysTabControl32") {
+                auto nit = c.tab_index_names.find(liveSel);
+                if (nit != c.tab_index_names.end()) liveName = nit->second;
+                break;
+            }
+        }
+        activePage = liveName;
+        activePageHwnd = get_active_page_hwnd(hTabFound);
+    }
+    // 节点是否在当前活动作用域：非页面内控件（owner 空）始终保留；页面内控件须属于活动页。
+    auto inActiveScope = [&](const ControlRule* n) {
+        return n->owner_tab_page.empty() || n->owner_tab_page == activePage;
+    };
+
     // 沿 JSON 控件树逐层向下匹配
     std::vector<const ControlRule*> currentCandidates;
     for (const auto& c : winRule->children) {
@@ -1719,9 +2205,45 @@ std::vector<const ControlRule*> I18nManager::compute_control_rules(HWND hWnd) {
         std::string stepClass = normalize_class_name(rawClass);
         int stepCtrlId = ::GetDlgCtrlID(stepHwnd);
 
+        // 页面 HWND 精确校验：仅作用于含 TabControl 的属性表（General Setup）。其 #32770 页面
+        // class/id 全相同，仅靠 owner 软过滤会把非活动页 HWND 张冠李戴。数据插入瞬间以实时
+        // TCM_GETCURSEL 得到的页名为权威：已有锚点的页面按锚点比对；无锚点的新页面（在
+        // WM_INITDIALOG 事后回调之前就同步填充）当场绑定，仅当没有其他存活页面占用该页名时
+        // 才绑定，避免误绑。无 TabControl 的窗口里的 #32770 是普通子对话框，不做此拦截。
+        if (hasTabControl && stepClass == "#32770") {
+            bool allow = false;
+            {
+                std::lock_guard<std::mutex> lk(active_tab_mutex_);
+                auto ait = page_hwnd_to_name_.find(stepHwnd);
+                if (ait != page_hwnd_to_name_.end()) {
+                    allow = (ait->second == liveName);
+                } else if (!liveName.empty()) {
+                    bool claimedElsewhere = false;
+                    for (const auto& kv : page_hwnd_to_name_) {
+                        if (kv.first == stepHwnd || kv.second != liveName) continue;
+                        if (::IsWindow(kv.first)) {
+                            claimedElsewhere = true;
+                            break;
+                        }
+                    }
+                    if (!claimedElsewhere) {
+                        page_hwnd_to_name_[stepHwnd] = liveName;
+                        active_tab_page_[hTabFound] = liveName;
+                        active_page_hwnd_[hTabFound] = stepHwnd;
+                        allow = true;
+                    }
+                }
+            }
+            if (!allow) {
+                return {};
+            }
+        }
+
         std::vector<const ControlRule*> matched;
         for (const auto* node : currentCandidates) {
-            if (node->class_name == stepClass && node->ctrl_id == stepCtrlId) {
+            if (node->class_name == stepClass &&
+                ctrl_id_equal(node->ctrl_id, stepCtrlId) &&
+                inActiveScope(node)) {
                 matched.push_back(node);
             }
         }
@@ -1729,7 +2251,8 @@ std::vector<const ControlRule*> I18nManager::compute_control_rules(HWND hWnd) {
         // 兼容属性页/子对话框动态 ID 回退匹配 (#32770 ctrl_id == 0)
         if (matched.empty() && stepClass == "#32770") {
             for (const auto* node : currentCandidates) {
-                if (node->class_name == "#32770" && node->ctrl_id == 0) {
+                if (node->class_name == "#32770" && node->ctrl_id == 0 &&
+                    inActiveScope(node)) {
                     matched.push_back(node);
                 }
             }
@@ -1737,6 +2260,21 @@ std::vector<const ControlRule*> I18nManager::compute_control_rules(HWND hWnd) {
 
         if (matched.empty()) {
             return {};
+        }
+
+        // 同层存在多个无 ID（IDC_STATIC）同 class 节点时，class+id 无法区分；
+        // 用当前文本 src 匹配、并在同 class 无 ID 兄弟（GW 顺序）中按全局序号定位唯一节点，
+        // 使 move_by/widen_by 只作用于该节点，不在无 ID 兄弟间误广播；src 重复时靠序号区分。
+        // 锚定失败（文本为空/序号越界/src 不符）一律返回空，空文本可经 find_control_rules
+        // 的不缓存机制后续重试，其余情况不处理更安全。
+        if (matched.size() > 1 && is_noid_ctrl(stepCtrlId)) {
+            const ControlRule* anchored =
+                resolve_noid_by_caption(::GetParent(stepHwnd), stepHwnd, matched);
+            if (!anchored) {
+                return {};
+            }
+            matched.clear();
+            matched.push_back(anchored);
         }
 
         if (depth + 1 == chain.size()) {
@@ -1776,6 +2314,8 @@ std::optional<ControlTextResult> I18nManager::translate_control_text(const std::
             }
         }
 
+        // 无锚点子串正则（如 Edit 115 的 "Cc: "）匹配字符串中间的结构性标签，normalize 只剥尾部、
+        // 不动中间冒号，故 pattern/replace 显式写冒号；只替换标签、保留其后的值。
         if (rule->is_regex && !rule->regex_rules.empty()) {
             for (const auto& rx : rule->regex_rules) {
                 if (SafeRegexMatch(rx.pattern, wNorm)) {
@@ -1953,6 +2493,128 @@ void I18nManager::on_window_destroyed(HWND hWnd) {
     // caption 原始文本缓存使用独立互斥锁，放在 hwnd_cache_mutex_ 作用域外清理，
     // 保持单锁获取、避免嵌套加锁；此处仅删本窗口键，其子控件由各自 NCDESTROY 清理。
     erase_caption_raw(hWnd);
+    // 若销毁的是 TabControl 自身，移除其活动页状态；其他 HWND 不命中该键、无副作用。
+    erase_active_tab_page(hWnd);
+    {
+        // 页面销毁：移除其 HWND->页名 映射，防止句柄复用命中陈旧身份。
+        std::lock_guard<std::mutex> lock(active_tab_mutex_);
+        page_hwnd_to_name_.erase(hWnd);
+    }
+    // 移除该控件的几何幂等标记（控件销毁）；其他 HWND 不命中、无副作用。
+    clear_geometry_applied(hWnd);
+}
+
+void I18nManager::refresh_active_tab_page(HWND hParent) {
+    if (!hParent || !active_) return;
+
+    HWND hTop = ::GetAncestor(hParent, GA_ROOT);
+    if (!hTop) hTop = hParent;
+    const WindowRule* winRule = find_or_bind_window_rule(hTop);
+    if (!winRule) return;
+
+    // 运行时 TabControl HWND（按 class 定位，不依赖位置）
+    HWND hTab = nullptr;
+    for (HWND h = ::GetWindow(hTop, GW_CHILD); h != nullptr;
+         h = ::GetWindow(h, GW_HWNDNEXT)) {
+        if (::GetAncestor(h, GA_PARENT) != hTop) continue;
+        char cls[64]{};
+        if (::GetClassNameA(h, cls, sizeof(cls)) > 0 &&
+            std::strcmp(cls, "SysTabControl32") == 0) {
+            hTab = h;
+            break;
+        }
+    }
+    if (!hTab) return;
+
+    // TabControl 规则节点（按 class 查）
+    const ControlRule* tabNode = nullptr;
+    for (const auto& c : winRule->children) {
+        if (c.class_name == "SysTabControl32") {
+            tabNode = &c;
+            break;
+        }
+    }
+    if (!tabNode) return;
+
+    const int curSel = static_cast<int>(::SendMessageW(hTab, TCM_GETCURSEL, 0, 0));
+    auto nameIt = tabNode->tab_index_names.find(curSel);
+    if (nameIt == tabNode->tab_index_names.end() || nameIt->second.empty()) {
+        return;
+    }
+
+    // 页面身份映射：若本次 refresh 由某个 #32770 页面的 WM_INITDIALOG 触发（hParent 即该页面），
+    // 此时 curSel 已指向该页面，直接建立 页面HWND->页名 的可靠锚点，不依赖窗口可见性。
+    bool hParentIsPage = false;
+    if (hParent != hTop) {
+        char hpc[64]{};
+        if (::GetClassNameA(hParent, hpc, sizeof(hpc)) > 0 &&
+            std::strcmp(hpc, "#32770") == 0) {
+            hParentIsPage = true;
+        }
+    }
+
+    std::lock_guard<std::mutex> lock(active_tab_mutex_);
+    active_tab_page_[hTab] = nameIt->second;
+    if (hParentIsPage) {
+        page_hwnd_to_name_[hParent] = nameIt->second;
+    }
+
+    // 活动页 HWND 由页面映射按目标页名反查，而非可见性猜测。
+    HWND activeHwnd = nullptr;
+    for (HWND pg = ::GetWindow(hTop, GW_CHILD); pg != nullptr;
+         pg = ::GetWindow(pg, GW_HWNDNEXT)) {
+        if (::GetAncestor(pg, GA_PARENT) != hTop) continue;
+        char pc[64]{};
+        if (::GetClassNameA(pg, pc, sizeof(pc)) > 0 && std::strcmp(pc, "#32770") == 0) {
+            auto mit = page_hwnd_to_name_.find(pg);
+            if (mit != page_hwnd_to_name_.end() && mit->second == nameIt->second) {
+                activeHwnd = pg;
+                break;
+            }
+        }
+    }
+    if (activeHwnd) {
+        active_page_hwnd_[hTab] = activeHwnd;
+    } else {
+        active_page_hwnd_.erase(hTab);
+    }
+}
+
+std::string I18nManager::get_active_tab_page(HWND hTab) const {
+    if (!hTab) return {};
+    std::lock_guard<std::mutex> lock(active_tab_mutex_);
+    auto it = active_tab_page_.find(hTab);
+    if (it == active_tab_page_.end()) return {};
+    return it->second;
+}
+
+HWND I18nManager::get_active_page_hwnd(HWND hTab) const {
+    if (!hTab) return nullptr;
+    std::lock_guard<std::mutex> lock(active_tab_mutex_);
+    auto it = active_page_hwnd_.find(hTab);
+    if (it == active_page_hwnd_.end()) return nullptr;
+    return it->second;
+}
+
+void I18nManager::erase_active_tab_page(HWND hTab) {
+    if (!hTab) return;
+    std::lock_guard<std::mutex> lock(active_tab_mutex_);
+    active_tab_page_.erase(hTab);
+    active_page_hwnd_.erase(hTab);
+}
+
+bool I18nManager::claim_geometry_applied(HWND hWnd) {
+    if (!hWnd) return false;
+    std::lock_guard<std::mutex> lock(geometry_applied_mutex_);
+    if (geometry_applied_.find(hWnd) != geometry_applied_.end()) return false;
+    geometry_applied_.insert(hWnd);
+    return true;
+}
+
+void I18nManager::clear_geometry_applied(HWND hWnd) {
+    if (!hWnd) return;
+    std::lock_guard<std::mutex> lock(geometry_applied_mutex_);
+    geometry_applied_.erase(hWnd);
 }
 
 void I18nManager::record_caption_raw(HWND hWnd, std::wstring_view rawText) {
@@ -1985,6 +2647,17 @@ void I18nManager::clear_caption_raw() {
 bool I18nManager::supports_caption_access_keys(std::string_view normClass) noexcept {
     // GroupBox 的 Win32 类名同样是 "Button"，一并覆盖；集合封闭，未知类不加工。
     return normClass == "Button" || normClass == "Static";
+}
+
+bool I18nManager::supports_widen(std::string_view normClass) noexcept {
+    // 允许标准文本控件与编辑框调整宽度（加宽或收窄）；GroupBox 的 Win32 类名同样是 "Button"。
+    // 集合封闭，与 supports_move 同范围，未知类不调整。
+    return normClass == "Button" || normClass == "Static" || normClass == "Edit";
+}
+
+bool I18nManager::supports_move(std::string_view normClass) noexcept {
+    // 整体平移白名单与 widen 一致；GroupBox 同为 "Button"。集合封闭。
+    return normClass == "Button" || normClass == "Static" || normClass == "Edit";
 }
 
 bool I18nManager::has_mnemonic_amp(std::wstring_view text) noexcept {
@@ -2109,22 +2782,6 @@ std::optional<std::wstring> I18nManager::translate_window_title(const WindowRule
     } else if (!winRule.title_src.empty() && !winRule.title_dst.empty()) {
         if (wide_to_utf8(wInput) == winRule.title_src) {
             return winRule.title_dst;
-        }
-    }
-    return std::nullopt;
-}
-
-std::optional<std::wstring> I18nManager::translate_glyph_menu_text(const WindowRule& winRule,
-                                                                   std::wstring_view wideText) const {
-    if (!winRule.translate_glyph_menu || wideText.empty()) return std::nullopt;
-
-    std::wstring wInput(wideText);
-    for (const auto& rx : winRule.glyph_menu_regex_rules) {
-        if (SafeRegexMatch(rx.pattern, wInput)) {
-            std::wstring replaced = SafeRegexReplace(rx.pattern, wInput, rx.replace);
-            if (replaced != wInput) {
-                return replaced;
-            }
         }
     }
     return std::nullopt;

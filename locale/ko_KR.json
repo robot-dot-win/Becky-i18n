@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "ko_KR", "name": "한국어 (ko_KR)", "access_key": "$1(&2)$3", "version": "1.1.0", "author": "Gemini AI"},
+  "meta": {"locale": "ko_KR", "name": "한국어 (ko_KR)", "access_key": "$1(&2)$3", "version": "1.1.1", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -385,6 +385,13 @@
           {"src": "PGP: Sign And Encrypt", "dst": "PGP: 서명 및 암호화", "hint_src": "Encrypt And Sign with PGP", "hint_dst": "PGP로 암호화 및 전자서명"},
           {"src": "PGP: Attach Public Key", "dst": "PGP: 공개키 첨부", "hint_src": "Attach a PGP public key", "hint_dst": "PGP 공개키 첨부"},
           {"src": "UI Language", "dst": "인터페이스 언어", "hint_src": "Select the user interface language", "hint_dst": "사용자 인터페이스 언어 선택"},
+          {"src": "Full-text Search", "dst": "전체 텍스트 검색", "hint_src": "Searches the full text of messages", "hint_dst": "메시지 전체 텍스트 검색"},
+          {
+            "src": "Update Full-text Search Index",
+            "dst": "전체 텍스트 검색 색인 업데이트",
+            "hint_src": "Updates the full-text search index",
+            "hint_dst": "전체 텍스트 검색 색인 업데이트"
+          },
           {
             "src": "Voice Attachment",
             "dst": "음성 메일 첨부",
@@ -615,6 +622,11 @@
       {"cmd_id": 32836, "translate": true, "src": "Delete Mail", "dst": "메일 삭제", "hint_src": "Delete the selected message items", "hint_dst": "선택한 메일 항목 삭제"},
       {"cmd_id": 32838, "translate": true, "src": "Empty Trash", "dst": "지운편지함 비우기", "hint_src": "Empty Trash box", "hint_dst": "지운편지함 비우기"},
       {"cmd_id": 32839, "translate": true, "src": "Write HTML Message", "dst": "HTML 메일 작성", "hint_src": "Create HTML message", "hint_dst": "HTML 형식의 메일 작성"},
+      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: 높음"},
+      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: 약간 높음"},
+      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: 보통"},
+      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: 약간 낮음"},
+      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: 낮음"},
       {
         "cmd_id": 32856,
         "translate": true,
@@ -825,11 +837,11 @@
       {
         "cmd_id": 32933,
         "translate": true,
-        "dst": "연결된 메일링 리스트(&R): $1",
         "hint_src": "Associate the folder with a mailing list",
         "hint_dst": "폴더를 메일링 리스트와 연결",
         "mode": "regex",
-        "pattern": "^Related ML(?:: ?(.*))?$",
+        "pattern": "^Related ML(: ?.*)?$",
+        "replace": "연결된 메일링 리스트(&R)$1",
         "as_is": true
       },
       {"cmd_id": 32935, "translate": true, "src": "Property", "dst": "속성", "hint_src": "Show the property of the selected item", "hint_dst": "선택한 항목의 속성 표시"},
@@ -900,6 +912,9 @@
         "hint_src": "Open all the message threads of the current folder",
         "hint_dst": "현재 폴더의 모든 대화 스레드 펼치기"
       },
+      {"cmd_id": 32960, "translate": true, "src": "Compose To This Address", "dst": "이 주소로 새 메일 작성"},
+      {"cmd_id": 32961, "translate": true, "src": "Reply To This Address", "dst": "이 주소로 회신"},
+      {"cmd_id": 32962, "translate": true, "src": "Add To Address Book", "dst": "주소록에 추가"},
       {
         "cmd_id": 32963,
         "translate": true,
@@ -971,11 +986,12 @@
       {
         "cmd_id": 32982,
         "translate": true,
-        "src": "Customize List Columns(Z)",
+        "src": "Customize List Columns",
         "dst": "목록 열 사용자 지정",
         "hint_src": "Customize the columns headers of the list view.",
         "hint_dst": "목록 보기의 열 머리글 사용자 지정"
       },
+      {"cmd_id": 32983, "translate": true, "src": "F: Flag", "dst": "깃발"},
       {
         "cmd_id": 32984,
         "translate": true,
@@ -1101,7 +1117,7 @@
       {
         "cmd_id": 33004,
         "translate": true,
-        "src": "View Memo(D)",
+        "src": "View Memo",
         "dst": "메모 보기",
         "hint_src": "Write or view a memo associated to the current message.",
         "hint_dst": "현재 메일에 연결된 메모 작성 또는 보기"
@@ -1114,16 +1130,18 @@
         "hint_src": "Go to the Headlines Search bar at the right top.",
         "hint_dst": "오른쪽 상단의 헤드라인 검색 표시줄로 이동"
       },
+      {"cmd_id": 33010, "translate": true, "src": "Copy", "dst": "복사"},
       {
         "cmd_id": 33011,
         "translate": true,
-        "src": "Add Agent(Z)",
+        "src": "Add Agent",
         "dst": "에이전트 작업 추가",
         "hint_src": "Assign Agent to the selected messages.",
         "hint_dst": "선택한 메일에 에이전트 작업 할당",
         "tooltip_src": "Assign Agent to this message and give him/her tasks",
-        "tooltip_dst": "이 메시지에 에이전트 작업을 할당하고 작업을 추가합니다"
+        "tooltip_dst": "이 메시지에 에이전트 작업을 할당하고 작업을 추가"
       },
+      {"cmd_id": 33012, "translate": true, "src": "Copy with Field", "dst": "필드명 포함 복사"},
       {
         "cmd_id": 33013,
         "translate": true,
@@ -1132,11 +1150,11 @@
         "hint_src": "Assign Agent with a \"Bookmark\" task to the selected messages.",
         "hint_dst": "선택한 메일에 \"책갈피\" 에이전트 작업 할당"
       },
-      {"cmd_id": 33017, "translate": true, "src": "Headlines Search (K)", "dst": "헤드라인 검색 표시줄"},
+      {"cmd_id": 33017, "translate": true, "src": "Headlines Search", "dst": "헤드라인 검색 표시줄"},
       {
         "cmd_id": 33019,
         "translate": true,
-        "src": "Go Previous Folder (Y)",
+        "src": "Go Previous Folder",
         "dst": "이전 폴더로 이동",
         "hint_src": "Select previously open folder.",
         "hint_dst": "이전에 열었던 폴더 선택"
@@ -1144,11 +1162,13 @@
       {
         "cmd_id": 33021,
         "translate": true,
-        "src": "Go Original Message (J)",
+        "src": "Go Original Message",
         "dst": "원본 메일로 이동",
         "hint_src": "Open the original message this item links.",
         "hint_dst": "이 항목이 연결된 원본 메일 열기"
       },
+      {"cmd_id": 33022, "translate": true, "src": "Headlines Search", "dst": "헤드라인 검색"},
+      {"cmd_id": 33023, "translate": true, "src": "Query", "dst": "검색"},
       {
         "cmd_id": 33024,
         "translate": true,
@@ -1184,6 +1204,23 @@
         "hint_src": "Opens Becky! data folder location",
         "hint_dst": "파일 탐색기에서 Becky! 데이터 폴더 위치 열기"
       },
+      {"cmd_id": 40947, "translate": true, "hint_src": "(Automatic)", "hint_dst": "(자동)"},
+      {"cmd_id": 40948, "translate": true, "hint_src": "Maroon", "hint_dst": "적갈색"},
+      {"cmd_id": 40949, "translate": true, "hint_src": "Green", "hint_dst": "녹색"},
+      {"cmd_id": 40950, "translate": true, "hint_src": "Olive", "hint_dst": "올리브색"},
+      {"cmd_id": 40951, "translate": true, "hint_src": "Navy", "hint_dst": "남색"},
+      {"cmd_id": 40952, "translate": true, "hint_src": "Purple", "hint_dst": "보라색"},
+      {"cmd_id": 40953, "translate": true, "hint_src": "Teal", "hint_dst": "청록색"},
+      {"cmd_id": 40954, "translate": true, "hint_src": "Gray", "hint_dst": "회색"},
+      {"cmd_id": 40955, "translate": true, "hint_src": "Silver", "hint_dst": "은색"},
+      {"cmd_id": 40956, "translate": true, "hint_src": "Red", "hint_dst": "빨강"},
+      {"cmd_id": 40957, "translate": true, "hint_src": "Lime", "hint_dst": "연두색"},
+      {"cmd_id": 40958, "translate": true, "hint_src": "Yellow", "hint_dst": "노랑"},
+      {"cmd_id": 40959, "translate": true, "hint_src": "Blue", "hint_dst": "파랑"},
+      {"cmd_id": 40960, "translate": true, "hint_src": "Fuchsia", "hint_dst": "자홍색"},
+      {"cmd_id": 40961, "translate": true, "hint_src": "Aqua", "hint_dst": "하늘색"},
+      {"cmd_id": 40962, "translate": true, "hint_src": "White", "hint_dst": "흰색"},
+      {"cmd_id": 40963, "translate": true, "hint_src": "Others...", "hint_dst": "기타..."},
       {"cmd_id": 42778, "translate": true, "src": "Address Book", "dst": "주소록", "hint_src": "Open Address Book", "hint_dst": "주소록 열기"},
       {"cmd_id": 42787, "translate": true, "src": "New Mailbox", "dst": "새 사서함", "hint_src": "Create a new mailbox", "hint_dst": "새 사서함 만들기"},
       {
@@ -1268,7 +1305,7 @@
           {"src": "Becky2! Multicolor Icons.", "dst": "Becky2! 멀티컬러 아이콘 플러그인"},
           {"src": "Becky! PGP Plug-In", "dst": "Becky! PGP 암호화 플러그인"},
           {"src": "Becky! Voice Message Plug-in", "dst": "Becky! 음성 메일 플러그인"},
-          {"src": "Becky! UI Inspector", "dst": "Becky! UI Inspector 플러그인"},
+          {"src": "Becky! Full-text Search", "dst": "Becky! 전체 텍스트 검색 플러그인"},
           {"src": "Becky! I18n", "dst": "Becky! 다국어(I18n) 플러그인"}
         ]
       },
@@ -1384,6 +1421,21 @@
                   "control_subtype": "SysListView32",
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
+                  "column_data": [
+                    {
+                      "column_name": "Subject",
+                      "translate": true,
+                      "mode": "regex",
+                      "rules": [
+                        {"pattern": "\\{Need to Reply\\}", "replace": "{회신 필요}"},
+                        {"pattern": "\\{Need to Send\\}", "replace": "{발송 필요}"},
+                        {"pattern": "\\{Need Action\\}", "replace": "{조치 필요}"},
+                        {"pattern": "\\{Watch for Reply\\}", "replace": "{회신 대기}"},
+                        {"pattern": "\\{Follow the Topic\\}", "replace": "{주제 팔로우}"},
+                        {"pattern": "\\{Bookmark\\}", "replace": "{책갈피}"}
+                      ]
+                    }
+                  ],
                   "children": [
                     {
                       "class_name": "SysHeader32",
@@ -1398,6 +1450,7 @@
                         {"translate": true, "src": "Sent Date", "dst": "보낸 날짜"},
                         {"translate": true, "src": "Received Date", "dst": "받은 날짜"},
                         {"translate": true, "src": "Delivered Date", "dst": "배달 날짜"},
+                        {"translate": true, "src": "Scheduled Date", "dst": "예약 날짜"},
                         {"translate": true, "src": "Size", "dst": "크기"},
                         {"translate": true, "src": "Deadline", "dst": "마감일"},
                         {"translate": true, "src": "Comment", "dst": "메모"},
@@ -1411,14 +1464,31 @@
                         {"translate": true, "src": "SMTP Server", "dst": "보내는 서버 (SMTP)"}
                       ]
                     }
-                  ],
-                  "gdi_patterns": [{"pattern": "\\{Need to Reply\\}", "replace": "{회신 필요}"}, {"pattern": "\\{Follow the Topic\\}", "replace": "{주제 팔로우}"}]
+                  ]
                 },
                 {
                   "class_name": "#32770",
                   "ctrl_id": 59664,
                   "control_subtype": "ChildDialog",
                   "translate": false,
+                  "dynamic_data": [
+                    {"pattern": "^Task:\\s", "replace": "작업: "},
+                    {"pattern": "Need Action", "replace": "조치 필요"},
+                    {"pattern": "Until Read", "replace": "읽을 때까지"},
+                    {"pattern": "Until Forwarded", "replace": "전달할 때까지"},
+                    {"pattern": "Until Deadline", "replace": "마감일까지"},
+                    {"pattern": "Need to Reply", "replace": "회신 필요"},
+                    {"pattern": "Need to Send", "replace": "발송 필요"},
+                    {"pattern": "Watch for Reply", "replace": "회신 대기"},
+                    {"pattern": "Follow the Topic", "replace": "주제 팔로우"},
+                    {"pattern": "Bookmark", "replace": "책갈피"},
+                    {"pattern": "Done on\\s", "replace": "완료일: "},
+                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
+                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
+                    {"pattern": "^Deadline:", "replace": "마감일:"},
+                    {"pattern": "more days?", "replace": "일 후"},
+                    {"pattern": "^Comment:", "replace": "메모:"}
+                  ],
                   "children": [
                     {"class_name": "Button", "ctrl_id": 148, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
                     {"class_name": "Button", "ctrl_id": 166, "control_subtype": "OwnerDrawButton", "translate": false, "src": ""},
@@ -1447,28 +1517,40 @@
                       ],
                       "children": [{"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false}]
                     },
-                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From: ", "dst": "발신: "},
+                    {"class_name": "Static", "ctrl_id": 1006, "control_subtype": "TextStatic", "translate": true, "src": "From", "dst": "발신"},
                     {"class_name": "Edit", "ctrl_id": 1005, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To: ", "dst": "To: "},
+                    {"class_name": "Static", "ctrl_id": 1009, "control_subtype": "TextStatic", "translate": true, "src": "To", "dst": "To"},
                     {"class_name": "Edit", "ctrl_id": 115, "control_subtype": "Edit", "translate": true, "mode": "regex", "pattern": "Cc: ", "replace": "Cc: "},
-                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject: ", "dst": "제목: "},
+                    {"class_name": "Static", "ctrl_id": 1008, "control_subtype": "TextStatic", "translate": true, "src": "Subject", "dst": "제목"},
                     {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date: ", "dst": "날짜: "},
+                    {"class_name": "Static", "ctrl_id": 1007, "control_subtype": "TextStatic", "translate": true, "src": "Date", "dst": "날짜"},
                     {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "상태"},
+                    {"class_name": "Static", "ctrl_id": 1544, "control_subtype": "TextStatic", "translate": true, "src": "Status", "dst": "상태", "widen_by": 6},
                     {
                       "class_name": "ComboBox",
                       "ctrl_id": 1532,
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
-                      "items": [
-                        {"index": 0, "src": "Active", "dst": "진행 중"},
-                        {"index": 1, "src": "Done", "dst": "완료됨"},
-                        {"index": 2, "src": "Suspended", "dst": "보류됨"}
-                      ]
+                      "items": [{"src": "Active", "dst": "진행 중"}, {"src": "Done", "dst": "완료됨"}, {"src": "Suspended", "dst": "보류됨"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Edit Task", "dst": "작업 편집"},
-                    {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete Task", "dst": "작업 삭제"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1068,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Edit Task",
+                      "dst": "작업 편집",
+                      "widen_by": 6
+                    },
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1067,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Delete Task",
+                      "dst": "작업 삭제",
+                      "widen_by": 4
+                    },
                     {
                       "class_name": "Button",
                       "ctrl_id": 1069,
@@ -1476,18 +1558,17 @@
                       "translate": true,
                       "rules": [{"src": "To Original", "dst": "원본으로"}, {"src": "To \"Tasks\"", "dst": "작업에 추가"}]
                     },
-                    {"class_name": "Button", "ctrl_id": 1552, "control_subtype": "PushButton", "translate": true, "src": "Next->", "dst": "다음->"},
+                    {
+                      "class_name": "Button",
+                      "ctrl_id": 1552,
+                      "control_subtype": "PushButton",
+                      "translate": true,
+                      "src": "Next->",
+                      "dst": "&N-->",
+                      "as_is": true
+                    },
                     {"class_name": "Static", "ctrl_id": 1554, "control_subtype": "TextStatic", "translate": false, "src": "[99/99]"},
                     {"class_name": "EdgeBrowserHost", "ctrl_id": 105, "control_subtype": "EdgeBrowserHost", "translate": false}
-                  ],
-                  "gdi_patterns": [
-                    {"pattern": "^Task:\\s*Need to Reply", "replace": "작업: 회신 필요"},
-                    {"pattern": "^Task:\\s*Follow the Topic", "replace": "작업: 주제 팔로우"},
-                    {"pattern": "^Deadline:\\s*-\\s*\\(\\s*-\\s+more days?\\s*\\)\\s*$", "replace": "Deadline:"},
-                    {"pattern": "\\(\\s*-\\s+more days?\\s*\\)", "replace": ""},
-                    {"pattern": "^Deadline:", "replace": "마감일:"},
-                    {"pattern": "more days?", "replace": "일 후"},
-                    {"pattern": "^Comment:", "replace": "메모:"}
                   ]
                 }
               ]
@@ -1541,17 +1622,6 @@
             {"pattern": "^Compose - From:\\s*(.*)$", "replace": "작성 - 보낸 사람: $1"},
             {"pattern": "^Reply - From:\\s*(.*)$", "replace": "회신 - 보낸 사람: $1"},
             {"pattern": "^Forward - From:\\s*(.*)$", "replace": "전달 - 보낸 사람: $1"}
-          ]
-        },
-        "glyph_menu": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^(\\d+:\\s*)High$", "replace": "$1높음"},
-            {"pattern": "^(\\d+:\\s*)Middle High$", "replace": "$1중간 높음"},
-            {"pattern": "^(\\d+:\\s*)Normal$", "replace": "$1보통"},
-            {"pattern": "^(\\d+:\\s*)Middle Low$", "replace": "$1중간 낮음"},
-            {"pattern": "^(\\d+:\\s*)Low$", "replace": "$1낮음"}
           ]
         }
       },
@@ -1660,17 +1730,14 @@
               "translate": false,
               "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
             },
-            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "헤더"},
+            {"class_name": "Button", "ctrl_id": 10542, "control_subtype": "PushButton", "translate": true, "src": "Headers", "dst": "헤더", "widen_by": 16},
             {"class_name": "Static", "ctrl_id": 10537, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "서명"},
             {
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
               "translate": true,
-              "items": [
-                {"index": 0, "translate": true, "src": "(No Signature)", "dst": "(서명 없음)"},
-                {"index": 1, "translate": true, "src": "Default", "dst": "기본값"}
-              ]
+              "items": [{"src": "(No Signature)", "dst": "(서명 없음)"}, {"src": "Default", "dst": "기본값"}]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
             {"class_name": "Button", "ctrl_id": 10549, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -1723,8 +1790,8 @@
                     },
                     {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "추가"},
                     {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "삭제"},
-                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "입력"},
-                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "지우기"},
+                    {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "PushButton", "translate": true, "src": "Input", "dst": "입력", "widen_by": 8},
+                    {"class_name": "Button", "ctrl_id": 1068, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "지우기", "widen_by": 10},
                     {"class_name": "Button", "ctrl_id": 1177, "control_subtype": "PushButton", "translate": true, "src": "Up", "dst": "위로"},
                     {"class_name": "Button", "ctrl_id": 1178, "control_subtype": "PushButton", "translate": true, "src": "Down", "dst": "아래로"}
                   ]
@@ -1750,10 +1817,10 @@
                       "control_subtype": "DropDownListCombo",
                       "translate": true,
                       "items": [
-                        {"index": 0, "translate": true, "src": "by Name", "dst": "이름순"},
-                        {"index": 1, "translate": true, "src": "by E-mail", "dst": "이메일순"},
-                        {"index": 2, "translate": true, "src": "by Name & E-mail", "dst": "이름 및 이메일"},
-                        {"index": 3, "translate": true, "src": "by Note", "dst": "메모순"}
+                        {"src": "by Name", "dst": "이름순"},
+                        {"src": "by E-mail", "dst": "이메일순"},
+                        {"src": "by Name & E-mail", "dst": "이름 및 이메일"},
+                        {"src": "by Note", "dst": "메모순"}
                       ]
                     },
                     {"class_name": "Button", "ctrl_id": 1305, "control_subtype": "PushButton", "translate": true, "src": "Search", "dst": "검색"},
@@ -1803,7 +1870,7 @@
                     {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
                     {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Work phone", "dst": "직장 전화"},
                     {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
-                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "팩스"},
+                    {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "팩스", "widen_by": 8},
                     {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
                     {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Postal Address", "dst": "우편 주소"},
                     {"class_name": "Edit", "ctrl_id": 1301, "control_subtype": "Edit", "translate": false},
@@ -1856,6 +1923,2039 @@
               "dst": "작성 중인 메시지에 이메일 주소를 입력하려면 \"작성\" 단추를 클릭하세요."
             },
             {"index": 1, "translate": true, "mode": "regex", "pattern": "^Addresses:\\s*(.*?)\\s*$", "replace": "개수: $1"}
+          ]
+        }
+      ]
+    },
+    "#32770:General Setup": {
+      "class_name": "#32770",
+      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "일반 설정"}},
+      "children": [
+        {
+          "class_name": "SysTabControl32",
+          "ctrl_id": 12320,
+          "control_subtype": "SysTabControl32",
+          "translate": true,
+          "tabs": [
+            {"index": 0, "translate": true, "src": "General", "dst": "일반"},
+            {"index": 1, "translate": true, "src": "Tree/List", "dst": "트리/목록"},
+            {"index": 2, "translate": true, "src": "Message View", "dst": "메시지 보기"},
+            {"index": 3, "translate": true, "src": "Editor", "dst": "편집기"},
+            {"index": 4, "translate": true, "src": "Citation", "dst": "인용"},
+            {"index": 5, "translate": true, "src": "Languages", "dst": "언어"},
+            {"index": 6, "translate": true, "src": "Shortcut Keys", "dst": "단축키"},
+            {"index": 7, "translate": true, "src": "Keywords", "dst": "키워드"},
+            {"index": 8, "translate": true, "src": "Send", "dst": "보내기"},
+            {"index": 9, "translate": true, "src": "Receive", "dst": "받기"},
+            {"index": 10, "translate": true, "src": "MIME", "dst": "MIME"},
+            {"index": 11, "translate": true, "src": "Advanced", "dst": "고급"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "General",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Startup", "dst": "시작 시"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1166,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Collection and Delivery\".",
+              "dst": "\"일괄 송수신\" 실행"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Process \"Send and Receive\".",
+              "dst": "\"보내기 및 받기\" 실행"
+            },
+            {"class_name": "Button", "ctrl_id": 1167, "control_subtype": "AutoCheckBox", "translate": true, "src": "Minimize.", "dst": "최소화"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "On Exit", "dst": "종료 시"},
+            {"class_name": "Button", "ctrl_id": 1115, "control_subtype": "AutoCheckBox", "translate": true, "src": "Empty Trashbox.", "dst": "지운편지함 비우기"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn unsent messages in Outbox.",
+              "dst": "보낸편지함에 미발송 메일이 있으면 경고"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Sort messages to folders.",
+              "dst": "메시지를 폴더로 자동 분류"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Warning", "dst": "경고"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1132,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn opening these types of attachments",
+              "dst": "다음 첨부 파일 형식을 열 때 경고"
+            },
+            {"class_name": "Edit", "ctrl_id": 1133, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1134,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not allow executing these types",
+              "dst": "다음 형식의 실행 허용 안 함"
+            },
+            {"class_name": "Edit", "ctrl_id": 1135, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1495,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn outgoing attachments, too.",
+              "dst": "보내는 첨부 파일에도 경고"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm posting to mailing lists.",
+              "dst": "메일링 리스트에 투고할 때 확인"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1458,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Confirm trashing mail items.",
+              "dst": "메시지를 지운편지함으로 이동할 때 확인"
+            },
+            {"class_name": "Button", "ctrl_id": 1469, "control_subtype": "AutoCheckBox", "translate": true, "src": "Warn External Link.", "dst": "외부 링크 열기 경고"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1488,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn drag and drop to Outbox.",
+              "dst": "보낸편지함으로 끌어다 놓을 때 경고"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1489,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Warn reediting a message if \"From\" is not me.",
+              "dst": "\"보낸사람\"이 본인이 아닌 경우 재편집 시 경고"
+            },
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Others", "dst": "기타"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Instant Lock", "dst": "즉시 잠금"},
+            {"class_name": "Button", "ctrl_id": 1354, "control_subtype": "AutoCheckBox", "translate": true, "src": "Unlocking word", "dst": "잠금 해제 암호"},
+            {"class_name": "Button", "ctrl_id": 1355, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "변경"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Need when restoring from minimized window.",
+              "dst": "최소화된 창 복원 시 암호 필요"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Misc.", "dst": "기타 설정"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show only on tasktray when minimized.",
+              "dst": "최소화 시 작업 트레이에만 표시"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show network error on the statusbar instead of a message box.",
+              "dst": "메시지 상자 대신 상태 표시줄에 네트워크 오류 표시"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1517,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Delete History for Search, etc.",
+              "dst": "검색 기록 등 삭제"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1524,
+              "control_subtype": "PushButton",
+              "translate": true,
+              "src": "Make it \"Default\" mail program.",
+              "dst": "\"기본\" 메일 프로그램으로 설정"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Tree/List",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Tree View", "dst": "트리 보기"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Bring up the current mailbox on top.",
+              "dst": "현재 사서함을 맨 위에 표시"
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show unread number.", "dst": "읽지 않은 수 표시"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Collapse tree items that were expanded while D&D.",
+              "dst": "D&D 중 펼쳐진 트리 항목 다시 접기"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Folders",
+              "dst": "폴더 전환 시 동작"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "아무 작업 안 함"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select Last Read Message",
+              "dst": "마지막으로 읽은 메시지 선택"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select First Unread Message",
+              "dst": "첫 번째 읽지 않은 메시지 선택"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Behavior On Switching Mailboxes",
+              "dst": "사서함 전환 시 동작"
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing", "dst": "아무 작업 안 함"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoRadioButton", "translate": true, "src": "Select \"Inbox\"", "dst": "\"받은편지함\" 선택"},
+            {"class_name": "Button", "ctrl_id": 120, "control_subtype": "AutoRadioButton", "translate": true, "src": "Select \"Tasks\"", "dst": "\"작업\" 선택"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 121,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Select \"Inbox\" if \"Tasks\" is empty",
+              "dst": "\"작업\"이 비어 있으면 \"받은편지함\" 선택"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "\"Tasks\" folder", "dst": "\"작업\" 폴더"},
+            {"class_name": "Button", "ctrl_id": 122, "control_subtype": "AutoCheckBox", "translate": true, "src": "Always Visible.", "dst": "항상 표시"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1097,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Delete \"Done\" tasks after",
+              "dst": "\"완료\" 작업 자동 삭제"
+            },
+            {"class_name": "Edit", "ctrl_id": 1552, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 1553, "control_subtype": "TextStatic", "translate": true, "src": "days.", "dst": "일 후"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"Green\" tasks' count.",
+              "dst": "\"녹색\" 작업 수 표시"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1554,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add task name to Subject.",
+              "dst": "제목에 작업 이름 추가"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "List View", "dst": "목록 보기"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Message Orders", "dst": "메시지 정렬 순서"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1072,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember Until Exit",
+              "dst": "종료할 때까지 기억"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1073,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Remember After Exit",
+              "dst": "종료 후에도 기억"
+            },
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do not Remember", "dst": "기억 안 함"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "If \"From\" is me, show \"--> To\" instead.",
+              "dst": "\"보낸사람\"이 본인이면 대신 \"--> 받는사람\" 표시"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting priority items (Priority 1 or 2).",
+              "dst": "중요 메시지(우선순위 1 또는 2) 삭제 금지"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting flagged items.",
+              "dst": "깃발 표시된 메시지 삭제 금지"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit deleting tasked items outside \"Tasks\".",
+              "dst": "\"작업\" 폴더 외부에서 작업 항목 삭제 금지"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Unread Browsing", "dst": "읽지 않은 메일 탐색"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Keep current item in the middle.",
+              "dst": "현재 항목을 목록 가운데에 유지"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 115,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Pause at the last message in a folder.",
+              "dst": "폴더의 마지막 메시지에서 일시 중지"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Double click to view a message.",
+              "dst": "더블 클릭으로 메시지 보기"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1557,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disallow dropping to outbox.",
+              "dst": "보낸편지함으로 끌어다 놓기 금지"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Tree items\nspacing", "dst": "트리 항목\n간격"},
+            {"class_name": "Edit", "ctrl_id": 1571, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "List items\nspacing", "dst": "목록 항목\n간격"},
+            {"class_name": "Edit", "ctrl_id": 1572, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Size%", "dst": "크기%"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false, "move_by": 3},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1573,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "(default font)", "dst": "(기본 글꼴)"}]
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Message View",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Action for URL/E-mail", "dst": "URL/이메일 동작"},
+            {"class_name": "Button", "ctrl_id": 1099, "control_subtype": "AutoRadioButton", "translate": true, "src": "Single Click", "dst": "한 번 클릭"},
+            {"class_name": "Button", "ctrl_id": 1100, "control_subtype": "AutoRadioButton", "translate": true, "src": "Double Click", "dst": "더블 클릭"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "URL", "dst": "URL"},
+            {"class_name": "Button", "ctrl_id": 1094, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open with Browser", "dst": "브라우저로 열기"},
+            {"class_name": "Button", "ctrl_id": 1095, "control_subtype": "AutoRadioButton", "translate": true, "src": "Copy URL", "dst": "URL 복사"},
+            {"class_name": "Button", "ctrl_id": 1096, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing Special", "dst": "동작 없음"},
+            {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use DDE", "dst": "DDE 사용"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "이메일", "widen_by": 10},
+            {"class_name": "Button", "ctrl_id": 1090, "control_subtype": "AutoRadioButton", "translate": true, "src": "Compose E-mail", "dst": "새 메일 작성"},
+            {"class_name": "Button", "ctrl_id": 1091, "control_subtype": "AutoRadioButton", "translate": true, "src": "Add to Address Book", "dst": "주소록에 추가"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1092,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Copy E-mail address",
+              "dst": "이메일 주소 복사"
+            },
+            {"class_name": "Button", "ctrl_id": 1093, "control_subtype": "AutoRadioButton", "translate": true, "src": "Do Nothing Special", "dst": "동작 없음"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Scroll Mode", "dst": "스크롤 모드"},
+            {"class_name": "Button", "ctrl_id": 1087, "control_subtype": "AutoRadioButton", "translate": true, "src": "Smooth", "dst": "부드럽게"},
+            {"class_name": "Button", "ctrl_id": 1088, "control_subtype": "AutoRadioButton", "translate": true, "src": "Skip", "dst": "건너뛰기"},
+            {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "by Half Page", "dst": "반 페이지 단위"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wheel amount", "dst": "휠 스크롤량"},
+            {"class_name": "Edit", "ctrl_id": 1574, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0=Windows default)",
+              "dst": "(0=Windows 기본값)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Color", "dst": "색상"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Target", "dst": "대상"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Text", "dst": "텍스트"},
+                {"src": "Background", "dst": "배경"},
+                {"src": "Cited Lines", "dst": "인용 줄"},
+                {"src": "Signature", "dst": "서명"},
+                {"src": "URL and E-mail", "dst": "URL 및 이메일"},
+                {"src": "CRLF", "dst": "줄 바꿈 (CRLF)"},
+                {"src": "Tabs", "dst": "탭"},
+                {"src": "Control Codes", "dst": "제어 문자"},
+                {"src": "Ruler", "dst": "눈금자"},
+                {"src": "Ruler Background", "dst": "눈금자 배경"},
+                {"src": "Marked Lines", "dst": "표시된 줄"},
+                {"src": "Changed Mark", "dst": "변경 표시"},
+                {"src": "UnderLine", "dst": "밑줄"},
+                {"src": "Unread Count in TreeView", "dst": "트리의 읽지 않은 수"},
+                {"src": "Attention:Red Background", "dst": "주의: 빨간색 배경"},
+                {"src": "Attention:Green Background", "dst": "주의: 녹색 배경"},
+                {"src": "Attention:Yellow Background", "dst": "주의: 노란색 배경"},
+                {"src": "Attention:Text", "dst": "주의: 텍스트"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1098, "control_subtype": "OwnerDrawButton", "translate": true, "src": "Color", "dst": "색상"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mark read immediately when opened.",
+              "dst": "열자마자 즉시 읽음으로 표시"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Wrap long lines to fit the window.",
+              "dst": "창 너비에 맞춰 긴 줄 바꿈"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Operate 4way button by the cursor key.",
+              "dst": "방향 키로 4방향 단추 조작"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always wheel scroll when focused.",
+              "dst": "포커스 시 항상 마우스 휠 스크롤"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1169,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat uuencode in body as an attachment.",
+              "dst": "본문의 uuencode를 첨부 파일로 처리"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1170,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Treat BinHex in body as an attachment.",
+              "dst": "본문의 BinHex를 첨부 파일로 처리"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1171,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Convert EUC messages.",
+              "dst": "EUC 메시지 자동 변환"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always show Tab Sheets.",
+              "dst": "항상 탭 시트 표시"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1468,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Large icon view for attachments.",
+              "dst": "첨부 파일을 큰 아이콘으로 보기"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1529,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "\"Save & Open\" attachments by default.",
+              "dst": "첨부 파일을 기본으로 \"저장 후 열기\""
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1566,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Extract attachments from ms-tnef",
+              "dst": "ms-tnef에서 첨부 파일 추출"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Spacing Between Lines", "dst": "줄 간격"},
+            {"class_name": "Edit", "ctrl_id": 1234, "control_subtype": "Edit", "translate": false},
+            {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "dots", "dst": "픽셀", "widen_by": 10},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "HTML View", "dst": "HTML 보기"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1474,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Convert to plain text",
+              "dst": "일반 텍스트로 변환"
+            },
+            {"class_name": "Button", "ctrl_id": 1475, "control_subtype": "AutoRadioButton", "translate": true, "src": "HTML View", "dst": "HTML 보기"},
+            {"class_name": "Button", "ctrl_id": 1476, "control_subtype": "AutoRadioButton", "translate": true, "src": "View Source", "dst": "원본 소스 보기"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "(text/html) as attachments",
+              "dst": "(text/html)을 첨부 파일로 처리"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use cache if offline",
+              "dst": "오프라인 시 캐시 사용"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "View HTML prior to Text",
+              "dst": "텍스트보다 HTML 우선",
+              "widen_by": 8
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1123,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reply/Forward as HTML",
+              "dst": "HTML 형식으로 회신/전달"
+            },
+            {"class_name": "Button", "ctrl_id": 1466, "control_subtype": "AutoCheckBox", "translate": true, "src": "Disable Scripts", "dst": "스크립트 비활성화"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1121,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not download pictures",
+              "dst": "그림 다운로드 안 함"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1585,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Disable GPU (needs reboot)",
+              "dst": "GPU 비활성화 (재시작 필요)"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Editor",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 1591, "control_subtype": "PushButton", "translate": true, "src": "Language", "dst": "언어"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1592,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "mode": "regex",
+              "rules": [{"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "자동: $1, 알 수 없음($2)"}, {"pattern": "^Auto:", "replace": "자동:"}]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1282,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use inline HTML editor (MSHTML)",
+              "dst": "인라인 HTML 편집기 사용 (MSHTML)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1578,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Automatically show the touch keyboard in tablet mode.",
+              "dst": "태블릿 모드에서 터치 키보드 자동 표시"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1457,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Open IME Automatically. (if available)",
+              "dst": "IME 자동 열기 (사용 가능한 경우)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Max Columns", "dst": "최대 열 수"},
+            {"class_name": "Edit", "ctrl_id": 1123, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to fit the window)",
+              "dst": "(0=창 너비에 맞춤)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Auto Formatting Columns",
+              "dst": "자동 서식 열 수"
+            },
+            {"class_name": "Edit", "ctrl_id": 1122, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Tab Size", "dst": "탭 크기", "widen_by": 24},
+            {"class_name": "Edit", "ctrl_id": 1127, "control_subtype": "Edit", "translate": false, "move_by": 20},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Editing Options", "dst": "편집 옵션"},
+            {"class_name": "Button", "ctrl_id": 1119, "control_subtype": "AutoCheckBox", "translate": true, "src": "Auto Indent", "dst": "자동 들여쓰기"},
+            {"class_name": "Button", "ctrl_id": 1121, "control_subtype": "AutoCheckBox", "translate": true, "src": "Multibyte spaces, too", "dst": "전각 공백 포함"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1120,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Soft Tabs (uses spcs instead of a hardtab)",
+              "dst": "소프트 탭 (탭 대신 공백 사용)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1125,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Permit Caret After End of Line",
+              "dst": "줄 끝 뒤로 커서 이동 허용"
+            },
+            {"class_name": "Button", "ctrl_id": 1126, "control_subtype": "AutoCheckBox", "translate": true, "src": "Free Caret", "dst": "자유 커서"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Oidashi", "dst": "행두 금칙 (Oidashi)"},
+            {"class_name": "Edit", "ctrl_id": 1137, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Burasage", "dst": "행말 금칙 (Burasage)"},
+            {"class_name": "Edit", "ctrl_id": 1138, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Spelling Checker", "dst": "맞춤법 검사"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1163,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Before Sending Message",
+              "dst": "보내기 전에 맞춤법 검사"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Initial Font Size", "dst": "초기 글꼴 크기"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1571,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "0 (unspecified)", "dst": "0 (지정 안 함)"},
+                {"src": "1 (smallest)", "dst": "1 (가장 작게)"},
+                {"src": "4 (standard)", "dst": "4 (보통)"},
+                {"src": "7 (largest)", "dst": "7 (가장 크게)"}
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1283,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use auto complete for To, Cc, and Bcc fields.",
+              "dst": "받는사람, 참조, 숨은참조 자동 완성 사용"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Auto Backup Interval", "dst": "자동 백업 간격"},
+            {"class_name": "Edit", "ctrl_id": 1124, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "초"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Display", "dst": "표시"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Changed Mark", "dst": "변경 표시"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1168,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Tab and CRLF",
+              "dst": "탭 및 줄 바꿈",
+              "widen_by": 18
+            },
+            {"class_name": "Button", "ctrl_id": 111, "control_subtype": "AutoCheckBox", "translate": true, "src": "Underline", "dst": "밑줄"},
+            {"class_name": "Button", "ctrl_id": 112, "control_subtype": "AutoCheckBox", "translate": true, "src": "Line Pointer", "dst": "줄 포인터"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1570,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always focus to the editor when composing.",
+              "dst": "작성 시 항상 편집기에 포커스"
+            },
+            {"class_name": "Button", "ctrl_id": 1473, "control_subtype": "PushButton", "translate": true, "src": "External Editors", "dst": "외부 편집기"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Citation",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Citation Prefix (for Replying)",
+              "dst": "인용 기호 (회신 시)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1353, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "With Name", "dst": "이름 포함", "widen_by": 8},
+            {"class_name": "Button", "ctrl_id": 1081, "control_subtype": "AutoRadioButton", "translate": true, "src": "Part of E-mail", "dst": "이메일 주소 일부"},
+            {"class_name": "Button", "ctrl_id": 1082, "control_subtype": "AutoRadioButton", "translate": true, "src": "Name", "dst": "이름"},
+            {"class_name": "Button", "ctrl_id": 1083, "control_subtype": "AutoRadioButton", "translate": true, "src": "Initial", "dst": "이니셜"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Other Prefixes: (separate by , )",
+              "dst": "기타 인용 기호 (, 로 구분)"
+            },
+            {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Add reply sequence number to Subject.",
+              "dst": "제목에 회신 일련번호 추가"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use template for replying.",
+              "dst": "회신 시 템플릿 사용"
+            },
+            {"class_name": "Edit", "ctrl_id": 1086, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show Reference View.", "dst": "참조 창 표시"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use special template for forwarding.",
+              "dst": "전달 시 전용 템플릿 사용"
+            },
+            {"class_name": "Edit", "ctrl_id": 1167, "control_subtype": "Edit", "translate": false}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Languages",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Language Settings", "dst": "언어 설정"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Language", "dst": "언어"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 111,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "(Default)", "dst": "(기본값)"},
+                {"src": "US-ASCII (7bit ASCII)", "dst": "US-ASCII (7비트 ASCII)"},
+                {"src": "ISO-8859-1 (Latin1)", "dst": "ISO-8859-1 (Latin1)"},
+                {"src": "ISO-8859-2 (Latin2)", "dst": "ISO-8859-2 (Latin2)"},
+                {"src": "ISO-8859-15 (Latin9)", "dst": "ISO-8859-15 (Latin9)"},
+                {"src": "ISO-2022-JP (Japanese)", "dst": "ISO-2022-JP (일본어)"},
+                {"src": "ks_c_5601-1987 (Korean UHC Windows)", "dst": "ks_c_5601-1987 (한국어 UHC Windows)"},
+                {"src": "ISO-2022-KR (Korean RFC1557)", "dst": "ISO-2022-KR (한국어 RFC1557)"},
+                {"src": "BIG5 (Chinese Traditional)", "dst": "BIG5 (중국어 번체)"},
+                {"src": "GB2312 (Chinese Simplified)", "dst": "GB2312 (중국어 간체)"},
+                {"src": "GB18030 (Chinese National Standard)", "dst": "GB18030 (중국 국가 표준)"},
+                {"src": "HZ-GB-2312 (Chinese Simplified HZ)", "dst": "HZ-GB-2312 (중국어 간체 HZ)"},
+                {"src": "koi8-r (Russian koi8)", "dst": "koi8-r (러시아어 koi8)"},
+                {"src": "koi8-u (Ukrainian koi8)", "dst": "koi8-u (우크라이나어 koi8)"},
+                {"src": "Windows-1251 (Cyrillic)", "dst": "Windows-1251 (키릴 문자)"}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1078, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "추가"},
+            {"class_name": "Button", "ctrl_id": 1079, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "삭제"},
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use for Composing", "dst": "메시지 작성에 사용"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 113,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Implicit Charset for Incoming Messages.",
+              "dst": "수신 메시지의 기본 문자 집합"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Font", "dst": "글꼴"},
+            {"class_name": "Static", "ctrl_id": 1365, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1074, "control_subtype": "PushButton", "translate": true, "src": "Change", "dst": "변경"},
+            {"class_name": "Button", "ctrl_id": 1367, "control_subtype": "PushButton", "translate": true, "src": "Back to Default", "dst": "기본값 복원"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Print Size", "dst": "인쇄 크기"},
+            {"class_name": "Edit", "ctrl_id": 1364, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Pt. (0 for default)", "dst": "Pt (0=기본값)"},
+            {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "UNICODE font", "dst": "유니코드 글꼴"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "문자 집합"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Encoding", "dst": "인코딩"},
+            {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "ANSI code page used by the editor",
+              "dst": "편집기에서 사용하는 ANSI 코드 페이지"
+            },
+            {"class_name": "Edit", "ctrl_id": 1366, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 to determine from the font)",
+              "dst": "(0=글꼴에서 자동 판별)"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "메모", "widen_by": 4},
+            {"class_name": "Edit", "ctrl_id": 1077, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not use MIME encoding in header. (not recommended)",
+              "dst": "헤더에 MIME 인코딩 사용 안 함 (권장하지 않음)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Replying Foreign Language Mail",
+              "dst": "외국어 메일 회신 시"
+            },
+            {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "기본값"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1555,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "원본 문자 집합 사용"
+            },
+            {"class_name": "Button", "ctrl_id": 1556, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Forwarding Foreign Language Mail",
+              "dst": "외국어 메일 전달 시"
+            },
+            {"class_name": "Button", "ctrl_id": 1557, "control_subtype": "AutoRadioButton", "translate": true, "src": "Default", "dst": "기본값"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1558,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Use original charset",
+              "dst": "원본 문자 집합 사용"
+            },
+            {"class_name": "Button", "ctrl_id": 1559, "control_subtype": "AutoRadioButton", "translate": true, "src": "UTF-8", "dst": "UTF-8"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always use UTF-8(Unicode) for outgoing messages.",
+              "dst": "보내는 메시지에 항상 UTF-8 (유니코드) 사용"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Shortcut Keys",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [
+                {"src": "Mail Reader: Main Window", "dst": "메일 클라이언트: 기본 창"},
+                {"src": "Mail Reader: Composing Window", "dst": "메일 클라이언트: 작성 창"},
+                {"src": "Editor: Caret Movement", "dst": "편집기: 커서 이동"},
+                {"src": "Editor: Line Edit", "dst": "편집기: 줄 편집"},
+                {"src": "Editor: Edit", "dst": "편집기: 편집"},
+                {"src": "Editor: Scroll", "dst": "편집기: 스크롤"},
+                {"src": "Editor: Find, Jump", "dst": "편집기: 찾기 및 이동"}
+              ]
+            },
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1216,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [{"translate": true, "src": "Command Name", "dst": "명령 이름"}, {"translate": true, "src": "Comment", "dst": "설명"}]
+                }
+              ],
+              "column_data": [
+                {"column_name": "Command Name", "translate": false, "items": []},
+                {
+                  "column_name": "Comment",
+                  "translate": true,
+                  "items": [
+                    {"src": "Delete Mail", "dst": "메일 삭제"},
+                    {"src": "Empty Trash", "dst": "지운편지함 비우기"},
+                    {"src": "Send Now", "dst": "즉시 발송"},
+                    {"src": "Reminder", "dst": "미리 알림"},
+                    {"src": "Send And Receive", "dst": "보내기 및 받기"},
+                    {"src": "Receive New Mail", "dst": "새 메일 받기"},
+                    {"src": "Send From Outbox", "dst": "보낸편지함 메일 발송"},
+                    {"src": "Remote Mailbox", "dst": "원격 사서함 관리"},
+                    {"src": "Collection And Delivery", "dst": "일괄 송수신"},
+                    {"src": "Compose Mail", "dst": "새 메일 작성"},
+                    {"src": "Compose To Reply Address", "dst": "회신 주소로 새 메일 작성"},
+                    {"src": "Compose To Addresses", "dst": "선택한 주소로 새 메일 작성"},
+                    {"src": "Reply", "dst": "회신"},
+                    {"src": "Reply To All", "dst": "전체 회신"},
+                    {"src": "Reply To Selected Addresses", "dst": "선택한 주소로 회신"},
+                    {"src": "Forward", "dst": "전달"},
+                    {"src": "Redirect", "dst": "원본 그대로 전달"},
+                    {"src": "Forward As Attachment", "dst": "첨부 파일로 전달"},
+                    {"src": "Headlines Search", "dst": "헤드라인 검색"},
+                    {"src": "Mail Query", "dst": "메일 검색"},
+                    {"src": "Reload Query Folder", "dst": "검색 폴더 새로 고침"},
+                    {"src": "View Related", "dst": "관련 메일 보기"},
+                    {"src": "Thread Mode", "dst": "대화 스레드 모드"},
+                    {"src": "Thread Tool", "dst": "스레드 연결 도구"},
+                    {"src": "Close Threads", "dst": "모든 스레드 접기"},
+                    {"src": "What's New", "dst": "새 소식 목록"},
+                    {"src": "Open Thread", "dst": "모든 스레드 펼치기"},
+                    {"src": "Toggle Flag", "dst": "깃발 표시 전환"},
+                    {"src": "Assign Agent", "dst": "에이전트 작업 추가"},
+                    {"src": "Need Reply", "dst": "회신 필요"},
+                    {"src": "Follow the Topic", "dst": "이 주제 팔로우"},
+                    {"src": "Bookmark", "dst": "책갈피"},
+                    {"src": "View Source", "dst": "원본 소스 보기"},
+                    {"src": "Show Headers", "dst": "메일 헤더 보기"},
+                    {"src": "Write Memo", "dst": "메모 작성/보기"},
+                    {"src": "Mark Read", "dst": "읽음으로 표시"},
+                    {"src": "Mark Unread", "dst": "읽지 않음으로 표시"},
+                    {"src": "Direct Editing Mode", "dst": "직접 편집 모드"},
+                    {"src": "Select Read", "dst": "읽은 메일 모두 선택"},
+                    {"src": "Select Unread", "dst": "읽지 않은 메일 선택"},
+                    {"src": "Select Flagged", "dst": "깃발 표시된 메일 선택"},
+                    {"src": "Rename Folder", "dst": "폴더 이름 바꾸기"},
+                    {"src": "Maximize View", "dst": "메시지 창 최대화"},
+                    {"src": "Change Layout", "dst": "레이아웃 변경"},
+                    {"src": "Mailing Lists Manager", "dst": "메일링 리스트 관리"},
+                    {"src": "Filtering Manager", "dst": "필터 규칙 관리"},
+                    {"src": "Sort to Folder", "dst": "폴더로 자동 분류"},
+                    {"src": "Sort Selected Items", "dst": "선택한 메일 분류"},
+                    {"src": "Go Back", "dst": "뒤로"},
+                    {"src": "Go Forward", "dst": "앞으로"},
+                    {"src": "Above Mail", "dst": "위쪽 메일 선택"},
+                    {"src": "Below Mail", "dst": "아래쪽 메일 선택"},
+                    {"src": "Scroll Down Mail", "dst": "메일 아래로 스크롤"},
+                    {"src": "Scroll Up Mail", "dst": "메일 위로 스크롤"},
+                    {"src": "Previous Folder", "dst": "이전 폴더로 이동"},
+                    {"src": "Go to Original", "dst": "원본 메일로 이동"},
+                    {"src": "Quick Access", "dst": "빠른 액세스"},
+                    {"src": "General Setup", "dst": "일반 설정"},
+                    {"src": "Mailbox Setup", "dst": "사서함 설정"},
+                    {"src": "Save Message", "dst": "메일 저장"},
+                    {"src": "Import", "dst": "가져오기"},
+                    {"src": "Export", "dst": "내보내기"},
+                    {"src": "Print", "dst": "인쇄"},
+                    {"src": "Print Preview", "dst": "인쇄 미리 보기"},
+                    {"src": "Switch Mailbox", "dst": "사서함 전환"},
+                    {"src": "Swtch Profiles", "dst": "프로필 전환"},
+                    {"src": "Go Next Mailbox", "dst": "다음 사서함으로 이동"},
+                    {"src": "Go Previous Mailbox", "dst": "이전 사서함으로 이동"},
+                    {"src": "Property", "dst": "속성"},
+                    {"src": "Save To Outbox", "dst": "보낸편지함에 저장"},
+                    {"src": "Save To Draft", "dst": "임시보관함에 저장"},
+                    {"src": "External Edit", "dst": "외부 편집기로 편집"},
+                    {"src": "Up", "dst": "위"},
+                    {"src": "Left", "dst": "왼쪽"},
+                    {"src": "Right", "dst": "오른쪽"},
+                    {"src": "Down", "dst": "아래"},
+                    {"src": "Word Left", "dst": "왼쪽 단어로 이동"},
+                    {"src": "Word Right", "dst": "오른쪽 단어로 이동"},
+                    {"src": "Top Of Line", "dst": "줄 맨 앞으로"},
+                    {"src": "End Of Line", "dst": "줄 맨 끝으로"},
+                    {"src": "Left Side", "dst": "창 왼쪽 끝으로"},
+                    {"src": "Right Side", "dst": "창 오른쪽 끝으로"},
+                    {"src": "Back Space", "dst": "백스페이스"},
+                    {"src": "Delete", "dst": "삭제"},
+                    {"src": "Control Code", "dst": "제어 문자 입력"},
+                    {"src": "Tab", "dst": "탭 입력"},
+                    {"src": "Toggle Case", "dst": "단어 대/소문자 전환"},
+                    {"src": "Toggle Case Char", "dst": "문자 대/소문자 전환"},
+                    {"src": "Delete After", "dst": "줄 끝까지 삭제"},
+                    {"src": "Delete Top", "dst": "줄 처음까지 삭제"},
+                    {"src": "Word BS", "dst": "앞 단어 삭제"},
+                    {"src": "Delete Word", "dst": "단어 삭제"},
+                    {"src": "Repeat", "dst": "반복"},
+                    {"src": "Paste Search String", "dst": "검색 문자열 삽입"},
+                    {"src": "Time Stamp", "dst": "현재 날짜/시간 삽입"},
+                    {"src": "CRLF", "dst": "줄 바꿈 삽입"},
+                    {"src": "Delete Line", "dst": "현재 줄 삭제"},
+                    {"src": "Insert Below", "dst": "아래에 빈 줄 삽입"},
+                    {"src": "Insert Above", "dst": "위에 빈 줄 삽입"},
+                    {"src": "Duplicate Line", "dst": "현재 줄 복제"},
+                    {"src": "Mark Line", "dst": "줄 표시 전환"},
+                    {"src": "Pop Line", "dst": "삭제된 줄 복원"},
+                    {"src": "Insert/Overwrite", "dst": "삽입/덮어쓰기"},
+                    {"src": "Auto Formatting", "dst": "자동 서식"},
+                    {"src": "Copy", "dst": "복사"},
+                    {"src": "Cut", "dst": "잘라내기"},
+                    {"src": "Paste", "dst": "붙여넣기"},
+                    {"src": "Cite and Paste", "dst": "인용 기호 붙여넣기"},
+                    {"src": "Append Copy", "dst": "클립보드에 추가 복사"},
+                    {"src": "Append Cut", "dst": "클립보드에 추가 잘라내기"},
+                    {"src": "Undo", "dst": "실행 취소"},
+                    {"src": "Redo", "dst": "다시 실행"},
+                    {"src": "StepDo", "dst": "단계별 취소/재실행"},
+                    {"src": "Begin Selection", "dst": "선택 시작"},
+                    {"src": "Box Begin", "dst": "박스 선택 시작"},
+                    {"src": "Paste Box", "dst": "박스 텍스트 붙여넣기"},
+                    {"src": "Convert", "dst": "변환"},
+                    {"src": "Center", "dst": "가운데 정렬"},
+                    {"src": "Sort", "dst": "정렬"},
+                    {"src": "Indent", "dst": "들여쓰기"},
+                    {"src": "UnIndent", "dst": "내어쓰기"},
+                    {"src": "Append String", "dst": "문자열 추가"},
+                    {"src": "Select All", "dst": "모두 선택"},
+                    {"src": "Copy To File", "dst": "파일로 복사"},
+                    {"src": "Paste from File", "dst": "파일에서 붙여넣기"},
+                    {"src": "Append To File", "dst": "파일에 추가"},
+                    {"src": "Format", "dst": "단락 정렬"},
+                    {"src": "Deformat", "dst": "단락 정렬 해제"},
+                    {"src": "Discard Clipboard History", "dst": "클립보드 기록 항목 삭제"},
+                    {"src": "Paste From History", "dst": "클립보드 기록에서 붙여넣기"},
+                    {"src": "Roll Up", "dst": "위로 스크롤"},
+                    {"src": "Roll Down", "dst": "아래로 스크롤"},
+                    {"src": "Roll Up Fixed", "dst": "커서 고정 위로 스크롤"},
+                    {"src": "Roll Down Fixed", "dst": "커서 고정 아래로 스크롤"},
+                    {"src": "Roll Up Fast", "dst": "빠르게 위로 스크롤"},
+                    {"src": "Roll Down Fast", "dst": "빠르게 아래로 스크롤"},
+                    {"src": "Rollup Reference", "dst": "참조 창 위로 스크롤"},
+                    {"src": "Rolldown Reference", "dst": "참조 창 아래로 스크롤"},
+                    {"src": "Rollup Both", "dst": "두 창 함께 위로 스크롤"},
+                    {"src": "Rolldown Both", "dst": "두 창 함께 아래로 스크롤"},
+                    {"src": "Page up", "dst": "이전 페이지"},
+                    {"src": "Page down", "dst": "다음 페이지"},
+                    {"src": "Pageup Half", "dst": "반 페이지 위로"},
+                    {"src": "Pagedown Half", "dst": "반 페이지 아래로"},
+                    {"src": "Roll Left", "dst": "왼쪽으로 스크롤"},
+                    {"src": "Roll Right", "dst": "오른쪽으로 스크롤"},
+                    {"src": "Auto Rollup", "dst": "자동 위로 스크롤"},
+                    {"src": "Auto Rolldown", "dst": "자동 아래로 스크롤"},
+                    {"src": "Make Top", "dst": "커서 줄을 창 맨 위로"},
+                    {"src": "Make Bottom", "dst": "커서 줄을 창 맨 아래로"},
+                    {"src": "Make Middle", "dst": "커서 줄을 창 가운데로"},
+                    {"src": "Top Of Text", "dst": "문서 맨 처음으로"},
+                    {"src": "End Of Text", "dst": "문서 맨 끝으로"},
+                    {"src": "Go To Line", "dst": "지정 줄로 이동"},
+                    {"src": "Previous Position", "dst": "이전 위치로 이동"},
+                    {"src": "Next Mark", "dst": "다음 표시된 줄로"},
+                    {"src": "Prev Mark", "dst": "이전 표시된 줄로"},
+                    {"src": "Clear Marks", "dst": "줄 표시 모두 지우기"},
+                    {"src": "Top Of Window", "dst": "창 맨 위로 이동"},
+                    {"src": "Bottom Of Window", "dst": "창 맨 아래로 이동"},
+                    {"src": "The Other Paren", "dst": "짝이 맞는 괄호로 이동"},
+                    {"src": "Find", "dst": "찾기"},
+                    {"src": "Search Backward", "dst": "위로 찾기"},
+                    {"src": "Find Next", "dst": "다음 찾기"},
+                    {"src": "Find Previous", "dst": "이전 찾기"},
+                    {"src": "Replace", "dst": "바꾸기"},
+                    {"src": "Replace Again", "dst": "다시 바꾸기"},
+                    {"src": "Get Search String", "dst": "검색 문자열 가져오기"}
+                  ]
+                }
+              ]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Key Assignment (up to two)",
+              "dst": "키 할당 (최대 2개)",
+              "widen_by": 24
+            },
+            {"class_name": "ListBox", "ctrl_id": 1217, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "삭제"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Key combination to Add", "dst": "추가할 키 조합"},
+            {"class_name": "Edit", "ctrl_id": 1231, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "추가"},
+            {"class_name": "Button", "ctrl_id": 1220, "control_subtype": "PushButton", "translate": true, "src": "TAB", "dst": "TAB"},
+            {"class_name": "Button", "ctrl_id": 1221, "control_subtype": "PushButton", "translate": true, "src": "Enter", "dst": "Enter"},
+            {"class_name": "Button", "ctrl_id": 1222, "control_subtype": "PushButton", "translate": true, "src": "ESC", "dst": "ESC"},
+            {"class_name": "Button", "ctrl_id": 1223, "control_subtype": "PushButton", "translate": true, "src": "Clear", "dst": "지우기"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Description", "dst": "설명"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 1224,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "rules": [
+                {"src": "Delete the selected message items", "dst": "선택한 메일 항목 삭제"},
+                {"src": "Empty Trash box", "dst": "지운편지함 비우기"},
+                {"src": "Send the currently editing message immediately.", "dst": "현재 편집 중인 메일을 즉시 발송"},
+                {"src": "Save the current outgoing message as a \"Reminder\" for yourself.", "dst": "현재 작성 중인 메일을 나에게 보내는 \"미리 알림\"으로 저장"},
+                {"src": "Send and receive messages", "dst": "메일 보내기 및 받기"},
+                {"src": "Retrieve new messages from the server", "dst": "서버에서 새 메일 받기"},
+                {"src": "Send outgoing messages from Outbox", "dst": "보낸편지함의 대기 중인 메일 발송"},
+                {"src": "List messages on the server", "dst": "서버에 있는 메일 목록 보기"},
+                {"src": "Send and receive messages for multiple mailboxes", "dst": "여러 사서함의 메일을 동시에 보내고 받기"},
+                {"src": "Compose new message", "dst": "새 메일 작성"},
+                {"src": "Compose new message to the replying address of the selected message", "dst": "선택한 메일의 회신 주소로 새 메일 작성"},
+                {"src": "Compose to the selected addresses in the selected message", "dst": "선택한 메일 내의 지정한 주소로 새 메일 작성"},
+                {"src": "Reply to the selected message", "dst": "선택한 메일에 회신"},
+                {
+                  "src": "Reply to not only the replying address but also the addresses in \"To\" and \"Cc\" field",
+                  "dst": "발신자뿐만 아니라 \"받는사람\" 및 \"참조\"의 모든 주소로 회신"
+                },
+                {"src": "Reply to the selected e-mail addresses", "dst": "선택한 이메일 주소로 회신"},
+                {"src": "Forward the selected message to others", "dst": "선택한 메일을 다른 사람에게 전달"},
+                {"src": "Forward the selected message keeping \"From\", \"To\", etc. fields intact", "dst": "\"보낸사람\", \"받는사람\" 등의 헤더를 그대로 유지한 채 선택한 메일 전달"},
+                {"src": "Forward the selected message as \"message/rfc822\" attachments", "dst": "선택한 메일을 \"message/rfc822\" 첨부 파일 형식으로 전달"},
+                {"src": "Go to the Headlines Search bar at the right top.", "dst": "오른쪽 상단의 헤드라인 검색 표시줄로 이동"},
+                {"src": "Search the specified string in e-mail messages and show results", "dst": "메일에서 지정한 문자열을 검색하고 결과 표시"},
+                {"src": "Query again on the Query Result or a saved Query folder.", "dst": "검색 결과 또는 저장된 검색 폴더에서 다시 검색 실행"},
+                {"src": "View only the related messages to the current message", "dst": "현재 메일과 관련된 메일만 보기"},
+                {"src": "Toggle message-threading mode", "dst": "대화 스레드 표시 모드 전환"},
+                {"src": "Associate a selected message to another as a child thread", "dst": "선택한 메일을 다른 메일의 하위 스레드로 연결"},
+                {"src": "Close all the message threads of the current folder", "dst": "현재 폴더의 모든 대화 스레드 접기"},
+                {"src": "List recently arrived messages", "dst": "최근 도착한 메일 목록 표시"},
+                {"src": "Open all the message threads of the current folder", "dst": "현재 폴더의 모든 대화 스레드 펼치기"},
+                {"src": "Toggle Flag on the selected messages", "dst": "선택한 메일의 깃발 표시 전환"},
+                {"src": "Assign Agent to the selected messages.", "dst": "선택한 메일에 에이전트 작업 할당"},
+                {"src": "Mark as \"Need Reply\" Task.", "dst": "\"회신 필요\" 작업으로 표시"},
+                {"src": "Mark as \"Follow the Topic\" Task.", "dst": "\"이 주제 팔로우\" 작업으로 표시"},
+                {"src": "Assign Agent with a \"Bookmark\" task to the selected messages.", "dst": "선택한 메일에 \"책갈피\" 에이전트 작업 할당"},
+                {"src": "View a source of the current E-mail message", "dst": "현재 이메일 메시지의 원본 소스 보기"},
+                {"src": "Show the header part of the message", "dst": "메시지의 헤더 정보 표시"},
+                {"src": "Write or view a memo associated to the current message.", "dst": "현재 메일에 연결된 메모 작성 또는 보기"},
+                {"src": "Mark the selected messages read", "dst": "선택한 메일을 읽음으로 표시"},
+                {"src": "Mark the selected messages unread", "dst": "선택한 메일을 읽지 않음으로 표시"},
+                {"src": "Toggle direct editing mode", "dst": "메일 본문 직접 편집 모드 전환"},
+                {"src": "Select all the read messages in the folder", "dst": "폴더 내의 읽은 메일 모두 선택"},
+                {"src": "Select all the unread messages in the folder.", "dst": "폴더 내의 읽지 않은 메일 모두 선택"},
+                {"src": "Select all the flagged messages in the folder", "dst": "폴더 내의 깃발 표시된 메일 모두 선택"},
+                {"src": "Change the name of the current folder", "dst": "현재 폴더의 이름 변경"},
+                {"src": "Toggle the size of the message view between maximized and normal", "dst": "메시지 보기 창의 크기를 최대화와 기본 크기 간에 전환"},
+                {"src": "Change the layout of the views.", "dst": "화면 보기 레이아웃 변경"},
+                {"src": "Maintain subscription information of mailing lists", "dst": "메일링 리스트 구독 정보 관리"},
+                {"src": "Maintain sorting/filtering rules", "dst": "메일 분류 및 필터링 규칙 관리"},
+                {"src": "Sort messages from Inbox and Sent box to folders according to the sorting rules", "dst": "필터 규칙에 따라 받은편지함과 발송완료함의 메일을 각 폴더로 자동 분류"},
+                {"src": "Sort the selected message items to folders according to the sorting rules", "dst": "필터 규칙에 따라 선택한 메일 항목을 폴더별로 분류"},
+                {"src": "Go back to the previously read message", "dst": "이전에 읽은 메일로 돌아가기"},
+                {"src": "Go forward to the next read message", "dst": "다음에 읽은 메일로 이동"},
+                {"src": "Select above message in the list", "dst": "목록에서 위쪽 메시지 선택"},
+                {"src": "Select below message in the list", "dst": "목록에서 아래쪽 메시지 선택"},
+                {"src": "Scroll down the current message and mark read at the end", "dst": "현재 메시지를 아래로 스크롤하고 끝에서 읽음으로 표시"},
+                {"src": "Scroll up the current message", "dst": "현재 메시지를 위로 스크롤"},
+                {"src": "Select previously open folder.", "dst": "이전에 열었던 폴더 선택"},
+                {"src": "Open the original message this item links.", "dst": "이 항목이 연결된 원본 메일 열기"},
+                {"src": "Open the message recently double-clicked or composed and saved.", "dst": "최근에 두 번 클릭하여 열었거나 작성 후 저장한 메일 열기"},
+                {"src": "Set up general preferences", "dst": "프로그램 일반 환경설정 구성"},
+                {"src": "Set up mailbox preferences", "dst": "현재 사서함의 환경설정 구성"},
+                {"src": "Save the active message", "dst": "현재 메일 저장"},
+                {"src": "Import e-mail messages from external files", "dst": "외부 파일에서 이메일 메시지 가져오기"},
+                {"src": "Export e-mail messages to external files", "dst": "이메일 메시지를 외부 파일로 내보내기"},
+                {"src": "Print the active document", "dst": "현재 문서 인쇄"},
+                {"src": "Display full pages", "dst": "전체 페이지 인쇄 미리 보기 표시"},
+                {"src": "Switch to other mailboxes", "dst": "다른 사서함으로 전환"},
+                {"src": "Switch to another profile in the current mailbox.", "dst": "현재 사서함 내의 다른 프로필로 전환"},
+                {"src": "Open next mailbox.", "dst": "다음 사서함 열기"},
+                {"src": "Open previous mailbox.", "dst": "이전 사서함 열기"},
+                {"src": "Show the property of the selected item", "dst": "선택한 항목의 속성 표시"},
+                {"src": "Save the currently editing message to Outbox", "dst": "현재 편집 중인 메일을 보낸편지함에 저장"},
+                {"src": "Save the currently editing message to Draft box", "dst": "현재 편집 중인 메일을 임시보관함에 저장"},
+                {"src": "Switch the mailbox that will be used to send this message.", "dst": "이 메일을 보낼 때 사용할 사서함 전환"},
+                {"src": "Edit the current message by an external editor", "dst": "외부 편집기로 현재 메일 편집"},
+                {"src": "Move the caret up", "dst": "커서를 위로 이동"},
+                {"src": "Move the caret left", "dst": "커서를 왼쪽으로 이동"},
+                {"src": "Move the caret right", "dst": "커서를 오른쪽으로 이동"},
+                {"src": "Move the caret down", "dst": "커서를 아래로 이동"},
+                {"src": "Move the caret left by word", "dst": "커서를 왼쪽으로 한 단어 이동"},
+                {"src": "Move the caret right by word", "dst": "커서를 오른쪽으로 한 단어 이동"},
+                {"src": "Move the caret to the top of a line", "dst": "커서를 줄의 맨 앞으로 이동"},
+                {"src": "Move the caret to the end of a line", "dst": "커서를 줄의 맨 끝으로 이동"},
+                {"src": "Move the caret to the left side of the window", "dst": "커서를 창 왼쪽 끝으로 이동"},
+                {"src": "Move the caret to the right side of the window", "dst": "커서를 창 오른쪽 끝으로 이동"},
+                {"src": "Delete a character before the caret", "dst": "커서 앞의 한 문자 삭제"},
+                {"src": "Delete a character at the caret", "dst": "커서 위치의 한 문자 삭제"},
+                {"src": "Input control code", "dst": "제어 문자 입력"},
+                {"src": "Input Tab", "dst": "탭 문자 입력"},
+                {"src": "Toggle upper/lower case the word where the caret is at or the selection.", "dst": "커서 위치 단어 또는 선택 영역의 대/소문자 전환"},
+                {"src": "Toggle upper/lower case the character where the caret is at", "dst": "커서 위치 문자의 대/소문자 전환"},
+                {"src": "Delete from the caret to EOL", "dst": "커서 위치에서 줄 끝까지 삭제"},
+                {"src": "Delete from the caret to TOL", "dst": "커서 위치에서 줄 처음까지 삭제"},
+                {"src": "Delete a word before the caret.", "dst": "커서 앞의 한 단어 삭제"},
+                {"src": "Delete a word at the caret", "dst": "커서 위치의 한 단어 삭제"},
+                {"src": "Repeat the character at the caret", "dst": "커서 위치의 문자 반복 입력"},
+                {"src": "Insert the current search string at the caret", "dst": "커서 위치에 현재 검색 문자열 삽입"},
+                {"src": "Insert the current date  time at the caret", "dst": "커서 위치에 현재 날짜 및 시간 삽입"},
+                {"src": "Insert CRLF", "dst": "줄 바꿈 문자(CRLF) 삽입"},
+                {"src": "Delete the current line", "dst": "현재 줄 삭제"},
+                {"src": "Insert an empty line below the caret", "dst": "커서 아래에 빈 줄 삽입"},
+                {"src": "Insert an empty line above the caret", "dst": "커서 위에 빈 줄 삽입"},
+                {"src": "Duplicate the current line", "dst": "현재 줄 복제"},
+                {"src": "Toggle the mark of the current line", "dst": "현재 줄의 표시 상태 전환"},
+                {"src": "Retrieve the deleted line from the stack", "dst": "스택에서 삭제된 줄 복원"},
+                {"src": "Toggle Insert/Overwrite mode", "dst": "삽입/덮어쓰기 모드 전환"},
+                {"src": "Toggle Auto Formatting mode", "dst": "자동 서식 모드 전환"},
+                {"src": "Copy the selection and put it on the Clipboard", "dst": "선택 영역을 복사하여 클립보드에 넣기"},
+                {"src": "Cut the selection and put it on the Clipboard", "dst": "선택 영역을 잘라내어 클립보드에 넣기"},
+                {"src": "Insert Clipboard contents", "dst": "클립보드 내용 삽입"},
+                {"src": "Paste text adding citation prefix at each top of a line", "dst": "각 줄 앞에 인용 기호를 추가하여 텍스트 붙여넣기"},
+                {"src": "Delete the selection", "dst": "선택 영역 삭제"},
+                {"src": "Append the selection to the clipboard.", "dst": "선택 영역을 클립보드 끝에 추가"},
+                {"src": "Cut and append the selection to the clipboard", "dst": "선택 영역을 잘라내어 클립보드 끝에 추가"},
+                {"src": "Undo the last action", "dst": "마지막 작업 실행 취소"},
+                {"src": "Redo the previously undone action", "dst": "실행 취소한 작업 다시 실행"},
+                {"src": "Repeat the last action", "dst": "마지막 작업 반복"},
+                {"src": "Undo/Redo by the specified steps", "dst": "지정한 단계 수만큼 실행 취소 또는 다시 실행"},
+                {"src": "Begin the selection", "dst": "텍스트 선택 시작"},
+                {"src": "Begin the box selection", "dst": "사각형 영역(박스) 선택 시작"},
+                {"src": "Paste a box text previously copied or cut", "dst": "이전에 복사하거나 잘라낸 박스 텍스트 붙여넣기"},
+                {"src": "Convert the selection", "dst": "선택 영역 변환"},
+                {"src": "Bring the selection to the center", "dst": "선택 영역을 가운데로 정렬"},
+                {"src": "Bring the selection to the left", "dst": "선택 영역을 왼쪽으로 정렬"},
+                {"src": "Bring the selection to the right", "dst": "선택 영역을 오른쪽으로 정렬"},
+                {"src": "Sort the selection", "dst": "선택 영역 정렬"},
+                {"src": "Indent the selection by one level", "dst": "선택 영역을 한 단계 들여쓰기"},
+                {"src": "UnIndent the selection by one level", "dst": "선택 영역을 한 단계 내어쓰기"},
+                {"src": "Append specified string at the top/end of the selection", "dst": "선택 영역의 시작 또는 끝에 지정한 문자열 추가"},
+                {"src": "Select entirely", "dst": "전체 선택"},
+                {"src": "Copy the selection to a file", "dst": "선택 영역을 파일로 복사"},
+                {"src": "Paste an existing text file at the caret position", "dst": "커서 위치에 기존 텍스트 파일 삽입"},
+                {"src": "Append the selection to an existing file", "dst": "선택 영역을 기존 파일 끝에 추가"},
+                {"src": "Format the selection or a text block which ends with an empty line", "dst": "선택 영역 또는 빈 줄로 끝나는 텍스트 블록의 서식 정리"},
+                {"src": "Remove return codes from the selection or a text block which ends with an empty line", "dst": "선택 영역 또는 빈 줄로 끝나는 텍스트 블록에서 줄바꿈 제거"},
+                {"src": "Discard one entry from the clipboard history", "dst": "클립보드 기록에서 항목 하나 제거"},
+                {"src": "Paste from the clipboard history", "dst": "클립보드 기록에서 붙여넣기"},
+                {"src": "Scroll up the window", "dst": "창 위로 스크롤"},
+                {"src": "Scroll down the window", "dst": "창 아래로 스크롤"},
+                {"src": "Scroll up the window fixing the caret position", "dst": "커서 위치를 고정한 채 창 위로 스크롤"},
+                {"src": "Scroll down the window fixing the caret position", "dst": "커서 위치를 고정한 채 창 아래로 스크롤"},
+                {"src": "Scroll up fast", "dst": "빠르게 위로 스크롤"},
+                {"src": "Scroll down fast", "dst": "빠르게 아래로 스크롤"},
+                {"src": "Scroll up the reference window", "dst": "참조 창 위로 스크롤"},
+                {"src": "Scroll down the reference window", "dst": "참조 창 아래로 스크롤"},
+                {"src": "Scroll up both the current window and the reference window", "dst": "현재 창과 참조 창을 함께 위로 스크롤"},
+                {"src": "Scroll down both the current window and the reference window", "dst": "현재 창과 참조 창을 함께 아래로 스크롤"},
+                {"src": "Page up", "dst": "한 페이지 위로 이동"},
+                {"src": "Page down", "dst": "한 페이지 아래로 이동"},
+                {"src": "Page up by a half of a page", "dst": "반 페이지 위로 이동"},
+                {"src": "Page down by a half of a page", "dst": "반 페이지 아래로 이동"},
+                {"src": "Scroll left", "dst": "왼쪽으로 스크롤"},
+                {"src": "Scroll right", "dst": "오른쪽으로 스크롤"},
+                {"src": "Scroll up slowly until any key is hit", "dst": "아무 키나 누를 때까지 천천히 위로 스크롤"},
+                {"src": "Bring the caret line top", "dst": "커서 줄을 창 맨 위로 표시"},
+                {"src": "Bring the caret line bottom", "dst": "커서 줄을 창 맨 아래로 표시"},
+                {"src": "Bring the caret line middle", "dst": "커서 줄을 창 가운데로 표시"},
+                {"src": "Go to the top of the text", "dst": "텍스트의 맨 처음으로 이동"},
+                {"src": "Go to the end of the text", "dst": "텍스트의 맨 끝으로 이동"},
+                {"src": "Go to the specified line number", "dst": "지정한 줄 번호로 이동"},
+                {"src": "Go back to the position the caret was located before the last jumping command", "dst": "마지막 이동 명령 이전의 커서 위치로 돌아가기"},
+                {"src": "Go to the next marked line", "dst": "다음 표시된 줄로 이동"},
+                {"src": "Go to the previous marked line", "dst": "이전 표시된 줄로 이동"},
+                {"src": "Clear all the marks in the selection or in the entire text", "dst": "선택 영역 또는 전체 텍스트의 모든 줄 표시 지우기"},
+                {"src": "Move the caret to the top of the window", "dst": "커서를 창 맨 위로 이동"},
+                {"src": "Move the caret to the bottom of the window", "dst": "커서를 창 맨 아래로 이동"},
+                {"src": "Move the caret to the corresponding parenthesis", "dst": "짝이 맞는 괄호로 커서 이동"},
+                {"src": "Find the specified text", "dst": "지정한 텍스트 찾기"},
+                {"src": "Search a specified string in backward direction", "dst": "지정한 문자열을 위쪽 방향으로 찾기"},
+                {"src": "Search next candidate", "dst": "다음 일치 항목 검색"},
+                {"src": "Search previous candidate", "dst": "이전 일치 항목 검색"},
+                {"src": "Replace specific text with different text", "dst": "지정한 텍스트를 다른 텍스트로 바꾸기"},
+                {"src": "Repeat the last replacing operation", "dst": "마지막 바꾸기 작업 반복"},
+                {"src": "Retrieve words from the caret position repeatedly and set it as a search string", "dst": "커서 위치의 단어를 연속으로 가져와 검색 문자열로 설정"}
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Ctrl+", "dst": "Ctrl+"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Two stroke keys", "dst": "2단계 단축키"},
+            {"class_name": "Edit", "ctrl_id": 1370, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1225, "control_subtype": "AutoCheckBox", "translate": true, "src": "Show Menu After", "dst": "메뉴 표시 지연"},
+            {"class_name": "Edit", "ctrl_id": 1226, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "ms.", "dst": "ms"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Keywords",
+          "translate": false,
+          "children": [
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group", "dst": "그룹", "widen_by": 10},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1089,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Standard", "dst": "표준"}, {"src": "HTML tags", "dst": "HTML 태그"}, {"src": "HTML parameters", "dst": "HTML 매개변수"}]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Comment", "dst": "설명"},
+            {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME type", "dst": "MIME 유형"},
+            {"class_name": "ComboBox", "ctrl_id": 1111, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false},
+            {"class_name": "Edit", "ctrl_id": 1079, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Character Set", "dst": "문자 집합"},
+            {"class_name": "Edit", "ctrl_id": 1076, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords", "dst": "키워드"},
+            {"class_name": "ListBox", "ctrl_id": 1369, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1102, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "추가"},
+            {"class_name": "Button", "ctrl_id": 1103, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "삭제"},
+            {"class_name": "Button", "ctrl_id": 1104, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "바꾸기"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keyword", "dst": "키워드", "widen_by": 12},
+            {"class_name": "Edit", "ctrl_id": 1368, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1108, "control_subtype": "AutoCheckBox", "translate": true, "src": "Color", "dst": "색상", "widen_by": 6},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1090,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Keyword",
+              "dst": "키워드 색상",
+              "move_by": 8
+            },
+            {"class_name": "Button", "ctrl_id": 110, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "굵게"},
+            {"class_name": "Button", "ctrl_id": 114, "control_subtype": "AutoCheckBox", "translate": true, "src": "Case Sensitive", "dst": "대/소문자 구분"},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Comment Block", "dst": "주석 블록"},
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1101,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "Begin", "dst": "시작"},
+                    {"translate": true, "src": "End", "dst": "끝"},
+                    {"translate": true, "src": "Col", "dst": "색상"},
+                    {"translate": true, "src": "Bld", "dst": "굵게"}
+                  ]
+                }
+              ],
+              "__COMMENT__": "주의: column_data는 반드시 Y/N으로 시작해야 합니다!",
+              "column_data": [
+                {"column_name": "Col", "translate": true, "items": [{"src": "Yes", "dst": "Y예"}, {"src": "No", "dst": "N아니오"}]},
+                {"column_name": "Bld", "translate": true, "items": [{"src": "Yes", "dst": "Y예"}, {"src": "No", "dst": "N아니오"}]}
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1105, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "추가"},
+            {"class_name": "Button", "ctrl_id": 1106, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "삭제"},
+            {"class_name": "Button", "ctrl_id": 1107, "control_subtype": "PushButton", "translate": true, "src": "Replace", "dst": "바꾸기"},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Begin with", "dst": "시작 문자열"},
+            {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "End with", "dst": "끝 문자열"},
+            {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1091,
+              "control_subtype": "OwnerDrawButton",
+              "translate": true,
+              "src": "Color of Comment Block",
+              "dst": "주석 블록 색상"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Keywords in Block", "dst": "블록 내 키워드"},
+            {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Colored", "dst": "색상 적용"},
+            {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": true, "src": "Bold", "dst": "굵게"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Send",
+          "translate": false,
+          "children": [
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send from Outbox", "dst": "보낸편지함에서 보내기"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1138,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "(Disabled)Send from all Outboxes using the CURRENT mailbox's SMTP server. ",
+              "dst": "(비활성) 현재 사서함의 SMTP 서버로 모든 보낸편지함 발송"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1139,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from all Outboxes using EACH mailbox's SMTP server.",
+              "dst": "각 사서함의 SMTP 서버로 모든 보낸편지함 발송"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1140,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send from the current Outbox.",
+              "dst": "현재 보낸편지함에서만 발송"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Send Now", "dst": "즉시 발송"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1373,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send only the current message.",
+              "dst": "현재 메시지만 보내기"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1374,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox including the current one.",
+              "dst": "현재 메시지를 포함해 보낸편지함의 모든 메시지 보내기"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1375,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Send all the messages in Outbox then receive messages as well.",
+              "dst": "보낸편지함의 모든 메시지를 보낸 후 새 메일 받기"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1232,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send large messages with \"message/partial\" MIME type.",
+              "dst": "대용량 메시지를 \"message/partial\" MIME 형식으로 분할 발송"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Divide by", "dst": "분할 크기"},
+            {"class_name": "Edit", "ctrl_id": 1233, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "KB", "dst": "KB"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1234,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Always confirm recipients before posting.",
+              "dst": "보내기 전에 항상 받는사람 확인"
+            },
+            {"class_name": "Button", "ctrl_id": 1520, "control_subtype": "PushButton", "translate": true, "src": "--> Exceptions", "dst": "--> 예외"},
+            {"class_name": "Button", "ctrl_id": 1562, "control_subtype": "AutoCheckBox", "translate": true, "src": "with Checkbox.", "dst": "확인란 표시"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1513,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Prohibit Group Mailing.",
+              "dst": "그룹 발송 금지"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1462,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Date\" Field",
+              "dst": "\"Date\" 필드 생략"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1461,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Omit \"Message-Id\" Field",
+              "dst": "\"Message-Id\" 필드 생략"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1515,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Reedit a message that caused a SMTP error.",
+              "dst": "SMTP 오류가 발생한 메시지 다시 편집"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1467,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send after \"Send and Receive\".",
+              "dst": "\"보내기 및 받기\" 후 보내기 실행"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1173,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "MIME (although it violates RFC2047, it is widely used.)",
+              "dst": "MIME (RFC2047 위반이지만 널리 사용됨)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1174,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "RFC2231 (it is defined in RFC, but old mail readers may not support this)",
+              "dst": "RFC2231 (RFC 표준이나 구형 메일 프로그램 미지원 가능)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1175,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Raw (file name may not be passed correctly through the Internet)",
+              "dst": "변환 없음 (인터넷 전송 시 파일명이 깨질 수 있음)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1176,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "ISO-2022-JP (for very old Japanese mail readers)",
+              "dst": "ISO-2022-JP (매우 오래된 일본어 메일 프로그램용)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "8bit File Name Conversion",
+              "dst": "8비트 첨부 파일 이름 변환"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Host Name", "dst": "SMTP 호스트 이름"},
+            {"class_name": "Edit", "ctrl_id": 1526, "control_subtype": "Edit", "translate": false, "widen_by": 80}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Receive",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Periodical \"Collection and Delivery\"",
+              "dst": "정기 \"일괄 송수신\""
+            },
+            {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "확인 간격"},
+            {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "분마다"},
+            {"class_name": "Button", "ctrl_id": 1372, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "지정 시각 확인"},
+            {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "시각 추가"},
+            {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "시각 삭제"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1152,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check Only When Dialup is Active",
+              "dst": "전화 접속이 활성 상태일 때만 확인"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Backup Logs", "dst": "백업 로그"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Incoming Messages",
+              "dst": "받은 메시지 백업"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "삭제 기한",
+              "widen_by": 10
+            },
+            {"class_name": "Edit", "ctrl_id": 1371, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "일 후(0=보관)",
+              "widen_by": 10
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Backup Outgoing Messages",
+              "dst": "보낸 메시지 백업"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Delete After",
+              "dst": "삭제 기한",
+              "widen_by": 10
+            },
+            {"class_name": "Edit", "ctrl_id": 1373, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days (0 to keep)",
+              "dst": "일 후(0=보관)",
+              "widen_by": 10
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Mirror (will not be deleted.)",
+              "dst": "미러링 (삭제되지 않음)"
+            },
+            {"class_name": "Button", "ctrl_id": 1157, "control_subtype": "PushButton", "translate": true, "src": "Sound on Arrival", "dst": "새 메일 알림음"},
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1158, "control_subtype": "PushButton", "translate": true, "src": "Play", "dst": "재생", "widen_by": 4},
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify arrival of new mail with a message box when Becky! is not active.",
+              "dst": "Becky!가 비활성 상태일 때 메시지 상자로 새 메일 도착 알림"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Use Toast instead of the message box. (Windows8 or later)",
+              "dst": "메시지 상자 대신 알림 배너 사용 (Windows 8 이상)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify \"No New Message\" with a message box.",
+              "dst": "\"새 메시지 없음\"을 메시지 상자로 알림"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Do not send on Periodical Check.",
+              "dst": "정기 확인 시에는 보내기 실행 안 함"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Notify when already received messages are found on the server.",
+              "dst": "이미 받은 메시지가 서버에 남아 있으면 알림"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1145,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Show \"What's New\" list",
+              "dst": "\"새 소식\" 목록 표시"
+            },
+            {"class_name": "Button", "ctrl_id": 1458, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ask User", "dst": "사용자에게 확인"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1459,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Respond Automatically",
+              "dst": "자동으로 응답"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "AutoRadioButton", "translate": true, "src": "Ignore", "dst": "무시"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "How to respond to a request for \"read receipt\"",
+              "dst": "\"읽음 확인\" 요청 응답 방법"
+            }
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "MIME",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysListView32",
+              "ctrl_id": 1127,
+              "control_subtype": "SysListView32",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "SysHeader32",
+                  "ctrl_id": 0,
+                  "control_subtype": "SysHeader32",
+                  "translate": true,
+                  "columns": [
+                    {"translate": true, "src": "MIME Type", "dst": "MIME 유형"},
+                    {"translate": true, "src": "Action", "dst": "동작"},
+                    {"translate": true, "src": "File Type", "dst": "파일 형식"}
+                  ]
+                }
+              ],
+              "column_data": [
+                {
+                  "column_name": "Action",
+                  "translate": true,
+                  "mode": "regex",
+                  "rules": [{"pattern": "^Open$", "replace": "열기"}, {"pattern": "^Save$", "replace": "저장"}, {"pattern": "^Launch (.*)$", "replace": "실행 $1"}]
+                }
+              ]
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "MIME Type/Subtype", "dst": "MIME 유형/하위 유형"},
+            {"class_name": "Edit", "ctrl_id": 1128, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add New Type", "dst": "새 유형 추가"},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "File Type (Extension)",
+              "dst": "파일 형식 (확장자)",
+              "widen_by": 14
+            },
+            {"class_name": "Edit", "ctrl_id": 1130, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1131, "control_subtype": "AutoRadioButton", "translate": true, "src": "Open", "dst": "열기"},
+            {"class_name": "Button", "ctrl_id": 1132, "control_subtype": "AutoRadioButton", "translate": true, "src": "Save As", "dst": "다른 이름으로 저장"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 1133,
+              "control_subtype": "AutoRadioButton",
+              "translate": true,
+              "src": "Open With",
+              "dst": "연결 프로그램",
+              "widen_by": 18
+            },
+            {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false, "widen_by": -18, "move_by": 18},
+            {"class_name": "Button", "ctrl_id": 1135, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Action", "dst": "동작"}
+          ]
+        },
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "tab_page": "Advanced",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Size of Each Mail Storage File",
+              "dst": "개별 메일 저장 파일 크기"
+            },
+            {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false, "move_by": -10},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "KB", "dst": "KB", "move_by": -10},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "* Specify between 64k and 640k. Either too large or too little may cause serious performance problem.",
+              "dst": "* 64k~640k 사이로 지정하세요.\n너무 크거나 작으면 성능이 저하될 수 있습니다."
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Max IMAP Mail Item Cache",
+              "dst": "최대 IMAP 메일 항목 캐시"
+            },
+            {"class_name": "Edit", "ctrl_id": 1156, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(0 = Unlimited)", "dst": "(0=무제한)"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 118,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Clear on Disconnecting",
+              "dst": "연결 해제 시 비우기"
+            },
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Keep for", "dst": "보관 기간"},
+            {"class_name": "Edit", "ctrl_id": 1568, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "days. (0 = never delete)",
+              "dst": "일 (0=삭제 안 함)"
+            },
+            {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Socket Options", "dst": "소켓 옵션"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 109,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Receiving Buffer (SO_RCVBUF=32768)",
+              "dst": "수신 버퍼 확대 (SO_RCVBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 110,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Larger Sending Buffer (SO_SNDBUF=32768)",
+              "dst": "송신 버퍼 확대 (SO_SNDBUF=32768)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 111,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Send without Delay (TCP_NODELAY) (Don't check unless you have a problem)",
+              "dst": "지연 없이 전송 (TCP_NODELAY) (문제 시에만 선택)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 114,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Set Timeout (SO_RCVTIMEO, SO_SNDTIMEO)",
+              "dst": "시간 제한 설정 (SO_RCVTIMEO, SO_SNDTIMEO)"
+            },
+            {"class_name": "Edit", "ctrl_id": 1080, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "초"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 119,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Check the size of the receiving data before receiving.",
+              "dst": "수신 전 데이터 크기 확인"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Show text messages as HTML",
+              "dst": "텍스트 메시지를 HTML로 표시"
+            },
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1590,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Off", "dst": "끄기"}, {"src": "With a screen reader", "dst": "화면 읽기 프로그램 사용 시"}, {"src": "Always", "dst": "항상"}]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Default ANSI codepage",
+              "dst": "기본 ANSI 코드 페이지"
+            },
+            {"class_name": "Edit", "ctrl_id": 1230, "control_subtype": "Edit", "translate": false},
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "(0 for system default)",
+              "dst": "(0=시스템 기본값)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 116,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Create composing window on an independent thread.",
+              "dst": "메시지 작성 창을 독립 스레드에서 생성"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 65535,
+              "control_subtype": "GroupBox",
+              "translate": true,
+              "src": "Effective after Restarting Program",
+              "dst": "프로그램 재시작 후 적용됨"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1122,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "No dropdown menu on the toolbar.",
+              "dst": "도구 모음에 드롭다운 메뉴 표시 안 함"
+            },
+            {"class_name": "Button", "ctrl_id": 1460, "control_subtype": "PushButton", "translate": true, "src": "Plug-ins", "dst": "플러그인"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 117,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save Attachments to Separate Data Files.",
+              "dst": "첨부 파일을 별도 데이터 파일로 저장"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1575,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Touch friendly mode. (Bigger UI components.)",
+              "dst": "터치 친화 모드 (UI 요소 크게 표시)"
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1587,
+              "control_subtype": "AutoCheckBox",
+              "translate": true,
+              "src": "Save mail password encrypted. (will be cleared when PC is changed)",
+              "dst": "메일 암호를 암호화하여 저장 (PC 변경 시 초기화)"
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "HTML Rendering Engine",
+              "dst": "HTML 렌더링 엔진"
+            },
+            {"class_name": "ComboBox", "ctrl_id": 1584, "control_subtype": "DropDownListCombo", "translate": false},
+            {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "UI Language", "dst": "UI 언어"},
+            {
+              "class_name": "ComboBox",
+              "ctrl_id": 1589,
+              "control_subtype": "DropDownListCombo",
+              "translate": true,
+              "items": [{"src": "Auto (Windows setting)", "dst": "자동 (Windows 설정)"}, {"src": "Japanese", "dst": "일본어"}, {"src": "English", "dst": "영어"}]
+            },
+            {
+              "class_name": "Static",
+              "ctrl_id": 65535,
+              "control_subtype": "TextStatic",
+              "translate": true,
+              "src": "Custom OAuth2 Browser",
+              "dst": "사용자 지정 OAuth2 브라우저"
+            },
+            {"class_name": "Edit", "ctrl_id": 1586, "control_subtype": "Edit", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Browse", "dst": "찾아보기", "widen_by": 14}
           ]
         }
       ]
