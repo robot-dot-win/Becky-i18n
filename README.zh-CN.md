@@ -45,7 +45,7 @@ Becky! 内部采用 **ANSI MBCS 编码**，界面字符串全部硬编码在可�
 
 ## 项目进度与路线图
 
-当前仓库处于预发布阶段 **`v1.0.0-rc.6`**。核心翻译引擎、内存安全防护、菜单系统、主窗口、撰写窗口（邮件与模板）、地址簿窗口、常规设置对话框（全部 12 个标签页）、界面语言选择对话框以及 16 个国际语种语言包均已开发并测试完毕。
+核心翻译引擎、内存安全防护、菜单系统、主窗口、撰写窗口（邮件与模板）、地址簿窗口、常规设置对话框（全部 12 个标签页）、界面语言选择对话框以及 20 个国际语种语言包均已开发并测试完毕。
 
 ### 已完成内容
 
@@ -70,19 +70,23 @@ Becky! 内部采用 **ANSI MBCS 编码**，界面字符串全部硬编码在可�
   * 底部状态栏分格。
 * ✅ **常规设置对话框（General Setup Dialog）**：
   * 全部 **12 个首选项标签页**及其子控件的完整本地化。
-* ✅ **16 种国际语言数据文件（`locale/*.json`）**：
+* ✅ **20 种国际语言数据文件（`locale/*.json`）**：
   * `en_US.json` — 英语（English，基线模板）
   * `de_DE.json` — 德语（Deutsch）
   * `es_ES.json` — 西班牙语（Español）
   * `fr_FR.json` — 法语（Français）
+  * `id_ID.json` — 印尼语（Bahasa Indonesia）
   * `it_IT.json` — 意大利语（Italiano）
   * `ja_JP.json` — 日语（日本語）
   * `ko_KR.json` — 韩语/朝鲜语（한국어）
   * `ms_MY.json` — 马来语（Bahasa Melayu）
+  * `nl_NL.json` — 荷兰语（Nederlands）
   * `pl_PL.json` — 波兰语（Polski）
+  * `pt_BR.json` — 巴西葡萄牙语（Português do Brasil）
   * `pt_PT.json` — 葡萄牙语（Português）
   * `ru_RU.json` — 俄语（Русский）
   * `th_TH.json` — 泰语（ไทย）
+  * `tr_TR.json` — 土耳其语（Türkçe）
   * `uk_UA.json` — 乌克兰语（Українська）
   * `vi_VN.json` — 越南语（Tiếng Việt）
   * `zh_CN.json` — 简体中文
@@ -123,14 +127,18 @@ PlugIns\
     ├── de_DE.json      # 德语 (Deutsch)
     ├── es_ES.json      # 西班牙语 (Español)
     ├── fr_FR.json      # 法语 (Français)
+    ├── id_ID.json      # 印尼语 (Bahasa Indonesia)
     ├── it_IT.json      # 意大利语 (Italiano)
     ├── ja_JP.json      # 日语 (日本語)
     ├── ko_KR.json      # 韩语 (한국어)
     ├── ms_MY.json      # 马来语 (Bahasa Melayu)
+    ├── nl_NL.json      # 荷兰语 (Nederlands)
     ├── pl_PL.json      # 波兰语 (Polski)
+    ├── pt_BR.json      # 巴西葡萄牙语 (Português do Brasil)
     ├── pt_PT.json      # 葡萄牙语 (Português)
     ├── ru_RU.json      # 俄语 (Русский)
     ├── th_TH.json      # 泰语 (ไทย)
+    ├── tr_TR.json      # 土耳其语 (Türkçe)
     ├── uk_UA.json      # 乌克兰语 (Українська)
     ├── vi_VN.json      # 越南语 (Tiếng Việt)
     ├── zh_CN.json      # 简体中文

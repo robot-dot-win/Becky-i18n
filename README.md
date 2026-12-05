@@ -45,7 +45,7 @@ Internally, Becky! uses **ANSI MBCS encoding** with UI strings hardcoded inside 
 
 ## Project Status & Roadmap
 
-This repository is currently at the pre-release stage **`v1.0.0-rc.6`**. The core translation engine, memory-safety guards, Menu System, Main Window, Compose Window (mail and templates), Address Book Window, General Setup Dialog (all 12 tabs), UI Language Picker Dialog, and 16 international language packs are complete and tested.
+The core translation engine, memory-safety guards, Menu System, Main Window, Compose Window (mail and templates), Address Book Window, General Setup Dialog (all 12 tabs), UI Language Picker Dialog, and 20 international language packs are complete and tested.
 
 ### Completed
 
@@ -70,19 +70,23 @@ This repository is currently at the pre-release stage **`v1.0.0-rc.6`**. The cor
   * Bottom status bar panes.
 * ✅ **General Setup Dialog**:
   * Complete localization of all **12 preference tabs** and their child controls.
-* ✅ **16 International Language Data Files (`locale/*.json`)**:
+* ✅ **20 International Language Data Files (`locale/*.json`)**:
   * `en_US.json` — English (Baseline template)
   * `de_DE.json` — German (Deutsch)
   * `es_ES.json` — Spanish (Español)
   * `fr_FR.json` — French (Français)
+  * `id_ID.json` — Indonesian (Bahasa Indonesia)
   * `it_IT.json` — Italian (Italiano)
   * `ja_JP.json` — Japanese (日本語)
   * `ko_KR.json` — Korean (한국어)
   * `ms_MY.json` — Malay (Bahasa Melayu)
+  * `nl_NL.json` — Dutch (Nederlands)
   * `pl_PL.json` — Polish (Polski)
+  * `pt_BR.json` — Brazilian Portuguese (Português do Brasil)
   * `pt_PT.json` — Portuguese (Português)
   * `ru_RU.json` — Russian (Русский)
   * `th_TH.json` — Thai (ไทย)
+  * `tr_TR.json` — Turkish (Türkçe)
   * `uk_UA.json` — Ukrainian (Українська)
   * `vi_VN.json` — Vietnamese (Tiếng Việt)
   * `zh_CN.json` — Simplified Chinese (简体中文)
@@ -123,14 +127,18 @@ PlugIns\
     ├── de_DE.json      # German (Deutsch)
     ├── es_ES.json      # Spanish (Español)
     ├── fr_FR.json      # French (Français)
+    ├── id_ID.json      # Indonesian (Bahasa Indonesia)
     ├── it_IT.json      # Italian (Italiano)
     ├── ja_JP.json      # Japanese (日本語)
     ├── ko_KR.json      # Korean (한국어)
     ├── ms_MY.json      # Malay (Bahasa Melayu)
+    ├── nl_NL.json      # Dutch (Nederlands)
     ├── pl_PL.json      # Polish (Polski)
+    ├── pt_BR.json      # Brazilian Portuguese (Português do Brasil)
     ├── pt_PT.json      # Portuguese (Português)
     ├── ru_RU.json      # Russian (Русский)
     ├── th_TH.json      # Thai (ไทย)
+    ├── tr_TR.json      # Turkish (Türkçe)
     ├── uk_UA.json      # Ukrainian (Українська)
     ├── vi_VN.json      # Vietnamese (Tiếng Việt)
     ├── zh_CN.json      # Simplified Chinese (简体中文)

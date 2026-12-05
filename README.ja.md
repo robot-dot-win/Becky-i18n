@@ -45,7 +45,7 @@ Becky! は内部的に **ANSI（MBCS）エンコーディング**を使用して
 
 ## 開発状況とロードマップ
 
-本リポジトリは現在、プレリリース段階 **`v1.0.0-rc.6`** にあります。コア翻訳エンジン、メモリ安全機構、メニューシステム、メインウィンドウ、メール作成ウィンドウ（メールとテンプレート）、住所録ウィンドウ、全般的な設定ダイアログ（全 12 タブ）、UI 言語選択ダイアログ、および 16 言語の言語パックが実装・検証済みです。
+コア翻訳エンジン、メモリ安全機構、メニューシステム、メインウィンドウ、メール作成ウィンドウ（メールとテンプレート）、住所録ウィンドウ、全般的な設定ダイアログ（全 12 タブ）、UI 言語選択ダイアログ、および 20 言語の言語パックが実装・検証済みです。
 
 ### 完了項目
 
@@ -70,19 +70,23 @@ Becky! は内部的に **ANSI（MBCS）エンコーディング**を使用して
   * 下部ステータスバーのペイン。
 * ✅ **全般的な設定ダイアログ（General Setup Dialog）**：
   * 全 12 個の設定タブおよび子コントロールの完全なローカライズ。
-* ✅ **16 種類の国際言語データファイル（`locale/*.json`）**：
+* ✅ **20 種類の国際言語データファイル（`locale/*.json`）**：
   * `en_US.json` — 英語（English / ベースラインテンプレート）
   * `de_DE.json` — ドイツ語（Deutsch）
   * `es_ES.json` — スペイン語（Español）
   * `fr_FR.json` — フランス語（Français）
+  * `id_ID.json` — インドネシア語（Bahasa Indonesia）
   * `it_IT.json` — イタリア語（Italiano）
   * `ja_JP.json` — 日本語
   * `ko_KR.json` — 韓国語（한국어）
   * `ms_MY.json` — マレー語（Bahasa Melayu）
+  * `nl_NL.json` — オランダ語（Nederlands）
   * `pl_PL.json` — ポーランド語（Polski）
+  * `pt_BR.json` — ブラジルポルトガル語（Português do Brasil）
   * `pt_PT.json` — ポルトガル語（Português）
   * `ru_RU.json` — ロシア語（Русский）
   * `th_TH.json` — タイ語（ไทย）
+  * `tr_TR.json` — トルコ語（Türkçe）
   * `uk_UA.json` — ウクライナ語（Українська）
   * `vi_VN.json` — ベトナム語（Tiếng Việt）
   * `zh_CN.json` — 中国語簡体字（简体中文）
@@ -123,14 +127,18 @@ PlugIns\
     ├── de_DE.json      # ドイツ語 (Deutsch)
     ├── es_ES.json      # スペイン語 (Español)
     ├── fr_FR.json      # フランス語 (Français)
+    ├── id_ID.json      # インドネシア語 (Bahasa Indonesia)
     ├── it_IT.json      # イタリア語 (Italiano)
     ├── ja_JP.json      # 日本語
     ├── ko_KR.json      # 韓国語 (한국어)
     ├── ms_MY.json      # マレー語 (Bahasa Melayu)
+    ├── nl_NL.json      # オランダ語 (Nederlands)
     ├── pl_PL.json      # ポーランド語 (Polski)
+    ├── pt_BR.json      # ブラジルポルトガル語 (Português do Brasil)
     ├── pt_PT.json      # ポルトガル語 (Português)
     ├── ru_RU.json      # ロシア語 (Русский)
     ├── th_TH.json      # タイ語 (ไทย)
+    ├── tr_TR.json      # トルコ語 (Türkçe)
     ├── uk_UA.json      # ウクライナ語 (Українська)
     ├── vi_VN.json      # ベトナム語 (Tiếng Việt)
     ├── zh_CN.json      # 中国語簡体字 (简体中文)
