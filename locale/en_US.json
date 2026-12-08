@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "en_US", "name": "English (en_US)", "access_key": "as_is", "version": "1.1.1", "author": "Gemini AI"},
+  "meta": {"locale": "en_US", "name": "English (en_US)", "access_key": "as_is", "version": "1.1.2", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -1662,10 +1662,10 @@
     ]
   },
   "windows": {
-    "Becky2MainFrame": {
+    "Main": {
       "class_name": "Becky2MainFrame",
       "sdk_role": "BKA_MainWindow",
-      "properties": {"window_title": {"translate": false, "comment": "Format: '<AccountName> - Becky!' (contains user mailbox name)"}},
+      "match": {"title": {"translate": false, "__COMMENT__": "Format: '<AccountName> - Becky!' (contains user mailbox name)"}},
       "children": [
         {"class_name": "#32770", "ctrl_id": 0, "control_subtype": "ChildDialog", "translate": false},
         {
@@ -1715,6 +1715,8 @@
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
                   "column_data": [
+                    {"column_name": "Profile Name", "translate": true, "items": [{"src": "(Default)", "dst": "(Default)"}]},
+                    {"column_name": "Connection", "translate": true, "items": [{"src": "LAN", "dst": "LAN"}]},
                     {
                       "column_name": "Subject",
                       "translate": true,
@@ -1746,7 +1748,6 @@
                         {"translate": true, "src": "Size", "dst": "Size"},
                         {"translate": true, "src": "Deadline", "dst": "Deadline"},
                         {"translate": true, "src": "Comment", "dst": "Comment"},
-                        {"translate": true, "src": "????", "dst": "Comment"},
                         {"translate": true, "src": "Profile Name", "dst": "Profile Name"},
                         {"translate": true, "src": "Connection", "dst": "Connection"},
                         {"translate": true, "src": "Protocol", "dst": "Protocol"},
@@ -1911,10 +1912,10 @@
         {"class_name": "AfxWnd", "ctrl_id": 149, "control_subtype": "AfxWnd", "translate": false}
       ]
     },
-    "Becky2ComposeFrame": {
+    "Compose": {
       "class_name": "Becky2ComposeFrame",
-      "properties": {
-        "window_title": {
+      "match": {
+        "title": {
           "translate": true,
           "mode": "regex",
           "rules": [
@@ -2067,10 +2068,11 @@
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
-              "translate": true,
+              "__COMMENT__": "This control carries the internal signature name (identifier). B2 uses this name to look up and match the signature object and its file; translating it makes the name inconsistent internally and prevents the signature from being resolved, so it is left untranslated.",
+              "translate": false,
               "items": [
-                {"index": 0, "translate": true, "src": "(No Signature)", "dst": "(No Signature)"},
-                {"index": 1, "translate": true, "src": "Default", "dst": "Default"}
+                {"index": 0, "translate": false, "src": "(No Signature)", "dst": "(No Signature)"},
+                {"index": 1, "translate": false, "src": "Default", "dst": "Default"}
               ]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -2080,9 +2082,9 @@
         }
       ]
     },
-    "Becky2AddressFrame": {
+    "Address Book": {
       "class_name": "Becky2AddressFrame",
-      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "Address Book", "dst": "Address Book"}},
+      "match": {"title": {"translate": true, "mode": "exact", "src": "Address Book", "dst": "Address Book"}},
       "children": [
         {
           "class_name": "AfxMDIFrame140s",
@@ -2289,10 +2291,12 @@
           ]
         }
       ]
-    },
-    "#32770:General Setup": {
+    }
+  },
+  "dialogs": {
+    "General Setup": {
       "class_name": "#32770",
-      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "General Setup"}},
+      "match": {"title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "General Setup"}},
       "children": [
         {
           "class_name": "Button",
@@ -4626,6 +4630,768 @@
           ]
         }
       ]
+    },
+    "Mailbox Setup": {
+      "class_name": "#32770",
+      "match": {"title": {"translate": true, "mode": "regex", "pattern": "^Settings for \\[(.*)\\]$", "replace": "Settings for [$1]"}},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 1310, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "__COMMENT__": "Untitled structural container: holds the tab pages and the tab control; no text to translate.",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Account",
+              "translate": false,
+              "children": [
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Personality", "dst": "Personality"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "Your &Name:"},
+                {"class_name": "Edit", "ctrl_id": 1014, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "E-mail Address",
+                  "dst": "E-mail &Address:"
+                },
+                {"class_name": "Edit", "ctrl_id": 1015, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Server Settings",
+                  "dst": "Server Settings"
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Mail Protocol",
+                  "dst": "Mail Pro&tocol:"
+                },
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 122,
+                  "control_subtype": "DropDownListCombo",
+                  "translate": true,
+                  "items": [
+                    {"index": 0, "translate": false, "src": "POP3", "dst": "POP3"},
+                    {"index": 1, "translate": false, "src": "IMAP4rev1", "dst": "IMAP4rev1"}
+                  ]
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 1059,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "POP3 (Mail) Server",
+                  "dst": "POP3 (&Mail) Server:"
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 1060,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "IMAP (Mail) Server",
+                  "dst": "IMAP (&Mail) Server:"
+                },
+                {"class_name": "Edit", "ctrl_id": 1012, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Server", "dst": "&SMTP Server:"},
+                {"class_name": "Edit", "ctrl_id": 1013, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "User ID", "dst": "&User ID:"},
+                {"class_name": "Edit", "ctrl_id": 1016, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 1559, "control_subtype": "TextStatic", "translate": true, "src": "Password", "dst": "&Password:"},
+                {"class_name": "Edit", "ctrl_id": 1017, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 118, "control_subtype": "AutoCheckBox", "translate": false, "src": "POP3S", "dst": "POP3S"},
+                {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": false, "src": "IMAPS", "dst": "IMAPS"},
+                {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": false, "src": "OP25B", "dst": "OP25B"},
+                {"class_name": "Button", "ctrl_id": 115, "control_subtype": "AutoCheckBox", "translate": false, "src": "SMTPS", "dst": "SMTPS"},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Authentication",
+                  "dst": "Aut&hentication:"
+                },
+                {"class_name": "Button", "ctrl_id": 1031, "control_subtype": "AutoRadioButton", "translate": true, "src": "Standard", "dst": "Standard"},
+                {"class_name": "Button", "ctrl_id": 1032, "control_subtype": "AutoRadioButton", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1033, "control_subtype": "AutoRadioButton", "translate": false, "src": "CRAM", "dst": "CRAM"},
+                {"class_name": "Button", "ctrl_id": 1034, "control_subtype": "AutoRadioButton", "translate": false, "src": "NTLM", "dst": "NTLM"},
+                {"class_name": "Button", "ctrl_id": 1580, "control_subtype": "AutoRadioButton", "translate": false, "src": "OAuth2", "dst": "OAuth2"},
+                {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "ReAuth", "dst": "&ReAuth"},
+                {"class_name": "Button", "ctrl_id": 1524, "control_subtype": "PushButton", "translate": true, "src": "Revoke", "dst": "Re&voke"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 116,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Leave Messages on Server",
+                  "dst": "&Leave Messages on Server"
+                },
+                {"class_name": "Edit", "ctrl_id": 1054, "control_subtype": "Edit", "translate": false},
+                {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 1058,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "days (0 to keep forever)",
+                  "dst": "days (0 to keep forever)"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 109,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Connect on Starting Program",
+                  "dst": "&Connect on Starting Program"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 110,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Connect on Opening Mailbox",
+                  "dst": "&Connect on Opening Mai&lbox"
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 1019,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "rules": [
+                    {"src": "Name the mailbox.\nA distinguishable name is recommended.", "dst": "Name the mailbox.\nA distinguishable name is recommended."},
+                    {
+                      "src": "Profile Name: You can have multiple profiles for one mailbox.\n\nThe list of profiles is shown in the list view when you select the root mailbox icon in the tree view.\nDouble-click to switch the current profile.",
+                      "dst": "Profile Name: You can have multiple profiles for one mailbox.\n\nThe list of profiles is shown in the list view when you select the root mailbox icon in the tree view.\nDouble-click to switch the current profile."
+                    },
+                    {
+                      "src": "Name: Input your full name.\n\nThis name is combined with your E-mail address and set to \"From\" field of your outgoing messages.",
+                      "dst": "Name: Input your full name.\n\nThis name is combined with your E-mail address and set to \"From\" field of your outgoing messages."
+                    },
+                    {
+                      "src": "Name: Input your full name.\n\nThis name is combined with your E-mail address and set to \"From\" field of your outgoing messages.\n(If omitted, default value will be used)",
+                      "dst": "Name: Input your full name.\n\nThis name is combined with your E-mail address and set to \"From\" field of your outgoing messages.\n(If omitted, default value will be used)"
+                    },
+                    {
+                      "src": "E-mail Address: Input your E-mail address.\n\nThis E-mail address will be set to \"From\" field of your outgoing messages. Do not mistype.",
+                      "dst": "E-mail Address: Input your E-mail address.\n\nThis E-mail address will be set to \"From\" field of your outgoing messages. Do not mistype."
+                    },
+                    {
+                      "src": "E-mail Address: Input your E-mail address.\n\nThis E-mail address will be set to \"From\" field of your outgoing messages. Do not mistype.\n(If omitted, default value will be used)",
+                      "dst": "E-mail Address: Input your E-mail address.\n\nThis E-mail address will be set to \"From\" field of your outgoing messages. Do not mistype.\n(If omitted, default value will be used)"
+                    },
+                    {
+                      "src": "SMTP Server: Input the name of the SMTP server.\n\nSMTP server is the one which is used to send e-mail. Sometimes it is the same as the POP3/IMAP server.",
+                      "dst": "SMTP Server: Input the name of the SMTP server.\n\nSMTP server is the one which is used to send e-mail. Sometimes it is the same as the POP3/IMAP server."
+                    },
+                    {
+                      "src": "SMTP Server: Input the name of the SMTP server.\n\nSMTP server is the one which is used to send e-mail. Sometimes it is the same as the POP3/IMAP server.\n(If omitted, default value will be used)",
+                      "dst": "SMTP Server: Input the name of the SMTP server.\n\nSMTP server is the one which is used to send e-mail. Sometimes it is the same as the POP3/IMAP server.\n(If omitted, default value will be used)"
+                    },
+                    {
+                      "src": "POP3/IMAP Server: Input the name of the mail server.\n\nPay extra attention not to mistype or you can not receive any mail.",
+                      "dst": "POP3/IMAP Server: Input the name of the mail server.\n\nPay extra attention not to mistype or you can not receive any mail."
+                    },
+                    {
+                      "src": "POP3/IMAP Server: Input the name of the mail server.\n\nPay extra attention not to mistype or you can not receive any mail.\n(If omitted, default value will be used)",
+                      "dst": "POP3/IMAP Server: Input the name of the mail server.\n\nPay extra attention not to mistype or you can not receive any mail.\n(If omitted, default value will be used)"
+                    },
+                    {
+                      "src": "User ID: Input an user ID to logon the mail server.\n\nDo not mix it up with the user ID for dialup, though they are same sometimes.",
+                      "dst": "User ID: Input an user ID to logon the mail server.\n\nDo not mix it up with the user ID for dialup, though they are same sometimes."
+                    },
+                    {
+                      "src": "Password: Input the password associated to the user ID.\n\nIf left blank, you will be prompted to input it when connecting to the server.",
+                      "dst": "Password: Input the password associated to the user ID.\n\nIf left blank, you will be prompted to input it when connecting to the server."
+                    },
+                    {
+                      "src": "Choose the authentication mechanism supported by the mail server.\nIf you are not sure about that, choose \"Standard\".",
+                      "dst": "Choose the authentication mechanism supported by the mail server.\nIf you are not sure about that, choose \"Standard\"."
+                    },
+                    {
+                      "src": "Check this option if you want to leave messages on the mail server.\nDo not leave too many messages on the server, or you will have not only a performance problem, but also a disk-quota-exceeded error which disable the mail server to receive new mail for you.",
+                      "dst": "Check this option if you want to leave messages on the mail server.\nDo not leave too many messages on the server, or you will have not only a performance problem, but also a disk-quota-exceeded error which disable the mail server to receive new mail for you."
+                    },
+                    {
+                      "src": "Delete After X days:\n\nIf you leave messages on the server, they will be deleted from the server when you log on after the specified days passed. The mail server has to support UIDL protocol.",
+                      "dst": "Delete After X days:\n\nIf you leave messages on the server, they will be deleted from the server when you log on after the specified days passed. The mail server has to support UIDL protocol."
+                    },
+                    {
+                      "src": "This option allows you to automatically log on to an IMAP server when the mailbox is selected.\nOtherwise, you need to use \"Remote Mailbox\" command.",
+                      "dst": "This option allows you to automatically log on to an IMAP server when the mailbox is selected.\nOtherwise, you need to use \"Remote Mailbox\" command."
+                    },
+                    {
+                      "src": "Mail Protocol: Choose the protocol for receiving E-mail\n\nPOP3 is used by most of ISPs. So, if you are not sure, choose POP3.",
+                      "dst": "Mail Protocol: Choose the protocol for receiving E-mail\n\nPOP3 is used by most of ISPs. So, if you are not sure, choose POP3."
+                    },
+                    {
+                      "src": "Set the profile name as one of the \"global\" profiles\nIf you switch to this kind of profile, all the mailboxes switches to the profile with the same name automatically.",
+                      "dst": "Set the profile name as one of the \"global\" profiles\nIf you switch to this kind of profile, all the mailboxes switches to the profile with the same name automatically."
+                    },
+                    {
+                      "src": "This option allows you to automatically log on to an IMAP server when the program is started.\nOtherwise, you need to use \"Remote Mailbox\" command.",
+                      "dst": "This option allows you to automatically log on to an IMAP server when the program is started.\nOtherwise, you need to use \"Remote Mailbox\" command."
+                    },
+                    {
+                      "src": "Enables encryption with SSL/TLS.\nThe server is required to support SSL/TLS.\nSTARTTLS is used with ports POP3:110, IMAP4:143 and SMTP:25/587.\nYou can change the ports or choose STARTTLS in \"Misc.\" tab.",
+                      "dst": "Enables encryption with SSL/TLS.\nThe server is required to support SSL/TLS.\nSTARTTLS is used with ports POP3:110, IMAP4:143 and SMTP:25/587.\nYou can change the ports or choose STARTTLS in \"Misc.\" tab."
+                    },
+                    {
+                      "src": "If your ISP adopts Outbound Port25 Blocking, turn it on.\nIt will change SMTP port to 587 and turn on SMTP Authentication.",
+                      "dst": "If your ISP adopts Outbound Port25 Blocking, turn it on.\nIt will change SMTP port to 587 and turn on SMTP Authentication."
+                    }
+                  ]
+                },
+                {"class_name": "Static", "ctrl_id": 1061, "control_subtype": "TextStatic", "translate": true, "src": "Delete After", "dst": "&Delete After:"}
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Connection",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Connection Method",
+                  "dst": "Connection Method"
+                },
+                {"class_name": "Button", "ctrl_id": 1020, "control_subtype": "AutoRadioButton", "translate": false, "src": "LAN", "dst": "&LAN"},
+                {"class_name": "Button", "ctrl_id": 1021, "control_subtype": "AutoRadioButton", "translate": true, "src": "Dial up", "dst": "D&ial up:"},
+                {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 110,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Force to Reconnect",
+                  "dst": "&Force to Reconnect"
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Auto Disconnect",
+                  "dst": "&Auto Disconnect:"
+                },
+                {"class_name": "Button", "ctrl_id": 1022, "control_subtype": "AutoRadioButton", "translate": true, "src": "Yes", "dst": "Yes"},
+                {"class_name": "Button", "ctrl_id": 1023, "control_subtype": "AutoRadioButton", "translate": true, "src": "No", "dst": "No"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1024,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Wait for your decision",
+                  "dst": "Wait for your decision"
+                },
+                {"class_name": "Edit", "ctrl_id": 1025, "control_subtype": "Edit", "translate": false},
+                {"class_name": "msctls_updown32", "ctrl_id": 1029, "control_subtype": "msctls_updown32", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "sec."},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Redialing times",
+                  "dst": "R&edialing times"
+                },
+                {"class_name": "Edit", "ctrl_id": 1026, "control_subtype": "Edit", "translate": false},
+                {"class_name": "msctls_updown32", "ctrl_id": 1028, "control_subtype": "msctls_updown32", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Redialing Interval",
+                  "dst": "Redialing In&terval:"
+                },
+                {"class_name": "Edit", "ctrl_id": 1027, "control_subtype": "Edit", "translate": false},
+                {"class_name": "msctls_updown32", "ctrl_id": 1030, "control_subtype": "msctls_updown32", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "sec."},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Dialup Authentication",
+                  "dst": "Dialup Authentication"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1031,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Use ID and password stored in the dialup entry.",
+                  "dst": "Use ID and password stored in the dialup entry."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1032,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Use ID and password for the mail server.",
+                  "dst": "Use ID and password for the mail server."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1033,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Use the following ID and password.",
+                  "dst": "Use the following ID and password."
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "User ID", "dst": "&User ID:"},
+                {"class_name": "Edit", "ctrl_id": 1016, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Password", "dst": "&Password:"},
+                {"class_name": "Edit", "ctrl_id": 1017, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "SMTP server associated to this dialup",
+                  "dst": "&SMTP server associated to this dialup:"
+                },
+                {"class_name": "Edit", "ctrl_id": 1265, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Dial up Settings (These settings are for each dial up entry)",
+                  "dst": "Dial up Settings (These settings are for each dial up entry)"
+                }
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Compose",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Permanent Fields",
+                  "dst": "Permanent Fields"
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Cc", "dst": "&Cc:"},
+                {"class_name": "Edit", "ctrl_id": 1035, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Bcc", "dst": "&Bcc:"},
+                {"class_name": "Edit", "ctrl_id": 1036, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Reply-To", "dst": "Rep&ly-To:"},
+                {"class_name": "Edit", "ctrl_id": 1037, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Sender", "dst": "&Sender:"},
+                {"class_name": "Edit", "ctrl_id": 1045, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Organization", "dst": "&Organization:"},
+                {"class_name": "Edit", "ctrl_id": 1046, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Templates", "dst": "Templates"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Compose", "dst": "Co&mpose:"},
+                {"class_name": "Edit", "ctrl_id": 1038, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1041, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Reply", "dst": "&Reply:"},
+                {"class_name": "Edit", "ctrl_id": 1039, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1042, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Forward", "dst": "&Forward:"},
+                {"class_name": "Edit", "ctrl_id": 1040, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1043, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Address Book", "dst": "&Address Book:"},
+                {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1331, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "vCard", "dst": "&vCard:"},
+                {"class_name": "Edit", "ctrl_id": 1332, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1330, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1328, "control_subtype": "PushButton", "translate": true, "src": "Edit", "dst": "&Edit..."},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "Signa&ture:"},
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 122,
+                  "control_subtype": "DropDownCombo",
+                  "__COMMENT__": "This control carries the internal signature name (identifier). B2 uses this name to look up and match the signature object and its file; translating it makes the name inconsistent internally and prevents the signature from being resolved, so it is left untranslated.",
+                  "translate": false,
+                  "items": [{"index": 0, "translate": false, "src": "Default", "dst": "Default"}],
+                  "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
+                },
+                {"class_name": "Edit", "ctrl_id": 1047, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1356, "control_subtype": "PushButton", "translate": true, "src": "No Sign.", "dst": "No S&ign."},
+                {"class_name": "Button", "ctrl_id": 1049, "control_subtype": "PushButton", "translate": true, "src": "New", "dst": "&New"},
+                {"class_name": "Button", "ctrl_id": 1050, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "&Delete..."}
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Receive",
+              "translate": false,
+              "children": [
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Periodical Mail Check",
+                  "dst": "Periodical Mail Check"
+                },
+                {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "Check &Every:"},
+                {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "minutes"},
+                {"class_name": "Button", "ctrl_id": 1265, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "Chec&k At:"},
+                {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "&Add Time..."},
+                {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "&Delete Time"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1152,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Check Only When Dialup is Active",
+                  "dst": "Check &Only When Dialup is Active"
+                },
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "IMAP Settings", "dst": "IMAP Settings"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1554,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Use IMAP IDLE for mail checking.",
+                  "dst": "Use IMAP &IDLE for mail checking."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1555,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Use IMAP COMPRESS(Z).",
+                  "dst": "Use IMAP COMPRESS(&Z)."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1565,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Ignore UIDVALIDITY",
+                  "dst": "Ignore UI&DVALIDITY"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1572,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Deleted offline not go to Trash.",
+                  "dst": "Deleted offline &not go to Trash."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1577,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Display Quota information.",
+                  "dst": "Display &Quota information."
+                },
+                {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "AutoCheckBox", "translate": true, "src": "Size Limit", "dst": "Size &Limit:"},
+                {"class_name": "Edit", "ctrl_id": 1228, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "KB", "dst": "KB"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 110,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Receive from multiple POP3 servers of other profiles.",
+                  "dst": "Receive from multiple POP3 servers of other profiles."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1495,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Show unread count on the \"Welcome\" screen of Windows.",
+                  "dst": "Show unread count on the \"&Welcome\" screen of Windows."
+                }
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Misc.",
+              "translate": false,
+              "children": [
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Port Numbers", "dst": "Port Numbers"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "SMTP", "dst": "SMT&P:"},
+                {"class_name": "Edit", "ctrl_id": 1048, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(465 or 587)", "dst": "(465 or 587)"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "POP3", "dst": "POP&3:"},
+                {"class_name": "Edit", "ctrl_id": 1051, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(995 or 110)", "dst": "(995 or 110)"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "IMAP4", "dst": "IMAP&4:"},
+                {"class_name": "Edit", "ctrl_id": 1052, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(993 or 143)", "dst": "(993 or 143)"},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "TLS Settings", "dst": "TLS Settings"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Incoming", "dst": "In&coming:"},
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 1493,
+                  "control_subtype": "DropDownListCombo",
+                  "translate": true,
+                  "items": [
+                    {"index": 0, "translate": true, "src": "default", "dst": "default"},
+                    {"index": 1, "translate": false, "src": "TLS1.2", "dst": "TLS1.2"},
+                    {"index": 2, "translate": false, "src": "STARTTLS", "dst": "STARTTLS"},
+                    {"index": 3, "translate": false, "src": "STARTTLS1.2", "dst": "STARTTLS1.2"}
+                  ]
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Outgoing", "dst": "Outgo&ing:"},
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 1494,
+                  "control_subtype": "DropDownListCombo",
+                  "translate": true,
+                  "items": [
+                    {"index": 0, "translate": true, "src": "default", "dst": "default"},
+                    {"index": 1, "translate": false, "src": "TLS1.2", "dst": "TLS1.2"},
+                    {"index": 2, "translate": false, "src": "STARTTLS", "dst": "STARTTLS"},
+                    {"index": 3, "translate": false, "src": "STARTTLS1.2", "dst": "STARTTLS1.2"}
+                  ]
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1492,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Skip verifying certificate.",
+                  "dst": "&Skip verifying certificate."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1514,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Use Client Certificate.",
+                  "dst": "Use Client Certi&ficate."
+                },
+                {"class_name": "Button", "ctrl_id": 1519, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1489, "control_subtype": "AutoCheckBox", "translate": false, "src": "LOGIN", "dst": "LOGIN"},
+                {"class_name": "Button", "ctrl_id": 1490, "control_subtype": "AutoCheckBox", "translate": false, "src": "PLAIN", "dst": "PLAIN"},
+                {"class_name": "Button", "ctrl_id": 1581, "control_subtype": "AutoCheckBox", "translate": false, "src": "OAuth2", "dst": "OAuth2"},
+                {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "SMTP Auth", "dst": "SMTP Auth"},
+                {"class_name": "Button", "ctrl_id": 1488, "control_subtype": "AutoCheckBox", "translate": false, "src": "CRAM", "dst": "CRAM"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "User ID", "dst": "&User ID:"},
+                {"class_name": "Edit", "ctrl_id": 1451, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Password", "dst": "Passw&ord:"},
+                {"class_name": "Edit", "ctrl_id": 1452, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "* If left blank, POP/IMAP ID&PassWd are used.",
+                  "dst": "* If left blank, POP/IMAP ID&&PassWd are used."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 109,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "POP before SMTP",
+                  "dst": "POP &before SMTP"
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wait", "dst": "Wait"},
+                {"class_name": "Edit", "ctrl_id": 1136, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "ms. after login.",
+                  "dst": "ms. after login."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1491,
+                  "control_subtype": "PushButton",
+                  "translate": true,
+                  "src": "Alternate Server",
+                  "dst": "&Alternate Server"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1466,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Use ESMTP(W) (Mandatory for SMTP Auth)",
+                  "dst": "Use ESMTP(&W) (Mandatory for SMTP Auth)"
+                },
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "IMAP Settings", "dst": "IMAP Settings"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "IMAP Folder", "dst": "I&MAP Folder:"},
+                {"class_name": "Edit", "ctrl_id": 1070, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 118,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Update unread states on every connection.",
+                  "dst": "Update unread states on e&very connection."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 114,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Place Trashbox on the server.",
+                  "dst": "Place &Trashbox on the server."
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Folder name for Trash",
+                  "dst": "Folder name for Trash:"
+                },
+                {"class_name": "Edit", "ctrl_id": 1069, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 115,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Place Draftbox on the server.",
+                  "dst": "P&lace Draftbox on the server."
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Folder name for Draft",
+                  "dst": "Folder name for Draft:"
+                },
+                {"class_name": "Edit", "ctrl_id": 1071, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 117,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Place Sentbox on the server.",
+                  "dst": "Place S&entbox on the server."
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Folder name for Sent",
+                  "dst": "Folder name for Sent:"
+                },
+                {"class_name": "Edit", "ctrl_id": 1072, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1571,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Auto retrieve names",
+                  "dst": "Auto retrieve names(&Z)"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1569,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Place \"Tasks\" on the server.",
+                  "dst": "Place \"Tas&ks\" on the server."
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 116,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Show extended name spaces as folders.",
+                  "dst": "S&how extended name spaces as folders."
+                }
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1,
+              "control_subtype": "PushButton",
+              "__COMMENT__": "Windows system standard dialog button: Ok",
+              "translate": false
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 2,
+              "control_subtype": "PushButton",
+              "__COMMENT__": "Windows system standard dialog button: Cancel",
+              "translate": false
+            },
+            {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "&Apply"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 9,
+              "control_subtype": "PushButton",
+              "__COMMENT__": "Windows system standard dialog button: Help",
+              "translate": false
+            },
+            {
+              "class_name": "SysTabControl32",
+              "ctrl_id": 12320,
+              "control_subtype": "SysTabControl32",
+              "translate": true,
+              "tabs": [
+                {"index": 0, "translate": true, "src": "Account", "dst": "Account"},
+                {"index": 1, "translate": true, "src": "Connection", "dst": "Connection"},
+                {"index": 2, "translate": true, "src": "Compose", "dst": "Compose"},
+                {"index": 3, "translate": true, "src": "Receive", "dst": "Receive"},
+                {"index": 4, "translate": true, "src": "Misc.", "dst": "Misc."}
+              ]
+            }
+          ]
+        },
+        {"class_name": "Static", "ctrl_id": 1495, "control_subtype": "TextStatic", "translate": true, "src": "Profile Name", "dst": "P&rofile Name:"},
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 111,
+          "control_subtype": "DropDownCombo",
+          "translate": true,
+          "items": [{"index": 0, "translate": true, "src": "(Default)", "dst": "(Default)"}],
+          "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
+        },
+        {"class_name": "Button", "ctrl_id": 1018, "control_subtype": "PushButton", "translate": true, "src": "New", "dst": "Ne&w"},
+        {"class_name": "Button", "ctrl_id": 1020, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "&Delete..."},
+        {"class_name": "Button", "ctrl_id": 1021, "control_subtype": "PushButton", "translate": true, "src": "Copy From", "dst": "Cop&y From"},
+        {"class_name": "Button", "ctrl_id": 1360, "control_subtype": "PushButton", "translate": true, "src": "Global Profiles", "dst": "&Global Profiles..."},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "Mailbo&x Name:"},
+        {"class_name": "Edit", "ctrl_id": 1375, "control_subtype": "Edit", "translate": false},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1554,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Collection Target",
+          "dst": "Collection Target(&/)"
+        }
+      ]
     }
-  }
+  },
+  "message_boxes": []
 }

@@ -15,7 +15,7 @@
 
 </div>
 
-**Becky-i18n** (`locale.dll`) is a modern, non-intrusive, data-driven internationalization (i18n) and localization plug-in for **Becky! Internet Mail**. Built with C++20 on top of the official Becky! Plug-In SDK, Win32 window subclassing, and narrow-scope API detours, it translates Becky!'s user interface into any language at runtime using external UTF-8 JSON language packs—**without modifying or binary-patching `B2.exe`**.
+**Becky-i18n** (`locale.dll`) is a modern, non-intrusive, data-driven internationalization (i18n) and localization plug-in for **Becky! Internet Mail**. Built with C++20 on top of the official Becky! Plug-In SDK, Win32 window subclassing, WinEvent hooks, and narrow-scope API detours, it translates Becky!'s user interface into any language at runtime using external UTF-8 JSON language packs—**without modifying or binary-patching `B2.exe`**.
 
 ---
 
@@ -39,19 +39,19 @@ Internally, Becky! uses **ANSI MBCS encoding** with UI strings hardcoded inside 
 
 1. **Zero Binary Modification**: Works strictly as an in-process plug-in (`locale.dll`) loaded via Becky!'s official Plug-In SDK. You always run the untouched, official `B2.exe`.
 2. **100% Data-Driven**: Adding a new language or refining translations requires only editing a human-readable UTF-8 `.json` file—no recompilation needed.
-3. **Deep UI Coverage**: Translates not only standard menus and controls, but also complex owner-draw menus (`ETO_GLYPH_INDEX`), custom double-buffered MIME tab strips (`AfxWnd`), dynamic status bar panes, list-view cell content (`column_data`), and owner-drawn GDI text (`dynamic_data`), with optional per-control geometry adjustment (`widen_by` / `move_by`) to prevent text clipping.
+3. **Deep UI Coverage**: Translates not only standard menus, dialogs, and controls, but also complex owner-draw menus (`ETO_GLYPH_INDEX`), custom double-buffered MIME tab strips (`AfxWnd`), dynamic status bar panes, list-view cell content (`column_data`), and owner-drawn GDI text (`dynamic_data`), with optional per-control geometry adjustment (`widen_by` / `move_by`) to prevent text clipping.
 
 ---
 
 ## Project Status & Roadmap
 
-The core translation engine, memory-safety guards, Menu System, Main Window, Compose Window (mail and templates), Address Book Window, General Setup Dialog (all 12 tabs), UI Language Picker Dialog, and 20 international language packs are complete and tested.
+The core translation engine, memory-safety guards, Menu System, Main Window, Compose Window (mail and templates), Address Book Window, General Setup Dialog (all 12 tabs), Mailbox Setup Dialog (all 5 tabs), UI Language Picker Dialog, and 20 international language packs are complete and tested.
 
 ### Completed
 
 * ✅ **Main Window**:
-  * System Folder TreeView (preserving unread message counts `(n)`) and dynamic root nodes such as "Query Result".
-  * Mail ListView Column Headers.
+  * System Folder TreeView and dynamic root nodes.
+  * Mail & Profile ListView Column Headers and cell content.
   * Message View Header Labels and Agent/Task controls.
   * Custom Owner-Draw Message View Tab Strip for MIME parts.
   * Status Bar dynamic panes.
@@ -62,7 +62,7 @@ The core translation engine, memory-safety guards, Menu System, Main Window, Com
   * Custom Owner-Draw header fields popup menu.
   * Modal **UI Language Picker Dialog**.
 * ✅ **Compose Window**:
-  * Standard control and button labels, along with their tooltips, across the six Compose windows (new message, reply, forward, and the three template editor windows).
+  * Standard control and button labels, along with their tooltips, across the six Compose windows.
   * Data-driven regular-expression translation of the window title.
 * ✅ **Address Book Window**:
   * Persistent toolbar button-face text.
@@ -70,6 +70,8 @@ The core translation engine, memory-safety guards, Menu System, Main Window, Com
   * Bottom status bar panes.
 * ✅ **General Setup Dialog**:
   * Complete localization of all **12 preference tabs** and their child controls.
+* ✅ **Mailbox Setup Dialog**:
+  * Complete localization of all **5 configuration tabs** and their child controls.
 * ✅ **20 International Language Data Files (`locale/*.json`)**:
   * `en_US.json` — English (Baseline template)
   * `de_DE.json` — German (Deutsch)
@@ -94,8 +96,7 @@ The core translation engine, memory-safety guards, Menu System, Main Window, Com
 
 ### To-Do (Upcoming Releases)
 
-* [ ] **`Mailbox Setup` Dialog**: Localization of account, POP3/IMAP4/SMTP, and profile configuration dialogs.
-* [ ] **Remaining Dialogs & UI Elements**: Tasks Manager, Mailing Lists Manager, Mail Query dialog, and message boxes.
+* [ ] **Remaining Dialogs & UI Elements**: Dialogs(Templates List, Tasks Manager, Mailing Lists Manager, Mail Query, etc.) and message boxes.
 * [ ] **Help Documentation**: Localized user manuals and context help documentation.
 * [ ] **More International Language Data Files**: Expand community-contributed locales and regional refinements.
 
@@ -121,7 +122,7 @@ If you do not already have Becky! Internet Mail installed, download and install 
 
 ```text
 PlugIns\
-├── locale.dll          # Becky-i18n plug-in binary (32-bit Win32, static CRT)
+├── locale.dll          # Becky-i18n plug-in program
 └── locale\             # Language pack directory
     ├── en_US.json      # English (Default / Baseline)
     ├── de_DE.json      # German (Deutsch)
@@ -163,9 +164,9 @@ PlugIns\
 
 ## Language Pack Specification (For Localization Authors)
 
-Adding a new language or refining an existing translation requires **no programming knowledge**. Simply copy `en_US.json` from `PlugIns\locale\`, rename it to your target locale code (e.g., `nl_NL.json`), and edit the UTF-8 JSON file.
+Adding a new language or refining an existing translation requires **no programming knowledge**. Simply copy `en_US.json` from `PlugIns\locale\`, rename it to your target locale code (e.g., `cs_CZ.json`), and edit the UTF-8 JSON file.
 
-For the complete schema reference—covering file naming, inline comments (`__COMMENT__`), metadata & the access key (`&`) contract, menu pools, window/control trees, list-view cell translation (`column_data`), owner-drawn GDI rules (`dynamic_data`), control geometry adjustments (`widen_by` / `move_by`), and runtime safety limits—please see the dedicated manual:
+For the complete schema reference—covering file naming, inline comments (`__COMMENT__`), metadata & the access key (`&`) contract, menu pools, the three top-level UI buckets (`windows`, `dialogs`, `message_boxes`), nested container hierarchies, list-view cell translation (`column_data`), owner-drawn GDI rules (`dynamic_data`), control geometry adjustments (`widen_by` / `move_by`), and runtime safety limits—please see the dedicated manual:
 
 👉 **[Language Pack Specification (`manual/LANG_PACK.md`)](manual/LANG_PACK.md)**
 
@@ -175,16 +176,16 @@ For the complete schema reference—covering file naming, inline comments (`__CO
 
 ### 1. Core Translation Engine
 
-Because Becky! hardcodes its UI strings and uses a mix of standard Win32 controls, MFC views, and custom GDI owner-drawn surfaces, `locale.dll` employs a dual-path interception architecture:
+Because Becky! hardcodes its UI strings and uses a mix of standard Win32 controls, MFC views, and custom GDI owner-drawn surfaces, `locale.dll` employs a non-intrusive dual-path interception architecture:
 
-1. **SDK Callbacks + Window Subclassing (`UiTranslator`)**:
-   * Hooks into Becky!'s exported `BKC_On*` lifecycle callbacks.
-   * Recursively walks the HWND hierarchy of windows and subclasses target window procedures to intercept notifications, translate standard controls, list-view cells (`column_data`), and apply optional per-control geometry adjustments (`widen_by` / `move_by`).
-   * Matches identifier-less controls (reported as `65535` or `-1` across host versions) consistently.
+1. **SDK Callbacks, WinEvent Hooks & Window Subclassing (`UiTranslator`)**:
+   * Hooks into Becky!'s exported `BKC_On*` lifecycle callbacks and installs a same-thread out-of-context `SetWinEventHook` (`EVENT_OBJECT_CREATE`) to bind top-level frames and dialogs without inline-hooking dialog creation APIs.
+   * Recursively walks the HWND hierarchy of windows and dialogs and subclasses target window procedures to intercept notifications, translate standard controls and list-view cells, and apply optional per-control geometry adjustments.
+   * Matches identifier-less controls consistently, while leaving Windows standard dialog buttons (IDs `1..11`) and internal identifier controls untouched.
 2. **Narrow-Scope Win32/GDI API Detours (`ApiHooks` via MinHook)**:
    * Owner-Draw Header Popup Menu (`ExtTextOutW` + EMF Pre-Replay).
-   * Owner-drawn MIME tab strip interception (subclass scope plus `DrawTextA` interception on the double-buffered memory DC); the same `DrawTextA` channel also translates handle-less owner-drawn GDI text (`dynamic_data`) and owner-drawn virtual list-view cells (`column_data`).
-   * Zero-Overhead Pass-Through & Memory Safety (`win32_guard.hpp`): Unmatched calls pass through with near-zero overhead. All pointers inspected in hooks/callbacks are validated via user-mode address range checks and SEH readability probes so exceptions never escape into `B2.exe`.
+   * Owner-drawn MIME tab strip interception; the same `DrawTextA` channel also translates handle-less owner-drawn GDI text and owner-drawn virtual list-view cells.
+   * Zero-Overhead Pass-Through & Memory Safety: Unmatched calls pass through with near-zero overhead. All pointers inspected in hooks/callbacks are validated via user-mode address range checks and SEH readability probes so exceptions never escape into `B2.exe`.
 
 ### 2. Development Environment & Third-Party Dependencies
 
@@ -264,11 +265,11 @@ Once built, the compiled plug-in binary will be located at `build/Release/locale
 At configure time, `-DBECKY_VERSION_SUFFIX=<identifier>` appends a SemVer pre-release suffix to the generated DLL file version and `version.hpp`; the major/minor/patch version comes from the top-level `project(... VERSION ...)`:
 
 ```powershell
-cmake -S . -B build -A Win32 -DBECKY_VERSION_SUFFIX=rc.6
+cmake -S . -B build -A Win32 -DBECKY_VERSION_SUFFIX=rc.7
 cmake --build build --config Release
 ```
 
-The full version identifier produced by the example above is `1.0.0-rc.6`; release builds normally leave this option empty.
+The full version identifier produced by the example above is `1.0.0-rc.7`; release builds normally leave this option empty.
 
 ---
 

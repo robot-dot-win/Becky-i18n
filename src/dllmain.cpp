@@ -111,9 +111,11 @@ BOOL APIENTRY DllMain(HINSTANCE hModule, DWORD ul_reason_for_call, LPVOID /*lpRe
             bki18n::I18nManager::instance().init(hModule);
             bki18n::ApiHooks::install();
             bki18n::UiTranslator::install_window_hook(hModule);
+            bki18n::UiTranslator::install_event_hook();
             break;
         }
         case DLL_PROCESS_DETACH: {
+            bki18n::UiTranslator::uninstall_event_hook();
             bki18n::UiTranslator::uninstall_window_hook();
             bki18n::ApiHooks::uninstall();
             bki18n::Logger::instance().shutdown();

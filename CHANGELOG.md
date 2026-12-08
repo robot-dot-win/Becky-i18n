@@ -5,6 +5,55 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0-rc.7] - 2026-12-08
+
+### Program
+
+#### Added
+
+- Localization support for the Mailbox Setup dialog (five tabs).
+- Geometry adjustment (width and position) for combo boxes.
+
+#### Changed
+
+- Dialog and message-box rules are organized into three parallel
+  categories (windows, dialogs, message boxes), with human-readable keys
+  independent of internal matching.
+- Text without a matching rule is always passed through unchanged.
+
+#### Fixed
+
+- Exact (`src`/`dst`) matching for list-view cell content is now applied
+  consistently; previously only regular-expression matching took effect
+  on some cells.
+
+### Language packs
+
+#### Format changes
+
+- The top level is organized into five sections: `meta`, `menus`,
+  `windows`, `dialogs`, and `message_boxes`.
+- Windows and dialogs use semantic keys (such as Main, Compose,
+  General Setup, and Mailbox Setup) rather than class names; the class
+  name is kept in the `class_name` field.
+- Window and dialog title matching is unified under `match.title` with
+  exact and regular-expression modes.
+- Controls with standard Windows identifiers (1–11) are marked as
+  non-translated, and explanatory notes use the `__COMMENT__` field.
+
+#### Data changes
+
+- Added translation of the Mailbox Setup dialog (five tabs).
+- Added translation for the Profile Name and Connection columns in the
+  account profile list.
+- Signature selection controls keep their original internal names and are
+  not translated, so signatures continue to be resolved correctly.
+- Four new language packs: Indonesian (`id_ID`), Dutch (`nl_NL`),
+  Brazilian Portuguese (`pt_BR`), and Turkish (`tr_TR`), bringing the
+  total to 20.
+- Refreshed the Simplified Chinese (`zh_CN`) language pack with revised
+  translations.
+
 ## [1.0.0-rc.6] - 2026-12-05
 
 ### Program
@@ -150,6 +199,7 @@ First public pre-release.
 - Static CRT linkage and an embedded Windows version resource, so the
   distributed DLL depends only on Windows system libraries.
 
+[1.0.0-rc.7]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.6...v1.0.0-rc.7
 [1.0.0-rc.6]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.5...v1.0.0-rc.6
 [1.0.0-rc.5]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.4...v1.0.0-rc.5
 [1.0.0-rc.4]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.3...v1.0.0-rc.4

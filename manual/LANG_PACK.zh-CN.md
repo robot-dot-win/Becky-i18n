@@ -2,28 +2,30 @@
 
 # 语言包编写规范（面向语言翻译贡献者）
 
-为 Becky! 添加一门新语言**不需要任何编程基础**。你只需复制 `PlugIns\locale\` 目录下的 `en_US.json`，将其重命名为目标语言代码（例如 `nl_NL.json`、`sv_SE.json`），然后翻译其中的 `dst`、`replace`、`hint_dst` 与 `tooltip_dst` 等字段即可：`dst` 用于菜单与控件的精确文本，`replace` 用于正则规则的替换串，`hint_dst` 是状态栏帮助文字，`tooltip_dst` 是工具栏按钮的悬停提示。
+为 Becky! 添加一门新语言**不需要任何编程基础**。你只需复制 `PlugIns\locale\` 目录下的 `en_US.json`，将其重命名为目标语言代码（例如 `cs_CZ.json`、`sv_SE.json`），然后翻译其中的 `dst`、`replace`、`hint_dst` 与 `tooltip_dst` 等字段即可：`dst` 用于菜单与控件的精确文本，`replace` 用于正则规则的替换串，`hint_dst` 是状态栏帮助文字，`tooltip_dst` 是工具栏按钮的悬停提示。
 
 ## 1. 文件命名、编码与顶层结构
 
 * **文件命名**：`<locale_id>.json`。其中 `<locale_id>` 必须符合安全白名单正则 `^[A-Za-z0-9_-]{1,32}$`（如 `en_US`、`zh_CN`、`fr_FR`）。
 * **文件编码**：必须保存为 **无 BOM 的 UTF-8（UTF-8 without BOM）**。
-* **内联注释（`__COMMENT__`）**：标准 JSON 不支持 `//` 或 `/* */` 注释。如需为翻译人员留下备注或注意事项（例如宿主程序的特殊约束或排版提示），可以在任意 JSON 对象节点中添加 `"__COMMENT__"` 字符串字段。运行期解析器会安全忽略 `"__COMMENT__"` 等未知元数据键：
+* **内联注释（`__COMMENT__`）**：标准 JSON 不支持 `//` 或 `/* */` 注释。如需为翻译人员留下备注或注意事项，可以在任意 JSON 对象节点中添加 `"__COMMENT__"` 字符串字段。运行期解析器会安全忽略 `"__COMMENT__"` 等未知元数据键：
 
 ```json
 {
   "class_name": "SysListView32",
   "ctrl_id": 1101,
   "translate": false,
-  "__COMMENT__": "注意：column_data必须以Y/N开头！",
+  "__COMMENT__": "column_data: First letter of \"dst\" must be Y/N !!!",
   "column_data": [ ... ]
 }
 ```
 
-* **顶层键结构**：每个语言 JSON 文件固定由三个顶层对象组成：
+* **顶层键结构**：每个语言 JSON 文件固定由五个顶层对象组成：
   1. `"meta"`：语言包元数据及快捷键助记符（`&`）排版规则。
   2. `"menus"`：顶层菜单定义，分为 `"popups"`（弹出子菜单树）和 `"commands"`（全局命令池）。
-  3. `"windows"`：顶层窗口与子控件树。每个键首选使用纯 Win32 窗口类名（如 `"Becky2MainFrame"`），节点内通过 `class_name` 绑定该类名的顶层窗口；若需为共享同一类名的不同顶层窗口分别配置规则，也可使用 `"类名:窗口标题"` 形式的复合键（如 `"#32770:General Setup"`），并在节点内通过 `class_name` 与可选的 `properties.window_title` 标题匹配规则绑定真实窗口。运行期按“纯类名键 → 复合键 → 通用匹配”的顺序查找，首个命中即绑定。
+  3. `"windows"`：顶层应用窗口树（`Main`、`Compose`、`Address Book`），运行期按 `class_name` 匹配。
+  4. `"dialogs"`：通用对话框树（`General Setup`、`Mailbox Setup` 等），运行期按 `match.title` 匹配。
+  5. `"message_boxes"`：消息框翻译规则，运行期按 `match.message` 匹配。
 
 ```json
 {
@@ -33,10 +35,19 @@
     "commands": [ ... ]
   },
   "windows": {
-    "Becky2MainFrame": { ... }
-  }
+    "Main": { ... },
+    "Compose": { ... },
+    "Address Book": { ... }
+  },
+  "dialogs": {
+    "General Setup": { ... },
+    "Mailbox Setup": { ... }
+  },
+  "message_boxes": []
 }
 ```
+
+> **语义键说明**：`"windows"` 与 `"dialogs"` 下的键名（如 `"Main"`、`"Compose"`、`"General Setup"`、`"Mailbox Setup"`）仅作为便于人类阅读的语义标签，不参与运行期匹配。真实的 Win32 窗口类名写在 `"class_name"` 字段中，标题匹配规则配置在 `"match.title"` 中。
 
 ## 2. 元数据（`meta`）与快捷键助记符（`&`）契约
 
@@ -45,7 +56,7 @@
   "locale": "zh_CN",
   "name": "简体中文 (zh_CN)",
   "access_key": "$1(&2)$3",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": "Martin Young"
 }
 ```
@@ -55,7 +66,7 @@
 | `locale` | `string` | 与文件名一致的唯一语言标识（如 `"zh_CN"`）。 |
 | `name` | `string` | 在 **UI Language** 语言选择下拉框及插件 **About** 窗口中展示的名称（如 `"简体中文 (zh_CN)"`）。 |
 | `access_key` | `string` | 快捷键助记符（`&`）处理模式：可设为 `"as_is"`，或使用包含 `$1`、`&2`、`$3` 的匹配模式模板。 |
-| `version` | `string` | 语言文件版本号（如 `"1.1.1"`）。 |
+| `version` | `string` | 语言文件版本号（如 `"1.1.2"`）。 |
 | `author` | `string` | 语言包作者或维护者署名。 |
 
 ### 原文 `src` 字符串的规范化
@@ -136,9 +147,15 @@ Becky! 中所有可执行菜单项按 `cmd_id` 升序存放在同一个扁平数
    * `56001`–`56099`：拨号连接（Dialup）动态菜单项（`(no dialup)`）。
    * `56100`–`56199`：工具 → 插件设置（Tools → Plug-Ins Setup）动态菜单项。
 
-## 4. 窗口与控件树（`windows`）
+## 4. 窗口、对话框与消息框（`windows`、`dialogs`、`message_boxes`）
 
-`"windows"` 下的每个键对应一条顶层窗口规则（纯类名键或 `"类名:标识"` 复合键），节点通过嵌套的 `"children"` 递归映射其 Win32 子控件树。子控件通过 `class_name` 与 `ctrl_id` 精确定位（无标识符控件在不同宿主版本中可能报告为 `65535` 或 `-1`，插件均会一致匹配），并可辅以 `control_subtype`、`tab_page`、`sdk_role` 等标注字段（仅作数据说明，不参与运行期匹配）。除子控件外，节点还可在 `properties` 中配置 `window_title` 等窗口级规则。
+顶层界面规则划分为三个平级分区：
+
+* **`"windows"`**：应用主框架窗口（`Main`、`Compose`、`Address Book`），运行期按 `"class_name"`（如 `"Becky2MainFrame"`、`"Becky2ComposeFrame"`、`"Becky2AddressFrame"`）匹配。
+* **`"dialogs"`**：模态与非模态对话框（`General Setup`、`Mailbox Setup`），运行期按 `"match.title"`（`exact` 或 `regex`）匹配。
+* **`"message_boxes"`**：消息提示框，运行期按 `"match.message"`（`exact` 或 `regex`）匹配。
+
+`"windows"` 与 `"dialogs"` 下的每个条目均指定 `"class_name"` 与 `"match"`，并通过嵌套的 `"children"` 递归映射其 Win32 子控件树——包括中间的无标题结构容器（`#32770`），使 JSON 树忠实投影运行期的 HWND 层级。子控件通过 `class_name` 与 `ctrl_id` 精确定位（无标识符控件在不同宿主版本中可能报告为 `65535` 或 `-1`，插件均会一致匹配），并可辅以 `control_subtype`、`tab_page`、`sdk_role` 等标注字段（仅作数据说明，不参与运行期匹配）。
 
 | 控件类名（`class_name`） | `ctrl_id` | JSON 翻译配置说明 |
 | :--- | :--- | :--- |
@@ -147,34 +164,57 @@ Becky! 中所有可执行菜单项按 `cmd_id` 升序存放在同一个扁平数
 | **`SysHeader32`** | `0` | `SysListView32` 内的列表表头列。 |
 | **`AfxWnd`（页签条）** | `12562` | 邮件阅读区底部的自绘 MIME 页签条。 |
 | **`Static`** | 多个 | 标准静态文本标签。支持可选的几何微调（`widen_by` / `move_by`）。 |
-| **`Button`** | 多个 | 标准按钮、复选框、单选框与分组框。支持可选的几何微调（`widen_by` / `move_by`）。 |
+| **`Button`** | 多个 | 标准按钮、复选框、单选框与分组框。支持可选的几何微调（`widen_by` / `move_by`）。Windows 标准对话框按钮（ID `1..11`，如 OK/Cancel/Help）跳过翻译（`"translate": false`），由操作系统按系统语言自动显示。 |
 | **`Edit`** | 多个 | 标准编辑框控件。即使 `"translate": false` 也支持可选的几何微调（`widen_by` / `move_by`）。 |
-| **`ComboBox`** | 多个 | 下拉列表框，在 `"items": [{ "src": "...", "dst": "..." }, ...]` 中声明条目，运行期按 `src` 文本精确匹配。 |
+| **`ComboBox`** | 多个 | 下拉列表框，在 `"items": [{ "src": "...", "dst": "..." }, ...]` 中声明条目，运行期按 `src` 文本精确匹配。支持可选的几何微调（`widen_by` / `move_by`）。承载内部标识符的控件（如签名选择器）须保持 `"translate": false`。 |
 | **`SysTabControl32`** | 多个 | 页签控件，按页签索引 `index` 定位；每个页签可用单对 `src`/`dst`，或用 `"rules"` 列出同一页签的多文本变体。 |
 | **`ToolbarWindow32`** | `59392` | 工具栏。按钮面文字复用同一命令的菜单译文，无需在控件节点重复填写。 |
 | **`msctls_statusbar32`** | `59393` | 底部状态栏，按分格索引 `index` 划分为多个 `"panes"`；每格可用精确 `src`/`dst`，也可用 `"mode": "regex"` 正则匹配动态文本。 |
 
-### 4.1 窗口级属性（`properties`）：窗口标题
+### 4.1 标题与消息匹配（`match`）
 
-窗口节点的 `properties` 与 `"children"` 同级，用于描述不属于某个具体子控件的窗口级文本。
+#### 窗口与对话框标题匹配（`match.title`）
 
-**`window_title`：顶层窗口标题翻译。** 静态标题可使用 `"mode": "exact"`；当同一类名窗口在运行期呈现多种标题时，可使用 `"mode": "regex"` 配合 `"rules"` 数组。运行期自上而下取**首个匹配**（first-match-wins），不做链式替换：
+`"windows"` 与 `"dialogs"` 下的每个节点均声明 `"match": { "title": { ... } }`：
+
+* **不翻译的动态标题**（如 `Main`，显示 `<AccountName> - Becky!`）：设为 `"translate": false`。
+* **精确标题匹配**：设为 `"translate": true, "mode": "exact", "src": "...", "dst": "..."`。
+* **正则标题匹配**：设为 `"translate": true, "mode": "regex"`，配合单条 `"pattern"` / `"replace"` 或 `"rules"` 数组。运行期自上而下取**首个匹配**（first-match-wins），不做链式替换：
 
 ```json
-"window_title": {
+"match": {
+  "title": {
+    "translate": true,
+    "mode": "regex",
+    "rules": [
+      { "pattern": "^Template - \\[(.*)\\]\\s*$", "replace": "模板 - [$1]" },
+      { "pattern": "^Compose - From:\\s*(.*)$",   "replace": "撰写 - 发件人: $1" }
+    ]
+  }
+}
+```
+
+#### 消息框规则（`message_boxes`）
+
+`"message_boxes"` 数组中的每个条目按 `"match.message"`（`exact` 或 `regex`）匹配消息框正文，并可为标题（`"title"`）、正文（`"message"`）及自定义按钮标签（`"buttons"`）提供译文：
+
+```json
+{
   "translate": true,
-  "mode": "regex",
-  "rules": [
-    { "pattern": "^Compose - From:\\s*(.*)$",   "replace": "撰写 - 发件人: $1" },
-    { "pattern": "^Reply - From:\\s*(.*)$",     "replace": "回复 - 发件人: $1" },
-    { "pattern": "^Template - \\[(.*)\\]\\s*$", "replace": "模板 - [$1]" }
-  ]
+  "match": {
+    "message": {
+      "mode": "exact",
+      "src": "Are you sure you want to empty Trash?"
+    }
+  },
+  "title": "Confirm",
+  "message": "确定要清空废件箱吗？"
 }
 ```
 
 ### 4.2 控件几何微调（`widen_by` 与 `move_by`，可选）
 
-当译文标签或按钮比英文原控件更宽、或需要平移为相邻控件腾出空间时，可直接在 `Button`、`Static` 或 `Edit` 控件节点上添加带符号的像素微调字段：
+当译文标签、按钮或下拉框比英文原控件更宽、或需要平移为相邻控件腾出空间时，可直接在 `Button`、`Static`、`Edit` 或 `ComboBox` 控件节点上添加带符号的像素微调字段：
 
 * **`"widen_by"`**（`int`，默认 `0`）：调整控件宽度（单位：像素；正值向右加宽，负值向右边界收窄，运行期保证不低于最小宽度 `kMinControlWidth = 12` 像素）。
 * **`"move_by"`**（`int`，默认 `0`）：水平平移控件位置（单位：像素；正值右移，负值左移）。
@@ -183,18 +223,21 @@ Becky! 中所有可执行菜单项按 `cmd_id` 升序存放在同一个扁平数
 
 ```json
 {
-  "class_name": "Edit",
-  "ctrl_id": 1134,
-  "control_subtype": "Edit",
-  "translate": false,
+  "class_name": "ComboBox",
+  "ctrl_id": 111,
+  "control_subtype": "DropDownCombo",
+  "translate": true,
   "widen_by": -12,
-  "move_by": 12
+  "move_by": 12,
+  "items": [
+    { "src": "(Default)", "dst": "（默认）" }
+  ]
 }
 ```
 
 ## 5. 译文匹配规则
 
-在菜单节点、窗口控件和状态栏分格中，翻译规则沿着两个正交维度组织：
+在菜单节点、窗口/对话框控件和状态栏分格中，翻译规则沿着两个正交维度组织：
 
 1. **规则数量维度（单条匹配 vs. 多条匹配）**：
    * **单条匹配（Single-Rule）**：当一个节点只需匹配单一文本模式时，匹配字段直接作为该 JSON 节点的属性书写。
@@ -279,8 +322,6 @@ Becky! 中所有可执行菜单项按 `cmd_id` 升序存放在同一个扁平数
 
 ### 5.5 自绘 GDI 文本规则（`dynamic_data`，可选）
 
-*（自 `v1.0.0-rc.6` 起由 `gdi_patterns` 更名为 `dynamic_data`。）*
-
 部分 Becky! 界面由宿主直接以 GDI `DrawTextA` 绘制，并不存在对应的标准控件文本（例如任务窗格中的 `Task:` / `Deadline:` / `Comment:` 状态行）。这类文本无法用 `src` / `dst` 控件规则匹配，可在**承载该绘制的容器窗口或控件节点**上（与 `"children"` 同级）添加可选的 `"dynamic_data"` 数组：
 
 ```json
@@ -298,14 +339,12 @@ Becky! 中所有可执行菜单项按 `cmd_id` 升序存放在同一个扁平数
 
 ### 5.6 列表视图单元格内容（`column_data`，可选）
 
-*（`v1.0.0-rc.6` 新增。）*
-
-如需翻译 `SysListView32` 内部的单元格文本（例如常规设置“快捷键”页签中的命令说明、MIME 操作列，或邮件列表中的任务标签），可在 `SysListView32` 节点上直接添加 `"column_data"` 数组（列表视图节点本身保持 `"translate": false`）。
+如需翻译 `SysListView32` 内部的单元格文本（例如主窗口配置方案列表的默认项与连接方式、常规设置“快捷键”页签中的命令说明、MIME 操作列，或邮件列表中的任务标签），可在 `SysListView32` 节点上直接添加 `"column_data"` 数组（列表视图节点本身保持 `"translate": false`）。
 
 `"column_data"` 中的每个条目通过英文表头列名（`"column_name"`）指定逻辑列，并支持**精确映射**（`"items"`）或**正则匹配**（`"mode": "regex"` + `"rules"`）：
 
 ```json
-"__COMMENT__": "注意：column_data必须以Y/N开头！",
+"__COMMENT__": "column_data: First letter of \"dst\" must be Y/N !!!",
 "column_data": [
   {
     "column_name": "Col",
@@ -329,7 +368,7 @@ Becky! 中所有可执行菜单项按 `cmd_id` 升序存放在同一个扁平数
 ```
 
 * 设置 `"column_data": []`（空数组）可显式禁用该列表视图的单元格翻译。
-* 对于自绘虚拟列表视图（`LVS_OWNERDRAWFIXED`），`"column_data"` 中的正则列同样会在 `DrawTextA` 绘制通道中被求值（顺序在 `"dynamic_data"` 之后）。
+* 对于自绘虚拟列表视图（`LVS_OWNERDRAWFIXED`），`"column_data"` 中的 `"items"`（按原始单元格文本精确匹配）与 `"mode": "regex"` 列均会在 `DrawTextA` 绘制通道中被求值（顺序在 `"dynamic_data"` 之后）。
 
 ## 6. 运行期安全限额
 

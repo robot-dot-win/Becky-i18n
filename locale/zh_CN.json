@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "zh_CN", "name": "简体中文 (zh_CN)", "access_key": "$1(&2)$3", "version": "1.1.1", "author": "Martin Young"},
+  "meta": {"locale": "zh_CN", "name": "简体中文 (zh_CN)", "access_key": "$1(&2)$3", "version": "1.1.2", "author": "Martin Young"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -1210,10 +1210,10 @@
     ]
   },
   "windows": {
-    "Becky2MainFrame": {
+    "Main": {
       "class_name": "Becky2MainFrame",
       "sdk_role": "BKA_MainWindow",
-      "properties": {"window_title": {"translate": false, "comment": "Format: '<AccountName> - Becky!' (contains user mailbox name)"}},
+      "match": {"title": {"translate": false, "__COMMENT__": "Format: '<AccountName> - Becky!' (contains user mailbox name)"}},
       "children": [
         {"class_name": "#32770", "ctrl_id": 0, "control_subtype": "ChildDialog", "translate": false},
         {
@@ -1263,6 +1263,8 @@
                   "sdk_role": "BKA_MailListView",
                   "translate": false,
                   "column_data": [
+                    {"column_name": "Profile Name", "translate": true, "items": [{"src": "(Default)", "dst": "（默认）"}]},
+                    {"column_name": "Connection", "translate": true, "items": [{"src": "LAN", "dst": "局域网"}]},
                     {
                       "column_name": "Subject",
                       "translate": true,
@@ -1295,7 +1297,6 @@
                         {"translate": true, "src": "Size", "dst": "大小"},
                         {"translate": true, "src": "Deadline", "dst": "截止日期"},
                         {"translate": true, "src": "Comment", "dst": "备注"},
-                        {"translate": true, "src": "????", "dst": "备注"},
                         {"translate": true, "src": "Profile Name", "dst": "配置方案名"},
                         {"translate": true, "src": "Connection", "dst": "连接方式"},
                         {"translate": true, "src": "Protocol", "dst": "协议"},
@@ -1450,10 +1451,10 @@
         {"class_name": "AfxWnd", "ctrl_id": 149, "control_subtype": "AfxWnd", "translate": false}
       ]
     },
-    "Becky2ComposeFrame": {
+    "Compose": {
       "class_name": "Becky2ComposeFrame",
-      "properties": {
-        "window_title": {
+      "match": {
+        "title": {
           "translate": true,
           "mode": "regex",
           "rules": [
@@ -1574,8 +1575,9 @@
               "class_name": "ComboBox",
               "ctrl_id": 10548,
               "control_subtype": "DropDownListCombo",
-              "translate": true,
-              "items": [{"src": "(No Signature)", "dst": "（无签名）"}, {"src": "Default", "dst": "默认"}]
+              "__COMMENT__": "此控件承载签名的内部名称（标识符），B2 凭此名称在内部查找并匹配签名对象与签名文件；翻译会令名称与内部不一致，导致签名无法正确定位，故不翻译。",
+              "translate": false,
+              "items": [{"src": "(No Signature)", "dst": "(No Signature)"}, {"src": "Default", "dst": "Default"}]
             },
             {"class_name": "Button", "ctrl_id": 432, "control_subtype": "OwnerDrawButton", "translate": false},
             {"class_name": "Button", "ctrl_id": 10549, "control_subtype": "OwnerDrawButton", "translate": false},
@@ -1584,9 +1586,9 @@
         }
       ]
     },
-    "Becky2AddressFrame": {
+    "Address Book": {
       "class_name": "Becky2AddressFrame",
-      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "Address Book", "dst": "地址簿"}},
+      "match": {"title": {"translate": true, "mode": "exact", "src": "Address Book", "dst": "地址簿"}},
       "children": [
         {
           "class_name": "AfxMDIFrame140s",
@@ -1764,10 +1766,12 @@
           ]
         }
       ]
-    },
-    "#32770:General Setup": {
+    }
+  },
+  "dialogs": {
+    "General Setup": {
       "class_name": "#32770",
-      "properties": {"window_title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "常规设置"}},
+      "match": {"title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "常规设置"}},
       "children": [
         {
           "class_name": "SysTabControl32",
@@ -2674,7 +2678,7 @@
                     {"src": "Close Threads", "dst": "折叠所有会话"},
                     {"src": "What's New", "dst": "新到邮件"},
                     {"src": "Open Thread", "dst": "展开所有会话"},
-                    {"src": "Toggle Flag", "dst": "切换红旗标记"},
+                    {"src": "Toggle Flag", "dst": "切换旗标"},
                     {"src": "Assign Agent", "dst": "指派代理任务"},
                     {"src": "Need Reply", "dst": "需回复"},
                     {"src": "Follow the Topic", "dst": "关注话题"},
@@ -2687,7 +2691,7 @@
                     {"src": "Direct Editing Mode", "dst": "直接编辑模式"},
                     {"src": "Select Read", "dst": "选择已读邮件"},
                     {"src": "Select Unread", "dst": "选择未读邮件"},
-                    {"src": "Select Flagged", "dst": "选择红旗标记邮件"},
+                    {"src": "Select Flagged", "dst": "选择旗标邮件"},
                     {"src": "Rename Folder", "dst": "重命名文件夹"},
                     {"src": "Maximize View", "dst": "最大化视图"},
                     {"src": "Change Layout", "dst": "更改布局"},
@@ -2871,7 +2875,7 @@
                 {"src": "Close all the message threads of the current folder", "dst": "折叠当前文件夹中的所有邮件会话"},
                 {"src": "List recently arrived messages", "dst": "列出最近收到的新邮件"},
                 {"src": "Open all the message threads of the current folder", "dst": "展开当前文件夹中的所有邮件会话"},
-                {"src": "Toggle Flag on the selected messages", "dst": "切换所选邮件的红旗标记"},
+                {"src": "Toggle Flag on the selected messages", "dst": "切换所选邮件的旗标"},
                 {"src": "Assign Agent to the selected messages.", "dst": "为所选邮件指派代理任务"},
                 {"src": "Mark as \"Need Reply\" Task.", "dst": "标记为“需回复”任务"},
                 {"src": "Mark as \"Follow the Topic\" Task.", "dst": "标记为“关注话题”任务"},
@@ -2884,7 +2888,7 @@
                 {"src": "Toggle direct editing mode", "dst": "切换邮件正文直接编辑模式"},
                 {"src": "Select all the read messages in the folder", "dst": "选中当前文件夹中的所有已读邮件"},
                 {"src": "Select all the unread messages in the folder.", "dst": "选中当前文件夹中的所有未读邮件"},
-                {"src": "Select all the flagged messages in the folder", "dst": "选中当前文件夹中所有带红旗标记的邮件"},
+                {"src": "Select all the flagged messages in the folder", "dst": "选中当前文件夹中所有带旗标的邮件"},
                 {"src": "Change the name of the current folder", "dst": "更改当前文件夹的名称"},
                 {"src": "Toggle the size of the message view between maximized and normal", "dst": "在最大化与正常大小之间切换邮件内容视图"},
                 {"src": "Change the layout of the views.", "dst": "切换视图布局"},
@@ -3617,6 +3621,681 @@
           ]
         }
       ]
+    },
+    "Mailbox Setup": {
+      "class_name": "#32770",
+      "match": {"title": {"translate": true, "mode": "regex", "pattern": "^Settings for \\[(.*)\\]$", "replace": "邮箱设置 - [$1]"}},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 1310, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "__COMMENT__": "Untitled structural container: holds the tab pages and the tab control; no text to translate.",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Account",
+              "translate": false,
+              "children": [
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Personality", "dst": "个人信息"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "姓名"},
+                {"class_name": "Edit", "ctrl_id": 1014, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail Address", "dst": "电子邮件"},
+                {"class_name": "Edit", "ctrl_id": 1015, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Server Settings", "dst": "服务器设置"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mail Protocol", "dst": "邮件协议"},
+                {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false},
+                {"class_name": "Static", "ctrl_id": 1059, "control_subtype": "TextStatic", "translate": true, "src": "POP3 (Mail) Server", "dst": "POP3服务器"},
+                {"class_name": "Static", "ctrl_id": 1060, "control_subtype": "TextStatic", "translate": true, "src": "IMAP (Mail) Server", "dst": "IMAP服务器"},
+                {"class_name": "Edit", "ctrl_id": 1012, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "SMTP Server", "dst": "SMTP服务器"},
+                {"class_name": "Edit", "ctrl_id": 1013, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "User ID", "dst": "用户ID"},
+                {"class_name": "Edit", "ctrl_id": 1016, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 1559, "control_subtype": "TextStatic", "translate": true, "src": "Password", "dst": "密码"},
+                {"class_name": "Edit", "ctrl_id": 1017, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 118, "control_subtype": "AutoCheckBox", "translate": false, "src": "POP3S"},
+                {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": false, "src": "IMAPS"},
+                {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": false, "src": "OP25B"},
+                {"class_name": "Button", "ctrl_id": 115, "control_subtype": "AutoCheckBox", "translate": false, "src": "SMTPS"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Authentication", "dst": "认证方式"},
+                {"class_name": "Button", "ctrl_id": 1031, "control_subtype": "AutoRadioButton", "translate": true, "src": "Standard", "dst": "标准"},
+                {"class_name": "Button", "ctrl_id": 1032, "control_subtype": "AutoRadioButton", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1033, "control_subtype": "AutoRadioButton", "translate": false, "src": "CRAM"},
+                {"class_name": "Button", "ctrl_id": 1034, "control_subtype": "AutoRadioButton", "translate": false, "src": "NTLM"},
+                {"class_name": "Button", "ctrl_id": 1580, "control_subtype": "AutoRadioButton", "translate": false, "src": "OAuth2"},
+                {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "ReAuth", "dst": "重新认证"},
+                {"class_name": "Button", "ctrl_id": 1524, "control_subtype": "PushButton", "translate": true, "src": "Revoke", "dst": "撤销授权"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 116,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Leave Messages on Server",
+                  "dst": "在服务器上保留邮件"
+                },
+                {"class_name": "Edit", "ctrl_id": 1054, "control_subtype": "Edit", "translate": false},
+                {"class_name": "msctls_updown32", "ctrl_id": 1053, "control_subtype": "msctls_updown32", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 1058,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "days (0 to keep forever)",
+                  "dst": "天（0=永久保留）"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 109,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Connect on Starting Program",
+                  "dst": "启动程序时自动连接"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 110,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Connect on Opening Mailbox",
+                  "dst": "打开邮箱时自动连接"
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 1019,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "rules": [
+                    {"src": "Name the mailbox.\nA distinguishable name is recommended.", "dst": "为邮箱命名。\n\n建议使用易于区分的名称。"},
+                    {
+                      "src": "Profile Name: You can have multiple profiles for one mailbox.\n\nThe list of profiles is shown in the list view when you select the root mailbox icon in the tree view.\nDouble-click to switch the current profile.",
+                      "dst": "配置方案名：一个邮箱可以拥有多个配置方案。\n\n在树视图中选中邮箱根图标时，列表视图将显示配置方案列表。\n双击即可切换当前配置方案。"
+                    },
+                    {
+                      "src": "Name: Input your full name.\n\nThis name is combined with your E-mail address and set to \"From\" field of your outgoing messages.",
+                      "dst": "姓名：输入您的姓名。\n\n该姓名会与您的电子邮件地址组合，填入外发邮件的“发件人”字段。"
+                    },
+                    {
+                      "src": "Name: Input your full name.\n\nThis name is combined with your E-mail address and set to \"From\" field of your outgoing messages.\n(If omitted, default value will be used)",
+                      "dst": "姓名：输入您的姓名。\n\n该姓名会与您的电子邮件地址组合，填入外发邮件的“发件人”字段。\n（如留空，将使用默认值。）"
+                    },
+                    {
+                      "src": "E-mail Address: Input your E-mail address.\n\nThis E-mail address will be set to \"From\" field of your outgoing messages. Do not mistype.",
+                      "dst": "电子邮件：输入您的电子邮件地址。\n\n该地址会填入外发邮件的“发件人”字段，请勿输错。"
+                    },
+                    {
+                      "src": "E-mail Address: Input your E-mail address.\n\nThis E-mail address will be set to \"From\" field of your outgoing messages. Do not mistype.\n(If omitted, default value will be used)",
+                      "dst": "电子邮件：输入您的电子邮件地址。\n\n该地址会填入外发邮件的“发件人”字段，请勿输错。\n（如留空，将使用默认值。）"
+                    },
+                    {
+                      "src": "SMTP Server: Input the name of the SMTP server.\n\nSMTP server is the one which is used to send e-mail. Sometimes it is the same as the POP3/IMAP server.",
+                      "dst": "SMTP服务器：输入SMTP服务器地址。\n\nSMTP服务器用于发送邮件，有时与POP3/IMAP服务器相同。"
+                    },
+                    {
+                      "src": "SMTP Server: Input the name of the SMTP server.\n\nSMTP server is the one which is used to send e-mail. Sometimes it is the same as the POP3/IMAP server.\n(If omitted, default value will be used)",
+                      "dst": "SMTP服务器：输入SMTP服务器地址。\n\nSMTP服务器用于发送邮件，有时与POP3/IMAP服务器相同。\n（如留空，将使用默认值。）"
+                    },
+                    {
+                      "src": "POP3/IMAP Server: Input the name of the mail server.\n\nPay extra attention not to mistype or you can not receive any mail.",
+                      "dst": "POP3/IMAP服务器：输入邮件服务器地址。\n\n请务必仔细核对，切勿输错，否则将无法接收邮件。"
+                    },
+                    {
+                      "src": "POP3/IMAP Server: Input the name of the mail server.\n\nPay extra attention not to mistype or you can not receive any mail.\n(If omitted, default value will be used)",
+                      "dst": "POP3/IMAP服务器：输入邮件服务器地址。\n\n请务必仔细核对，切勿输错，否则将无法接收邮件。\n（如留空，将使用默认值。）"
+                    },
+                    {
+                      "src": "User ID: Input an user ID to logon the mail server.\n\nDo not mix it up with the user ID for dialup, though they are same sometimes.",
+                      "dst": "用户ID：输入用于登录邮件服务器的账号。\n\n请勿与拨号连接的用户ID混淆（尽管两者有时相同）。"
+                    },
+                    {
+                      "src": "Password: Input the password associated to the user ID.\n\nIf left blank, you will be prompted to input it when connecting to the server.",
+                      "dst": "密码：输入该用户ID对应的密码。\n\n如留空，将在连接服务器时提示您输入。"
+                    },
+                    {
+                      "src": "Choose the authentication mechanism supported by the mail server.\nIf you are not sure about that, choose \"Standard\".",
+                      "dst": "选择邮件服务器支持的认证方式。\n如不确定，请选择“标准”。"
+                    },
+                    {
+                      "src": "Check this option if you want to leave messages on the mail server.\nDo not leave too many messages on the server, or you will have not only a performance problem, but also a disk-quota-exceeded error which disable the mail server to receive new mail for you.",
+                      "dst": "如需在邮件服务器上保留邮件副本，请勾选此项。\n请勿在服务器上保留过多邮件，否则不仅会影响性能，还可能因超出磁盘配额导致无法接收新邮件。"
+                    },
+                    {
+                      "src": "Delete After X days:\n\nIf you leave messages on the server, they will be deleted from the server when you log on after the specified days passed. The mail server has to support UIDL protocol.",
+                      "dst": "过期删除（X天后）：\n\n若在服务器上保留邮件，在超过指定天数后登录时将自动从服务器删除。邮件服务器须支持UIDL协议。"
+                    },
+                    {
+                      "src": "This option allows you to automatically log on to an IMAP server when the mailbox is selected.\nOtherwise, you need to use \"Remote Mailbox\" command.",
+                      "dst": "勾选此项后，选中该邮箱时将自动登录IMAP服务器。\n否则需手动执行“远程邮箱管理”命令连接。"
+                    },
+                    {
+                      "src": "Mail Protocol: Choose the protocol for receiving E-mail\n\nPOP3 is used by most of ISPs. So, if you are not sure, choose POP3.",
+                      "dst": "邮件协议：选择用于接收邮件的协议。\n\n大多数邮件服务商均支持POP3；如不确定，请选择POP3。"
+                    },
+                    {
+                      "src": "Set the profile name as one of the \"global\" profiles\nIf you switch to this kind of profile, all the mailboxes switches to the profile with the same name automatically.",
+                      "dst": "将配置方案名设为某个“全局配置方案”。\n切换到全局配置方案时，其他邮箱中同名的配置方案也会自动同步切换。"
+                    },
+                    {
+                      "src": "This option allows you to automatically log on to an IMAP server when the program is started.\nOtherwise, you need to use \"Remote Mailbox\" command.",
+                      "dst": "勾选此项后，启动程序时将自动登录IMAP服务器。\n否则需手动执行“远程邮箱管理”命令连接。"
+                    },
+                    {
+                      "src": "Enables encryption with SSL/TLS.\nThe server is required to support SSL/TLS.\nSTARTTLS is used with ports POP3:110, IMAP4:143 and SMTP:25/587.\nYou can change the ports or choose STARTTLS in \"Misc.\" tab.",
+                      "dst": "启用SSL/TLS加密连接（需要服务器支持SSL/TLS）。\n使用POP3:110、IMAP4:143或SMTP:25/587端口时将采用STARTTLS。\n您可以在“其他”选项卡中更改端口号或选择STARTTLS。"
+                    },
+                    {
+                      "src": "If your ISP adopts Outbound Port25 Blocking, turn it on.\nIt will change SMTP port to 587 and turn on SMTP Authentication.",
+                      "dst": "如果您的网络服务商启用了25端口出站封锁（OP25B），请勾选此项。\n启用后会将SMTP端口更改为587并开启SMTP认证。"
+                    }
+                  ]
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 1061,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Delete After",
+                  "dst": "过期删除",
+                  "widen_by": 12,
+                  "move_by": -6
+                }
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Connection",
+              "translate": false,
+              "children": [
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Connection Method", "dst": "连接方式"},
+                {"class_name": "Button", "ctrl_id": 1020, "control_subtype": "AutoRadioButton", "translate": true, "src": "LAN", "dst": "局域网"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1021,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Dial up",
+                  "dst": "拨号连接",
+                  "widen_by": 16
+                },
+                {"class_name": "ComboBox", "ctrl_id": 122, "control_subtype": "DropDownListCombo", "translate": false, "move_by": 16},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 110,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Force to Reconnect",
+                  "dst": "强制重新连接",
+                  "move_by": 16,
+                  "widen_by": -4
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Auto Disconnect", "dst": "自动断开"},
+                {"class_name": "Button", "ctrl_id": 1022, "control_subtype": "AutoRadioButton", "translate": true, "src": "Yes", "dst": "是"},
+                {"class_name": "Button", "ctrl_id": 1023, "control_subtype": "AutoRadioButton", "translate": true, "src": "No", "dst": "否"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1024,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Wait for your decision",
+                  "dst": "等待用户确认"
+                },
+                {"class_name": "Edit", "ctrl_id": 1025, "control_subtype": "Edit", "translate": false},
+                {"class_name": "msctls_updown32", "ctrl_id": 1029, "control_subtype": "msctls_updown32", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "秒"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Redialing times", "dst": "重拨次数"},
+                {"class_name": "Edit", "ctrl_id": 1026, "control_subtype": "Edit", "translate": false},
+                {"class_name": "msctls_updown32", "ctrl_id": 1028, "control_subtype": "msctls_updown32", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Redialing Interval", "dst": "重拨间隔"},
+                {"class_name": "Edit", "ctrl_id": 1027, "control_subtype": "Edit", "translate": false},
+                {"class_name": "msctls_updown32", "ctrl_id": 1030, "control_subtype": "msctls_updown32", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "sec.", "dst": "秒"},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Dialup Authentication", "dst": "拨号认证"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1031,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Use ID and password stored in the dialup entry.",
+                  "dst": "使用拨号条目中保存的用户ID和密码"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1032,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Use ID and password for the mail server.",
+                  "dst": "使用邮件服务器的用户ID和密码"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1033,
+                  "control_subtype": "AutoRadioButton",
+                  "translate": true,
+                  "src": "Use the following ID and password.",
+                  "dst": "使用以下用户ID和密码"
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "User ID", "dst": "用户ID"},
+                {"class_name": "Edit", "ctrl_id": 1016, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Password", "dst": "密码"},
+                {"class_name": "Edit", "ctrl_id": 1017, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "SMTP server associated to this dialup",
+                  "dst": "关联此拨号连接的SMTP服务器"
+                },
+                {"class_name": "Edit", "ctrl_id": 1265, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Dial up Settings (These settings are for each dial up entry)",
+                  "dst": "拨号设置（以下设置按各个拨号条目分别保存）"
+                }
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Compose",
+              "translate": false,
+              "children": [
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Permanent Fields", "dst": "固定字段"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Cc", "dst": "抄送", "widen_by": 25},
+                {"class_name": "Edit", "ctrl_id": 1035, "control_subtype": "Edit", "translate": false, "widen_by": -12, "move_by": 16},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Bcc", "dst": "密送", "widen_by": 25},
+                {"class_name": "Edit", "ctrl_id": 1036, "control_subtype": "Edit", "translate": false, "widen_by": -12, "move_by": 16},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Reply-To",
+                  "dst": "回复至",
+                  "widen_by": 16,
+                  "move_by": 9
+                },
+                {"class_name": "Edit", "ctrl_id": 1037, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Sender", "dst": "发送者", "move_by": 9},
+                {"class_name": "Edit", "ctrl_id": 1045, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Organization",
+                  "dst": "组织机构",
+                  "widen_by": 6,
+                  "move_by": -4
+                },
+                {"class_name": "Edit", "ctrl_id": 1046, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Templates", "dst": "模板"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Compose", "dst": "撰写"},
+                {"class_name": "Edit", "ctrl_id": 1038, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1041, "control_subtype": "PushButton", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Reply",
+                  "dst": "回复",
+                  "widen_by": 6,
+                  "move_by": -6
+                },
+                {"class_name": "Edit", "ctrl_id": 1039, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1042, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Forward", "dst": "转发"},
+                {"class_name": "Edit", "ctrl_id": 1040, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1043, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Address Book", "dst": "地址簿"},
+                {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1331, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "vCard"},
+                {"class_name": "Edit", "ctrl_id": 1332, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1330, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1328, "control_subtype": "PushButton", "translate": true, "src": "Edit", "dst": "编辑", "widen_by": 3},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Signature", "dst": "签名"},
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 122,
+                  "control_subtype": "DropDownCombo",
+                  "translate": false,
+                  "__COMMENT__": "此控件承载签名的内部名称（标识符），B2 凭此名称在内部查找并匹配签名对象与签名文件；翻译会令名称与内部不一致，导致签名无法正确定位，故不翻译。",
+                  "items": [{"translate": false, "src": "Default", "dst": "Default"}],
+                  "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
+                },
+                {"class_name": "Edit", "ctrl_id": 1047, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1356, "control_subtype": "PushButton", "translate": true, "src": "No Sign.", "dst": "无签名"},
+                {"class_name": "Button", "ctrl_id": 1049, "control_subtype": "PushButton", "translate": true, "src": "New", "dst": "新建"},
+                {"class_name": "Button", "ctrl_id": 1050, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "删除"}
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Receive",
+              "translate": false,
+              "children": [
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Periodical Mail Check", "dst": "定时检查邮件"},
+                {"class_name": "Button", "ctrl_id": 1264, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check Every", "dst": "每隔"},
+                {"class_name": "Edit", "ctrl_id": 1153, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "minutes", "dst": "分钟"},
+                {"class_name": "Button", "ctrl_id": 1265, "control_subtype": "AutoCheckBox", "translate": true, "src": "Check At", "dst": "检查时刻"},
+                {"class_name": "ListBox", "ctrl_id": 1002, "control_subtype": "ListBox", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1150, "control_subtype": "PushButton", "translate": true, "src": "Add Time", "dst": "添加时间"},
+                {"class_name": "Button", "ctrl_id": 1151, "control_subtype": "PushButton", "translate": true, "src": "Delete Time", "dst": "删除时间"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1152,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Check Only When Dialup is Active",
+                  "dst": "仅在拨号连接时检查"
+                },
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "IMAP Settings", "dst": "IMAP设置"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1554,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Use IMAP IDLE for mail checking.",
+                  "dst": "使用IMAP IDLE检查新邮件"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1555,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Use IMAP COMPRESS(Z).",
+                  "dst": "使用IMAP COMPRESS压缩",
+                  "widen_by": 25
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1565,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Ignore UIDVALIDITY",
+                  "dst": "忽略UIDVALIDITY"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1572,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Deleted offline not go to Trash.",
+                  "dst": "离线删除时不移入废件箱"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1577,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Display Quota information.",
+                  "dst": "显示邮箱配额信息"
+                },
+                {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "AutoCheckBox", "translate": true, "src": "Size Limit", "dst": "大小限制"},
+                {"class_name": "Edit", "ctrl_id": 1228, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "KB"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 110,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Receive from multiple POP3 servers of other profiles.",
+                  "dst": "同时从其他配置方案的多个POP3服务器收信"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1495,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Show unread count on the \"Welcome\" screen of Windows.",
+                  "dst": "在Windows“欢迎”屏幕上显示未读邮件数"
+                }
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Misc.",
+              "translate": false,
+              "children": [
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Port Numbers", "dst": "端口号"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "SMTP"},
+                {"class_name": "Edit", "ctrl_id": 1048, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(465 or 587)", "dst": "(465或587)"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "POP3"},
+                {"class_name": "Edit", "ctrl_id": 1051, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(995 or 110)", "dst": "(995或110)"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "IMAP4"},
+                {"class_name": "Edit", "ctrl_id": 1052, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "(993 or 143)", "dst": "(993或143)"},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "TLS Settings", "dst": "TLS设置"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Incoming", "dst": "接收"},
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 1493,
+                  "control_subtype": "DropDownListCombo",
+                  "translate": true,
+                  "items": [{"src": "default", "dst": "默认"}]
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Outgoing", "dst": "发送"},
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 1494,
+                  "control_subtype": "DropDownListCombo",
+                  "translate": true,
+                  "items": [{"src": "default", "dst": "默认"}]
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1492,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Skip verifying certificate.",
+                  "dst": "跳过证书验证"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1514,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Use Client Certificate.",
+                  "dst": "使用客户端证书"
+                },
+                {"class_name": "Button", "ctrl_id": 1519, "control_subtype": "PushButton", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1489, "control_subtype": "AutoCheckBox", "translate": false, "src": "LOGIN"},
+                {"class_name": "Button", "ctrl_id": 1490, "control_subtype": "AutoCheckBox", "translate": false, "src": "PLAIN"},
+                {"class_name": "Button", "ctrl_id": 1581, "control_subtype": "AutoCheckBox", "translate": false, "src": "OAuth2"},
+                {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "SMTP Auth", "dst": "SMTP认证"},
+                {"class_name": "Button", "ctrl_id": 1488, "control_subtype": "AutoCheckBox", "translate": false, "src": "CRAM"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "User ID", "dst": "用户ID", "widen_by": 12},
+                {"class_name": "Edit", "ctrl_id": 1451, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Password", "dst": "密码"},
+                {"class_name": "Edit", "ctrl_id": 1452, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "* If left blank, POP/IMAP ID&PassWd are used.",
+                  "dst": "* 若留空则使用POP/IMAP用户ID和密码"
+                },
+                {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": false, "src": "POP before SMTP"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Wait", "dst": "等待"},
+                {"class_name": "Edit", "ctrl_id": 1136, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "ms. after login.", "dst": "毫秒(登录后)"},
+                {"class_name": "Button", "ctrl_id": 1491, "control_subtype": "PushButton", "translate": true, "src": "Alternate Server", "dst": "备用服务器"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1466,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Use ESMTP(W) (Mandatory for SMTP Auth)",
+                  "dst": "使用ESMTP（SMTP认证必需）"
+                },
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "IMAP Settings", "dst": "IMAP设置"},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "IMAP Folder",
+                  "dst": "IMAP文件夹",
+                  "widen_by": 10
+                },
+                {"class_name": "Edit", "ctrl_id": 1070, "control_subtype": "Edit", "translate": false, "widen_by": -6, "move_by": 6},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 118,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Update unread states on every connection.",
+                  "dst": "每次连接时更新未读状态"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 114,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Place Trashbox on the server.",
+                  "dst": "将废件箱放在服务器上"
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Folder name for Trash",
+                  "dst": "废件箱文件夹名"
+                },
+                {"class_name": "Edit", "ctrl_id": 1069, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 115,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Place Draftbox on the server.",
+                  "dst": "将草稿箱放在服务器上"
+                },
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "Folder name for Draft",
+                  "dst": "草稿箱文件夹名"
+                },
+                {"class_name": "Edit", "ctrl_id": 1071, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 117,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Place Sentbox on the server.",
+                  "dst": "将已发送放在服务器上"
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Folder name for Sent", "dst": "已发送文件夹名"},
+                {"class_name": "Edit", "ctrl_id": 1072, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1571, "control_subtype": "AutoCheckBox", "translate": true, "src": "Auto retrieve names", "dst": "自动获取名称"},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 1569,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Place \"Tasks\" on the server.",
+                  "dst": "将“任务”放在服务器上"
+                },
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 116,
+                  "control_subtype": "AutoCheckBox",
+                  "translate": true,
+                  "src": "Show extended name spaces as folders.",
+                  "dst": "将扩展命名空间显示为文件夹"
+                }
+              ]
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 1,
+              "control_subtype": "PushButton",
+              "__COMMENT__": "Windows system standard dialog button: Ok",
+              "translate": false
+            },
+            {
+              "class_name": "Button",
+              "ctrl_id": 2,
+              "control_subtype": "PushButton",
+              "__COMMENT__": "Windows system standard dialog button: Cancel",
+              "translate": false
+            },
+            {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "应用"},
+            {
+              "class_name": "Button",
+              "ctrl_id": 9,
+              "control_subtype": "PushButton",
+              "__COMMENT__": "Windows system standard dialog button: Help",
+              "translate": false
+            },
+            {
+              "class_name": "SysTabControl32",
+              "ctrl_id": 12320,
+              "control_subtype": "SysTabControl32",
+              "translate": true,
+              "tabs": [
+                {"index": 0, "translate": true, "src": "Account", "dst": "账户"},
+                {"index": 1, "translate": true, "src": "Connection", "dst": "连接"},
+                {"index": 2, "translate": true, "src": "Compose", "dst": "撰写"},
+                {"index": 3, "translate": true, "src": "Receive", "dst": "接收"},
+                {"index": 4, "translate": true, "src": "Misc.", "dst": "其他"}
+              ]
+            }
+          ]
+        },
+        {"class_name": "Static", "ctrl_id": 1495, "control_subtype": "TextStatic", "translate": true, "src": "Profile Name", "dst": "配置方案名", "widen_by": 12},
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 111,
+          "control_subtype": "DropDownCombo",
+          "translate": true,
+          "widen_by": -12,
+          "move_by": 12,
+          "items": [{"src": "(Default)", "dst": "（默认）"}],
+          "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
+        },
+        {"class_name": "Button", "ctrl_id": 1018, "control_subtype": "PushButton", "translate": true, "src": "New", "dst": "新建"},
+        {"class_name": "Button", "ctrl_id": 1020, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "删除"},
+        {"class_name": "Button", "ctrl_id": 1021, "control_subtype": "PushButton", "translate": true, "src": "Copy From", "dst": "复制自"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1360,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Global Profiles",
+          "dst": "全局配置方案",
+          "widen_by": 16
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "邮箱名称"},
+        {"class_name": "Edit", "ctrl_id": 1375, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "纳入汇总收发"}
+      ]
     }
-  }
+  },
+  "message_boxes": []
 }

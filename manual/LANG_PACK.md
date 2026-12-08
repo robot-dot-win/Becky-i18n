@@ -2,28 +2,30 @@
 
 # Language Pack Specification (For Localization Authors)
 
-Adding a new language to Becky! requires **no programming knowledge**. You simply copy `en_US.json` from the `PlugIns\locale\` folder, rename it to your target locale code (for example, `nl_NL.json` or `sv_SE.json`), and translate fields such as `dst`, `replace`, `hint_dst`, and `tooltip_dst`: `dst` is used for exact menu and control text, `replace` for regular-expression replacement strings, `hint_dst` for status-bar help text, and `tooltip_dst` for toolbar-button hover tooltips.
+Adding a new language to Becky! requires **no programming knowledge**. You simply copy `en_US.json` from the `PlugIns\locale\` folder, rename it to your target locale code (for example, `cs_CZ.json` or `sv_SE.json`), and translate fields such as `dst`, `replace`, `hint_dst`, and `tooltip_dst`: `dst` is used for exact menu and control text, `replace` for regular-expression replacement strings, `hint_dst` for status-bar help text, and `tooltip_dst` for toolbar-button hover tooltips.
 
 ## 1. File Naming, Encoding & Top-Level Structure
 
 * **File Naming**: `<locale_id>.json`. The `<locale_id>` must match the security whitelist regex `^[A-Za-z0-9_-]{1,32}$` (e.g., `en_US`, `zh_CN`, `fr_FR`).
 * **File Encoding**: Must be saved as **UTF-8 without BOM**.
-* **Inline Comments (`__COMMENT__`)**: Standard JSON does not support `//` or `/* */` comments. To leave notes or translation warnings for localization authors (such as host constraints or layout tips), you can add a `"__COMMENT__"` string field to any JSON object node. The runtime parser safely ignores unknown metadata keys like `"__COMMENT__"`:
+* **Inline Comments (`__COMMENT__`)**: Standard JSON does not support `//` or `/* */` comments. To leave notes or translation warnings for localization authors, you can add a `"__COMMENT__"` string field to any JSON object node. The runtime parser safely ignores unknown metadata keys like `"__COMMENT__"`:
 
 ```json
 {
   "class_name": "SysListView32",
   "ctrl_id": 1101,
   "translate": false,
-  "__COMMENT__": "Note: column_data translations must start with Y/N!",
+  "__COMMENT__": "column_data: First letter of \"dst\" must be Y/N !!!",
   "column_data": [ ... ]
 }
 ```
 
-* **Top-Level Keys**: Every language JSON file consists of three top-level objects:
+* **Top-Level Keys**: Every language JSON file consists of five top-level objects:
   1. `"meta"`: Metadata and the access key (mnemonic `&`) formatting rule.
   2. `"menus"`: Top-level menu definitions, divided into `"popups"` and `"commands"`.
-  3. `"windows"`: Top-level window and child-control trees. Each key preferably uses a plain Win32 window class name (e.g., `"Becky2MainFrame"`), and the node binds to the top-level window of that class name through `class_name`; to configure rules separately for different top-level windows sharing the same class name, you may also use a `"ClassName:Window Title"` compound key (e.g., `"#32770:General Setup"`), and bind the rule to the real window through `class_name` and the optional `properties.window_title` title-matching rule inside the node. At runtime the lookup follows the order "plain class-name key → compound key → general matching", and the first hit is bound.
+  3. `"windows"`: Top-level application frame trees (`Main`, `Compose`, `Address Book`), matched at runtime by `class_name`.
+  4. `"dialogs"`: General dialog trees (`General Setup`, `Mailbox Setup`, etc.), matched at runtime by `match.title`.
+  5. `"message_boxes"`: Message box translation rules, matched at runtime by `match.message`.
 
 ```json
 {
@@ -33,10 +35,19 @@ Adding a new language to Becky! requires **no programming knowledge**. You simpl
     "commands": [ ... ]
   },
   "windows": {
-    "Becky2MainFrame": { ... }
-  }
+    "Main": { ... },
+    "Compose": { ... },
+    "Address Book": { ... }
+  },
+  "dialogs": {
+    "General Setup": { ... },
+    "Mailbox Setup": { ... }
+  },
+  "message_boxes": []
 }
 ```
+
+> **Semantic Keys**: Keys under `"windows"` and `"dialogs"` (such as `"Main"`, `"Compose"`, `"General Setup"`, `"Mailbox Setup"`) are pure human-readable labels and do not participate in runtime matching. The actual Win32 window class is specified in `"class_name"`, and title matching is configured in `"match.title"`.
 
 ## 2. Metadata (`meta`) & The Access Key (`&`) Contract
 
@@ -45,7 +56,7 @@ Adding a new language to Becky! requires **no programming knowledge**. You simpl
   "locale": "zh_CN",
   "name": "简体中文 (zh_CN)",
   "access_key": "$1(&2)$3",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": "Martin Young"
 }
 ```
@@ -55,7 +66,7 @@ Adding a new language to Becky! requires **no programming knowledge**. You simpl
 | `locale` | `string` | Unique locale identifier matching the filename (e.g., `"zh_CN"`). |
 | `name` | `string` | Display name shown in the **UI Language** dialog's drop-down list (`Tools → UI Language`) and the **About Becky! I18n** dialog (e.g., `"简体中文 (zh_CN)"`). |
 | `access_key` | `string` | Mnemonic (`&`) formatting mode: either `"as_is"` or a pattern matching template using `$1`, `&2`, and `$3`. |
-| `version` | `string` | Language file version (e.g., `"1.1.1"`). |
+| `version` | `string` | Language file version (e.g., `"1.1.2"`). |
 | `author` | `string` | Author or maintainer of the language pack. |
 
 ### Normalization of `src` Strings
@@ -136,9 +147,15 @@ All actionable menu items in Becky! are stored in one flat array sorted ascendin
    * `56001`–`56099`: Dialup connection menu items (`(no dialup)`).
    * `56100`–`56199`: Tools → Plug-Ins Setup dynamic items.
 
-## 4. Window & Control Tree (`windows`)
+## 4. Windows, Dialogs & Message Boxes (`windows`, `dialogs`, `message_boxes`)
 
-Each key under `"windows"` corresponds to one top-level window rule (a plain class-name key or a `"ClassName:identifier"` compound key), and the node recursively mirrors its Win32 child-control tree through nested `"children"`. Child controls are located precisely by `class_name` and `ctrl_id` (controls without an identifier—reported as `65535` or `-1` across host versions—are matched consistently), optionally supplemented by annotation fields such as `control_subtype`, `tab_page`, and `sdk_role` (descriptive metadata only; they do not participate in runtime matching). Beyond child controls, the node can also configure window-level `properties` such as `window_title`.
+Top-level UI rules are split into three peer sections:
+
+* **`"windows"`**: Application frames (`Main`, `Compose`, `Address Book`), matched at runtime by `"class_name"` (e.g., `"Becky2MainFrame"`, `"Becky2ComposeFrame"`, `"Becky2AddressFrame"`).
+* **`"dialogs"`**: Modal and modeless dialogs (`General Setup`, `Mailbox Setup`), matched at runtime by `"match.title"` (`exact` or `regex`).
+* **`"message_boxes"`**: Message box prompts, matched at runtime by `"match.message"` (`exact` or `regex`).
+
+Each entry under `"windows"` and `"dialogs"` specifies `"class_name"`, `"match"`, and recursively mirrors its Win32 child-control tree through nested `"children"`—including any intermediate untitled structural `#32770` containers so the JSON tree faithfully reflects the runtime HWND hierarchy. Child controls are located precisely by `class_name` and `ctrl_id` (controls without an identifier—reported as `65535` or `-1` across host versions—are matched consistently), optionally supplemented by annotation fields such as `control_subtype`, `tab_page`, and `sdk_role` (descriptive metadata only; they do not participate in runtime matching).
 
 | Control Class (`class_name`) | `ctrl_id` | Translation Configuration in JSON |
 | :--- | :--- | :--- |
@@ -147,34 +164,57 @@ Each key under `"windows"` corresponds to one top-level window rule (a plain cla
 | **`SysHeader32`** | `0` | List-view column headers inside `SysListView32`. |
 | **`AfxWnd` (Tab Strip)** | `12562` | Owner-draw message view bottom tab bar. |
 | **`Static`** | Various | Standard labels. Supports optional geometry adjustment (`widen_by` / `move_by`). |
-| **`Button`** | Various | Standard push buttons, check boxes, radio buttons, and group boxes. Supports optional geometry adjustment (`widen_by` / `move_by`). |
+| **`Button`** | Various | Standard push buttons, check boxes, radio buttons, and group boxes. Supports optional geometry adjustment (`widen_by` / `move_by`). Windows standard dialog buttons (IDs `1..11`, such as OK/Cancel/Help) are skipped (`"translate": false`) so the OS displays them in the user's system language. |
 | **`Edit`** | Various | Standard edit fields. Supports optional geometry adjustment (`widen_by` / `move_by`) even when `"translate": false`. |
-| **`ComboBox`** | Various | Drop-down list items declared in `"items": [{ "src": "...", "dst": "..." }, ...]` and matched by `src` text at runtime. |
+| **`ComboBox`** | Various | Drop-down list items declared in `"items": [{ "src": "...", "dst": "..." }, ...]` and matched by `src` text at runtime. Supports optional geometry adjustment (`widen_by` / `move_by`). Controls that carry internal identifiers (such as signature selectors) must keep `"translate": false`. |
 | **`SysTabControl32`** | Various | Tab control located by tab `index`; each tab can use a single `src`/`dst` pair or a `"rules"` array listing multiple text variants for the same tab. |
 | **`ToolbarWindow32`** | `59392` | Toolbar. Button-face text reuses the menu translation of the same command, so it does not need to be repeated on the control node. |
 | **`msctls_statusbar32`** | `59393` | Bottom status bar divided into `"panes"` by `index`; each pane can use exact `src`/`dst` or `"mode": "regex"` to match dynamic text. |
 
-### 4.1 Window-Level Properties (`properties`): Window Title
+### 4.1 Title & Message Matching (`match`)
 
-The window node's `properties` sits at the same level as `"children"` and describes window-level text that does not belong to a specific child control.
+#### Window & Dialog Title Matching (`match.title`)
 
-**`window_title`: Top-level window title translation.** Supports `"mode": "exact"` for static titles or `"mode": "regex"` with `"rules"` when a window of the same class name shows multiple titles at runtime. The runtime takes the **first match** from top to bottom (first-match-wins) rather than chaining replacements:
+Each node under `"windows"` and `"dialogs"` declares `"match": { "title": { ... } }`:
+
+* **Non-translated dynamic titles** (such as `Main`, which displays `<AccountName> - Becky!`): set `"translate": false`.
+* **Exact title matching**: set `"translate": true, "mode": "exact", "src": "...", "dst": "..."`.
+* **Regular-expression title matching**: set `"translate": true, "mode": "regex"` with either a single `"pattern"` / `"replace"` pair or a `"rules"` array. The runtime takes the **first match** from top to bottom (first-match-wins) rather than chaining replacements:
 
 ```json
-"window_title": {
+"match": {
+  "title": {
+    "translate": true,
+    "mode": "regex",
+    "rules": [
+      { "pattern": "^Template - \\[(.*)\\]\\s*$", "replace": "模板 - [$1]" },
+      { "pattern": "^Compose - From:\\s*(.*)$",   "replace": "撰写 - 发件人: $1" }
+    ]
+  }
+}
+```
+
+#### Message Box Rules (`message_boxes`)
+
+Each entry in the `"message_boxes"` array matches a message box by `"match.message"` (`exact` or `regex`) and provides optional translations for the dialog caption (`"title"`), body text (`"message"`), and custom button labels (`"buttons"`):
+
+```json
+{
   "translate": true,
-  "mode": "regex",
-  "rules": [
-    { "pattern": "^Compose - From:\\s*(.*)$",   "replace": "撰写 - 发件人: $1" },
-    { "pattern": "^Reply - From:\\s*(.*)$",     "replace": "回复 - 发件人: $1" },
-    { "pattern": "^Template - \\[(.*)\\]\\s*$", "replace": "模板 - [$1]" }
-  ]
+  "match": {
+    "message": {
+      "mode": "exact",
+      "src": "Are you sure you want to empty Trash?"
+    }
+  },
+  "title": "Confirm",
+  "message": "确定要清空废件箱吗？"
 }
 ```
 
 ### 4.2 Control Geometry Adjustment (`widen_by` & `move_by`, Optional)
 
-When a translated label or button is wider than the original English control—or needs to be shifted to make room for a neighboring control—you can add signed pixel adjustment fields directly on a `Button`, `Static`, or `Edit` control node:
+When a translated label, button, or combo box is wider than the original English control—or needs to be shifted to make room for a neighboring control—you can add signed pixel adjustment fields directly on a `Button`, `Static`, `Edit`, or `ComboBox` control node:
 
 * **`"widen_by"`** (`int`, default `0`): Adjusts the control's width in pixels (positive widens to the right; negative narrows the right edge, clamped at runtime to a minimum width of `kMinControlWidth = 12` px).
 * **`"move_by"`** (`int`, default `0`): Shifts the control's horizontal position in pixels (positive moves right; negative moves left).
@@ -183,18 +223,21 @@ When a translated label or button is wider than the original English control—o
 
 ```json
 {
-  "class_name": "Edit",
-  "ctrl_id": 1134,
-  "control_subtype": "Edit",
-  "translate": false,
+  "class_name": "ComboBox",
+  "ctrl_id": 111,
+  "control_subtype": "DropDownCombo",
+  "translate": true,
   "widen_by": -12,
-  "move_by": 12
+  "move_by": 12,
+  "items": [
+    { "src": "(Default)", "dst": "（默认）" }
+  ]
 }
 ```
 
 ## 5. Translation Matching Rules
 
-Across menu nodes, window controls, and status bar panes, translation rules are organized along two orthogonal dimensions:
+Across menu nodes, window/dialog controls, and status bar panes, translation rules are organized along two orthogonal dimensions:
 
 1. **Rule Cardinality (Single vs. Multi-Rule)**:
    * **Single-Rule Matching**: When a node only needs to match a single text pattern, the matching fields are written directly as properties of that JSON node.
@@ -279,8 +322,6 @@ Used when a control or status bar pane can display multiple distinct dynamic str
 
 ### 5.5 Owner-Drawn GDI Text Rules (`dynamic_data`, Optional)
 
-*(Renamed from `gdi_patterns` in `v1.0.0-rc.6`.)*
-
 Some Becky! UI is drawn directly by the host with GDI `DrawTextA` and has no corresponding standard control text (for example the `Task:` / `Deadline:` / `Comment:` status lines in the Task pane). Such text cannot be matched by `src` / `dst` control rules; instead, add an optional `"dynamic_data"` array on the container window or control node that hosts the drawing (as a sibling of `"children"`):
 
 ```json
@@ -298,14 +339,12 @@ Some Becky! UI is drawn directly by the host with GDI `DrawTextA` and has no cor
 
 ### 5.6 List-View Cell Content (`column_data`, Optional)
 
-*(Added in `v1.0.0-rc.6`.)*
-
-To translate cell text inside a `SysListView32` (such as command descriptions in the General Setup shortcut list, MIME actions, or task tags in the mail list), add a `"column_data"` array directly on the `SysListView32` node (while keeping `"translate": false` on the list view itself).
+To translate cell text inside a `SysListView32` (such as profile defaults and connection types in the main profile list, command descriptions in the General Setup shortcut list, MIME actions, or task tags in the mail list), add a `"column_data"` array directly on the `SysListView32` node (while keeping `"translate": false` on the list view itself).
 
 Each entry in `"column_data"` targets a logical column by its English header name (`"column_name"`) and supports either **exact mapping** (`"items"`) or **regular-expression matching** (`"mode": "regex"` + `"rules"`):
 
 ```json
-"__COMMENT__": "Note: column_data translations for Yes/No columns must start with Y/N!",
+"__COMMENT__": "column_data: First letter of \"dst\" must be Y/N !!!",
 "column_data": [
   {
     "column_name": "Col",
@@ -329,7 +368,7 @@ Each entry in `"column_data"` targets a logical column by its English header nam
 ```
 
 * Setting `"column_data": []` (an empty array) explicitly disables cell translation for that list view.
-* For owner-drawn virtual list views (`LVS_OWNERDRAWFIXED`), regex columns in `"column_data"` are also evaluated in the `DrawTextA` rendering path (after `"dynamic_data"`).
+* For owner-drawn virtual list views (`LVS_OWNERDRAWFIXED`), both `"items"` (exact match against the original cell text) and `"mode": "regex"` columns in `"column_data"` are evaluated in the `DrawTextA` rendering path (after `"dynamic_data"`).
 
 ## 6. Runtime Safety Limits
 

@@ -240,8 +240,15 @@ struct ControlTextResult {
     bool as_is{false};
 };
 
+// 顶级窗口类别：Frame 按 class_name 匹配，Dialog 按 match.title 匹配
+enum class WindowKind {
+    Frame,
+    Dialog
+};
+
 // 顶级窗口/对话框规则
 struct WindowRule {
+    WindowKind kind{WindowKind::Frame};
     std::string window_key;
     std::string class_name;
     std::string sdk_role;
@@ -254,6 +261,23 @@ struct WindowRule {
 
     // 顶级窗口的子控件树
     std::vector<ControlRule> children;
+};
+
+// 消息框规则（message_boxes 数组中的一条）：以正文 exact/regex 定位，分别给出标题/正文/按钮译文。
+// 标准按钮由 Windows 按系统语言本地化，button_dst 仅为自定义按钮预留。
+struct MessageBoxRule {
+    bool message_is_regex{false};
+    bool translate_title{false};
+    bool translate_message{false};
+
+    // 正文定位：exact 用 message_src，regex 用 message_regex_rules
+    std::string message_src;
+    std::vector<CompiledRegexRule> message_regex_rules;
+
+    // 译文输出
+    std::wstring title_dst;
+    std::wstring message_dst;
+    std::wstring button_dst;
 };
 
 class I18nManager {
@@ -284,7 +308,7 @@ public:
     // api_hooks 动态 WM_SETTEXT detour 必须共用此判定（#131）。
     static bool supports_caption_access_keys(std::string_view normClass) noexcept;
 
-    // 仅这些 Win32 控件类允许按 widen_by 调整宽度（加宽或收窄；含 Edit，GroupBox 类名同为 "Button"）。
+    // 仅这些 Win32 控件类允许按 widen_by 调整宽度（加宽或收窄；含 Edit 与 ComboBox，GroupBox 类名同为 "Button"）。
     // 集合封闭，未知类即使数据填了 widen_by 也不调整几何。
     static bool supports_widen(std::string_view normClass) noexcept;
 
@@ -469,6 +493,12 @@ private:
 
     MenuNodeRule parse_menu_node(const nlohmann::json& j, unsigned depth, bool defaultIsPopup = false) const;
     ControlRule parse_control_node(const nlohmann::json& j, unsigned depth) const;
+    // 顶级 Frame/Dialog 节点解析（标题改从 match.title 读取），kind 标明类别
+    WindowRule parse_window_rule(const nlohmann::json& j, const std::string& key, WindowKind kind) const;
+    // 消息框单条规则解析（match.message 定位 + title/message/button 译文）
+    MessageBoxRule parse_message_box_rule(const nlohmann::json& j) const;
+    // 按标题在 dialogs_ 中匹配对话框（exact src / regex rules），未命中返回 nullptr
+    const WindowRule* match_dialog_by_title(std::wstring_view wTitle) const;
     // find_control_rules 的实际计算部分（不含缓存）：重建祖先链并沿控件树匹配
     std::vector<const ControlRule*> compute_control_rules(HWND hWnd);
     static void parse_regex_rules(const nlohmann::json& j, std::vector<CompiledRegexRule>& outRules);
@@ -488,7 +518,14 @@ private:
     bool access_key_as_is_{true};
     std::wstring access_key_pattern_{L"as_is"};
 
+    // Frame 窗口（windows 节点），键为语义名（不参与匹配）；定位靠 frame_by_class_
     std::unordered_map<std::string, WindowRule> windows_;
+    // Dialog 对话框（dialogs 节点），键为语义名；定位靠 match.title 遍历匹配
+    std::unordered_map<std::string, WindowRule> dialogs_;
+    // Frame 内部索引：归一化 class_name -> 规则，加载完成后建立、运行期只读
+    std::unordered_map<std::string, const WindowRule*> frame_by_class_;
+    // 消息框规则（message_boxes 节点），本版可空
+    std::vector<MessageBoxRule> message_box_rules_;
 
     // rev12：三窗口各自的 popup 菜单骨架（顶层 menus.popups，键为 main_frame/compose/address）
     std::unordered_map<std::string, std::vector<MenuNodeRule>> window_popup_trees_;

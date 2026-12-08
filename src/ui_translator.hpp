@@ -47,6 +47,10 @@ public:
     static void install_window_hook(HINSTANCE hDll);
     static void uninstall_window_hook();
 
+    // 非侵入 WinEvent 钩子：在对象 CREATE 点识别并绑定 Frame/Dialog（不做 inline hook）
+    static void install_event_hook();
+    static void uninstall_event_hook();
+
     // BKC_OnExit 时在窗口仍存在的前提下还原树/父窗口原窗口过程（首选卸载路径）
     static void restore_window_subclasses();
 
@@ -75,8 +79,13 @@ private:
     static void apply_control_geometry(HWND hWnd, const std::vector<const ControlRule*>& rules);
     static BOOL CALLBACK enum_child_proc(HWND hWndChild, LPARAM lParam);
     static LRESULT CALLBACK call_wnd_ret_proc(int nCode, WPARAM wParam, LPARAM lParam);
+    // WinEvent 回调：EVENT_OBJECT_CREATE 时识别绑定顶级窗口
+    static void CALLBACK win_event_proc(HWINEVENTHOOK hHook, DWORD event, HWND hWnd,
+                                        LONG idObject, LONG idChild,
+                                        DWORD eventThread, DWORD eventTime);
 
     static inline HHOOK s_hWndHook_{nullptr};
+    static inline HWINEVENTHOOK s_hEventHook_{nullptr};
 };
 
 } // namespace bki18n

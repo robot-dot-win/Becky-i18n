@@ -342,6 +342,45 @@ void UiTranslator::uninstall_window_hook() {
     }
 }
 
+void UiTranslator::install_event_hook() {
+    if (!s_hEventHook_ && I18nManager::instance().is_active()) {
+        // 同线程、out-of-context 回调，不 patch 任何函数；只监听对象创建，零侵入
+        s_hEventHook_ = ::SetWinEventHook(
+            EVENT_OBJECT_CREATE,
+            EVENT_OBJECT_CREATE,
+            nullptr,
+            win_event_proc,
+            0,
+            ::GetCurrentThreadId(),
+            WINEVENT_OUTOFCONTEXT);
+    }
+}
+
+void UiTranslator::uninstall_event_hook() {
+    if (s_hEventHook_) {
+        ::UnhookWinEvent(s_hEventHook_);
+        s_hEventHook_ = nullptr;
+    }
+}
+
+void CALLBACK UiTranslator::win_event_proc(HWINEVENTHOOK /*hHook*/, DWORD event, HWND hWnd,
+                                           LONG idObject, LONG idChild,
+                                           DWORD /*eventThread*/, DWORD /*eventTime*/) {
+    try {
+        if (event != EVENT_OBJECT_CREATE || idObject != OBJID_WINDOW ||
+            idChild != CHILDID_SELF || !hWnd || !::IsWindow(hWnd)) {
+            return;
+        }
+        // 仅在根窗口创建时识别绑定；页面/无标题容器/未知窗口未命中即透明放行。
+        // CREATE 点只保证标题就绪，完整翻译交给 WM_INITDIALOG（控件已就绪），此处不做整树枚举。
+        if (::GetAncestor(hWnd, GA_ROOT) == hWnd) {
+            I18nManager::instance().find_or_bind_window_rule(hWnd);
+        }
+    } catch (...) {
+        BKI_LOG_ERROR("unhandled exception in win_event_proc, skip");
+    }
+}
+
 void UiTranslator::restore_window_subclasses() {
     RestoreTreeSubclasses();
     ApiHooks::restore_mail_tab_subclass();
@@ -857,9 +896,8 @@ void UiTranslator::translate_window_tree(HWND hWnd) {
     HWND hTop = ::GetAncestor(hWnd, GA_ROOT);
     if (!hTop) hTop = hWnd;
 
-    // rev12 下 compose/address 可能没有窗口控件规则（windows_ 仅含主窗口），
-    // 但其菜单骨架在独立的 menus.popups 中：菜单翻译不依赖 WindowRule，
-    // 故 winRule 为空时仍要继续处理菜单栏，仅跳过标题与控件。
+    // 窗口未命中规则（未知窗口/无标题容器）时菜单翻译仍可独立进行：其骨架在
+    // menus.popups 中、不依赖 WindowRule；故 winRule 为空时继续处理菜单栏，仅跳过标题与控件。
     const WindowRule* winRule =
         I18nManager::instance().find_or_bind_window_rule(hTop);
 

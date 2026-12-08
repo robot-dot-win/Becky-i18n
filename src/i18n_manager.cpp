@@ -59,6 +59,54 @@ inline bool is_noid_ctrl(int id) noexcept {
     return id == 65535 || id == -1;
 }
 
+// 递归全树查找第一个 SysTabControl32（不要求它是顶层直接子级）。
+// 对话框可能把 TabControl 包在无标题的子容器内，只按位置遍历直接子级会漏，故深度优先递归。
+HWND find_tab_control_recursive(HWND hParent) {
+    for (HWND h = ::GetWindow(hParent, GW_CHILD); h != nullptr;
+         h = ::GetWindow(h, GW_HWNDNEXT)) {
+        char cls[64]{};
+        if (::GetClassNameA(h, cls, sizeof(cls)) > 0 &&
+            std::strcmp(cls, "SysTabControl32") == 0) {
+            return h;
+        }
+        if (HWND nested = find_tab_control_recursive(h)) {
+            return nested;
+        }
+    }
+    return nullptr;
+}
+
+// 在控件数据树中递归查找第一个指定类名的节点（节点可能位于无标题容器等子层内）。
+const ControlRule* find_control_node_recursive(
+    const std::vector<ControlRule>& nodes, std::string_view className) {
+    for (const auto& n : nodes) {
+        if (n.class_name == className) return &n;
+        if (const ControlRule* deep = find_control_node_recursive(n.children, className)) {
+            return deep;
+        }
+    }
+    return nullptr;
+}
+
+// 递归查找身份映射为指定页名的 #32770 页面 HWND（页面可能位于无标题容器子层）。
+HWND find_page_hwnd_by_name(HWND hParent,
+                            const std::unordered_map<HWND, std::string>& pageMap,
+                            const std::string& targetName) {
+    for (HWND c = ::GetWindow(hParent, GW_CHILD); c != nullptr;
+         c = ::GetWindow(c, GW_HWNDNEXT)) {
+        char pc[64]{};
+        if (::GetClassNameA(c, pc, sizeof(pc)) > 0 &&
+            std::strcmp(pc, "#32770") == 0) {
+            auto mit = pageMap.find(c);
+            if (mit != pageMap.end() && mit->second == targetName) return c;
+        }
+        if (HWND deep = find_page_hwnd_by_name(c, pageMap, targetName)) {
+            return deep;
+        }
+    }
+    return nullptr;
+}
+
 // 归一化定义在本匿名命名空间后文，此处先声明以供控件文本读取使用
 std::wstring NormalizeCaptionW(std::wstring_view input);
 
@@ -932,6 +980,85 @@ MenuNodeRule I18nManager::parse_menu_node(const nlohmann::json& j, unsigned dept
     return node;
 }
 
+WindowRule I18nManager::parse_window_rule(const nlohmann::json& jWin,
+                                          const std::string& key,
+                                          WindowKind kind) const {
+    WindowRule wRule;
+    wRule.kind = kind;
+    wRule.window_key = key;
+    wRule.class_name = normalize_class_name(jWin.value("class_name", ""));
+    wRule.sdk_role = jWin.value("sdk_role", "");
+    CheckString(wRule.class_name, "window.class_name");
+    CheckString(wRule.sdk_role, "window.sdk_role");
+
+    // 标题规则从 match.title 读取（承接旧 window_title 的字段结构，exact=src/dst、regex=rules）
+    if (jWin.contains("match") && jWin["match"].is_object() &&
+        jWin["match"].contains("title") && jWin["match"]["title"].is_object()) {
+        const auto& jTitle = jWin["match"]["title"];
+        wRule.translate_title = jTitle.value("translate", false);
+        wRule.title_is_regex = (jTitle.value("mode", "") == "regex");
+        if (wRule.translate_title) {
+            if (wRule.title_is_regex) {
+                parse_regex_rules(jTitle, wRule.title_regex_rules);
+            } else {
+                wRule.title_src = TrimAsciiSpaces(jTitle.value("src", ""));
+                const std::string titleDst = jTitle.value("dst", "");
+                CheckString(wRule.title_src, "window.title_src");
+                CheckString(titleDst, "window.title_dst");
+                wRule.title_dst = utf8_to_wide(titleDst);
+            }
+        }
+    }
+
+    if (jWin.contains("children") && jWin["children"].is_array()) {
+        const auto& winChildren = jWin["children"];
+        CheckArraySize(winChildren.size(), "window.children");
+        for (const auto& child : winChildren) {
+            if (child.is_object()) {
+                wRule.children.push_back(parse_control_node(child, 1));
+            }
+        }
+    }
+    return wRule;
+}
+
+MessageBoxRule I18nManager::parse_message_box_rule(const nlohmann::json& j) const {
+    MessageBoxRule rule;
+
+    // 定位规则 match.message（与 match.title 同构：exact=src、regex=rules）
+    if (j.contains("match") && j["match"].is_object() &&
+        j["match"].contains("message") && j["match"]["message"].is_object()) {
+        const auto& jMsg = j["match"]["message"];
+        rule.message_is_regex = (jMsg.value("mode", "") == "regex");
+        if (rule.message_is_regex) {
+            parse_regex_rules(jMsg, rule.message_regex_rules);
+        } else {
+            rule.message_src = TrimAsciiSpaces(jMsg.value("src", ""));
+            CheckString(rule.message_src, "message_box.match_src");
+        }
+    }
+
+    // 译文输出，各部分可选；标准按钮由系统本地化，button 仅为自定义按钮预留
+    if (j.contains("title") && j["title"].is_object()) {
+        const std::string dst = j["title"].value("dst", "");
+        CheckString(dst, "message_box.title_dst");
+        rule.title_dst = utf8_to_wide(dst);
+        rule.translate_title = !dst.empty();
+    }
+    if (j.contains("message") && j["message"].is_object()) {
+        const std::string dst = j["message"].value("dst", "");
+        CheckString(dst, "message_box.message_dst");
+        rule.message_dst = utf8_to_wide(dst);
+        rule.translate_message = !dst.empty();
+    }
+    if (j.contains("button") && j["button"].is_object()) {
+        const std::string dst = j["button"].value("dst", "");
+        CheckString(dst, "message_box.button_dst");
+        rule.button_dst = utf8_to_wide(dst);
+    }
+    return rule;
+}
+
 ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned depth) const {
     if (depth > limits::kMaxNestingDepth) {
         throw LoadError("control node nesting too deep");
@@ -1453,6 +1580,9 @@ I18nManager::LocaleLoadStatus I18nManager::load_locale_json(const std::filesyste
     try {
 
     windows_.clear();
+    dialogs_.clear();
+    frame_by_class_.clear();
+    message_box_rules_.clear();
     window_popup_trees_.clear();
     menu_command_nodes_.clear();
     menu_cmd_map_.clear();
@@ -1509,50 +1639,34 @@ I18nManager::LocaleLoadStatus I18nManager::load_locale_json(const std::filesyste
     CheckArraySize(root["windows"].size(), "windows");
     CheckArraySize(root["meta"].is_object() ? root["meta"].size() : 0, "meta");
 
+    // windows 节点：Frame 窗口（语义键，定位靠 class_name）
     for (auto it = root["windows"].begin(); it != root["windows"].end(); ++it) {
         const std::string winKey = it.key();
-        const auto& jWin = it.value();
-        if (!jWin.is_object()) continue;
-
+        if (!it.value().is_object()) continue;
         CheckString(winKey, "window.key");
-        WindowRule wRule;
-        wRule.window_key = winKey;
-        wRule.class_name = normalize_class_name(jWin.value("class_name", ""));
-        wRule.sdk_role = jWin.value("sdk_role", "");
-        CheckString(wRule.class_name, "window.class_name");
-        CheckString(wRule.sdk_role, "window.sdk_role");
+        windows_[winKey] = parse_window_rule(it.value(), winKey, WindowKind::Frame);
+    }
 
-        if (jWin.contains("properties") && jWin["properties"].is_object()) {
-            const auto& jProps = jWin["properties"];
-            if (jProps.contains("window_title") && jProps["window_title"].is_object()) {
-                const auto& jTitle = jProps["window_title"];
-                wRule.translate_title = jTitle.value("translate", false);
-                wRule.title_is_regex = (jTitle.value("mode", "") == "regex");
-                if (wRule.translate_title) {
-                    if (wRule.title_is_regex) {
-                        parse_regex_rules(jTitle, wRule.title_regex_rules);
-                    } else {
-                        wRule.title_src = TrimAsciiSpaces(jTitle.value("src", ""));
-                        std::string titleDst = jTitle.value("dst", "");
-                        CheckString(wRule.title_src, "window.title_src");
-                        CheckString(titleDst, "window.title_dst");
-                        wRule.title_dst = utf8_to_wide(titleDst);
-                    }
-                }
+    // dialogs 节点：对话框（缺失或为空则无对话框规则；定位靠 match.title）
+    if (root.contains("dialogs") && root["dialogs"].is_object()) {
+        CheckArraySize(root["dialogs"].size(), "dialogs");
+        for (auto it = root["dialogs"].begin(); it != root["dialogs"].end(); ++it) {
+            const std::string dlgKey = it.key();
+            if (!it.value().is_object()) continue;
+            CheckString(dlgKey, "dialog.key");
+            dialogs_[dlgKey] = parse_window_rule(it.value(), dlgKey, WindowKind::Dialog);
+        }
+    }
+
+    // message_boxes 节点：消息框规则数组（缺失或为空则无消息框规则；定位靠 match.message）
+    if (root.contains("message_boxes") && root["message_boxes"].is_array()) {
+        const auto& jMB = root["message_boxes"];
+        CheckArraySize(jMB.size(), "message_boxes");
+        for (const auto& item : jMB) {
+            if (item.is_object()) {
+                message_box_rules_.push_back(parse_message_box_rule(item));
             }
         }
-
-        if (jWin.contains("children") && jWin["children"].is_array()) {
-            const auto& winChildren = jWin["children"];
-            CheckArraySize(winChildren.size(), "window.children");
-            for (const auto& child : winChildren) {
-                if (child.is_object()) {
-                    wRule.children.push_back(parse_control_node(child, 1));
-                }
-            }
-        }
-
-        windows_[winKey] = std::move(wRule);
     }
 
     // ---- 顶层 menus（rev12 已从窗口上移）：popups 三窗口骨架 + commands 全局池 ----
@@ -1596,18 +1710,31 @@ I18nManager::LocaleLoadStatus I18nManager::load_locale_json(const std::filesyste
         index_menu_tree_recursive(menu_command_nodes_);
     }
 
-    // 3) 各窗口控件树索引
-    for (const auto& [winKey, wRule] : windows_) {
+    // 3) 各 Frame/Dialog 控件树索引
+    for (const auto& [key, wRule] : windows_) {
+        index_control_tree_recursive(wRule.children);
+    }
+    for (const auto& [key, wRule] : dialogs_) {
         index_control_tree_recursive(wRule.children);
     }
 
     // 4) 向各控件树传播 owner_tab_page（页面名由页面节点向子孙递归），供翻译分支按活动页收窄
-    for (auto& [winKey, wRule] : windows_) {
+    for (auto& [key, wRule] : windows_) {
+        propagate_owner_tab_page(wRule.children, "");
+    }
+    for (auto& [key, wRule] : dialogs_) {
         propagate_owner_tab_page(wRule.children, "");
     }
 
-    if (windows_.empty()) {
-        BKI_LOG_ERROR("locale JSON contains no usable windows: " << jsonPath.filename().string());
+    // 5) 建立 Frame 的 class_name -> 规则索引（节点此时已稳定，运行期只读）
+    for (const auto& [key, wRule] : windows_) {
+        if (!wRule.class_name.empty()) {
+            frame_by_class_[wRule.class_name] = &wRule;
+        }
+    }
+
+    if (windows_.empty() && dialogs_.empty()) {
+        BKI_LOG_ERROR("locale JSON contains no usable windows or dialogs: " << jsonPath.filename().string());
         return LocaleLoadStatus::DataError;
     }
     return LocaleLoadStatus::Success;
@@ -1851,19 +1978,31 @@ std::optional<std::wstring> I18nManager::translate_column_data_drawtext(
     std::string_view rawAnsiText) const {
     if (!active_ || rawAnsiText.empty()) return std::nullopt;
 
-    std::wstring wCur = ansi_to_wide(rawAnsiText);
-    if (wCur.empty()) return std::nullopt;
+    const std::wstring wOriginal = ansi_to_wide(rawAnsiText);
+    if (wOriginal.empty()) return std::nullopt;
 
+    std::wstring wCur = wOriginal;
     bool changed = false;
     for (const auto* rule : rules) {
         if (!rule || rule->column_data.empty()) continue;
         for (const auto& col : rule->column_data) {
-            if (!col.translate || !col.is_regex) continue;
-            for (const auto& rx : col.rules) {
-                std::wstring replaced = SafeRegexReplace(rx.pattern, wCur, rx.replace);
-                if (replaced != wCur) {
-                    wCur = std::move(replaced);
-                    changed = true;
+            if (!col.translate) continue;
+
+            if (col.is_regex) {
+                // 正则：部分替换，可跨列链式累积
+                for (const auto& rx : col.rules) {
+                    std::wstring replaced = SafeRegexReplace(rx.pattern, wCur, rx.replace);
+                    if (replaced != wCur) {
+                        wCur = std::move(replaced);
+                        changed = true;
+                    }
+                }
+            } else {
+                // 精确：DrawTextA 不携带列序号，全局遍历各列，原始文本与 src 完全相等即整体替换
+                for (const auto& pair : col.items) {
+                    if (utf8_to_wide(pair.src) == wOriginal) {
+                        return pair.dst;
+                    }
                 }
             }
         }
@@ -2065,49 +2204,44 @@ const WindowRule* I18nManager::find_or_bind_window_rule(HWND hTop) {
 
     char rawClass[128]{};
     ::GetClassNameA(hTop, rawClass, sizeof(rawClass));
-    std::string normClass = normalize_class_name(rawClass);
+    const std::string normClass = normalize_class_name(rawClass);
     if (normClass.empty()) return nullptr;
 
-    // 1. 直接按归一化类名精确匹配（如 Becky2MainFrame）
-    auto directIt = windows_.find(normClass);
-    if (directIt != windows_.end()) {
+    // 1. Frame：按 class_name 索引命中
+    auto frameIt = frame_by_class_.find(normClass);
+    if (frameIt != frame_by_class_.end() && frameIt->second != nullptr) {
+        const WindowRule* rule = frameIt->second;
         std::lock_guard<std::mutex> lock(hwnd_cache_mutex_);
-        top_window_cache_[hTop] = &directIt->second;
-        return &directIt->second;
+        top_window_cache_[hTop] = rule;
+        return rule;
     }
 
-    // 2. 读取窗口标题并按 "<ClassName>:<Title>" 或标题规则匹配
+    // 2. Dialog：读取标题，在 dialogs_ 中按 match.title 匹配（页面/无标题容器不命中即透明）
     wchar_t wTitleBuf[512]{};
     ::GetWindowTextW(hTop, wTitleBuf, 512);
-    std::wstring wTitle(wTitleBuf);
-    std::string u8Title = wide_to_utf8(wTitle);
-
-    std::string compositeKey = normClass + ":" + u8Title;
-    auto compIt = windows_.find(compositeKey);
-    if (compIt != windows_.end()) {
+    if (const WindowRule* dlg = match_dialog_by_title(std::wstring_view(wTitleBuf))) {
         std::lock_guard<std::mutex> lock(hwnd_cache_mutex_);
-        top_window_cache_[hTop] = &compIt->second;
-        return &compIt->second;
+        top_window_cache_[hTop] = dlg;
+        return dlg;
     }
 
-    for (const auto& [key, wRule] : windows_) {
-        if (wRule.class_name != normClass) continue;
-        if (!wRule.title_src.empty() && (wRule.title_src == u8Title || wRule.title_dst == wTitle)) {
-            std::lock_guard<std::mutex> lock(hwnd_cache_mutex_);
-            top_window_cache_[hTop] = &wRule;
-            return &wRule;
-        }
-        if (wRule.title_is_regex && !wRule.title_regex_rules.empty()) {
+    return nullptr;
+}
+
+const WindowRule* I18nManager::match_dialog_by_title(std::wstring_view wTitle) const {
+    if (wTitle.empty()) return nullptr;
+    const std::wstring title(wTitle);
+    for (const auto& [key, wRule] : dialogs_) {
+        if (wRule.title_is_regex) {
             for (const auto& rx : wRule.title_regex_rules) {
-                if (SafeRegexMatch(rx.pattern, wTitle)) {
-                    std::lock_guard<std::mutex> lock(hwnd_cache_mutex_);
-                    top_window_cache_[hTop] = &wRule;
+                if (SafeRegexMatch(rx.pattern, title)) {
                     return &wRule;
                 }
             }
+        } else if (!wRule.title_src.empty() && wide_to_utf8(title) == wRule.title_src) {
+            return &wRule;
         }
     }
-
     return nullptr;
 }
 
@@ -2160,29 +2294,18 @@ std::vector<const ControlRule*> I18nManager::compute_control_rules(HWND hWnd) {
     // TabControl，activePage 保持空、activePageHwnd 为空，不做页面过滤（其控件 owner 也均为空）。
     std::string activePage;
     HWND activePageHwnd = nullptr;
-    bool hasTabControl = false;
-    HWND hTabFound = nullptr;
-    for (HWND h = ::GetWindow(hTop, GW_CHILD); h != nullptr;
-         h = ::GetWindow(h, GW_HWNDNEXT)) {
-        if (::GetAncestor(h, GA_PARENT) != hTop) continue;
-        char cls[64]{};
-        if (::GetClassNameA(h, cls, sizeof(cls)) > 0 &&
-            std::strcmp(cls, "SysTabControl32") == 0) {
-            hasTabControl = true;
-            hTabFound = h;
-            break;
-        }
-    }
+    // TabControl 可能位于无标题子容器内，递归全树定位，不依赖“顶层直接子级”位置。
+    HWND hTabFound = find_tab_control_recursive(hTop);
+    const bool hasTabControl = (hTabFound != nullptr);
     // 数据插入瞬间以 TabControl 实时选中为权威活动页，不依赖可能滞后的事后缓存。
     std::string liveName;
-    if (hasTabControl && hTabFound) {
+    if (hasTabControl) {
         int liveSel = static_cast<int>(::SendMessageW(hTabFound, TCM_GETCURSEL, 0, 0));
-        for (const auto& c : winRule->children) {
-            if (c.class_name == "SysTabControl32") {
-                auto nit = c.tab_index_names.find(liveSel);
-                if (nit != c.tab_index_names.end()) liveName = nit->second;
-                break;
-            }
+        // TabControl 数据节点同样可能在容器子层内，递归查找。
+        if (const ControlRule* tabNode =
+                find_control_node_recursive(winRule->children, "SysTabControl32")) {
+            auto nit = tabNode->tab_index_names.find(liveSel);
+            if (nit != tabNode->tab_index_names.end()) liveName = nit->second;
         }
         activePage = liveName;
         activePageHwnd = get_active_page_hwnd(hTabFound);
@@ -2205,12 +2328,18 @@ std::vector<const ControlRule*> I18nManager::compute_control_rules(HWND hWnd) {
         std::string stepClass = normalize_class_name(rawClass);
         int stepCtrlId = ::GetDlgCtrlID(stepHwnd);
 
-        // 页面 HWND 精确校验：仅作用于含 TabControl 的属性表（General Setup）。其 #32770 页面
-        // class/id 全相同，仅靠 owner 软过滤会把非活动页 HWND 张冠李戴。数据插入瞬间以实时
-        // TCM_GETCURSEL 得到的页名为权威：已有锚点的页面按锚点比对；无锚点的新页面（在
-        // WM_INITDIALOG 事后回调之前就同步填充）当场绑定，仅当没有其他存活页面占用该页名时
-        // 才绑定，避免误绑。无 TabControl 的窗口里的 #32770 是普通子对话框，不做此拦截。
-        if (hasTabControl && stepClass == "#32770") {
+        // 页面 HWND 精确校验：class/id 全相同的 #32770 页面，仅靠 owner 软过滤会把非活动页
+        // HWND 张冠李戴。数据插入瞬间以实时 TCM_GETCURSEL 得到的页名为权威：已有锚点的页面按
+        // 锚点比对；无锚点的新页面（WM_INITDIALOG 事后回调之前就同步填充）当场绑定，仅当没有
+        // 其他存活页面占用该页名时才绑定。是否校验由数据决定：仅当前候选层存在“带 tab_page 的
+        // 页面节点”时才拦截；无 tab_page 的 #32770（如无标题容器）是普通结构节点，按 class/id
+        // 常规匹配、不做此校验。
+        const bool candidateHasPage = std::any_of(
+            currentCandidates.begin(), currentCandidates.end(),
+            [](const ControlRule* n) {
+                return n->class_name == "#32770" && !n->active_tab_page.empty();
+            });
+        if (hasTabControl && stepClass == "#32770" && candidateHasPage) {
             bool allow = false;
             {
                 std::lock_guard<std::mutex> lk(active_tab_mutex_);
@@ -2512,28 +2641,13 @@ void I18nManager::refresh_active_tab_page(HWND hParent) {
     const WindowRule* winRule = find_or_bind_window_rule(hTop);
     if (!winRule) return;
 
-    // 运行时 TabControl HWND（按 class 定位，不依赖位置）
-    HWND hTab = nullptr;
-    for (HWND h = ::GetWindow(hTop, GW_CHILD); h != nullptr;
-         h = ::GetWindow(h, GW_HWNDNEXT)) {
-        if (::GetAncestor(h, GA_PARENT) != hTop) continue;
-        char cls[64]{};
-        if (::GetClassNameA(h, cls, sizeof(cls)) > 0 &&
-            std::strcmp(cls, "SysTabControl32") == 0) {
-            hTab = h;
-            break;
-        }
-    }
+    // 运行时 TabControl HWND：递归全树定位（可能位于无标题子容器内），不依赖直接子级位置。
+    HWND hTab = find_tab_control_recursive(hTop);
     if (!hTab) return;
 
-    // TabControl 规则节点（按 class 查）
-    const ControlRule* tabNode = nullptr;
-    for (const auto& c : winRule->children) {
-        if (c.class_name == "SysTabControl32") {
-            tabNode = &c;
-            break;
-        }
-    }
+    // TabControl 规则节点：递归在数据树中查找（同样可能在容器子层内）。
+    const ControlRule* tabNode =
+        find_control_node_recursive(winRule->children, "SysTabControl32");
     if (!tabNode) return;
 
     const int curSel = static_cast<int>(::SendMessageW(hTab, TCM_GETCURSEL, 0, 0));
@@ -2544,12 +2658,17 @@ void I18nManager::refresh_active_tab_page(HWND hParent) {
 
     // 页面身份映射：若本次 refresh 由某个 #32770 页面的 WM_INITDIALOG 触发（hParent 即该页面），
     // 此时 curSel 已指向该页面，直接建立 页面HWND->页名 的可靠锚点，不依赖窗口可见性。
+    // 容器同样是 #32770 且会收 WM_INITDIALOG，但容器标题为空、页面标题为页面名，据此只锚定真实页面。
     bool hParentIsPage = false;
     if (hParent != hTop) {
         char hpc[64]{};
         if (::GetClassNameA(hParent, hpc, sizeof(hpc)) > 0 &&
             std::strcmp(hpc, "#32770") == 0) {
-            hParentIsPage = true;
+            wchar_t wParentTitle[256]{};
+            if (::GetWindowTextW(hParent, wParentTitle, 256) > 0 &&
+                wParentTitle[0] != L'\0') {
+                hParentIsPage = true;
+            }
         }
     }
 
@@ -2559,20 +2678,8 @@ void I18nManager::refresh_active_tab_page(HWND hParent) {
         page_hwnd_to_name_[hParent] = nameIt->second;
     }
 
-    // 活动页 HWND 由页面映射按目标页名反查，而非可见性猜测。
-    HWND activeHwnd = nullptr;
-    for (HWND pg = ::GetWindow(hTop, GW_CHILD); pg != nullptr;
-         pg = ::GetWindow(pg, GW_HWNDNEXT)) {
-        if (::GetAncestor(pg, GA_PARENT) != hTop) continue;
-        char pc[64]{};
-        if (::GetClassNameA(pg, pc, sizeof(pc)) > 0 && std::strcmp(pc, "#32770") == 0) {
-            auto mit = page_hwnd_to_name_.find(pg);
-            if (mit != page_hwnd_to_name_.end() && mit->second == nameIt->second) {
-                activeHwnd = pg;
-                break;
-            }
-        }
-    }
+    // 活动页 HWND 由页面映射按目标页名递归反查（页面在容器子层），而非可见性猜测。
+    HWND activeHwnd = find_page_hwnd_by_name(hTop, page_hwnd_to_name_, nameIt->second);
     if (activeHwnd) {
         active_page_hwnd_[hTab] = activeHwnd;
     } else {
@@ -2650,14 +2757,18 @@ bool I18nManager::supports_caption_access_keys(std::string_view normClass) noexc
 }
 
 bool I18nManager::supports_widen(std::string_view normClass) noexcept {
-    // 允许标准文本控件与编辑框调整宽度（加宽或收窄）；GroupBox 的 Win32 类名同样是 "Button"。
+    // 允许标准文本控件、编辑框与组合框调整宽度（加宽或收窄）；GroupBox 的 Win32 类名同样是 "Button"。
+    // ComboBox 是独立 HWND，SetWindowPos 调宽时其内嵌 edit 与下拉按钮自适应。
     // 集合封闭，与 supports_move 同范围，未知类不调整。
-    return normClass == "Button" || normClass == "Static" || normClass == "Edit";
+    return normClass == "Button" || normClass == "Static" ||
+           normClass == "Edit" || normClass == "ComboBox";
 }
 
 bool I18nManager::supports_move(std::string_view normClass) noexcept {
-    // 整体平移白名单与 widen 一致；GroupBox 同为 "Button"。集合封闭。
-    return normClass == "Button" || normClass == "Static" || normClass == "Edit";
+    // 整体平移白名单与 widen 一致；GroupBox 同为 "Button"，ComboBox 移动时其内嵌 edit 与下拉按钮整体跟随。
+    // 集合封闭。
+    return normClass == "Button" || normClass == "Static" ||
+           normClass == "Edit" || normClass == "ComboBox";
 }
 
 bool I18nManager::has_mnemonic_amp(std::wstring_view text) noexcept {
