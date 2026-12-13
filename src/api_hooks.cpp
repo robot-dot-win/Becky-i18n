@@ -21,6 +21,7 @@
 
 #include <MinHook.h>
 #include <commctrl.h>
+#include <intrin.h>
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
@@ -56,6 +57,11 @@ using PFN_SendDlgItemMessageW = LRESULT(WINAPI*)(HWND, int, UINT, WPARAM, LPARAM
 using PFN_ExtTextOutW = BOOL(WINAPI*)(HDC, int, int, UINT, const RECT*, LPCWSTR, UINT, const INT*);
 // 邮件内容面板底部自绘页签条 (AfxWnd, ctrl_id: 12562) 测量与绘制路径：宿主统一调用 DrawTextA
 using PFN_DrawTextA   = int (WINAPI*)(HDC, LPCSTR, int, LPRECT, UINT);
+// 自绘固定文本（Headlines hint 等）：宿主以 DrawTextW 绘制
+using PFN_DrawTextW   = int (WINAPI*)(HDC, LPCWSTR, int, LPRECT, UINT);
+// 消息框：API 边界、窗口创建前替换标题/正文
+using PFN_MessageBoxA = int (WINAPI*)(HWND, LPCSTR, LPCSTR, UINT);
+using PFN_MessageBoxW = int (WINAPI*)(HWND, LPCWSTR, LPCWSTR, UINT);
 
 PFN_SetWindowTextA   fpOrigSetWindowTextA   = nullptr;
 PFN_SetDlgItemTextA  fpOrigSetDlgItemTextA  = nullptr;
@@ -75,6 +81,9 @@ PFN_SendDlgItemMessageW fpOrigSendDlgItemMessageW = nullptr;
 
 PFN_ExtTextOutW fpOrigExtTextOutW = nullptr;
 PFN_DrawTextA   fpOrigDrawTextA   = nullptr;
+PFN_DrawTextW   fpOrigDrawTextW   = nullptr;
+PFN_MessageBoxA fpOrigMessageBoxA = nullptr;
+PFN_MessageBoxW fpOrigMessageBoxW = nullptr;
 
 struct HeaderItemTranslation {
     std::wstring text;
@@ -479,6 +488,31 @@ inline bool IsTooltipControl(HWND hWnd) noexcept {
     return _stricmp(cls, "tooltips_class32") == 0;
 }
 
+// 自绘固定文本（如 Headlines hint）：按文本精确查 draw_texts 全局表，命中改绘译文，其余直通。
+// g_inDrawTextDetour 为 true 时是 DrawTextA 各翻译路径内部的 DrawTextW 输出，跳过避免重复处理。
+// 测量(DT_CALCRECT)阶段保持原文：tooltip 窗口宽度由测量驱动，若在此换成更窄的中文，宿主会缩窄
+// 窗口并按新宽度截断绘制文本，截断文本反而查不到译文。故框按英文留宽，仅实际绘制时译中文。
+int WINAPI DetourDrawTextW(HDC hdc, LPCWSTR lpchText, int cchText, LPRECT lprc, UINT format) {
+    try {
+        if (!g_inDrawTextDetour && !(format & DT_CALCRECT) &&
+            is_valid_user_mode_ptr(reinterpret_cast<LPARAM>(lpchText))) {
+            std::wstring w;
+            if (cchText < 0) w = lpchText;
+            else if (cchText > 0 && cchText < 1024) w.assign(lpchText, static_cast<size_t>(cchText));
+            if (!w.empty()) {
+                if (auto trans = I18nManager::instance().translate_draw_text(
+                        I18nManager::wide_to_utf8(w.c_str()))) {
+                    return fpOrigDrawTextW(hdc, trans->c_str(),
+                                          static_cast<int>(trans->size()), lprc, format);
+                }
+            }
+        }
+    } catch (...) {
+        BKI_LOG_ERROR("unhandled exception in DrawTextW detour, fallback");
+    }
+    return fpOrigDrawTextW(hdc, lpchText, cchText, lprc, format);
+}
+
 // SendMessageA 入口快速白名单
 inline bool IsInterceptedMessageA(UINT msg) noexcept {
     switch (msg) {
@@ -540,13 +574,15 @@ std::optional<LRESULT> TryTranslateControlMessageA(HWND hWnd, UINT Msg, WPARAM w
         case WM_SETTEXT: {
             HWND hTop = ::GetAncestor(hWnd, GA_ROOT);
             if (hWnd == hTop) {
-                const auto* winRule = I18nManager::instance().find_or_bind_window_rule(hTop);
-                if (!winRule || !winRule->translate_title) break;
-
                 const char* lpStr = reinterpret_cast<const char*>(lParam);
                 if (!lpStr || lpStr[0] == '\0') break;
 
+                // 用即将设置的新标题作为候选，动态标题在设置瞬间即可确定性绑定，不依赖后续消息
                 std::wstring wTitle = I18nManager::ansi_to_wide(lpStr);
+                const auto* winRule =
+                    I18nManager::instance().find_or_bind_window_rule(hTop, &wTitle);
+                if (!winRule || !winRule->has_title_translation) break;
+
                 if (auto trans = I18nManager::instance().translate_window_title(*winRule, wTitle)) {
                     ScopedHookGuard guard;
                     return ::SendMessageW(hWnd, WM_SETTEXT, wParam, reinterpret_cast<LPARAM>(trans->c_str()));
@@ -971,11 +1007,13 @@ std::optional<LRESULT> TryTranslateControlMessageW(HWND hWnd, UINT Msg, WPARAM w
     // 严格限定 hWnd==GA_ROOT 顶级窗口本身；Button/Static 等子控件 caption 的 W 通道仍沿用
     // #131 边界（仅服务下方 IsTranslatableEdit），不在此做任何 caption 加工。
     if (Msg == WM_SETTEXT && hWnd == ::GetAncestor(hWnd, GA_ROOT)) {
-        const auto* winRule = I18nManager::instance().find_or_bind_window_rule(hWnd);
-        if (winRule && winRule->translate_title) {
-            const wchar_t* lpTitle = reinterpret_cast<const wchar_t*>(lParam);
-            if (lpTitle && lpTitle[0] != L'\0') {
-                std::wstring wTitle(lpTitle);
+        const wchar_t* lpTitle = reinterpret_cast<const wchar_t*>(lParam);
+        if (lpTitle && lpTitle[0] != L'\0') {
+            std::wstring wTitle(lpTitle);
+            // 用即将设置的新标题作为候选，动态标题在设置瞬间即可确定性绑定，不依赖后续消息
+            const auto* winRule =
+                I18nManager::instance().find_or_bind_window_rule(hWnd, &wTitle);
+            if (winRule && winRule->has_title_translation) {
                 if (auto transTitle =
                         I18nManager::instance().translate_window_title(*winRule, wTitle)) {
                     ScopedHookGuard guard;
@@ -1055,6 +1093,69 @@ BOOL WINAPI DetourSetWindowTextA(HWND hWnd, LPCSTR lpString) {
     } catch (...) {
         BKI_LOG_ERROR("unhandled exception in SetWindowTextA detour, fallback");
         return fpOrigSetWindowTextA(hWnd, lpString);
+    }
+}
+
+int WINAPI DetourMessageBoxW(HWND hWnd, LPCWSTR lpText, LPCWSTR lpCaption, UINT uType) {
+    try {
+        if (lpText && !ScopedHookGuard::in_hook() && I18nManager::instance().is_active()) {
+            std::wstring inMsg(lpText);
+            std::wstring inTitle;
+            const std::wstring* pInTitle = nullptr;
+            if (lpCaption) {
+                inTitle = lpCaption;
+                pInTitle = &inTitle;
+            }
+            std::optional<std::wstring> outMsg, outTitle;
+            if (I18nManager::instance().translate_message_box(
+                    inMsg, pInTitle, outMsg, outTitle)) {
+                ScopedHookGuard guard;
+                LPCWSTR pText = outMsg ? outMsg->c_str() : lpText;
+                LPCWSTR pCap = lpCaption;
+                if (outTitle) pCap = outTitle->c_str();
+                return fpOrigMessageBoxW(hWnd, pText, pCap, uType);
+            }
+        }
+        return fpOrigMessageBoxW(hWnd, lpText, lpCaption, uType);
+    } catch (...) {
+        BKI_LOG_ERROR("unhandled exception in MessageBoxW detour, fallback");
+        return fpOrigMessageBoxW(hWnd, lpText, lpCaption, uType);
+    }
+}
+
+int WINAPI DetourMessageBoxA(HWND hWnd, LPCSTR lpText, LPCSTR lpCaption, UINT uType) {
+    try {
+        if (lpText && !ScopedHookGuard::in_hook() && I18nManager::instance().is_active()) {
+            std::wstring inMsg = I18nManager::ansi_to_wide(lpText);
+            std::wstring inTitle;
+            const std::wstring* pInTitle = nullptr;
+            if (lpCaption) {
+                inTitle = I18nManager::ansi_to_wide(lpCaption);
+                pInTitle = &inTitle;
+            }
+            std::optional<std::wstring> outMsg, outTitle;
+            if (I18nManager::instance().translate_message_box(
+                    inMsg, pInTitle, outMsg, outTitle)) {
+                ScopedHookGuard guard;
+                std::string outA;
+                LPCSTR pText = lpText;
+                if (outMsg) {
+                    outA = I18nManager::wide_to_ansi(*outMsg);
+                    pText = outA.c_str();
+                }
+                std::string outTitleA;
+                LPCSTR pCap = lpCaption;
+                if (outTitle) {
+                    outTitleA = I18nManager::wide_to_ansi(*outTitle);
+                    pCap = outTitleA.c_str();
+                }
+                return fpOrigMessageBoxA(hWnd, pText, pCap, uType);
+            }
+        }
+        return fpOrigMessageBoxA(hWnd, lpText, lpCaption, uType);
+    } catch (...) {
+        BKI_LOG_ERROR("unhandled exception in MessageBoxA detour, fallback");
+        return fpOrigMessageBoxA(hWnd, lpText, lpCaption, uType);
     }
 }
 
@@ -1335,6 +1436,28 @@ BOOL WINAPI DetourExtTextOutW(HDC hdc, int x, int y, UINT options, const RECT* l
 
 int WINAPI DetourDrawTextA(HDC hdc, LPCSTR lpchText, int cchText, LPRECT lprc, UINT format) {
     try {
+        // 自绘固定文本（如 Headlines 灰体占位）：ANSI 转 UTF-8 后精确查 draw_texts 表，
+        // 命中用 DrawTextW 输出译文；测量(DT_CALCRECT)与绘制两次调用均命中，保证尺寸一致。
+        if (!g_inDrawTextDetour && !(format & DT_MODIFYSTRING) &&
+            is_valid_user_mode_ptr(reinterpret_cast<LPARAM>(lpchText))) {
+            std::string atext;
+            if (cchText < 0) {
+                atext = lpchText;
+            } else if (cchText > 0 && cchText < 512) {
+                atext.assign(lpchText, static_cast<size_t>(cchText));
+            }
+            if (!atext.empty()) {
+                if (auto trans = I18nManager::instance().translate_draw_text(
+                        I18nManager::ansi_to_utf8(atext))) {
+                    g_inDrawTextDetour = true;
+                    const int dtRet = ::DrawTextW(hdc, trans->c_str(),
+                                                 static_cast<int>(trans->size()), lprc, format);
+                    g_inDrawTextDetour = false;
+                    return dtRet;
+                }
+            }
+        }
+
         if (!g_inDrawTextDetour && !(format & DT_MODIFYSTRING) &&
             g_hSubclassedMailTab != nullptr &&
             is_valid_user_mode_ptr(reinterpret_cast<LPARAM>(lpchText)) &&
@@ -1530,6 +1653,13 @@ bool ApiHooks::install() {
     MH_CreateHookApi(L"gdi32.dll",  "ExtTextOutW", &DetourExtTextOutW, reinterpret_cast<LPVOID*>(&fpOrigExtTextOutW));
     // 邮件内容面板底部自绘页签条 (AfxWnd, ctrl_id: 12562) 测量与绘制拦截
     MH_CreateHookApi(L"user32.dll", "DrawTextA",   &DetourDrawTextA,   reinterpret_cast<LPVOID*>(&fpOrigDrawTextA));
+
+    // 自绘固定文本（Headlines hint 等）：DrawTextW 拦截，按文本精确查 draw_texts 表
+    MH_CreateHookApi(L"user32.dll", "DrawTextW", &DetourDrawTextW, reinterpret_cast<LPVOID*>(&fpOrigDrawTextW));
+
+    // 消息框：API 边界替换标题/正文，窗口创建前完成、无闪烁
+    MH_CreateHookApi(L"user32.dll", "MessageBoxA", &DetourMessageBoxA, reinterpret_cast<LPVOID*>(&fpOrigMessageBoxA));
+    MH_CreateHookApi(L"user32.dll", "MessageBoxW", &DetourMessageBoxW, reinterpret_cast<LPVOID*>(&fpOrigMessageBoxW));
 
     return (MH_EnableHook(MH_ALL_HOOKS) == MH_OK);
 }

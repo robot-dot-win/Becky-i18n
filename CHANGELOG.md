@@ -5,6 +5,58 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-13
+
+### Program
+
+#### Added
+
+- Message box localization implemented.
+- Localization support for the List Of Templates dialog and the Add to
+  Address Book dialog.
+
+#### Changed
+
+- The UI Language picker is now data-driven and previews the selected
+  language in real time.
+- The parent locator accepts an array with OR semantics, matching when
+  any listed parent occurs in the ancestor chain; the single-string
+  form remains supported.
+- The maximum number of array elements is raised from 256 to 512.
+
+#### Fixed
+
+- Tree-view tooltips no longer reuse a menu-command translation; the
+  native behavior of showing the full node text only when it is
+  truncated is preserved.
+- Static-item trees skip window subclassing, isolating the global tree
+  subclass singleton so the resident folder tree keeps its original
+  window procedure.
+
+### Language packs
+
+#### Format changes
+
+- Window and dialog title matching is rebuilt as arrays with locating
+  (match) and translation (translate) decoupled. Windows bind by class
+  name and mark title entries match=false; dialogs locate by title and
+  mark them match=true. Parent and signature fields are added for
+  stable dialog locating.
+- The indent command (cmd_id 10000) adds an uppercase "UnIndent" rule
+  alongside the existing one.
+
+#### Data changes
+
+- Added translations for the inline HTML editor toolbar.
+- Added translations for the following dialogs: Add to Address Book,
+  Address Group, Choosing an Address Group, Find / Mail Query,
+  Headlines Search, List Of Templates, and UI Language.
+- Added translations for several message boxes.
+- Adjusted a number of existing translations.
+- The English master adds the Scheduled Date column in the main list
+  (other languages unchanged) and removes a duplicate dynamic-text
+  prefix.
+
 ## [1.0.0-rc.7] - 2026-12-08
 
 ### Program
@@ -199,6 +251,7 @@ First public pre-release.
 - Static CRT linkage and an embedded Windows version resource, so the
   distributed DLL depends only on Windows system libraries.
 
+[1.0.0]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.7...v1.0.0
 [1.0.0-rc.7]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.6...v1.0.0-rc.7
 [1.0.0-rc.6]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.5...v1.0.0-rc.6
 [1.0.0-rc.5]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.4...v1.0.0-rc.5

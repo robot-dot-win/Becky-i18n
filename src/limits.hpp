@@ -43,7 +43,7 @@ inline constexpr std::size_t kMaxRegexPatternBytes = 256;
 inline constexpr std::size_t kMaxRegexInputChars = 1024;
 
 // 单个数组允许的最大元素数（rules/texts/children/buttons/commands 等）
-inline constexpr std::size_t kMaxArrayElements = 256;
+inline constexpr std::size_t kMaxArrayElements = 512;
 
 // 运行时 ComboBox 实际条目数上限。字体下拉随机器安装的字体数量可达数百项，
 // 与数据侧 kMaxArrayElements（只约束语言包内数组）不同；此限额仅用于防御异常控件返回值，

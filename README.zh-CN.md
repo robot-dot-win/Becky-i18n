@@ -6,12 +6,7 @@
 
 **Becky! Internet Mail 非侵入式多语言国际化（i18n）与本地化插件**
 
-[![Release: Pre-release](https://img.shields.io/badge/Release-Pre--release-orange.svg)](https://github.com/robot-dot-win/Becky-i18n/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
-[![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
-[![Sponsor](https://img.shields.io/badge/Sponsor-555555?style=flat-square&logo=githubsponsors)](https://github.com/sponsors/robot-dot-win)
-[![Patron](https://img.shields.io/badge/❤%EF%B8%8F-Patron-8b2635?style=flat-square)](patron/PATRON.zh-CN.md)
+[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Win32%20\(x86\)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm) [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20) [![Sponsor](https://img.shields.io/badge/Sponsor-555555?style=flat-square&logo=githubsponsors)](https://github.com/sponsors/robot-dot-win) [![Patron](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F-Patron-8b2635?style=flat-square)](patron/PATRON.zh-CN.md)
 
 </div>
 
@@ -23,7 +18,7 @@
 
 ### 宿主软件：Becky! Internet Mail
 
-由 **RimArts, Inc.** 开发的 [**Becky! Internet Mail**](https://www.rimarts.jp/becky.htm) 是 Windows 平台上一款极具传奇色彩的经典邮件客户端，历经三十多年持续演进，至今依然深受全球资深用户青睐：
+由 **RimArts, Inc.** 开发的 **[Becky! Internet Mail](https://www.rimarts.jp/becky.htm)** 是 Windows 平台上一款极具传奇色彩的经典邮件客户端，历经三十多年持续演进，至今依然深受全球资深用户青睐：
 
 * **历经时间检验，持续维护演进**：三十余载久经考验的可靠性，完美兼容最新版本的 Windows 系统。
 * **纯正 Windows 原生应用**：基于原生 Win32/MFC 构建，拒绝臃肿的 Web 框架套壳。
@@ -39,15 +34,15 @@ Becky! 内部采用 **ANSI MBCS 编码**，界面字符串全部硬编码在可�
 
 1. **零二进制修改**：严格遵循官方插件机制，以进程内插件（`locale.dll`）形式运行，让你始终使用原汁原味的官方原版 `B2.exe`。
 2. **100% 数据驱动**：新增语种或润色译文只需编辑人类可读的 UTF-8 `.json` 语言文件，无需重新编译代码。
-3. **深度界面覆盖**：不仅支持标准菜单、对话框与常规控件，还覆盖复杂的自绘菜单（`ETO_GLYPH_INDEX`）、双缓冲自绘 MIME 页签条（`AfxWnd`）、动态状态栏分格、列表视图单元格内容（`column_data`）以及自绘 GDI 文本（`dynamic_data`），并支持按控件微调几何尺寸与位置（`widen_by` / `move_by`），防止译文被截断。
+3. **深度界面覆盖**：不仅支持标准菜单、工具栏、对话框、常规控件与系统消息框（`message_boxes`），还覆盖复杂的自绘菜单（`ETO_GLYPH_INDEX`）、双缓冲自绘 MIME 页签条（`AfxWnd`）、动态状态栏分格、列表视图单元格内容（`column_data`）、控件自绘固定文本（`draw_texts`）以及自绘 GDI 文本（`dynamic_data`），并支持按控件微调几何尺寸与位置（`widen_by` / `move_by`），防止译文被截断。
 
 ---
 
 ## 项目进度与路线图
 
-核心翻译引擎、内存安全防护、菜单系统、主窗口、撰写窗口（邮件与模板）、地址簿窗口、常规设置对话框（全部 12 个标签页）、邮箱设置对话框（全部 5 个标签页）、界面语言选择对话框以及 20 个国际语种语言包均已开发并测试完毕。
+**v1.0.0** 是本项目的首个正式稳定版。核心翻译引擎、内存安全防护、界面语言选择对话框、菜单系统、三个常驻主窗口、九个核心对话框、一批系统消息框以及 20 个国际语种语言包均已开发并测试完毕。
 
-### 已完成内容
+### v1.0.0 已完成内容
 
 * ✅ **主窗口（Main Window）**：
   * 系统文件夹目录树及动态根节点。
@@ -55,23 +50,29 @@ Becky! 内部采用 **ANSI MBCS 编码**，界面字符串全部硬编码在可�
   * 邮件预览区信头标签与待办任务（Agent/Task）控制栏。
   * 邮件内容底部自绘 MIME 页签条。
   * 底部状态栏动态分格信息。
-  * **任务视图（Tasks View）**相关 UI 元素。
-* ✅ **菜单系统与界面语言选择对话框**：
+  * 任务视图（Tasks View）相关 UI 元素。
+* ✅ **菜单系统与工具栏（Menu System & Toolbars）**：
   * 主窗口、撰写窗口（Compose）与地址簿（Address Book）的顶层及多级弹出菜单树。
   * 全局命令池：覆盖固定命令、多变体命令、动态 ID 区间、工具栏悬停提示与状态栏帮助说明。
-  * 邮件头字段自绘弹出菜单。
-  * 模态**界面语言选择对话框（UI Language Picker Dialog）**。
+  * 邮件头字段自绘弹出菜单与撰写窗口优先级自绘菜单。
 * ✅ **撰写邮件窗口（Compose Window）**：
-  * 6 种撰写窗口内的标准控件与按钮标签及相关工具提示。
+  * 撰写（Compose）、回复（Reply）、转发（Forward）、模板（Template）模式下的标准控件、按钮标签及相关工具提示。
   * 窗口标题的数据驱动正则翻译。
+  * **内联 HTML 编辑器工具栏**命令及状态栏提示。
 * ✅ **地址簿窗口（Address Book Window）**：
   * 工具栏按钮常驻面文字。
   * 按钮、列表、下拉框与列表视图表头。
   * 底部状态栏分格。
-* ✅ **常规设置对话框（General Setup Dialog）**：
-  * 全部 **12 个首选项标签页**及其子控件的完整本地化。
-* ✅ **邮箱设置对话框（Mailbox Setup Dialog）**：
-  * 全部 **5 个配置标签页**及其子控件的完整本地化。
+* ✅ **对话框（共 9 个对话框）**：
+  * **常规设置（General Setup）**：全部 **12 个首选项标签页**及其子控件的完整本地化。
+  * **邮箱设置（Mailbox Setup）**：全部 **5 个配置标签页**及其子控件的完整本地化。
+  * **查找 / 邮件查询（Find / Mail Query）**：搜索选项、筛选条件、结果列表表头与动态标题。
+  * **标题检索（Headlines Search）**：自绘占位提示文字与悬停提示。
+  * **加入地址簿（Add to Address Book）**、**地址组（Address Group）** 与 **选择地址组（Choosing an Address Group）**：全部标签页、vCard 属性、搜索控件及分组对话框。
+  * **模板列表（List Of Templates）**：模板树分类与预览控件。
+  * **界面语言选择对话框（UI Language Picker）**：数据驱动的模态对话框，支持所选语言的**实时预览**。
+* ✅ **消息框（Message Boxes）**：
+  * 一批常用确认与警告提示消息框。
 * ✅ **20 种国际语言数据文件（`locale/*.json`）**：
   * `en_US.json` — 英语（English，基线模板）
   * `de_DE.json` — 德语（Deutsch）
@@ -96,9 +97,9 @@ Becky! 内部采用 **ANSI MBCS 编码**，界面字符串全部硬编码在可�
 
 ### 后续计划（To-Do）
 
-* [ ] **其余对话框与界面元素**：对话框（模板列表、任务管理器、邮件列表管理器、邮件查询等）及各类提示消息框。
-* [ ] **帮助文档（Help Documentation）**：本地化用户手册与上下文帮助文档。
-* [ ] **更多国际语言数据文件**：持续扩充社区贡献的新语种并完善现有译文。
+* \[ \] **其余对话框与消息框**：更多对话框（如“新到邮件”列表、邮件属性、任务管理器等）及更多系统消息框。
+* \[ \] **帮助文档（Help Documentation）**：本地化用户手册与上下文帮助文档。
+* \[ \] **更多国际语言数据文件**：持续扩充社区贡献的新语种并完善现有译文。
 
 ---
 
@@ -150,12 +151,12 @@ PlugIns\
 
 ### 3. 切换界面语言
 
-1. 点击顶部菜单栏的 **Tools → UI Language**（或 **工具 → 界面语言**），在弹出的对话框中选择你希望使用的语言。
-2. **重启 Becky!** 使新语言生效。
+1. 点击顶部菜单栏的 **Tools → UI Language**（或 **工具 → 界面语言**）打开语言选择对话框，选择你希望使用的语言。切换选项时，对话框会**实时预览**所选语言的效果。
+2. 点击 **OK（确定）** 并**重启 Becky!**，使新语言在整个应用程序中生效。
    * *技术说明*：点击 **OK** 后，插件会将所选语言标识（如 `zh_CN`）保存在 Windows 注册表 `HKEY_CURRENT_USER\Software\RimArts\B2\Settings` 下的 `Locale` 键值中（`REG_SZ` 类型，默认值为 `en_US`）。为确保界面状态绝对干净稳定，`Becky-i18n` 采用启动时一次性初始化翻译的策略，不在运行中途强行热替换已创建的窗口句柄。
 
-> **⚠️ 关于 Windows 非 Unicode 程序语言（系统区域设置）的重要提示（若菜单或目录树显示为 `"?"`）**：
-> 由于 Becky!（`B2.exe`）内部是 ANSI/MBCS 应用程序，部分原生 Win32/MFC 控件依赖当前 Windows 的**非 Unicode 程序的语言**（即系统 ANSI 代码页）。切换语言后，如果你发现菜单或左侧文件夹树变成问号（`"?"`）：
+> **⚠️ 关于 Windows 非 Unicode 程序语言（系统区域设置）的重要提示（若菜单或目录树显示为 `"?"`）**： 由于 Becky!（`B2.exe`）内部是 ANSI/MBCS 应用程序，部分原生 Win32/MFC 控件依赖当前 Windows 的**非 Unicode 程序的语言**（即系统 ANSI 代码页）。切换语言后，如果你发现菜单或左侧文件夹树变成问号（`"?"`）：
+>
 > 1. 打开 Windows **控制面板 → 区域 → 管理** 选项卡。
 > 2. 点击 **更改系统区域设置...**，选择与你所选界面语言相匹配的区域/语言。
 > 3. 重启计算机即可正常显示。
@@ -164,9 +165,9 @@ PlugIns\
 
 ## 语言包编写规范（面向语言翻译贡献者）
 
-为 Becky! 添加一门新语言或润色现有译文**不需要任何编程基础**。你只需复制 `PlugIns\locale\` 目录下的 `en_US.json`，重命名为目标语言代码（如 `cs_CZ.json`），然后编辑该 UTF-8 JSON 文件即可。
+为 Becky! 添加一门新语言或润色现有译文**不需要任何编程基础**。你只需复制 `PlugIns\locale\` 目录下的 `en_US.json`，重命名为目标语言代码（如 `cs_CZ.json`），然后编辑该 UTF-8 JSON 文件即可。语言文件中省略或未命中的任何界面元素都会自动保留英文原文。
 
-完整的语言包数据结构说明——包括文件命名、内联注释（`__COMMENT__`）、元数据与快捷键助记符（`&`）契约、菜单池、三类顶层界面节点（`windows`、`dialogs`、`message_boxes`）、嵌套容器层级、列表视图单元格翻译（`column_data`）、自绘 GDI 文本规则（`dynamic_data`）、控件几何微调（`widen_by` / `move_by`）以及运行期安全限额——请参阅专门的手册文档：
+完整的语言包数据结构说明——包括文件命名、内联注释（`__COMMENT__`）、元数据与快捷键助记符（`&`）契约、菜单池（`menus`）、三类顶层界面分区（`windows`、`dialogs`、`message_boxes`）、定位与翻译解耦的标题规则（`match.title`）、对话框定位器（`parent` 与结构指纹 `signature`）、控件文本规则（`texts`、`draw_texts`、`items`、`column_data`、`dynamic_data`）、控件几何微调（`widen_by` / `move_by`）以及运行期安全限额——请参阅专门的手册文档：
 
 👉 **[语言包编写规范（`manual/LANG_PACK.zh-CN.md`）](manual/LANG_PACK.zh-CN.md)**
 
@@ -179,13 +180,15 @@ PlugIns\
 由于 Becky! 将界面字符串硬编码在二进制中，且混合使用了标准 Win32 控件、MFC 视图以及自定义 GDI 自绘表面，`locale.dll` 采用了非侵入式双通道互补拦截架构：
 
 1. **SDK 回调、WinEvent 钩子与窗口子类化（`UiTranslator`）**：
-   * 挂载 Becky! 导出的 `BKC_On*` 生命周期回调，并安装同线程 `WINEVENT_OUTOFCONTEXT` 的 `SetWinEventHook`（`EVENT_OBJECT_CREATE`），在不内联挂钩对话框创建 API 的前提下绑定顶层窗口与对话框。
-   * 递归遍历窗口与对话框的 HWND 树并对目标窗口过程进行子类化（Subclassing），实时拦截通知消息，翻译标准控件与列表视图单元格，并按需应用控件几何微调。
-   * 对无标识符控件进行一致匹配，同时保持 Windows 标准对话框按钮（ID `1..11`）及承载内部标识符的控件不被修改。
+   * 挂载 Becky! 导出的 `BKC_On*` 生命周期回调，并安装同线程 `WINEVENT_OUTOFCONTEXT` 的 `SetWinEventHook`（`EVENT_OBJECT_CREATE`），在不内联挂钩对话框创建 API 的前提下绑定常驻主窗口与模态对话框。
+   * 通过定位与翻译解耦的 `match.title` 规则、可选的 `parent` 祖先窗口匹配（单类名字符串或 OR 语义数组）以及结构指纹 `signature`，稳定可靠地识别目标对话框。
+   * 递归遍历窗口与对话框的 HWND 树并对目标窗口过程进行子类化（Subclassing），实时拦截通知消息，翻译标准控件与列表视图单元格，并按需应用控件几何微调；同时跳过静态条目树的子类化，确保常驻文件夹树保持隔离不受干扰。
+   * 对无标识符控件（`65535` / `-1`）进行一致匹配，同时保持 Windows 标准对话框按钮（ID `1..11`）及承载内部标识符的控件不被修改。
 2. **窄范围 Win32/GDI API 钩子（基于 MinHook 的 `ApiHooks`）**：
-   * 自绘邮件头弹出菜单拦截（`ExtTextOutW` + 增强图元文件 `EMF` 离屏预重放）。
-   * 自绘 MIME 页签条拦截；同一 `DrawTextA` 通道还负责翻译无独立句柄的自绘 GDI 文本及自绘虚拟列表视图单元格。
-   * 未命中路径零开销直通与内存安全防护：所有钩子与回调中解引用的指针均经过用户态地址范围校验与 SEH 内存可读性探针保护，确保任何异常绝不逃逸至宿主进程 `B2.exe`。
+   * 自绘邮件头弹出菜单拦截（`ExtTextOutW` + 增强图元文件 `EMF` 离屏预重放）与撰写窗口优先级自绘菜单拦截（`ETO_GLYPH_INDEX`）。
+   * 自绘 MIME 页签条拦截；同一 `DrawTextA` / `DrawTextW` 通道还负责翻译控件自绘固定文本（`draw_texts`）、无独立句柄的自绘 GDI 文本（`dynamic_data`）以及自绘虚拟列表视图单元格。
+   * 系统消息框拦截（`message_boxes`），支持按标题分组的精确匹配与正则正文翻译。
+   * 未命中路径零开销直通与内存安全防护：未命中任何规则的调用均以近零开销直通放行。所有钩子与回调中解引用的指针均经过用户态地址范围校验与 SEH 内存可读性探针保护，确保任何异常绝不逃逸至宿主进程 `B2.exe`。
 
 ### 2. 开发环境与第三方依赖
 
@@ -262,14 +265,14 @@ cmake --build build --config Release
 
 #### 可选：在 DLL 版本资源中追加预发布后缀
 
-配置阶段可通过 `-DBECKY_VERSION_SUFFIX=<标识>` 在生成的 DLL 文件版本与 `version.hpp` 中追加 SemVer 预发布后缀；主版本号来自顶层 `project(... VERSION ...)`：
+正式发布构建（如 `1.0.0`）将 `BECKY_VERSION_SUFFIX` 留空，主/次/修订版本号直接来自顶层 `project(... VERSION ...)`。如需构建预发布版本，可在配置阶段传入 `-DBECKY_VERSION_SUFFIX=<标识>`，在生成的 DLL 文件版本与 `version.hpp` 中追加 SemVer 预发布后缀（在 PowerShell 中，当参数值包含点号时请用双引号包裹）：
 
 ```powershell
-cmake -S . -B build -A Win32 -DBECKY_VERSION_SUFFIX=rc.7
+cmake -S . -B build -A Win32 "-DBECKY_VERSION_SUFFIX=rc.1"
 cmake --build build --config Release
 ```
 
-上例生成的完整版本标识为 `1.0.0-rc.7`；正式发布构建通常将该选项留空。
+上例生成的完整版本标识为 `1.0.0-rc.1`，并会置位 `VS_FF_PRERELEASE` 标志。
 
 ---
 
@@ -295,7 +298,7 @@ cmake --build build --config Release
 
 ## 赞赏与支持
 
-🙏您的赞赏与支持将直接化作推进本项目的动力：[![Patron](https://img.shields.io/badge/❤%EF%B8%8F-Patron-8b2635?style=flat-square)](patron/PATRON.zh-CN.md)
+🙏您的赞赏与支持将直接化作推进本项目的动力：[![Patron](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F-Patron-8b2635?style=flat-square)](patron/PATRON.zh-CN.md)
 
 ---
 

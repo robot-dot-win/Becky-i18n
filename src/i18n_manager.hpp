@@ -196,6 +196,10 @@ struct ControlRule {
     // （宿主常把该容器标为 translate=false，仅通过 children 翻译真实子控件）。
     std::vector<CompiledRegexRule> dynamic_data;
 
+    // 控件自绘的固定运行期文本（JSON draw_texts，src/dst 精确匹配）：如 Edit 的灰体占位与
+    // 悬停 hint。加载时汇总进全局 draw_text_by_src_，绘制拦截按文本精确查表，不依赖绘制 DC 归属。
+    std::vector<TextPair> draw_texts;
+
     // SysHeader32 列名映射 (src_utf8 -> dst_wide)
     std::unordered_map<std::string, std::wstring> header_columns;
 
@@ -246,6 +250,25 @@ enum class WindowKind {
     Dialog
 };
 
+// 对话框子控件指纹条目（match.signature）：仅含稳定结构特征，不含任何文本
+struct SignatureEntry {
+    std::string class_name;  // 归一化类名
+    int ctrl_id{0};
+};
+
+// 标题规则条目（match.title 数组中的一个元素）：定位与翻译解耦。
+// use_in_match（数据键 match）决定是否参与窗口定位；translate 决定是否输出标题译文。
+struct TitleRule {
+    bool use_in_match{true};
+    bool translate{true};
+    bool is_regex{false};
+    // exact 模式：src 全等 -> dst
+    std::string src;
+    std::wstring dst;
+    // regex 模式：pattern 匹配并按 replace（含捕获组）替换
+    std::vector<CompiledRegexRule> regex_rules;
+};
+
 // 顶级窗口/对话框规则
 struct WindowRule {
     WindowKind kind{WindowKind::Frame};
@@ -253,31 +276,39 @@ struct WindowRule {
     std::string class_name;
     std::string sdk_role;
 
-    bool translate_title{false};
-    bool title_is_regex{false};
-    std::string title_src;
-    std::wstring title_dst;
-    std::vector<CompiledRegexRule> title_regex_rules;
+    // 标题规则数组（windows/dialogs 统一，哪怕一条也用数组；定位看 use_in_match，翻译看 translate）
+    std::vector<TitleRule> title_rules;
+    // 派生标志：是否存在 translate=true 的标题条目，加载后计算，供 hook 快速判断
+    bool has_title_translation{false};
+
+    // parent 定位：父/owner 祖先链中须出现的归一化类名，任一命中即通过（OR 语义）；
+    // 空数组表示不约束。JSON 中 parent 可写单个字符串或字符串数组。
+    std::vector<std::string> parent_classes;
+    // 子控件指纹：直接子控件指纹（严格子集包含，额外控件不参与判定）
+    std::vector<SignatureEntry> signature;
 
     // 顶级窗口的子控件树
     std::vector<ControlRule> children;
 };
 
-// 消息框规则（message_boxes 数组中的一条）：以正文 exact/regex 定位，分别给出标题/正文/按钮译文。
-// 标准按钮由 Windows 按系统语言本地化，button_dst 仅为自定义按钮预留。
+// 消息框内单条正文规则（title 分组下 message 数组元素）：exact 用 src/dst，regex 用 pattern/replace
+struct MessageBoxMessageRule {
+    bool is_regex{false};
+    // exact
+    std::string src;
+    std::wstring dst;
+    // regex
+    std::optional<std::wregex> regex;
+    std::wstring replace;
+};
+
+// 消息框规则（message_boxes 数组中的一条，即一个 title 分组）：先按 title 命中分组，
+// 再在 message 数组内顺序匹配，第一条正文命中即返回。标准按钮由 Windows 按系统语言本地化，不在此处理。
 struct MessageBoxRule {
-    bool message_is_regex{false};
-    bool translate_title{false};
-    bool translate_message{false};
-
-    // 正文定位：exact 用 message_src，regex 用 message_regex_rules
-    std::string message_src;
-    std::vector<CompiledRegexRule> message_regex_rules;
-
-    // 译文输出
+    std::string title_src;          // UTF-8
     std::wstring title_dst;
-    std::wstring message_dst;
-    std::wstring button_dst;
+    bool translate_title{false};
+    std::vector<MessageBoxMessageRule> messages;
 };
 
 class I18nManager {
@@ -358,6 +389,9 @@ public:
         const std::vector<const ControlRule*>& rules,
         std::string_view rawAnsiText) const;
 
+    // 自绘固定文本（draw_texts）精确查找：入参为 UTF-8 明文，命中返回宽字符译文，未命中返回 nullopt
+    std::optional<std::wstring> translate_draw_text(std::string_view utf8Text) const;
+
     // SysListView32 单元格翻译：按英文列名在 column_data 定位列规则，精确模式按 src 匹配、
     // 正则模式顺序 regex 替换；无命中返回 nullopt。
     std::optional<std::wstring> translate_listview_cell(
@@ -383,7 +417,10 @@ public:
                                                   bool allowAlreadyTranslated = false) const;
 
     // 匹配并绑定顶级窗口规则
-    const WindowRule* find_or_bind_window_rule(HWND hTop);
+    // candidateTitle：WM_SETTEXT 拦截点传入“即将设置的新标题”，使动态标题在设置瞬间即可
+    // 参与定位，而非依赖 GetWindowText 读到旧值后再等后续消息；默认 nullptr 走 GetWindowText。
+    const WindowRule* find_or_bind_window_rule(HWND hTop,
+                                               const std::wstring* candidateTitle = nullptr);
 
     // 按控件树路径精确查找指定 HWND 对应的控件规则集合（带 HWND 缓存，含空结果负缓存）
     std::vector<const ControlRule*> find_control_rules(HWND hWnd);
@@ -478,6 +515,13 @@ public:
     static std::string normalize_newlines(std::string_view s);
     static std::string trim_right_copy(std::string_view s);
 
+    // 消息框运行时：按正文在 message_box_rules_ 中找第一条命中（数组顺序），分别给出
+    // 正文/标题的可选译文。返回是否命中规则；outMessage/outTitle 仅在该部分需替换时被赋值。
+    bool translate_message_box(const std::wstring& srcMessage,
+                               const std::wstring* srcTitle,
+                               std::optional<std::wstring>& outMessage,
+                               std::optional<std::wstring>& outTitle) const;
+
 private:
     I18nManager() = default;
 
@@ -497,8 +541,16 @@ private:
     WindowRule parse_window_rule(const nlohmann::json& j, const std::string& key, WindowKind kind) const;
     // 消息框单条规则解析（match.message 定位 + title/message/button 译文）
     MessageBoxRule parse_message_box_rule(const nlohmann::json& j) const;
-    // 按标题在 dialogs_ 中匹配对话框（exact src / regex rules），未命中返回 nullptr
-    const WindowRule* match_dialog_by_title(std::wstring_view wTitle) const;
+    // 多定位器（title/parent/signature，AND）匹配对话框，唯一命中才返回，0 条放行、多条记 error 返回 nullptr
+    const WindowRule* match_dialog(HWND hTop,
+                                   const std::wstring* candidateTitle = nullptr) const;
+    // 单条对话框规则的全部已给定位器是否都满足
+    bool dialog_locators_match(HWND hTop, const WindowRule& rule,
+                               const std::wstring* candidateTitle = nullptr) const;
+    // parent 定位：父/owner 祖先链中是否出现指定类名
+    bool parent_chain_has_class(HWND hTop, const std::string& targetClass) const;
+    // signature 定位：实际直接子控件与期望指纹是否严格全等
+    bool signature_matches(HWND hTop, const std::vector<SignatureEntry>& expected) const;
     // find_control_rules 的实际计算部分（不含缓存）：重建祖先链并沿控件树匹配
     std::vector<const ControlRule*> compute_control_rules(HWND hWnd);
     static void parse_regex_rules(const nlohmann::json& j, std::vector<CompiledRegexRule>& outRules);
@@ -551,6 +603,9 @@ private:
     std::unordered_map<UINT, std::vector<TextPair>> tooltip_by_cmd_id_;
     std::unordered_map<std::string, std::wstring> tooltip_by_src_;
     std::unordered_map<std::string, std::wstring> tooltip_by_dst_u8_;
+
+    // 控件自绘固定文本（draw_texts）全局索引：UTF-8 src -> 宽字符 dst，加载后只读
+    std::unordered_map<std::string, std::wstring> draw_text_by_src_;
 
     // 已识别顶级窗口句柄缓存及树节点原始英文名缓存
     mutable std::mutex hwnd_cache_mutex_;

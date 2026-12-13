@@ -991,21 +991,66 @@ WindowRule I18nManager::parse_window_rule(const nlohmann::json& jWin,
     CheckString(wRule.class_name, "window.class_name");
     CheckString(wRule.sdk_role, "window.sdk_role");
 
-    // 标题规则从 match.title 读取（承接旧 window_title 的字段结构，exact=src/dst、regex=rules）
+    // 标题规则从 match.title 读取：必须是数组（windows/dialogs 统一，不兼容旧对象格式，
+    // 哪怕一条也用数组）。定位与翻译解耦：match 控制是否参与定位，translate 控制是否输出译文。
     if (jWin.contains("match") && jWin["match"].is_object() &&
-        jWin["match"].contains("title") && jWin["match"]["title"].is_object()) {
+        jWin["match"].contains("title")) {
         const auto& jTitle = jWin["match"]["title"];
-        wRule.translate_title = jTitle.value("translate", false);
-        wRule.title_is_regex = (jTitle.value("mode", "") == "regex");
-        if (wRule.translate_title) {
-            if (wRule.title_is_regex) {
-                parse_regex_rules(jTitle, wRule.title_regex_rules);
+        if (!jTitle.is_array()) {
+            throw LoadError("match.title must be an array");
+        }
+        CheckArraySize(jTitle.size(), "match.title");
+        for (const auto& jEntry : jTitle) {
+            if (!jEntry.is_object()) continue;
+            TitleRule tr;
+            tr.use_in_match = jEntry.value("match", true);
+            tr.translate = jEntry.value("translate", true);
+            if (!tr.use_in_match && !tr.translate) {
+                throw LoadError("title entry with match=false and translate=false is meaningless");
+            }
+            tr.is_regex = (jEntry.value("mode", "") == "regex");
+            if (tr.is_regex) {
+                parse_regex_rules(jEntry, tr.regex_rules);
             } else {
-                wRule.title_src = TrimAsciiSpaces(jTitle.value("src", ""));
-                const std::string titleDst = jTitle.value("dst", "");
-                CheckString(wRule.title_src, "window.title_src");
-                CheckString(titleDst, "window.title_dst");
-                wRule.title_dst = utf8_to_wide(titleDst);
+                tr.src = TrimAsciiSpaces(jEntry.value("src", ""));
+                CheckString(tr.src, "title.src");
+                if (tr.translate) {
+                    const std::string titleDst = jEntry.value("dst", "");
+                    CheckString(titleDst, "title.dst");
+                    tr.dst = utf8_to_wide(titleDst);
+                }
+            }
+            if (tr.translate) wRule.has_title_translation = true;
+            wRule.title_rules.push_back(std::move(tr));
+        }
+    }
+
+    // parent 与 signature 定位（纯程序消费；人读说明写在 __COMMENT__）
+    if (jWin.contains("match") && jWin["match"].is_object()) {
+        const auto& jMatch = jWin["match"];
+        if (jMatch.contains("parent")) {
+            const auto& jParent = jMatch["parent"];
+            if (jParent.is_string()) {
+                std::string pc = normalize_class_name(jParent.get<std::string>());
+                if (!pc.empty()) wRule.parent_classes.push_back(pc);
+            } else if (jParent.is_array()) {
+                CheckArraySize(jParent.size(), "match.parent");
+                for (const auto& jEntry : jParent) {
+                    if (!jEntry.is_string()) continue;
+                    std::string pc = normalize_class_name(jEntry.get<std::string>());
+                    if (!pc.empty()) wRule.parent_classes.push_back(pc);
+                }
+            }
+        }
+        if (jMatch.contains("signature") && jMatch["signature"].is_array()) {
+            const auto& jSig = jMatch["signature"];
+            CheckArraySize(jSig.size(), "match.signature");
+            for (const auto& jEntry : jSig) {
+                SignatureEntry entry;
+                entry.class_name = normalize_class_name(jEntry.value("class_name", ""));
+                CheckString(entry.class_name, "signature.class_name");
+                entry.ctrl_id = jEntry.value("ctrl_id", 0);
+                wRule.signature.push_back(entry);
             }
         }
     }
@@ -1025,38 +1070,87 @@ WindowRule I18nManager::parse_window_rule(const nlohmann::json& jWin,
 MessageBoxRule I18nManager::parse_message_box_rule(const nlohmann::json& j) const {
     MessageBoxRule rule;
 
-    // 定位规则 match.message（与 match.title 同构：exact=src、regex=rules）
-    if (j.contains("match") && j["match"].is_object() &&
-        j["match"].contains("message") && j["match"]["message"].is_object()) {
-        const auto& jMsg = j["match"]["message"];
-        rule.message_is_regex = (jMsg.value("mode", "") == "regex");
-        if (rule.message_is_regex) {
-            parse_regex_rules(jMsg, rule.message_regex_rules);
-        } else {
-            rule.message_src = TrimAsciiSpaces(jMsg.value("src", ""));
-            CheckString(rule.message_src, "message_box.match_src");
-        }
+    // title 分组键：exact 定位，src 必填，dst 可选
+    if (j.contains("title") && j["title"].is_object()) {
+        const auto& jTitle = j["title"];
+        rule.title_src = TrimAsciiSpaces(jTitle.value("src", ""));
+        CheckString(rule.title_src, "message_box.title_src");
+        const std::string titleDst = jTitle.value("dst", "");
+        CheckString(titleDst, "message_box.title_dst");
+        rule.title_dst = utf8_to_wide(titleDst);
+        rule.translate_title = !titleDst.empty();
     }
 
-    // 译文输出，各部分可选；标准按钮由系统本地化，button 仅为自定义按钮预留
-    if (j.contains("title") && j["title"].is_object()) {
-        const std::string dst = j["title"].value("dst", "");
-        CheckString(dst, "message_box.title_dst");
-        rule.title_dst = utf8_to_wide(dst);
-        rule.translate_title = !dst.empty();
-    }
-    if (j.contains("message") && j["message"].is_object()) {
-        const std::string dst = j["message"].value("dst", "");
-        CheckString(dst, "message_box.message_dst");
-        rule.message_dst = utf8_to_wide(dst);
-        rule.translate_message = !dst.empty();
-    }
-    if (j.contains("button") && j["button"].is_object()) {
-        const std::string dst = j["button"].value("dst", "");
-        CheckString(dst, "message_box.button_dst");
-        rule.button_dst = utf8_to_wide(dst);
+    // message 数组：数组顺序即匹配优先级
+    if (j.contains("message") && j["message"].is_array()) {
+        const auto& jMsgs = j["message"];
+        CheckArraySize(jMsgs.size(), "message_box.message");
+        for (const auto& jm : jMsgs) {
+            if (!jm.is_object()) continue;
+            MessageBoxMessageRule mr;
+            mr.is_regex = (jm.value("mode", "") == "regex");
+            if (mr.is_regex) {
+                const std::string pat = jm.value("pattern", "");
+                const std::string rep = jm.value("replace", "");
+                CheckString(pat, "message_box.regex.pattern");
+                CheckString(rep, "message_box.regex.replace");
+                if (pat.empty()) continue;
+                auto compiled = CompileRegexChecked(pat);
+                if (!compiled) {
+                    BKI_LOG_WARN("message_box regex rejected: " << pat);
+                    continue;
+                }
+                mr.regex = std::move(*compiled);
+                mr.replace = utf8_to_wide(rep);
+            } else {
+                mr.src = TrimAsciiSpaces(jm.value("src", ""));
+                CheckString(mr.src, "message_box.message_src");
+                const std::string dst = jm.value("dst", "");
+                CheckString(dst, "message_box.message_dst");
+                mr.dst = utf8_to_wide(dst);
+            }
+            rule.messages.push_back(std::move(mr));
+        }
     }
     return rule;
+}
+
+bool I18nManager::translate_message_box(
+    const std::wstring& srcMessage,
+    const std::wstring* srcTitle,
+    std::optional<std::wstring>& outMessage,
+    std::optional<std::wstring>& outTitle) const {
+
+    // 第一级：按 title 命中分组（caption 为 NULL 时无分组可匹配，直接放行）
+    if (!srcTitle) return false;
+    const std::string titleU8 = wide_to_utf8(*srcTitle);
+    const MessageBoxRule* group = nullptr;
+    for (const auto& rule : message_box_rules_) {
+        if (!rule.title_src.empty() && titleU8 == rule.title_src) {
+            group = &rule;
+            break;
+        }
+    }
+    if (!group) return false;
+
+    // 第二级：message 数组顺序匹配，第一条正文命中即返回
+    const std::string msgU8 = wide_to_utf8(srcMessage);
+    for (const auto& mr : group->messages) {
+        if (mr.is_regex) {
+            if (mr.regex && SafeRegexMatch(*mr.regex, srcMessage)) {
+                std::wstring replaced =
+                    SafeRegexReplace(*mr.regex, srcMessage, mr.replace);
+                if (replaced != srcMessage) outMessage = std::move(replaced);
+                if (group->translate_title) outTitle = group->title_dst;
+                return true;
+            }
+        } else if (!mr.src.empty() && msgU8 == mr.src) {
+            if (!mr.dst.empty()) outMessage = mr.dst;
+            if (group->translate_title) outTitle = group->title_dst;
+            return true;
+        }
+    }
+    return false;
 }
 
 ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned depth) const {
@@ -1157,6 +1251,24 @@ ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned de
             cr.pattern = std::move(*compiled);
             cr.replace = utf8_to_wide(rep);
             ctrl.dynamic_data.push_back(std::move(cr));
+        }
+    }
+
+    // 控件自绘固定文本（JSON draw_texts，与 children 同级）：src/dst 精确匹配，
+    // 加载后由 index_control_tree_recursive 汇总进全局表
+    if (j.contains("draw_texts") && j["draw_texts"].is_array()) {
+        const auto& dtArray = j["draw_texts"];
+        CheckArraySize(dtArray.size(), "control.draw_texts");
+        for (const auto& dt : dtArray) {
+            if (!dt.is_object()) continue;
+            if (!dt.value("translate", true)) continue;
+            std::string src = TrimAsciiSpaces(dt.value("src", ""));
+            std::string dst = dt.value("dst", "");
+            CheckString(src, "control.draw_texts.src");
+            CheckString(dst, "control.draw_texts.dst");
+            if (!src.empty() && !dst.empty()) {
+                ctrl.draw_texts.push_back(TextPair{src, utf8_to_wide(dst)});
+            }
         }
     }
 
@@ -1523,6 +1635,12 @@ void I18nManager::index_control_tree_recursive(const std::vector<ControlRule>& c
                 mail_tab_rules_.push_back(pair);
             }
         }
+        // 自绘固定文本：汇总到全局 src->dst 表，供 DrawTextA/W 拦截按文本精确查表
+        for (const auto& dt : ctrl.draw_texts) {
+            if (!dt.src.empty() && !dt.dst.empty()) {
+                draw_text_by_src_[dt.src] = dt.dst;
+            }
+        }
         if (!ctrl.children.empty()) {
             index_control_tree_recursive(ctrl.children);
         }
@@ -1658,7 +1776,7 @@ I18nManager::LocaleLoadStatus I18nManager::load_locale_json(const std::filesyste
         }
     }
 
-    // message_boxes 节点：消息框规则数组（缺失或为空则无消息框规则；定位靠 match.message）
+    // message_boxes 节点：title 分组数组（先按 title 命中分组，再按 message 数组顺序匹配）
     if (root.contains("message_boxes") && root["message_boxes"].is_array()) {
         const auto& jMB = root["message_boxes"];
         CheckArraySize(jMB.size(), "message_boxes");
@@ -2012,6 +2130,13 @@ std::optional<std::wstring> I18nManager::translate_column_data_drawtext(
     return wCur;
 }
 
+std::optional<std::wstring> I18nManager::translate_draw_text(std::string_view utf8Text) const {
+    if (!active_ || utf8Text.empty()) return std::nullopt;
+    const auto it = draw_text_by_src_.find(std::string(utf8Text));
+    if (it == draw_text_by_src_.end()) return std::nullopt;
+    return it->second;
+}
+
 std::optional<std::wstring> I18nManager::translate_listview_cell(
     const std::vector<const ControlRule*>& rules,
     const std::string& columnName,
@@ -2191,7 +2316,8 @@ std::optional<std::wstring> I18nManager::translate_tooltip(UINT cmdId,
     return std::nullopt;
 }
 
-const WindowRule* I18nManager::find_or_bind_window_rule(HWND hTop) {
+const WindowRule* I18nManager::find_or_bind_window_rule(HWND hTop,
+                                                        const std::wstring* candidateTitle) {
     if (!active_ || !hTop || !::IsWindow(hTop)) return nullptr;
 
     {
@@ -2216,10 +2342,8 @@ const WindowRule* I18nManager::find_or_bind_window_rule(HWND hTop) {
         return rule;
     }
 
-    // 2. Dialog：读取标题，在 dialogs_ 中按 match.title 匹配（页面/无标题容器不命中即透明）
-    wchar_t wTitleBuf[512]{};
-    ::GetWindowTextW(hTop, wTitleBuf, 512);
-    if (const WindowRule* dlg = match_dialog_by_title(std::wstring_view(wTitleBuf))) {
+    // 2. Dialog：在 dialogs_ 中按多定位器（title/parent/signature）匹配，要求唯一命中
+    if (const WindowRule* dlg = match_dialog(hTop, candidateTitle)) {
         std::lock_guard<std::mutex> lock(hwnd_cache_mutex_);
         top_window_cache_[hTop] = dlg;
         return dlg;
@@ -2228,21 +2352,117 @@ const WindowRule* I18nManager::find_or_bind_window_rule(HWND hTop) {
     return nullptr;
 }
 
-const WindowRule* I18nManager::match_dialog_by_title(std::wstring_view wTitle) const {
-    if (wTitle.empty()) return nullptr;
-    const std::wstring title(wTitle);
-    for (const auto& [key, wRule] : dialogs_) {
-        if (wRule.title_is_regex) {
-            for (const auto& rx : wRule.title_regex_rules) {
-                if (SafeRegexMatch(rx.pattern, title)) {
-                    return &wRule;
-                }
-            }
-        } else if (!wRule.title_src.empty() && wide_to_utf8(title) == wRule.title_src) {
-            return &wRule;
+const WindowRule* I18nManager::match_dialog(HWND hTop,
+                                            const std::wstring* candidateTitle) const {
+    const WindowRule* hit = nullptr;
+    for (const auto& [key, rule] : dialogs_) {
+        if (!dialog_locators_match(hTop, rule, candidateTitle)) continue;
+        if (hit != nullptr) {
+            BKI_LOG_ERROR("ambiguous dialog match, locators not unique: " << key);
+            return nullptr;  // 多命中=数据歧义，不猜测、不绑定
         }
+        hit = &rule;
     }
-    return nullptr;
+    return hit;  // 0 命中返回 nullptr（透明放行），唯一命中返回该规则
+}
+
+bool I18nManager::dialog_locators_match(HWND hTop, const WindowRule& rule,
+                                        const std::wstring* candidateTitle) const {
+    // title 定位：只看 use_in_match（match）=true 的条目，实际标题命中任一条目即通过（OR）；
+    // 没有任何 match=true 条目时，title 定位器视为未提供、不参与判定。
+    bool has_title_locator = false;
+    for (const auto& tr : rule.title_rules) {
+        if (tr.use_in_match) { has_title_locator = true; break; }
+    }
+    if (has_title_locator) {
+        // WM_SETTEXT 拦截点：用“即将设置的新标题”定位，确保动态标题在设置瞬间即可命中，
+        // 不依赖 GetWindowText 读到旧值后再等后续消息；其他入口仍实时读取当前标题。
+        std::wstring title;
+        if (candidateTitle != nullptr) {
+            title = *candidateTitle;
+        } else {
+            wchar_t wTitleBuf[512]{};
+            ::GetWindowTextW(hTop, wTitleBuf, 512);
+            title = wTitleBuf;
+        }
+        bool title_ok = false;
+        for (const auto& tr : rule.title_rules) {
+            if (!tr.use_in_match) continue;
+            if (tr.is_regex) {
+                for (const auto& rx : tr.regex_rules) {
+                    if (SafeRegexMatch(rx.pattern, title)) {
+                        title_ok = true;
+                        break;
+                    }
+                }
+            } else {
+                title_ok = !title.empty() && wide_to_utf8(title) == tr.src;
+            }
+            if (title_ok) break;
+        }
+        if (!title_ok) return false;
+    }
+
+    // parent 定位：父/owner 祖先链中须出现任一指定类名（OR 语义）
+    if (!rule.parent_classes.empty()) {
+        bool parentOk = false;
+        for (const auto& pc : rule.parent_classes) {
+            if (parent_chain_has_class(hTop, pc)) {
+                parentOk = true;
+                break;
+            }
+        }
+        if (!parentOk) return false;
+    }
+
+    // signature 定位：直接子控件严格子集包含（指纹条目须全部命中，额外控件不参与判定）
+    if (!rule.signature.empty() && !signature_matches(hTop, rule.signature)) {
+        return false;
+    }
+
+    return true;
+}
+
+bool I18nManager::parent_chain_has_class(HWND hTop, const std::string& targetClass) const {
+    for (HWND p = ::GetParent(hTop); p != nullptr; p = ::GetParent(p)) {
+        char raw[128]{};
+        ::GetClassNameA(p, raw, sizeof(raw));
+        if (normalize_class_name(raw) == targetClass) return true;
+    }
+    return false;
+}
+
+bool I18nManager::signature_matches(HWND hTop,
+                                    const std::vector<SignatureEntry>& expected) const {
+    // 收集实际直接子控件（GetWindow GW_CHILD/HWNDNEXT 只遍历直接子级，与探针口径一致）
+    std::vector<std::pair<std::string, int>> actual;
+    for (HWND c = ::GetWindow(hTop, GW_CHILD); c != nullptr;
+         c = ::GetWindow(c, GW_HWNDNEXT)) {
+        char raw[128]{};
+        ::GetClassNameA(c, raw, sizeof(raw));
+        actual.emplace_back(normalize_class_name(raw), ::GetDlgCtrlID(c));
+    }
+
+    // 严格子集包含：每个期望条目都能在实际直接子控件中找到一个未使用的 class+id 匹配，
+    // 不要求实际控件数量与期望一致（实际允许存在指纹之外的额外控件，如动态页面）
+    std::vector<bool> used(actual.size(), false);
+    for (const auto& e : expected) {
+        bool found = false;
+        for (std::size_t i = 0; i < actual.size(); ++i) {
+            if (used[i]) continue;
+            const int actualId = actual[i].second;
+            const bool id_equal = is_noid_ctrl(e.ctrl_id) && is_noid_ctrl(actualId)
+                                      ? true
+                                      : (e.ctrl_id == actualId);
+            if (actual[i].first == e.class_name && id_equal) {
+                used[i] = true;
+                found = true;
+                break;
+            }
+        }
+        if (!found) return false;
+    }
+    return true;
 }
 
 std::vector<const ControlRule*> I18nManager::find_control_rules(HWND hWnd) {
@@ -2878,21 +3098,28 @@ std::optional<std::wstring> I18nManager::translate_combo_item(const std::vector<
 
 std::optional<std::wstring> I18nManager::translate_window_title(const WindowRule& winRule,
                                                                 std::wstring_view wideTitle) const {
-    if (!winRule.translate_title || wideTitle.empty()) return std::nullopt;
+    if (!winRule.has_title_translation || wideTitle.empty()) return std::nullopt;
 
-    std::wstring wInput(wideTitle);
-    if (winRule.title_is_regex) {
-        for (const auto& rx : winRule.title_regex_rules) {
+    const std::wstring wInput(wideTitle);
+
+    // 第一遍：exact 类（translate=true）全等优先——精确映射先于正则，避免过宽 regex 抢先命中。
+    for (const auto& tr : winRule.title_rules) {
+        if (!tr.translate || tr.is_regex) continue;
+        if (!tr.src.empty() && !tr.dst.empty() && wide_to_utf8(wInput) == tr.src) {
+            return tr.dst;
+        }
+    }
+
+    // 第二遍：regex 类（translate=true）按数组顺序匹配，命中且产生实际替换则返回。
+    for (const auto& tr : winRule.title_rules) {
+        if (!tr.translate || !tr.is_regex) continue;
+        for (const auto& rx : tr.regex_rules) {
             if (SafeRegexMatch(rx.pattern, wInput)) {
                 std::wstring replaced = SafeRegexReplace(rx.pattern, wInput, rx.replace);
                 if (replaced != wInput) {
                     return replaced;
                 }
             }
-        }
-    } else if (!winRule.title_src.empty() && !winRule.title_dst.empty()) {
-        if (wide_to_utf8(wInput) == winRule.title_src) {
-            return winRule.title_dst;
         }
     }
     return std::nullopt;

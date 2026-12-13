@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "es_ES", "name": "Español (es_ES)", "access_key": "$1(&2)$3", "version": "1.1.2", "author": "Gemini AI"},
+  "meta": {"locale": "es_ES", "name": "Español (es_ES)", "access_key": "$1(&2)$3", "version": "1.1.3", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -118,6 +118,22 @@
         "hint_src": "Toggle direct editing mode",
         "hint_dst": "Alternar el modo de edición directa del cuerpo del mensaje"
       },
+      {"cmd_id": 1000, "translate": true, "src": "Normal", "dst": "Normal"},
+      {"cmd_id": 1001, "translate": true, "src": "Formatted", "dst": "Con formato"},
+      {"cmd_id": 1002, "translate": true, "src": "Address", "dst": "Dirección"},
+      {"cmd_id": 1003, "translate": true, "src": "Heading 1", "dst": "Encabezado 1"},
+      {"cmd_id": 1004, "translate": true, "src": "Heading 2", "dst": "Encabezado 2"},
+      {"cmd_id": 1005, "translate": true, "src": "Heading 3", "dst": "Encabezado 3"},
+      {"cmd_id": 1006, "translate": true, "src": "Heading 4", "dst": "Encabezado 4"},
+      {"cmd_id": 1007, "translate": true, "src": "Heading 5", "dst": "Encabezado 5"},
+      {"cmd_id": 1008, "translate": true, "src": "Heading 6", "dst": "Encabezado 6"},
+      {"cmd_id": 1009, "translate": true, "src": "Numbered List", "dst": "Lista numerada"},
+      {"cmd_id": 1010, "translate": true, "src": "Bulleted List", "dst": "Lista con viñetas"},
+      {"cmd_id": 1011, "translate": true, "src": "Directory List", "dst": "Lista de directorios"},
+      {"cmd_id": 1012, "translate": true, "src": "Menu List", "dst": "Lista de menús"},
+      {"cmd_id": 1013, "translate": true, "src": "Definition Term", "dst": "Término de definición"},
+      {"cmd_id": 1014, "translate": true, "src": "Definition", "dst": "Definición"},
+      {"cmd_id": 1015, "translate": true, "src": "Paragraph", "dst": "Párrafo"},
       {
         "cmd_id": 10000,
         "cmd_id_end": 10099,
@@ -177,6 +193,12 @@
             "dst": "Aumentar sangría",
             "hint_src": "Indent the selection by one level",
             "hint_dst": "Aumentar la sangría de la selección un nivel"
+          },
+          {
+            "src": "UnIndent",
+            "dst": "Disminuir sangría",
+            "hint_src": "UnIndent the selection by one level",
+            "hint_dst": "Disminuir la sangría de la selección un nivel"
           },
           {
             "src": "Unindent",
@@ -809,12 +831,28 @@
         "hint_dst": "Abrir el mensaje seleccionado como mensaje saliente para volver a editarlo"
       },
       {
+        "cmd_id": 32823,
+        "translate": true,
+        "src": "Bold",
+        "dst": "Negrita",
+        "hint_src": "Set bold font for the selection",
+        "hint_dst": "Aplicar negrita a la selección"
+      },
+      {
         "cmd_id": 32824,
         "translate": true,
         "src": "Reset Toolbar",
         "dst": "Restablecer barra de herramientas",
         "hint_src": "Reset tool bar to the initial state",
         "hint_dst": "Restablecer la barra de herramientas a su estado inicial"
+      },
+      {
+        "cmd_id": 32825,
+        "translate": true,
+        "src": "Italic",
+        "dst": "Cursiva",
+        "hint_src": "Set italic font to the selection",
+        "hint_dst": "Aplicar cursiva a la selección"
       },
       {
         "cmd_id": 32826,
@@ -825,6 +863,16 @@
         "hint_dst": "Cambiar la fuente asociada al conjunto de caracteres del mensaje actual"
       },
       {"cmd_id": 32827, "translate": true, "src": "Dialup", "dst": "Acceso telefónico"},
+      {"cmd_id": 32828, "translate": true, "src": "Font Name", "dst": "Nombre de fuente", "hint_src": "Font name", "hint_dst": "Nombre de fuente"},
+      {"cmd_id": 32829, "translate": true, "src": "Font Size", "dst": "Tamaño de fuente", "hint_src": "Font size", "hint_dst": "Tamaño de fuente"},
+      {
+        "cmd_id": 32833,
+        "translate": true,
+        "src": "Format By Bullets",
+        "dst": "Viñetas",
+        "hint_src": "Format by bullets",
+        "hint_dst": "Dar formato con viñetas"
+      },
       {
         "cmd_id": 32836,
         "translate": true,
@@ -849,11 +897,103 @@
         "hint_src": "Create HTML message",
         "hint_dst": "Crear un mensaje en formato HTML"
       },
-      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: Alta"},
-      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: Media-alta"},
-      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: Normal"},
-      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: Media-baja"},
-      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: Baja"},
+      {
+        "cmd_id": 32840,
+        "translate": true,
+        "src": "Other HTML Commands",
+        "dst": "Otros comandos HTML",
+        "hint_src": "Other HTML commands",
+        "hint_dst": "Otros comandos HTML"
+      },
+      {"cmd_id": 32841, "translate": true, "src": "Create Table", "dst": "Crear tabla", "hint_src": "Create Table", "hint_dst": "Crear tabla"},
+      {
+        "cmd_id": 32842,
+        "translate": true,
+        "src": "Add Row",
+        "dst": "Añadir fila",
+        "hint_src": "Add a row to the table",
+        "hint_dst": "Añadir una fila a la tabla"
+      },
+      {
+        "cmd_id": 32843,
+        "translate": true,
+        "src": "Add Column",
+        "dst": "Añadir columna",
+        "hint_src": "Add a column to the table",
+        "hint_dst": "Añadir una columna a la tabla"
+      },
+      {
+        "cmd_id": 32845,
+        "translate": true,
+        "src": "Background Color For Selection",
+        "dst": "Color de fondo de la selección",
+        "hint_src": "Choose background color for the selection",
+        "hint_dst": "Elegir el color de fondo para la selección"
+      },
+      {
+        "cmd_id": 32846,
+        "translate": true,
+        "src": "Background Image",
+        "dst": "Imagen de fondo",
+        "hint_src": "Set background image",
+        "hint_dst": "Establecer imagen de fondo"
+      },
+      {
+        "cmd_id": 32848,
+        "translate": true,
+        "rules": [
+          {"src": "1: High", "dst": "1: Alta"},
+          {"src": "Add Cell", "dst": "Añadir celda", "hint_src": "Add cell to the table", "hint_dst": "Añadir una celda a la tabla"}
+        ]
+      },
+      {
+        "cmd_id": 32849,
+        "translate": true,
+        "rules": [
+          {"src": "2: Middle High", "dst": "2: Media-alta"},
+          {"src": "Delete Row", "dst": "Eliminar fila", "hint_src": "Delete a row of the table", "hint_dst": "Eliminar una fila de la tabla"}
+        ]
+      },
+      {
+        "cmd_id": 32850,
+        "translate": true,
+        "rules": [
+          {"src": "3: Normal", "dst": "3: Normal"},
+          {"src": "Delete Column", "dst": "Eliminar columna", "hint_src": "Delete a column of the table", "hint_dst": "Eliminar una columna de la tabla"}
+        ]
+      },
+      {
+        "cmd_id": 32851,
+        "translate": true,
+        "rules": [
+          {"src": "4: Middle Low", "dst": "4: Media-baja"},
+          {"src": "Delete Cell", "dst": "Eliminar celda", "hint_src": "Delete a cell of the table", "hint_dst": "Eliminar una celda de la tabla"}
+        ]
+      },
+      {
+        "cmd_id": 32852,
+        "translate": true,
+        "rules": [
+          {"src": "5: Low", "dst": "5: Baja"},
+          {"src": "Split Cell", "dst": "Dividir celda", "hint_src": "Split the selected cell", "hint_dst": "Dividir la celda seleccionada"}
+        ]
+      },
+      {
+        "cmd_id": 32853,
+        "translate": true,
+        "src": "Merge Cells",
+        "dst": "Combinar celdas",
+        "hint_src": "Merge the selected cells into one",
+        "hint_dst": "Combinar las celdas seleccionadas en una sola"
+      },
+      {
+        "cmd_id": 32855,
+        "translate": true,
+        "src": "Remove Formatting Tags and Links",
+        "dst": "Quitar etiquetas de formato y enlaces",
+        "hint_src": "Remove tags from the selection",
+        "hint_dst": "Quitar etiquetas de la selección"
+      },
       {
         "cmd_id": 32856,
         "translate": true,
@@ -862,6 +1002,40 @@
         "hint_src": "Save the current selection as a signature",
         "hint_dst": "Guardar la selección actual como firma"
       },
+      {
+        "cmd_id": 32857,
+        "translate": true,
+        "src": "Show Glyphs",
+        "dst": "Mostrar símbolos de etiquetas",
+        "hint_src": "Show Glyphs for HTML tags",
+        "hint_dst": "Mostrar símbolos para las etiquetas HTML"
+      },
+      {
+        "cmd_id": 32858,
+        "translate": true,
+        "src": "Edit Source",
+        "dst": "Editar código fuente",
+        "hint_src": "Edit HTML source",
+        "hint_dst": "Editar el código fuente HTML"
+      },
+      {
+        "cmd_id": 32859,
+        "translate": true,
+        "src": "Background Color",
+        "dst": "Color de fondo",
+        "hint_src": "Set the background color",
+        "hint_dst": "Establecer el color de fondo"
+      },
+      {
+        "cmd_id": 32860,
+        "translate": true,
+        "src": "Insert Horizontal Line",
+        "dst": "Insertar línea horizontal",
+        "hint_src": "Insert a horizontal line",
+        "hint_dst": "Insertar una línea horizontal"
+      },
+      {"cmd_id": 32865, "translate": true, "src": "Create Table", "dst": "Crear tabla", "hint_src": "Create a table", "hint_dst": "Crear una tabla"},
+      {"cmd_id": 32867, "translate": true, "src": "Background", "dst": "Fondo", "hint_src": "Set background", "hint_dst": "Establecer fondo"},
       {
         "cmd_id": 32868,
         "translate": true,
@@ -1199,6 +1373,15 @@
         "hint_src": "Delete the selected address book or address group",
         "hint_dst": "Eliminar la libreta de direcciones o el grupo de direcciones seleccionado"
       },
+      {"cmd_id": 32948, "translate": true, "src": "Insert URL", "dst": "Insertar URL", "hint_src": "Insert URL", "hint_dst": "Insertar URL"},
+      {
+        "cmd_id": 32949,
+        "translate": true,
+        "src": "Insert Image",
+        "dst": "Insertar imagen",
+        "hint_src": "Insert an image file",
+        "hint_dst": "Insertar un archivo de imagen"
+      },
       {
         "cmd_id": 32950,
         "translate": true,
@@ -1207,6 +1390,31 @@
         "hint_src": "View only the related messages to the current message",
         "hint_dst": "Ver únicamente los mensajes relacionados con el mensaje actual"
       },
+      {
+        "cmd_id": 32951,
+        "translate": true,
+        "src": "Underline",
+        "dst": "Subrayado",
+        "hint_src": "Add an underline to the font",
+        "hint_dst": "Añadir subrayado a la fuente"
+      },
+      {
+        "cmd_id": 32955,
+        "translate": true,
+        "src": "Format By Number",
+        "dst": "Numeración",
+        "hint_src": "Format by number",
+        "hint_dst": "Dar formato con numeración"
+      },
+      {
+        "cmd_id": 32956,
+        "translate": true,
+        "src": "Text Color",
+        "dst": "Color de texto",
+        "hint_src": "Change the color of the string",
+        "hint_dst": "Cambiar el color del texto"
+      },
+      {"cmd_id": 32957, "translate": true, "src": "Formatting Menu", "dst": "Menú de formato", "hint_src": "Formatting menu", "hint_dst": "Menú de formato"},
       {
         "cmd_id": 32958,
         "translate": true,
@@ -1616,6 +1824,13 @@
         "hint_src": "Create or edit a template file",
         "hint_dst": "Crear o editar un archivo de plantilla"
       },
+      {"cmd_id": 50000, "translate": true, "src": "From", "dst": "De"},
+      {"cmd_id": 50001, "translate": true, "src": "To", "dst": "Para"},
+      {"cmd_id": 50002, "translate": true, "src": "Subject", "dst": "Asunto"},
+      {"cmd_id": 50003, "translate": true, "src": "Message-Id", "dst": "ID del mensaje"},
+      {"cmd_id": 50004, "translate": true, "src": "From, To, Cc, Subject", "dst": "De, Para, Cc, Asunto"},
+      {"cmd_id": 50005, "translate": true, "src": "Cc", "dst": "Cc"},
+      {"cmd_id": 50006, "translate": true, "src": "To, Cc", "dst": "Para, Cc"},
       {
         "cmd_id": 55001,
         "cmd_id_end": 55099,
@@ -1787,9 +2002,10 @@
   },
   "windows": {
     "Main": {
+      "__COMMENT__": "Main window, title format: '<AccountName> - Becky!'",
       "class_name": "Becky2MainFrame",
       "sdk_role": "BKA_MainWindow",
-      "match": {"title": {"translate": false, "__COMMENT__": "Format: '<AccountName> - Becky!' (contains user mailbox name)"}},
+      "match": {},
       "children": [
         {"class_name": "#32770", "ctrl_id": 0, "control_subtype": "ChildDialog", "translate": false},
         {
@@ -2038,18 +2254,15 @@
     "Compose": {
       "class_name": "Becky2ComposeFrame",
       "match": {
-        "title": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^Template - \\[#Reply\\\\(.*)\\]\\s*$", "replace": "Plantilla - [#Responder\\$1]"},
-            {"pattern": "^Template - \\[#Forward\\\\(.*)\\]\\s*$", "replace": "Plantilla - [#Reenviar\\$1]"},
-            {"pattern": "^Template - \\[(.*)\\]\\s*$", "replace": "Plantilla - [$1]"},
-            {"pattern": "^Compose - From:\\s*(.*)$", "replace": "Redactar - De: $1"},
-            {"pattern": "^Reply - From:\\s*(.*)$", "replace": "Responder - De: $1"},
-            {"pattern": "^Forward - From:\\s*(.*)$", "replace": "Reenviar - De: $1"}
-          ]
-        }
+        "title": [
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Template - \\[#Reply\\\\(.*)\\]\\s*$", "replace": "Plantilla - [#Responder\\$1]"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Template - \\[#Forward\\\\(.*)\\]\\s*$", "replace": "Plantilla - [#Reenviar\\$1]"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Template - \\[(.*)\\]\\s*$", "replace": "Plantilla - [$1]"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Compose - From:\\s*(.*)$", "replace": "Redactar - De: $1"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Reply - From:\\s*(.*)$", "replace": "Responder - De: $1"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Forward - From:\\s*(.*)$", "replace": "Reenviar - De: $1"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Preview - From:\\s*(.*)$", "replace": "Vista previa - De: $1"}
+        ]
       },
       "children": [
         {
@@ -2208,7 +2421,7 @@
     },
     "Address Book": {
       "class_name": "Becky2AddressFrame",
-      "match": {"title": {"translate": true, "mode": "exact", "src": "Address Book", "dst": "Libreta de direcciones"}},
+      "match": {"title": [{"match": false, "translate": true, "mode": "exact", "src": "Address Book", "dst": "Libreta de direcciones"}]},
       "children": [
         {
           "class_name": "AfxMDIFrame140s",
@@ -2435,7 +2648,11 @@
   "dialogs": {
     "General Setup": {
       "class_name": "#32770",
-      "match": {"title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "Configuración general"}},
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "General Setup", "dst": "Configuración general"}],
+        "signature": [{"class_name": "SysTabControl32", "ctrl_id": 12320}]
+      },
       "children": [
         {
           "class_name": "SysTabControl32",
@@ -4821,7 +5038,11 @@
     },
     "Mailbox Setup": {
       "class_name": "#32770",
-      "match": {"title": {"translate": true, "mode": "regex", "pattern": "^Settings for \\[(.*)\\]$", "replace": "Configuración del buzón - [$1]"}},
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "regex", "pattern": "^Settings for \\[(.*)\\]$", "replace": "Configuración del buzón - [$1]"}],
+        "signature": [{"class_name": "ComboBox", "ctrl_id": 111}]
+      },
       "children": [
         {"class_name": "Static", "ctrl_id": 1310, "control_subtype": "TextStatic", "translate": false},
         {
@@ -5681,7 +5902,514 @@
         {"class_name": "Edit", "ctrl_id": 1375, "control_subtype": "Edit", "translate": false, "widen_by": -14, "move_by": 14},
         {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "Recogida múltiple"}
       ]
+    },
+    "Headlines Search": {
+      "__COMMENT__": "[View→Headlines Search]",
+      "match": {"parent": "Becky2MainFrame", "signature": [{"class_name": "Edit", "ctrl_id": 111}, {"class_name": "Button", "ctrl_id": 1528}]},
+      "children": [
+        {
+          "class_name": "Edit",
+          "ctrl_id": 111,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [
+            {"translate": true, "src": "Headlines Search", "dst": "Búsqueda de titulares"},
+            {
+              "translate": true,
+              "src": "Quickly searches in Subject, From, To, and Cc and shows in the list.",
+              "dst": "Busca rápidamente en Asunto, De, Para y Cc y muestra los resultados en la lista."
+            }
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 1528, "control_subtype": "OwnerDrawButton", "translate": false}
+      ]
+    },
+    "Find / Mail Query": {
+      "__COMMENT__": "[Edit→Find] and [Edit→Mail Query]",
+      "class_name": "#32770",
+      "match": {
+        "title": [
+          {"match": true, "translate": true, "mode": "exact", "src": "Search Messages", "dst": "Buscar mensajes"},
+          {"match": true, "translate": false, "mode": "regex", "pattern": "^\\[.*\\] "}
+        ],
+        "signature": [{"class_name": "Button", "ctrl_id": 106}, {"class_name": "Button", "ctrl_id": 1470}, {"class_name": "Button", "ctrl_id": 119}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Find for", "dst": "Buscar"},
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 111,
+          "control_subtype": "DropDownCombo",
+          "translate": false,
+          "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
+        },
+        {"class_name": "Button", "ctrl_id": 1421, "control_subtype": "AutoRadioButton", "translate": true, "src": "Exact Phrase", "dst": "Frase exacta"},
+        {"class_name": "Button", "ctrl_id": 1422, "control_subtype": "AutoRadioButton", "translate": true, "src": "All Words", "dst": "Todas las palabras"},
+        {"class_name": "Button", "ctrl_id": 1423, "control_subtype": "AutoRadioButton", "translate": true, "src": "Any Words", "dst": "Cualquier palabra"},
+        {"class_name": "Button", "ctrl_id": 1430, "control_subtype": "AutoRadioButton", "translate": true, "src": "Not Included", "dst": "No incluido"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Search Target", "dst": "Destino de búsqueda"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Target", "dst": "Destino"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 103,
+          "control_subtype": "AutoRadioButton",
+          "translate": true,
+          "src": "Body + Header + Memo",
+          "dst": "Cuerpo + Cabecera + Nota"
+        },
+        {"class_name": "Button", "ctrl_id": 104, "control_subtype": "AutoRadioButton", "translate": true, "src": "Body + Memo", "dst": "Cuerpo + Nota"},
+        {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "Header", "dst": "Cabecera"},
+        {"class_name": "Button", "ctrl_id": 106, "control_subtype": "AutoRadioButton", "translate": true, "src": "Headlines -->", "dst": "Titulares -->"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1470,
+          "control_subtype": "PushButton",
+          "translate": false,
+          "rules": [
+            {"src": "/F", "dst": "&/F"},
+            {"src": "/T", "dst": "&/T"},
+            {"src": "/C", "dst": "&/C"},
+            {"src": "/TC", "dst": "&/TC"},
+            {"src": "/S", "dst": "&/S"},
+            {"src": "/M", "dst": "&/M"},
+            {"src": "/FTCS", "dst": "&/FTCS"}
+          ]
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1419,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Search Sub Folders",
+          "dst": "Buscar en subcarpetas"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1429,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Search from All Mailboxes",
+          "dst": "Buscar en todos los buzones"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Notify", "dst": "Notificar"},
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 1572,
+          "control_subtype": "DropDownListCombo",
+          "translate": true,
+          "items": [
+            {"index": 0, "translate": true, "src": "No", "dst": "No"},
+            {"index": 1, "translate": true, "src": "First Hit", "dst": "Primer hallazgo"},
+            {"index": 2, "translate": true, "src": "Done", "dst": "Al finalizar"}
+          ]
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 110,
+          "control_subtype": "AutoCheckBox",
+          "texts": [
+            {"translate": true, "src": "Search Entirely in the Folder", "dst": "Buscar en toda la carpeta"},
+            {"translate": true, "src": "Date", "dst": "Fecha"}
+          ],
+          "translate": true
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 118,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Search by Word",
+          "dst": "Solo palabras completas"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1171,
+          "control_subtype": "AutoCheckBox",
+          "texts": [
+            {"translate": true, "src": "Match Start of Line", "dst": "Coincidir al inicio de línea"},
+            {"translate": true, "src": "Match Start of Lines", "dst": "Coincidir al inicio de líneas"}
+          ],
+          "translate": true
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 114,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Case Sensitive",
+          "dst": "Distinguir mayús./minús."
+        },
+        {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": false, "src": "", "dst": "(&M)"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 119,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Use Regular Expressions",
+          "dst": "Usar expresiones regulares"
+        },
+        {"class_name": "Button", "ctrl_id": 120, "control_subtype": "AutoCheckBox", "translate": true, "src": "Unread", "dst": "No leídos"},
+        {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Flagged", "dst": "Marcados"},
+        {"class_name": "Button", "ctrl_id": 121, "control_subtype": "AutoCheckBox", "translate": true, "src": "Attachments", "dst": "Adjuntos"},
+        {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "With Memo", "dst": "Con nota"},
+        {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Priority", "dst": "Prioridad"},
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 1426,
+          "control_subtype": "DropDownListCombo",
+          "translate": false,
+          "items": [
+            {"index": 0, "translate": false, "src": "1"},
+            {"index": 1, "translate": false, "src": "2"},
+            {"index": 2, "translate": false, "src": "3"},
+            {"index": 3, "translate": false, "src": "4"},
+            {"index": 4, "translate": false, "src": "5"}
+          ]
+        },
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 1427,
+          "control_subtype": "DropDownListCombo",
+          "translate": true,
+          "items": [
+            {"index": 0, "translate": true, "src": "Or Higher", "dst": "O superior"},
+            {"index": 1, "translate": true, "src": "Or Lower", "dst": "O inferior"},
+            {"index": 2, "translate": true, "src": "Only", "dst": "Solo esta"}
+          ]
+        },
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 1428,
+          "control_subtype": "DropDownListCombo",
+          "translate": true,
+          "items": [
+            {"index": 0, "translate": true, "src": "Today", "dst": "Hoy"},
+            {"index": 1, "translate": true, "src": "Within", "dst": "En los últimos"},
+            {"index": 2, "translate": true, "src": "Between", "dst": "Entre"},
+            {"index": 3, "translate": true, "src": "On", "dst": "El"},
+            {"index": 4, "translate": true, "src": "On & After", "dst": "Desde el"},
+            {"index": 5, "translate": true, "src": "On & Before", "dst": "Hasta el"}
+          ]
+        },
+        {"class_name": "SysDateTimePick32", "ctrl_id": 1287, "control_subtype": "SysDateTimePick32", "translate": false},
+        {"class_name": "SysDateTimePick32", "ctrl_id": 1288, "control_subtype": "SysDateTimePick32", "translate": false},
+        {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 1497, "control_subtype": "TextStatic", "translate": true, "src": "days", "dst": "días"},
+        {"class_name": "Button", "ctrl_id": 1495, "control_subtype": "AutoRadioButton", "translate": true, "src": "Sent", "dst": "Enviado"},
+        {"class_name": "Button", "ctrl_id": 1496, "control_subtype": "AutoRadioButton", "translate": true, "src": "Received", "dst": "Recibido"},
+        {
+          "class_name": "SysListView32",
+          "ctrl_id": 1420,
+          "control_subtype": "SysListView32",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysHeader32",
+              "ctrl_id": 0,
+              "control_subtype": "SysHeader32",
+              "translate": true,
+              "columns": [
+                {"translate": true, "src": "Subject", "dst": "Asunto"},
+                {"translate": true, "src": "From", "dst": "De"},
+                {"translate": true, "src": "Sent Date", "dst": "Fecha de envío"},
+                {"translate": true, "src": "Folder", "dst": "Carpeta"}
+              ]
+            }
+          ]
+        },
+        {"class_name": "Static", "ctrl_id": 1424, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 1425, "control_subtype": "TextStatic", "translate": true, "src": "items found.", "dst": "elementos encontrados."},
+        {"class_name": "Button", "ctrl_id": 1418, "control_subtype": "PushButton", "translate": true, "src": "Find in Result", "dst": "Buscar en resultados"},
+        {"class_name": "Button", "ctrl_id": 1498, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1281, "control_subtype": "PushButton", "translate": true, "src": "Go Result", "dst": "Ir al resultado"},
+        {"class_name": "Button", "ctrl_id": 1282, "control_subtype": "PushButton", "translate": true, "src": "Save Query", "dst": "Guardar consulta"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "Query", "dst": "Consultar"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Close", "dst": "Cerrar"}
+      ]
+    },
+    "UI Language": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "UI Language", "dst": "Idioma de la interfaz"}]
+      },
+      "children": [
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "The selected language will take effect after you restart Becky!.\n\nYour current system locale (the language for non-Unicode programs) may not display every language correctly. If menus or the folder tree appear as question marks (\"?\"), open Control Panel > Region > Administrative tab > Change system locale, select the language matching your choice, and then restart the computer.",
+          "dst": "El idioma seleccionado surtirá efecto tras reiniciar Becky!.\n\nEs posible que la configuración regional actual del sistema (el idioma para programas no Unicode) no muestre correctamente todos los idiomas. Si los menús o el árbol de carpetas aparecen como signos de interrogación (\"?\"), abra Panel de control > Región > pestaña Administrativo > Cambiar configuración regional del sistema, seleccione el idioma correspondiente a su elección y reinicie el equipo."
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Current language", "dst": "Idioma actual"},
+        {"class_name": "ComboBox", "ctrl_id": 2100, "control_subtype": "DropDownListCombo", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "List Of Templates": {
+      "class_name": "#32770",
+      "match": {
+        "parent": ["Becky2MainFrame", "Becky2ComposeFrame"],
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "List Of Templates", "dst": "Lista de plantillas"}]
+      },
+      "children": [
+        {
+          "class_name": "SysTreeView32",
+          "ctrl_id": 1071,
+          "control_subtype": "SysTreeView32",
+          "translate": true,
+          "items": [{"src": "[For Replying]", "dst": "[Para responder]"}, {"src": "[For Forwarding]", "dst": "[Para reenviar]"}]
+        },
+        {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false},
+        {"class_name": "SysListView32", "ctrl_id": 1002, "control_subtype": "SysListView32", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Preview", "dst": "Vista previa"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Add to Address Book": {
+      "class_name": "#32770",
+      "match": {
+        "parent": ["Becky2MainFrame", "Becky2AddressFrame"],
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Add to Address Book", "dst": "Añadir a la libreta de direcciones"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 1310, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "__COMMENT__": "Untitled structural container: holds the tab pages and the tab control; no text to translate.",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "General",
+              "translate": false,
+              "children": [
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Full Name", "dst": "Nombre completo"},
+                {"class_name": "Edit", "ctrl_id": 1311, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1339, "control_subtype": "OwnerDrawButton", "translate": false, "src": "G", "dst": "&G"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "Correo electrónico"},
+                {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Nick Name", "dst": "Apodo"},
+                {"class_name": "Edit", "ctrl_id": 1111, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "* Used for input shortcut",
+                  "dst": "* Usado como atajo de entrada"
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Web Page", "dst": "Página web"},
+                {"class_name": "Edit", "ctrl_id": 1112, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Organization", "dst": "Organización"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Company", "dst": "Empresa"},
+                {"class_name": "Edit", "ctrl_id": 1113, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Division", "dst": "Departamento"},
+                {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "Nota"},
+                {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false}
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Details",
+              "translate": false,
+              "children": [
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "First Name", "dst": "Nombre"},
+                {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Last Name", "dst": "Apellidos"},
+                {"class_name": "Edit", "ctrl_id": 1313, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Middle Name", "dst": "Segundo nombre"},
+                {"class_name": "Edit", "ctrl_id": 1312, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Phone Numbers",
+                  "dst": "Números de teléfono"
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Home", "dst": "Casa"},
+                {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Work", "dst": "Trabajo"},
+                {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mobile", "dst": "Móvil"},
+                {"class_name": "Edit", "ctrl_id": 1117, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "Fax"},
+                {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Button",
+                  "ctrl_id": 65535,
+                  "control_subtype": "GroupBox",
+                  "translate": true,
+                  "src": "Postal Address",
+                  "dst": "Dirección postal"
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Street", "dst": "Calle"},
+                {"class_name": "Edit", "ctrl_id": 1317, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "City", "dst": "Ciudad"},
+                {"class_name": "Edit", "ctrl_id": 1316, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "State/Province",
+                  "dst": "Estado/Provincia"
+                },
+                {"class_name": "Edit", "ctrl_id": 1315, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Postal Code", "dst": "Código postal"},
+                {"class_name": "Edit", "ctrl_id": 1314, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Country", "dst": "País"},
+                {"class_name": "Edit", "ctrl_id": 1318, "control_subtype": "Edit", "translate": false}
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Misc.",
+              "translate": false,
+              "children": [
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Property", "dst": "Propiedad"},
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 1319,
+                  "control_subtype": "DropDownCombo",
+                  "translate": true,
+                  "items": [
+                    {"index": 0, "translate": true, "src": "BDAY (Birthday)", "dst": "BDAY (Cumpleaños)"},
+                    {"index": 1, "translate": true, "src": "GEO (Geographic Location)", "dst": "GEO (Ubicación geográfica)"},
+                    {"index": 2, "translate": true, "src": "KEY (Public Key)", "dst": "KEY (Clave pública)"},
+                    {"index": 3, "translate": true, "src": "LOGO (Logo Image)", "dst": "LOGO (Imagen del logotipo)"},
+                    {"index": 4, "translate": true, "src": "MAILER (Mail Reader)", "dst": "MAILER (Cliente de correo)"},
+                    {"index": 5, "translate": true, "src": "PHOTO (Photo)", "dst": "PHOTO (Foto)"},
+                    {"index": 6, "translate": true, "src": "ROLE (Job Role)", "dst": "ROLE (Función)"},
+                    {"index": 7, "translate": true, "src": "TITLE (Job Title)", "dst": "TITLE (Cargo)"},
+                    {"index": 8, "translate": true, "src": "TZ (Time Zone)", "dst": "TZ (Zona horaria)"},
+                    {"index": 9, "translate": false, "src": "X-", "dst": "X-"}
+                  ],
+                  "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Type", "dst": "Tipo"},
+                {"class_name": "Edit", "ctrl_id": 1320, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Data", "dst": "Datos"},
+                {"class_name": "Edit", "ctrl_id": 1321, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "Añadir"},
+                {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "Eliminar"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "vCard format", "dst": "Formato vCard"},
+                {"class_name": "Button", "ctrl_id": 1323, "control_subtype": "PushButton", "translate": true, "src": "From File", "dst": "Desde archivo"},
+                {
+                  "class_name": "SysListView32",
+                  "ctrl_id": 1324,
+                  "control_subtype": "SysListView32",
+                  "translate": false,
+                  "children": [
+                    {
+                      "class_name": "SysHeader32",
+                      "ctrl_id": 0,
+                      "control_subtype": "SysHeader32",
+                      "translate": true,
+                      "columns": [
+                        {"translate": true, "src": "Property", "dst": "Propiedad"},
+                        {"translate": true, "src": "Type", "dst": "Tipo"},
+                        {"translate": true, "src": "Data", "dst": "Datos"}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "Aplicar"},
+            {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false},
+            {
+              "class_name": "SysTabControl32",
+              "ctrl_id": 12320,
+              "control_subtype": "SysTabControl32",
+              "translate": true,
+              "tabs": [
+                {"index": 0, "translate": true, "src": "General", "dst": "General"},
+                {"index": 1, "translate": true, "src": "Details", "dst": "Detalles"},
+                {"index": 2, "translate": true, "src": "Misc.", "dst": "Varios"}
+              ]
+            }
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1309, "control_subtype": "PushButton", "translate": true, "src": "Group to Add", "dst": "Grupo al que añadir"},
+        {"class_name": "Static", "ctrl_id": 1325, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1326, "control_subtype": "PushButton", "translate": true, "src": "Search Name", "dst": "Buscar nombre"},
+        {"class_name": "Button", "ctrl_id": 1327, "control_subtype": "PushButton", "translate": true, "src": "Search E-mail", "dst": "Buscar correo"},
+        {"class_name": "Button", "ctrl_id": 1329, "control_subtype": "PushButton", "translate": true, "src": "Search Next", "dst": "Buscar siguiente"},
+        {"class_name": "Button", "ctrl_id": 1330, "control_subtype": "PushButton", "translate": true, "src": "Exit Searching", "dst": "Salir de la búsqueda"},
+        {"class_name": "Button", "ctrl_id": 1328, "control_subtype": "PushButton", "translate": true, "src": "Delete Entry", "dst": "Eliminar entrada"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Choosing an Address Group": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "#32770",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Choosing an Address Group", "dst": "Seleccionar un grupo de direcciones"}]
+      },
+      "children": [
+        {"class_name": "SysTreeView32", "ctrl_id": 1333, "control_subtype": "SysTreeView32", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1309, "control_subtype": "PushButton", "translate": true, "src": "Add New Group", "dst": "Añadir nuevo grupo"}
+      ]
+    },
+    "Address Group": {
+      "class_name": "#32770",
+      "match": {
+        "parent": ["Becky2AddressFrame", "#32770"],
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Address Group", "dst": "Grupo de direcciones"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group Name", "dst": "Nombre del grupo"},
+        {"class_name": "Edit", "ctrl_id": 1335, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Nick Name", "dst": "Apodo"},
+        {"class_name": "Edit", "ctrl_id": 1111, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
     }
   },
-  "message_boxes": []
+  "message_boxes": [
+    {
+      "title": {"src": "Message from Becky!", "dst": "Mensaje de Becky!"},
+      "message": [
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to delete the following entry from the address book\\?\\nName: (.*)\\nE-mail: (.*)$",
+          "replace": "¿Desea eliminar la siguiente entrada de la libreta de direcciones?\nNombre: $1\nCorreo electrónico: $2"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to delete \"(.*)\"\\?\\n\\n!!! WARNING !!!\\nAll of the messages in this mailbox will be deleted\\.\\nPay extra attention to do this operation\\.$",
+          "replace": "¿Desea eliminar \"$1\"?\n\n!!! ADVERTENCIA !!!\nTodos los mensajes de este buzón se eliminarán.\nPreste especial atención al realizar esta operación."
+        },
+        {"mode": "regex", "pattern": "^\"(.*)\" will be hidden\\. Is it OK\\?$", "replace": "\"$1\" quedará oculto. ¿Está de acuerdo?"},
+        {
+          "mode": "regex",
+          "pattern": "^Are you sure you want to trash this folder \"(.*)\" and its contents\\?$",
+          "replace": "¿Está seguro de que desea mover la carpeta \"$1\" y su contenido a la Papelera?"
+        },
+        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "¿Está seguro de que desea vaciar la Papelera?"}
+      ]
+    }
+  ]
 }

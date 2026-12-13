@@ -227,6 +227,17 @@ LRESULT CALLBACK TreeParentSubclassProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPA
 void EnsureTreeParentSubclassed(HWND hTree) {
     if (!hTree || !::IsWindow(hTree)) return;
 
+    // 纯 items/texts 实体树（image_indices、root_nodes 均空）：节点文本在 TVM_INSERTITEM
+    // 拦截中按实体文本直接翻译，无需父窗口/树子类化；直接返回以避免全局单例切换到本树后，
+    // 关闭时让常驻主文件夹树的原窗口过程转发指针丢失。
+    auto staticRules = I18nManager::instance().find_control_rules(hTree);
+    if (!staticRules.empty()) {
+        const auto* sr = staticRules.front();
+        if (sr->image_indices.empty() && sr->root_nodes.empty()) {
+            return;
+        }
+    }
+
     HWND hParent = ::GetParent(hTree);
     if (!hParent) return;
 
@@ -651,8 +662,17 @@ void UiTranslator::translate_tooltip_notify_a(NMTTDISPINFOA* pTTTA) {
     ScopedHookGuard guard;
     UINT cmdId = static_cast<UINT>(pTTTA->hdr.idFrom);
     if ((pTTTA->uFlags & TTF_IDISHWND) && cmdId != 0) {
-        cmdId = static_cast<UINT>(::GetDlgCtrlID(
-            reinterpret_cast<HWND>(static_cast<uintptr_t>(cmdId))));
+        HWND hIdWnd = reinterpret_cast<HWND>(static_cast<uintptr_t>(cmdId));
+        char idCls[64]{};
+        if (::GetClassNameA(hIdWnd, idCls, 64) > 0 &&
+            _stricmp(idCls, "SysTreeView32") == 0) {
+            // 树自身 tooltip：idFrom 是树控件 HWND，其控件 ID（可能与菜单命令撞号，如
+            // ctrl_id 1000）不是菜单命令。不按命令查找，cmdId 置 0；随后按文本匹配未命中，
+            // 我们不写入 tooltip，使其保持树自身处理结果（原版不弹即不弹）。
+            cmdId = 0;
+        } else {
+            cmdId = static_cast<UINT>(::GetDlgCtrlID(hIdWnd));
+        }
     }
 
     std::string currentAnsi;
@@ -689,8 +709,17 @@ void UiTranslator::translate_tooltip_notify_w(NMTTDISPINFOW* pTTTW) {
     ScopedHookGuard guard;
     UINT cmdId = static_cast<UINT>(pTTTW->hdr.idFrom);
     if ((pTTTW->uFlags & TTF_IDISHWND) && cmdId != 0) {
-        cmdId = static_cast<UINT>(::GetDlgCtrlID(
-            reinterpret_cast<HWND>(static_cast<uintptr_t>(cmdId))));
+        HWND hIdWnd = reinterpret_cast<HWND>(static_cast<uintptr_t>(cmdId));
+        wchar_t idCls[64]{};
+        if (::GetClassNameW(hIdWnd, idCls, 64) > 0 &&
+            wcscmp(idCls, L"SysTreeView32") == 0) {
+            // 树自身 tooltip：idFrom 是树控件 HWND，其控件 ID（可能与菜单命令撞号，如
+            // ctrl_id 1000）不是菜单命令。不按命令查找，cmdId 置 0；随后按文本匹配未命中，
+            // 我们不写入 tooltip，使其保持树自身处理结果（原版不弹即不弹）。
+            cmdId = 0;
+        } else {
+            cmdId = static_cast<UINT>(::GetDlgCtrlID(hIdWnd));
+        }
     }
 
     std::wstring currentWide;
@@ -904,7 +933,7 @@ void UiTranslator::translate_window_tree(HWND hWnd) {
     ScopedHookGuard guard;
 
     // 1. 翻译顶级窗口标题（需要窗口规则且配置 translate: true）
-    if (winRule && hWnd == hTop && winRule->translate_title) {
+    if (winRule && hWnd == hTop && winRule->has_title_translation) {
         wchar_t wTitle[512]{};
         if (::GetWindowTextW(hTop, wTitle, 512) > 0) {
             if (auto transTitle = I18nManager::instance().translate_window_title(

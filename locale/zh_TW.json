@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "zh_TW", "name": "繁體中文 (zh_TW)", "access_key": "$1(&2)$3", "version": "1.1.2", "author": "Gemini AI"},
+  "meta": {"locale": "zh_TW", "name": "繁體中文 (zh_TW)", "access_key": "$1(&2)$3", "version": "1.1.3", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -105,6 +105,22 @@
       },
       {"cmd_id": 101, "translate": true, "src": "Display as Domestic Time", "dst": "顯示為本地時間"},
       {"cmd_id": 108, "translate": true, "src": "Direct Edit Mode", "dst": "直接編輯模式", "hint_src": "Toggle direct editing mode", "hint_dst": "切換郵件內文直接編輯模式"},
+      {"cmd_id": 1000, "translate": true, "src": "Normal", "dst": "一般"},
+      {"cmd_id": 1001, "translate": true, "src": "Formatted", "dst": "已格式化"},
+      {"cmd_id": 1002, "translate": true, "src": "Address", "dst": "地址"},
+      {"cmd_id": 1003, "translate": true, "src": "Heading 1", "dst": "標題 1"},
+      {"cmd_id": 1004, "translate": true, "src": "Heading 2", "dst": "標題 2"},
+      {"cmd_id": 1005, "translate": true, "src": "Heading 3", "dst": "標題 3"},
+      {"cmd_id": 1006, "translate": true, "src": "Heading 4", "dst": "標題 4"},
+      {"cmd_id": 1007, "translate": true, "src": "Heading 5", "dst": "標題 5"},
+      {"cmd_id": 1008, "translate": true, "src": "Heading 6", "dst": "標題 6"},
+      {"cmd_id": 1009, "translate": true, "src": "Numbered List", "dst": "編號清單"},
+      {"cmd_id": 1010, "translate": true, "src": "Bulleted List", "dst": "項目符號清單"},
+      {"cmd_id": 1011, "translate": true, "src": "Directory List", "dst": "目錄清單"},
+      {"cmd_id": 1012, "translate": true, "src": "Menu List", "dst": "功能表清單"},
+      {"cmd_id": 1013, "translate": true, "src": "Definition Term", "dst": "定義術語"},
+      {"cmd_id": 1014, "translate": true, "src": "Definition", "dst": "定義"},
+      {"cmd_id": 1015, "translate": true, "src": "Paragraph", "dst": "段落"},
       {
         "cmd_id": 10000,
         "cmd_id_end": 10099,
@@ -125,6 +141,7 @@
           {"src": "Right", "dst": "靠右對齊", "hint_src": "Bring the selection to the right", "hint_dst": "將選取內容靠右對齊"},
           {"src": "Center", "dst": "置中對齊", "hint_src": "Bring the selection to the center", "hint_dst": "將選取內容置中對齊"},
           {"src": "Indent", "dst": "增加縮排", "hint_src": "Indent the selection by one level", "hint_dst": "將選取內容縮排一層"},
+          {"src": "UnIndent", "dst": "減少縮排", "hint_src": "UnIndent the selection by one level", "hint_dst": "將選取內容減少縮排一層"},
           {"src": "Unindent", "dst": "減少縮排", "hint_src": "UnIndent the selection by one level", "hint_dst": "將選取內容減少縮排一層"},
           {"src": "Add Strings", "dst": "新增字串", "hint_src": "Append specified string at the top/end of the selection", "hint_dst": "在選取內容開頭或結尾附加指定字串"},
           {"src": "Sort", "dst": "排序", "hint_src": "Sort the selection", "hint_dst": "排序選取內容"},
@@ -489,6 +506,7 @@
         "hint_src": "Open the selected message as an outgoing message",
         "hint_dst": "將所選郵件作為外寄郵件開啟"
       },
+      {"cmd_id": 32823, "translate": true, "src": "Bold", "dst": "粗體", "hint_src": "Set bold font for the selection", "hint_dst": "將選取內容設為粗體"},
       {
         "cmd_id": 32824,
         "translate": true,
@@ -497,6 +515,7 @@
         "hint_src": "Reset tool bar to the initial state",
         "hint_dst": "將工具列重設為初始狀態"
       },
+      {"cmd_id": 32825, "translate": true, "src": "Italic", "dst": "斜體", "hint_src": "Set italic font to the selection", "hint_dst": "將選取內容設為斜體"},
       {
         "cmd_id": 32826,
         "translate": true,
@@ -506,14 +525,68 @@
         "hint_dst": "變更與目前郵件字元集關聯的顯示字型"
       },
       {"cmd_id": 32827, "translate": true, "src": "Dialup", "dst": "撥號連線"},
+      {"cmd_id": 32828, "translate": true, "src": "Font Name", "dst": "字型名稱", "hint_src": "Font name", "hint_dst": "字型名稱"},
+      {"cmd_id": 32829, "translate": true, "src": "Font Size", "dst": "字型大小", "hint_src": "Font size", "hint_dst": "字型大小"},
+      {"cmd_id": 32833, "translate": true, "src": "Format By Bullets", "dst": "項目符號", "hint_src": "Format by bullets", "hint_dst": "設為項目符號清單"},
       {"cmd_id": 32836, "translate": true, "src": "Delete Mail", "dst": "刪除郵件", "hint_src": "Delete the selected message items", "hint_dst": "刪除所選郵件項目"},
       {"cmd_id": 32838, "translate": true, "src": "Empty Trash", "dst": "清空垃圾桶", "hint_src": "Empty Trash box", "hint_dst": "清空垃圾桶"},
       {"cmd_id": 32839, "translate": true, "src": "Write HTML Message", "dst": "撰寫HTML郵件", "hint_src": "Create HTML message", "hint_dst": "建立HTML郵件"},
-      {"cmd_id": 32848, "translate": true, "src": "1: High", "dst": "1: 高"},
-      {"cmd_id": 32849, "translate": true, "src": "2: Middle High", "dst": "2: 中高"},
-      {"cmd_id": 32850, "translate": true, "src": "3: Normal", "dst": "3: 普通"},
-      {"cmd_id": 32851, "translate": true, "src": "4: Middle Low", "dst": "4: 中低"},
-      {"cmd_id": 32852, "translate": true, "src": "5: Low", "dst": "5: 低"},
+      {"cmd_id": 32840, "translate": true, "src": "Other HTML Commands", "dst": "其他 HTML 命令", "hint_src": "Other HTML commands", "hint_dst": "其他 HTML 命令"},
+      {"cmd_id": 32841, "translate": true, "src": "Create Table", "dst": "建立表格", "hint_src": "Create Table", "hint_dst": "建立表格"},
+      {"cmd_id": 32842, "translate": true, "src": "Add Row", "dst": "新增列", "hint_src": "Add a row to the table", "hint_dst": "在表格中新增一列"},
+      {"cmd_id": 32843, "translate": true, "src": "Add Column", "dst": "新增欄", "hint_src": "Add a column to the table", "hint_dst": "在表格中新增一欄"},
+      {
+        "cmd_id": 32845,
+        "translate": true,
+        "src": "Background Color For Selection",
+        "dst": "選取內容背景色彩",
+        "hint_src": "Choose background color for the selection",
+        "hint_dst": "為選取內容選擇背景色彩"
+      },
+      {"cmd_id": 32846, "translate": true, "src": "Background Image", "dst": "背景圖片", "hint_src": "Set background image", "hint_dst": "設定背景圖片"},
+      {
+        "cmd_id": 32848,
+        "translate": true,
+        "rules": [{"src": "1: High", "dst": "1: 高"}, {"src": "Add Cell", "dst": "新增儲存格", "hint_src": "Add cell to the table", "hint_dst": "在表格中新增儲存格"}]
+      },
+      {
+        "cmd_id": 32849,
+        "translate": true,
+        "rules": [
+          {"src": "2: Middle High", "dst": "2: 中高"},
+          {"src": "Delete Row", "dst": "刪除列", "hint_src": "Delete a row of the table", "hint_dst": "刪除表格中的一列"}
+        ]
+      },
+      {
+        "cmd_id": 32850,
+        "translate": true,
+        "rules": [
+          {"src": "3: Normal", "dst": "3: 普通"},
+          {"src": "Delete Column", "dst": "刪除欄", "hint_src": "Delete a column of the table", "hint_dst": "刪除表格中的一欄"}
+        ]
+      },
+      {
+        "cmd_id": 32851,
+        "translate": true,
+        "rules": [
+          {"src": "4: Middle Low", "dst": "4: 中低"},
+          {"src": "Delete Cell", "dst": "刪除儲存格", "hint_src": "Delete a cell of the table", "hint_dst": "刪除表格中的一個儲存格"}
+        ]
+      },
+      {
+        "cmd_id": 32852,
+        "translate": true,
+        "rules": [{"src": "5: Low", "dst": "5: 低"}, {"src": "Split Cell", "dst": "分割儲存格", "hint_src": "Split the selected cell", "hint_dst": "分割選取的儲存格"}]
+      },
+      {"cmd_id": 32853, "translate": true, "src": "Merge Cells", "dst": "合併儲存格", "hint_src": "Merge the selected cells into one", "hint_dst": "將選取的儲存格合併為一個"},
+      {
+        "cmd_id": 32855,
+        "translate": true,
+        "src": "Remove Formatting Tags and Links",
+        "dst": "移除格式標籤與連結",
+        "hint_src": "Remove tags from the selection",
+        "hint_dst": "移除選取內容中的標籤"
+      },
       {
         "cmd_id": 32856,
         "translate": true,
@@ -522,6 +595,12 @@
         "hint_src": "Save the current selection as a signature",
         "hint_dst": "將目前選取內容另存為簽名檔"
       },
+      {"cmd_id": 32857, "translate": true, "src": "Show Glyphs", "dst": "顯示標籤符號", "hint_src": "Show Glyphs for HTML tags", "hint_dst": "顯示 HTML 標籤符號"},
+      {"cmd_id": 32858, "translate": true, "src": "Edit Source", "dst": "編輯原始碼", "hint_src": "Edit HTML source", "hint_dst": "編輯 HTML 原始碼"},
+      {"cmd_id": 32859, "translate": true, "src": "Background Color", "dst": "背景色彩", "hint_src": "Set the background color", "hint_dst": "設定背景色彩"},
+      {"cmd_id": 32860, "translate": true, "src": "Insert Horizontal Line", "dst": "插入水平線", "hint_src": "Insert a horizontal line", "hint_dst": "插入一條水平線"},
+      {"cmd_id": 32865, "translate": true, "src": "Create Table", "dst": "建立表格", "hint_src": "Create a table", "hint_dst": "建立表格"},
+      {"cmd_id": 32867, "translate": true, "src": "Background", "dst": "背景", "hint_src": "Set background", "hint_dst": "設定背景"},
       {
         "cmd_id": 32868,
         "translate": true,
@@ -761,6 +840,8 @@
         "hint_src": "Delete the selected address book or address group",
         "hint_dst": "刪除所選通訊錄或位址群組"
       },
+      {"cmd_id": 32948, "translate": true, "src": "Insert URL", "dst": "插入 URL", "hint_src": "Insert URL", "hint_dst": "插入 URL"},
+      {"cmd_id": 32949, "translate": true, "src": "Insert Image", "dst": "插入圖片", "hint_src": "Insert an image file", "hint_dst": "插入圖片檔案"},
       {
         "cmd_id": 32950,
         "translate": true,
@@ -769,6 +850,10 @@
         "hint_src": "View only the related messages to the current message",
         "hint_dst": "僅檢視與目前郵件相關的往來郵件"
       },
+      {"cmd_id": 32951, "translate": true, "src": "Underline", "dst": "底線", "hint_src": "Add an underline to the font", "hint_dst": "為字型加上底線"},
+      {"cmd_id": 32955, "translate": true, "src": "Format By Number", "dst": "編號", "hint_src": "Format by number", "hint_dst": "設為編號清單"},
+      {"cmd_id": 32956, "translate": true, "src": "Text Color", "dst": "文字色彩", "hint_src": "Change the color of the string", "hint_dst": "變更文字色彩"},
+      {"cmd_id": 32957, "translate": true, "src": "Formatting Menu", "dst": "格式功能表", "hint_src": "Formatting menu", "hint_dst": "格式功能表"},
       {
         "cmd_id": 32958,
         "translate": true,
@@ -1122,6 +1207,13 @@
         "hint_dst": "將目前外寄郵件儲存至提醒簿"
       },
       {"cmd_id": 42806, "translate": true, "src": "Edit Template", "dst": "編輯範本", "hint_src": "Create or edit a template file", "hint_dst": "建立或編輯郵件範本檔"},
+      {"cmd_id": 50000, "translate": true, "src": "From", "dst": "寄件者"},
+      {"cmd_id": 50001, "translate": true, "src": "To", "dst": "收件者"},
+      {"cmd_id": 50002, "translate": true, "src": "Subject", "dst": "主旨"},
+      {"cmd_id": 50003, "translate": true, "src": "Message-Id", "dst": "郵件識別碼"},
+      {"cmd_id": 50004, "translate": true, "src": "From, To, Cc, Subject", "dst": "寄件者、收件者、副本、主旨"},
+      {"cmd_id": 50005, "translate": true, "src": "Cc", "dst": "副本"},
+      {"cmd_id": 50006, "translate": true, "src": "To, Cc", "dst": "收件者、副本"},
       {
         "cmd_id": 55001,
         "cmd_id_end": 55099,
@@ -1213,9 +1305,10 @@
   },
   "windows": {
     "Main": {
+      "__COMMENT__": "Main window, title format: '<AccountName> - Becky!'",
       "class_name": "Becky2MainFrame",
       "sdk_role": "BKA_MainWindow",
-      "match": {"title": {"translate": false, "__COMMENT__": "Format: '<AccountName> - Becky!' (contains user mailbox name)"}},
+      "match": {},
       "children": [
         {"class_name": "#32770", "ctrl_id": 0, "control_subtype": "ChildDialog", "translate": false},
         {
@@ -1456,18 +1549,15 @@
     "Compose": {
       "class_name": "Becky2ComposeFrame",
       "match": {
-        "title": {
-          "translate": true,
-          "mode": "regex",
-          "rules": [
-            {"pattern": "^Template - \\[#Reply\\\\(.*)\\]\\s*$", "replace": "範本 - [#回覆\\$1]"},
-            {"pattern": "^Template - \\[#Forward\\\\(.*)\\]\\s*$", "replace": "範本 - [#轉寄\\$1]"},
-            {"pattern": "^Template - \\[(.*)\\]\\s*$", "replace": "範本 - [$1]"},
-            {"pattern": "^Compose - From:\\s*(.*)$", "replace": "撰寫 - 寄件者: $1"},
-            {"pattern": "^Reply - From:\\s*(.*)$", "replace": "回覆 - 寄件者: $1"},
-            {"pattern": "^Forward - From:\\s*(.*)$", "replace": "轉寄 - 寄件者: $1"}
-          ]
-        }
+        "title": [
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Template - \\[#Reply\\\\(.*)\\]\\s*$", "replace": "範本 - [#回覆\\$1]"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Template - \\[#Forward\\\\(.*)\\]\\s*$", "replace": "範本 - [#轉寄\\$1]"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Template - \\[(.*)\\]\\s*$", "replace": "範本 - [$1]"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Compose - From:\\s*(.*)$", "replace": "撰寫 - 寄件者: $1"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Reply - From:\\s*(.*)$", "replace": "回覆 - 寄件者: $1"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Forward - From:\\s*(.*)$", "replace": "轉寄 - 寄件者: $1"},
+          {"match": false, "translate": true, "mode": "regex", "pattern": "^Preview - From:\\s*(.*)$", "replace": "預覽 - 寄件者: $1"}
+        ]
       },
       "children": [
         {
@@ -1590,7 +1680,7 @@
     },
     "Address Book": {
       "class_name": "Becky2AddressFrame",
-      "match": {"title": {"translate": true, "mode": "exact", "src": "Address Book", "dst": "通訊錄"}},
+      "match": {"title": [{"match": false, "translate": true, "mode": "exact", "src": "Address Book", "dst": "通訊錄"}]},
       "children": [
         {
           "class_name": "AfxMDIFrame140s",
@@ -1773,7 +1863,11 @@
   "dialogs": {
     "General Setup": {
       "class_name": "#32770",
-      "match": {"title": {"translate": true, "mode": "exact", "src": "General Setup", "dst": "一般設定"}},
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "General Setup", "dst": "一般設定"}],
+        "signature": [{"class_name": "SysTabControl32", "ctrl_id": 12320}]
+      },
       "children": [
         {
           "class_name": "SysTabControl32",
@@ -3640,7 +3734,11 @@
     },
     "Mailbox Setup": {
       "class_name": "#32770",
-      "match": {"title": {"translate": true, "mode": "regex", "pattern": "^Settings for \\[(.*)\\]$", "replace": "信箱設定 - [$1]"}},
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "regex", "pattern": "^Settings for \\[(.*)\\]$", "replace": "信箱設定 - [$1]"}],
+        "signature": [{"class_name": "ComboBox", "ctrl_id": 111}]
+      },
       "children": [
         {"class_name": "Static", "ctrl_id": 1310, "control_subtype": "TextStatic", "translate": false},
         {
@@ -4318,7 +4416,438 @@
         {"class_name": "Edit", "ctrl_id": 1375, "control_subtype": "Edit", "translate": false},
         {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "納入彙總收發"}
       ]
+    },
+    "Headlines Search": {
+      "__COMMENT__": "[View→Headlines Search]",
+      "match": {"parent": "Becky2MainFrame", "signature": [{"class_name": "Edit", "ctrl_id": 111}, {"class_name": "Button", "ctrl_id": 1528}]},
+      "children": [
+        {
+          "class_name": "Edit",
+          "ctrl_id": 111,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [
+            {"translate": true, "src": "Headlines Search", "dst": "標頭快速搜尋"},
+            {"translate": true, "src": "Quickly searches in Subject, From, To, and Cc and shows in the list.", "dst": "在主旨、寄件者、收件者與副本中快速搜尋，並於清單中篩選顯示。"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 1528, "control_subtype": "OwnerDrawButton", "translate": false}
+      ]
+    },
+    "Find / Mail Query": {
+      "__COMMENT__": "[Edit→Find] and [Edit→Mail Query]",
+      "class_name": "#32770",
+      "match": {
+        "title": [
+          {"match": true, "translate": true, "mode": "exact", "src": "Search Messages", "dst": "搜尋郵件"},
+          {"match": true, "translate": false, "mode": "regex", "pattern": "^\\[.*\\] "}
+        ],
+        "signature": [{"class_name": "Button", "ctrl_id": 106}, {"class_name": "Button", "ctrl_id": 1470}, {"class_name": "Button", "ctrl_id": 119}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Find for", "dst": "搜尋內容"},
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 111,
+          "control_subtype": "DropDownCombo",
+          "translate": false,
+          "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
+        },
+        {"class_name": "Button", "ctrl_id": 1421, "control_subtype": "AutoRadioButton", "translate": true, "src": "Exact Phrase", "dst": "完整片語"},
+        {"class_name": "Button", "ctrl_id": 1422, "control_subtype": "AutoRadioButton", "translate": true, "src": "All Words", "dst": "全部字詞"},
+        {"class_name": "Button", "ctrl_id": 1423, "control_subtype": "AutoRadioButton", "translate": true, "src": "Any Words", "dst": "任意字詞"},
+        {"class_name": "Button", "ctrl_id": 1430, "control_subtype": "AutoRadioButton", "translate": true, "src": "Not Included", "dst": "不包含"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Search Target", "dst": "搜尋目標"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Target", "dst": "目標"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 103,
+          "control_subtype": "AutoRadioButton",
+          "translate": true,
+          "src": "Body + Header + Memo",
+          "dst": "內文 + 郵件標頭 + 備忘"
+        },
+        {"class_name": "Button", "ctrl_id": 104, "control_subtype": "AutoRadioButton", "translate": true, "src": "Body + Memo", "dst": "內文 + 備忘"},
+        {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "Header", "dst": "郵件標頭"},
+        {"class_name": "Button", "ctrl_id": 106, "control_subtype": "AutoRadioButton", "translate": true, "src": "Headlines -->", "dst": "標題 -->"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1470,
+          "control_subtype": "PushButton",
+          "translate": false,
+          "rules": [
+            {"src": "/F", "dst": "&/F"},
+            {"src": "/T", "dst": "&/T"},
+            {"src": "/C", "dst": "&/C"},
+            {"src": "/TC", "dst": "&/TC"},
+            {"src": "/S", "dst": "&/S"},
+            {"src": "/M", "dst": "&/M"},
+            {"src": "/FTCS", "dst": "&/FTCS"}
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 1419, "control_subtype": "AutoCheckBox", "translate": true, "src": "Search Sub Folders", "dst": "搜尋子資料夾"},
+        {"class_name": "Button", "ctrl_id": 1429, "control_subtype": "AutoCheckBox", "translate": true, "src": "Search from All Mailboxes", "dst": "搜尋所有信箱"},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Notify", "dst": "通知"},
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 1572,
+          "control_subtype": "DropDownListCombo",
+          "translate": true,
+          "items": [
+            {"index": 0, "translate": true, "src": "No", "dst": "不通知"},
+            {"index": 1, "translate": true, "src": "First Hit", "dst": "首次符合"},
+            {"index": 2, "translate": true, "src": "Done", "dst": "搜尋完成"}
+          ]
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 110,
+          "control_subtype": "AutoCheckBox",
+          "texts": [{"translate": true, "src": "Search Entirely in the Folder", "dst": "在整個資料夾中搜尋"}, {"translate": true, "src": "Date", "dst": "日期"}],
+          "translate": true
+        },
+        {"class_name": "Button", "ctrl_id": 118, "control_subtype": "AutoCheckBox", "translate": true, "src": "Search by Word", "dst": "全字拼寫須相符"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1171,
+          "control_subtype": "AutoCheckBox",
+          "texts": [{"translate": true, "src": "Match Start of Line", "dst": "符合行首"}, {"translate": true, "src": "Match Start of Lines", "dst": "符合行首"}],
+          "translate": true
+        },
+        {"class_name": "Button", "ctrl_id": 114, "control_subtype": "AutoCheckBox", "translate": true, "src": "Case Sensitive", "dst": "區分大小寫"},
+        {"class_name": "Button", "ctrl_id": 117, "control_subtype": "AutoCheckBox", "translate": false, "src": "", "dst": "(&M)"},
+        {"class_name": "Button", "ctrl_id": 119, "control_subtype": "AutoCheckBox", "translate": true, "src": "Use Regular Expressions", "dst": "使用正規運算式"},
+        {"class_name": "Button", "ctrl_id": 120, "control_subtype": "AutoCheckBox", "translate": true, "src": "Unread", "dst": "未讀"},
+        {"class_name": "Button", "ctrl_id": 116, "control_subtype": "AutoCheckBox", "translate": true, "src": "Flagged", "dst": "帶旗標"},
+        {"class_name": "Button", "ctrl_id": 121, "control_subtype": "AutoCheckBox", "translate": true, "src": "Attachments", "dst": "含附件"},
+        {"class_name": "Button", "ctrl_id": 1097, "control_subtype": "AutoCheckBox", "translate": true, "src": "With Memo", "dst": "含備忘"},
+        {"class_name": "Button", "ctrl_id": 109, "control_subtype": "AutoCheckBox", "translate": true, "src": "Priority", "dst": "優先順序"},
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 1426,
+          "control_subtype": "DropDownListCombo",
+          "translate": false,
+          "items": [
+            {"index": 0, "translate": false, "src": "1"},
+            {"index": 1, "translate": false, "src": "2"},
+            {"index": 2, "translate": false, "src": "3"},
+            {"index": 3, "translate": false, "src": "4"},
+            {"index": 4, "translate": false, "src": "5"}
+          ]
+        },
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 1427,
+          "control_subtype": "DropDownListCombo",
+          "translate": true,
+          "items": [
+            {"index": 0, "translate": true, "src": "Or Higher", "dst": "或更高"},
+            {"index": 1, "translate": true, "src": "Or Lower", "dst": "或更低"},
+            {"index": 2, "translate": true, "src": "Only", "dst": "僅此等級"}
+          ]
+        },
+        {
+          "class_name": "ComboBox",
+          "ctrl_id": 1428,
+          "control_subtype": "DropDownListCombo",
+          "translate": true,
+          "items": [
+            {"index": 0, "translate": true, "src": "Today", "dst": "今天"},
+            {"index": 1, "translate": true, "src": "Within", "dst": "最近"},
+            {"index": 2, "translate": true, "src": "Between", "dst": "介於"},
+            {"index": 3, "translate": true, "src": "On", "dst": "指定日期"},
+            {"index": 4, "translate": true, "src": "On & After", "dst": "當日及之後"},
+            {"index": 5, "translate": true, "src": "On & Before", "dst": "當日及之前"}
+          ]
+        },
+        {"class_name": "SysDateTimePick32", "ctrl_id": 1287, "control_subtype": "SysDateTimePick32", "translate": false},
+        {"class_name": "SysDateTimePick32", "ctrl_id": 1288, "control_subtype": "SysDateTimePick32", "translate": false},
+        {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 1497, "control_subtype": "TextStatic", "translate": true, "src": "days", "dst": "天"},
+        {"class_name": "Button", "ctrl_id": 1495, "control_subtype": "AutoRadioButton", "translate": true, "src": "Sent", "dst": "傳送"},
+        {"class_name": "Button", "ctrl_id": 1496, "control_subtype": "AutoRadioButton", "translate": true, "src": "Received", "dst": "接收"},
+        {
+          "class_name": "SysListView32",
+          "ctrl_id": 1420,
+          "control_subtype": "SysListView32",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "SysHeader32",
+              "ctrl_id": 0,
+              "control_subtype": "SysHeader32",
+              "translate": true,
+              "columns": [
+                {"translate": true, "src": "Subject", "dst": "主旨"},
+                {"translate": true, "src": "From", "dst": "寄件者"},
+                {"translate": true, "src": "Sent Date", "dst": "傳送日期"},
+                {"translate": true, "src": "Folder", "dst": "資料夾"}
+              ]
+            }
+          ]
+        },
+        {"class_name": "Static", "ctrl_id": 1424, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 1425, "control_subtype": "TextStatic", "translate": true, "src": "items found.", "dst": "筆符合項目。"},
+        {"class_name": "Button", "ctrl_id": 1418, "control_subtype": "PushButton", "translate": true, "src": "Find in Result", "dst": "在結果中尋找"},
+        {"class_name": "Button", "ctrl_id": 1498, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1281, "control_subtype": "PushButton", "translate": true, "src": "Go Result", "dst": "前往結果"},
+        {"class_name": "Button", "ctrl_id": 1282, "control_subtype": "PushButton", "translate": true, "src": "Save Query", "dst": "儲存查詢"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "Query", "dst": "查詢"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Close", "dst": "關閉"}
+      ]
+    },
+    "UI Language": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "UI Language", "dst": "介面語言"}]},
+      "children": [
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "The selected language will take effect after you restart Becky!.\n\nYour current system locale (the language for non-Unicode programs) may not display every language correctly. If menus or the folder tree appear as question marks (\"?\"), open Control Panel > Region > Administrative tab > Change system locale, select the language matching your choice, and then restart the computer.",
+          "dst": "所選語言將於重新啟動 Becky! 後生效。\n\n目前的系統地區設定（非 Unicode 程式的語言）可能無法正確顯示所有語言。如果功能表或資料夾樹狀目錄顯示為問號（「?」），請開啟控制台 > 地區 >「系統管理」索引標籤 > 變更系統地區設定，選擇與所選語言相符的語言，然後重新啟動電腦。"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Current language", "dst": "目前語言"},
+        {"class_name": "ComboBox", "ctrl_id": 2100, "control_subtype": "DropDownListCombo", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "List Of Templates": {
+      "class_name": "#32770",
+      "match": {
+        "parent": ["Becky2MainFrame", "Becky2ComposeFrame"],
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "List Of Templates", "dst": "範本清單"}]
+      },
+      "children": [
+        {
+          "class_name": "SysTreeView32",
+          "ctrl_id": 1071,
+          "control_subtype": "SysTreeView32",
+          "translate": true,
+          "items": [{"src": "[For Replying]", "dst": "[用於回覆]"}, {"src": "[For Forwarding]", "dst": "[用於轉寄]"}]
+        },
+        {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false},
+        {"class_name": "SysListView32", "ctrl_id": 1002, "control_subtype": "SysListView32", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Preview", "dst": "預覽"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Add to Address Book": {
+      "class_name": "#32770",
+      "match": {
+        "parent": ["Becky2MainFrame", "Becky2AddressFrame"],
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Add to Address Book", "dst": "新增至通訊錄"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 1310, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "#32770",
+          "ctrl_id": 0,
+          "control_subtype": "ChildDialog",
+          "__COMMENT__": "Untitled structural container: holds the tab pages and the tab control; no text to translate.",
+          "translate": false,
+          "children": [
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "General",
+              "translate": false,
+              "children": [
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Full Name", "dst": "全名"},
+                {"class_name": "Edit", "ctrl_id": 1311, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1339, "control_subtype": "OwnerDrawButton", "translate": false, "src": "G", "dst": "&G"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "電子郵件"},
+                {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Nick Name", "dst": "暱稱"},
+                {"class_name": "Edit", "ctrl_id": 1111, "control_subtype": "Edit", "translate": false},
+                {
+                  "class_name": "Static",
+                  "ctrl_id": 65535,
+                  "control_subtype": "TextStatic",
+                  "translate": true,
+                  "src": "* Used for input shortcut",
+                  "dst": "* 用於快捷輸入"
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Web Page", "dst": "網頁"},
+                {"class_name": "Edit", "ctrl_id": 1112, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Organization", "dst": "組織"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Company", "dst": "公司"},
+                {"class_name": "Edit", "ctrl_id": 1113, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Division", "dst": "部門"},
+                {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Note", "dst": "備註"},
+                {"class_name": "Edit", "ctrl_id": 1110, "control_subtype": "Edit", "translate": false}
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Details",
+              "translate": false,
+              "children": [
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "First Name", "dst": "名"},
+                {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Last Name", "dst": "姓"},
+                {"class_name": "Edit", "ctrl_id": 1313, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Middle Name", "dst": "中間名"},
+                {"class_name": "Edit", "ctrl_id": 1312, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Phone Numbers", "dst": "電話號碼"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Home", "dst": "住家"},
+                {"class_name": "Edit", "ctrl_id": 1114, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Work", "dst": "公司"},
+                {"class_name": "Edit", "ctrl_id": 1115, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mobile", "dst": "行動電話"},
+                {"class_name": "Edit", "ctrl_id": 1117, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Fax", "dst": "傳真"},
+                {"class_name": "Edit", "ctrl_id": 1116, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Postal Address", "dst": "郵寄地址"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Street", "dst": "街道"},
+                {"class_name": "Edit", "ctrl_id": 1317, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "City", "dst": "城市"},
+                {"class_name": "Edit", "ctrl_id": 1316, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "State/Province", "dst": "省/州"},
+                {"class_name": "Edit", "ctrl_id": 1315, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Postal Code", "dst": "郵遞區號"},
+                {"class_name": "Edit", "ctrl_id": 1314, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Country", "dst": "國家/地區"},
+                {"class_name": "Edit", "ctrl_id": 1318, "control_subtype": "Edit", "translate": false}
+              ]
+            },
+            {
+              "class_name": "#32770",
+              "ctrl_id": 0,
+              "control_subtype": "ChildDialog",
+              "tab_page": "Misc.",
+              "translate": false,
+              "children": [
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Property", "dst": "屬性"},
+                {
+                  "class_name": "ComboBox",
+                  "ctrl_id": 1319,
+                  "control_subtype": "DropDownCombo",
+                  "translate": true,
+                  "items": [
+                    {"index": 0, "translate": true, "src": "BDAY (Birthday)", "dst": "BDAY (生日)"},
+                    {"index": 1, "translate": true, "src": "GEO (Geographic Location)", "dst": "GEO (地理位置)"},
+                    {"index": 2, "translate": true, "src": "KEY (Public Key)", "dst": "KEY (公開金鑰)"},
+                    {"index": 3, "translate": true, "src": "LOGO (Logo Image)", "dst": "LOGO (標誌圖片)"},
+                    {"index": 4, "translate": true, "src": "MAILER (Mail Reader)", "dst": "MAILER (郵件用戶端)"},
+                    {"index": 5, "translate": true, "src": "PHOTO (Photo)", "dst": "PHOTO (照片)"},
+                    {"index": 6, "translate": true, "src": "ROLE (Job Role)", "dst": "ROLE (職責)"},
+                    {"index": 7, "translate": true, "src": "TITLE (Job Title)", "dst": "TITLE (職稱)"},
+                    {"index": 8, "translate": true, "src": "TZ (Time Zone)", "dst": "TZ (時區)"},
+                    {"index": 9, "translate": false, "src": "X-", "dst": "X-"}
+                  ],
+                  "children": [{"class_name": "Edit", "ctrl_id": 1001, "control_subtype": "Edit", "translate": false}]
+                },
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Type", "dst": "類型"},
+                {"class_name": "Edit", "ctrl_id": 1320, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Data", "dst": "資料"},
+                {"class_name": "Edit", "ctrl_id": 1321, "control_subtype": "Edit", "translate": false},
+                {"class_name": "Button", "ctrl_id": 1066, "control_subtype": "PushButton", "translate": true, "src": "Add", "dst": "新增"},
+                {"class_name": "Button", "ctrl_id": 1067, "control_subtype": "PushButton", "translate": true, "src": "Delete", "dst": "刪除"},
+                {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "vCard format", "dst": "vCard 格式"},
+                {"class_name": "Button", "ctrl_id": 1323, "control_subtype": "PushButton", "translate": true, "src": "From File", "dst": "從檔案"},
+                {
+                  "class_name": "SysListView32",
+                  "ctrl_id": 1324,
+                  "control_subtype": "SysListView32",
+                  "translate": false,
+                  "children": [
+                    {
+                      "class_name": "SysHeader32",
+                      "ctrl_id": 0,
+                      "control_subtype": "SysHeader32",
+                      "translate": true,
+                      "columns": [
+                        {"translate": true, "src": "Property", "dst": "屬性"},
+                        {"translate": true, "src": "Type", "dst": "類型"},
+                        {"translate": true, "src": "Data", "dst": "資料"}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "套用"},
+            {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false},
+            {
+              "class_name": "SysTabControl32",
+              "ctrl_id": 12320,
+              "control_subtype": "SysTabControl32",
+              "translate": true,
+              "tabs": [
+                {"index": 0, "translate": true, "src": "General", "dst": "一般"},
+                {"index": 1, "translate": true, "src": "Details", "dst": "詳細資料"},
+                {"index": 2, "translate": true, "src": "Misc.", "dst": "其他"}
+              ]
+            }
+          ]
+        },
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1309, "control_subtype": "PushButton", "translate": true, "src": "Group to Add", "dst": "新增至群組"},
+        {"class_name": "Static", "ctrl_id": 1325, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1326, "control_subtype": "PushButton", "translate": true, "src": "Search Name", "dst": "搜尋姓名"},
+        {"class_name": "Button", "ctrl_id": 1327, "control_subtype": "PushButton", "translate": true, "src": "Search E-mail", "dst": "搜尋電子郵件"},
+        {"class_name": "Button", "ctrl_id": 1329, "control_subtype": "PushButton", "translate": true, "src": "Search Next", "dst": "搜尋下一個"},
+        {"class_name": "Button", "ctrl_id": 1330, "control_subtype": "PushButton", "translate": true, "src": "Exit Searching", "dst": "結束搜尋"},
+        {"class_name": "Button", "ctrl_id": 1328, "control_subtype": "PushButton", "translate": true, "src": "Delete Entry", "dst": "刪除項目"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Choosing an Address Group": {
+      "class_name": "#32770",
+      "match": {"parent": "#32770", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Choosing an Address Group", "dst": "選擇位址群組"}]},
+      "children": [
+        {"class_name": "SysTreeView32", "ctrl_id": 1333, "control_subtype": "SysTreeView32", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1309, "control_subtype": "PushButton", "translate": true, "src": "Add New Group", "dst": "新增群組"}
+      ]
+    },
+    "Address Group": {
+      "class_name": "#32770",
+      "match": {
+        "parent": ["Becky2AddressFrame", "#32770"],
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Address Group", "dst": "位址群組"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Group Name", "dst": "群組名稱"},
+        {"class_name": "Edit", "ctrl_id": 1335, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Nick Name", "dst": "暱稱"},
+        {"class_name": "Edit", "ctrl_id": 1111, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
     }
   },
-  "message_boxes": []
+  "message_boxes": [
+    {
+      "title": {"src": "Message from Becky!", "dst": "Becky! 訊息"},
+      "message": [
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to delete the following entry from the address book\\?\\nName: (.*)\\nE-mail: (.*)$",
+          "replace": "確定要從通訊錄中刪除以下項目嗎？\n姓名：$1\n電子郵件：$2"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to delete \"(.*)\"\\?\\n\\n!!! WARNING !!!\\nAll of the messages in this mailbox will be deleted\\.\\nPay extra attention to do this operation\\.$",
+          "replace": "確定要刪除「$1」嗎？\n\n!!! 警告 !!!\n此信箱中的所有郵件都將被刪除。\n請務必謹慎執行此操作。"
+        },
+        {"mode": "regex", "pattern": "^\"(.*)\" will be hidden\\. Is it OK\\?$", "replace": "「$1」將被隱藏。確定嗎？"},
+        {"mode": "regex", "pattern": "^Are you sure you want to trash this folder \"(.*)\" and its contents\\?$", "replace": "確定要將資料夾「$1」及其內容移至垃圾桶嗎？"},
+        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "確定要清空垃圾桶嗎？"}
+      ]
+    }
+  ]
 }
