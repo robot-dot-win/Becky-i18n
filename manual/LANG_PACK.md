@@ -14,7 +14,7 @@ Adding a new language to **Becky! Internet Mail** or refining an existing transl
 2. **Match**: Look up the UI element using its English source text (`src`) or regular-expression pattern (`pattern`).
 3. **Replace**: If matched, output the translation (`dst` or `replace`). If unmatched, leave the original English text untouched—with no guessing or fallback heuristics.
 
-> **Golden Rule for Authors**: Only list the UI elements you want to translate, anchored by their English `src` text. Any element you omit or leave unmatched will automatically remain in its original English text.
+> **Golden Rule for Authors**: Only list the UI elements you want to translate, anchored by their English `src` text (or `pattern`). Any element you omit or leave unmatched will automatically remain in its original English text.
 
 ---
 
@@ -54,7 +54,7 @@ Every language file consists of five top-level sections:
 | `menus` | Menu bars, popup menus, and menu commands | By `cmd_id` (and popup tree) |
 | `windows` | The three resident frames (Main, Compose, Address Book) | By `class_name` |
 | `dialogs` | Modal and modeless dialogs | By `match.title`, optionally `parent` and `signature` |
-| `message_boxes` | System message boxes (`MessageBox`) | Grouped by `title`, then matched by `message` body |
+| `message_boxes` | System message boxes (`MessageBox`) | Grouped by `title` (exact or regex), then matched by `message` body |
 
 > **Semantic Keys**: Keys under `"windows"` and `"dialogs"` (such as `"Main"`, `"Compose"`, `"General Setup"`, `"List Of Templates"`) are human-readable labels only and do not participate in runtime matching.
 
@@ -65,9 +65,9 @@ Every language file consists of five top-level sections:
 ```json
 "meta": {
   "locale": "zh_CN",
-  "name": "Chinese (Simplified)",
+  "name": "简体中文 (zh_CN)",
   "access_key": "$1(&2)$3",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "author": "Martin Young"
 }
 ```
@@ -77,7 +77,7 @@ Every language file consists of five top-level sections:
 | `locale` | `string` | Unique locale identifier matching the filename (`^[A-Za-z0-9_-]{1,32}$`). |
 | `name` | `string` | Display name shown in the **UI Language** picker and **About** dialog. |
 | `access_key` | `string` | Mnemonic (`&`) formatting mode: `"as_is"` or a template using `$1`, `&2`, and `$3`. |
-| `version` | `string` | Data schema / language file version (current format: `"1.1.3"`). |
+| `version` | `string` | Data schema / language file version (current format: `"1.1.4"`). |
 | `author` | `string` | Author or maintainer information. |
 
 ### 3.1 Normalization of `src` Strings
@@ -128,12 +128,12 @@ Adding `"as_is": true` to an individual menu, popup, or control rule bypasses `m
   ```json
   { "src": "Subject", "dst": "主题" }
   ```
-* **Regex Matching (`mode` / `pattern` / `replace`)**: Used for strings containing dynamic values (usernames, dates, counts, etc.). Uses ECMAScript regex syntax in `pattern` and capture-group substitutions (`$1`, `$2`, ...) in `replace`.
+* **Regex Matching (`mode` / `pattern` / `replace`)**: Used for strings containing dynamic values (usernames, version numbers, years, counts, folder paths, etc.). Uses ECMAScript regex syntax in `pattern` and capture-group substitutions (`$1`, `$2`, ...) in `replace`.
 * **`translate` Switch**: Every node and text entry supports a boolean `"translate"` field (defaults to `true` if omitted):
   * Node-level `"translate": false` skips translating the node's standard text (used for containers, edit fields, or signature controls).
   * Entry-level `"translate": false` skips only that specific entry.
-* **Identifier-Less Controls**: Some static labels and containers have no standard Win32 control ID (reported as `65535` or `-1` across host versions). They are represented as `"ctrl_id": 65535` in JSON and anchored by their `src` text.
-* **Windows Standard Dialog Buttons**: Standard buttons with IDs `1..11` (OK, Cancel, Yes, No, Help, etc.) are localized automatically by Windows and kept as `"translate": false`.
+* **Identifier-Less Controls**: Some static labels and containers have no standard Win32 control ID (reported as `65535` or `-1` across host versions). They are represented as `"ctrl_id": 65535` in JSON and anchored by either their exact `src` text **or** a regular-expression rule (`"mode": "regex"` + `"pattern"`, e.g., the `^Copyright\b` label in *About Becky!*). When multiple identifier-less siblings share the same class name, exact-text matches take priority over regex matches; if multiple candidates still match, window order is used as a tiebreaker.
+* **Windows Standard Dialog Buttons**: Standard buttons with IDs `1..11` (OK, Cancel, Yes, No, Help, etc.) are normally localized automatically by Windows and declared as `"translate": false` (often accompanied by a technical `"__COMMENT__"` note). When a specific dialog overrides a standard button's label (or requires explicit translation, as in *Find / Mail Query*, *Registration Notification*, or *User Registration*), set `"translate": true` with `"src"`/`"dst"` or `"texts"`.
 
 ---
 
@@ -257,24 +257,43 @@ When a dialog has a dynamic or non-unique title, add `"signature"` to declare a 
 
 ## 7. Control Translation Rules
 
-### 7.1 Standard Control Text (`texts` / `src` & `dst`)
+### 7.1 Standard Control Text (`texts` / `src` & `dst` / Regex Rules)
 
-Buttons, static labels, and similar controls hold one or more exact text pairs in `"texts"` (or inline `"src"` / `"dst"`):
+Buttons, static labels, and similar controls support both exact and regular-expression text rules, covering initial creation as well as runtime updates via ANSI and wide-character `WM_SETTEXT` paths:
 
-```json
-{
-  "class_name": "Button",
-  "ctrl_id": 110,
-  "translate": true,
-  "texts": [
-    { "translate": true, "src": "Search Entirely in the Folder", "dst": "在文件夹中完全搜索" }
-  ]
-}
-```
+* **Exact text**: Use inline `"src"` / `"dst"` or a multi-variant `"texts"` array:
 
-### 7.2 Self-Drawn Control Text (`draw_texts`)
+  ```json
+  {
+    "class_name": "Button",
+    "ctrl_id": 110,
+    "translate": true,
+    "texts": [
+      { "translate": true, "src": "Search Entirely in the Folder", "dst": "在文件夹中完全搜索" }
+    ]
+  }
+  ```
 
-Some control text is not set via `SetWindowText` but drawn directly by the control using GDI `DrawText`—most notably **gray placeholder text** inside an `Edit` box and **hover hints**. Use `"draw_texts"` on the hosting control node to match these strings by exact `src`:
+* **Regular-expression text**: Set `"mode": "regex"` with either a single `"pattern"` / `"replace"` pair (including on identifier-less `ctrl_id: 65535` controls) or an ordered `"rules"` array (first match wins):
+
+  ```json
+  {
+    "class_name": "Static",
+    "ctrl_id": 1592,
+    "control_subtype": "TextStatic",
+    "translate": true,
+    "mode": "regex",
+    "rules": [
+      { "pattern": "^Auto: (.*?)(Unknown Locale)(.*)$", "replace": "自动: $1未知区域$3" },
+      { "pattern": "^Auto: (.*)$", "replace": "自动: $1" },
+      { "pattern": "^(.*?)(Unknown Locale)(.*)$", "replace": "$1未知区域$3" }
+    ]
+  }
+  ```
+
+### 7.2 Self-Drawn Control Text & Edit Cue Banners (`draw_texts`)
+
+Some control text is not set via `SetWindowText`—it is either painted directly by the control using GDI `DrawText` (such as custom placeholder text and hover hints in *Headlines Search*) or set as a standard Win32 **edit control cue banner** (`EM_SETCUEBANNER`, the grayed placeholder text inside empty `Edit` fields such as *Creating New Mailbox*). Both mechanisms reuse the same `"draw_texts"` array on the hosting control node, matched by exact `src`:
 
 ```json
 {
@@ -292,7 +311,21 @@ Some control text is not set via `SetWindowText` but drawn directly by the contr
 }
 ```
 
-> **Important**: `draw_texts` takes effect **even when the control node itself has `"translate": false`** (so user input inside an `Edit` box is never touched while its placeholder text is translated).
+Example for an edit control cue banner (`EM_SETCUEBANNER`):
+
+```json
+{
+  "class_name": "Edit",
+  "ctrl_id": 1313,
+  "control_subtype": "Edit",
+  "translate": false,
+  "draw_texts": [
+    { "translate": true, "src": "Input your E-mail address. (mandatory)", "dst": "输入您的电子邮件地址（必填）" }
+  ]
+}
+```
+
+> **Important**: `draw_texts` takes effect **even when the control node itself has `"translate": false`** (so user input inside an `Edit` box is never touched while its placeholder or cue banner text is translated).
 
 ### 7.3 ComboBox & Static TreeView Items (`items`)
 
@@ -388,7 +421,7 @@ When a translated label or control is wider than the original English layout, ad
 
 ## 8. Message Boxes (`message_boxes`)
 
-Over 90% of Becky!'s system message boxes share the title `"Message from Becky!"`, so message boxes cannot be located by title alone—they use a **two-level title-grouped structure**:
+Over 90% of Becky!'s system message boxes share the title `"Message from Becky!"`, while a few use dynamic runtime titles such as a Windows folder path. Message boxes therefore use a **two-level title-grouped structure** supporting both exact and regular-expression titles:
 
 ```json
 "message_boxes": [
@@ -406,17 +439,34 @@ Over 90% of Becky!'s system message boxes share the title `"Message from Becky!"
         "replace": "确认要从地址簿中删除这个条目？\n\n姓名：$1\n邮件：$2"
       }
     ]
+  },
+  {
+    "title": {
+      "__COMMENT__": "[File→System→Change Data Folder]",
+      "mode": "regex",
+      "pattern": "^[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*$"
+    },
+    "message": [
+      {
+        "mode": "exact",
+        "src": "The program will be terminated to change the data folder.\nPlease restart the program and specify a new location of the data folder.\n\n!!! WARNING !!!\nIf you change the data folder, you will no more be able to see the data you are currently viewing including e-mail messages and address books. You will have to set up mailbox settings from scratch.",
+        "dst": "程序将关闭以更改数据文件夹。\n请重新启动程序，并指定新的数据文件夹位置。\n\n!!! 警告 !!!\n更改数据文件夹后，将无法再查看当前数据（包括邮件和地址簿），且需重新配置所有邮箱设置。"
+      }
+    ]
   }
 ]
 ```
 
-* **`title`**: An `src` / `dst` pair; the title itself is also translated.
+* **`title`**: Supports two modes:
+  * **Exact mode** (`src` / `dst`, default): Matches the exact title and translates it to `dst`.
+  * **Regex mode** (`"mode": "regex"`, `"pattern"`, optional `"replace"`): Matches runtime-varying titles (such as Windows directory paths). Omitting `"replace"` or leaving it empty locates the message box while keeping its original title unchanged.
 * **`message`**: An ordered array of body rules under that title:
   * **`mode: "exact"`**: For fixed body text without dynamic values.
-  * **`mode: "regex"`**: For body text containing dynamic values (names, email addresses, paths), preserved via capture groups (`$1`, `$2`, ...). Represent line breaks as `\n` in JSON and escape regex metacharacters (such as `\?`, `\.`).
+  * **`mode: "regex"`**: For body text containing dynamic values (names, email addresses, counts, paths), preserved via capture groups (`$1`, `$2`, ...). Represent line breaks as `\n` in JSON and escape regex metacharacters (such as `\?`, `\.`).
 * **Matching Flow**:
-  1. Match the message box's actual title to its title group.
-  2. Evaluate the `message` array **in order; the first match wins**. Place more specific rules before general ones.
+  1. **Two-pass title matching**: All **exact-title** groups are evaluated first in array order; **regex-title** groups are evaluated in array order only if no exact-title group matched. This prevents a general regex title from accidentally swallowing an exact-title group.
+  2. **Body matching**: Inside the matched title group, evaluate the `message` array **in order; the first match wins**. Place more specific rules before general ones.
+  3. **Independent title-only translation**: If a message box matches a title group whose title is translatable, but no rule in `message` matches the body, the plug-in still translates the title and leaves the original body text unchanged.
 * **Not Handled**:
   * Standard buttons (OK / Cancel / Yes / No) are automatically localized by Windows and do not need to be declared.
   * Untitled (`NULL` title) message boxes are not handled.

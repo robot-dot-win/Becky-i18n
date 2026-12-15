@@ -305,9 +305,12 @@ struct MessageBoxMessageRule {
 // 消息框规则（message_boxes 数组中的一条，即一个 title 分组）：先按 title 命中分组，
 // 再在 message 数组内顺序匹配，第一条正文命中即返回。标准按钮由 Windows 按系统语言本地化，不在此处理。
 struct MessageBoxRule {
-    std::string title_src;          // UTF-8
-    std::wstring title_dst;
+    std::string title_src;          // UTF-8：exact 时为锚点，regex 时为 pattern
+    std::wstring title_dst;         // exact 标题译文
     bool translate_title{false};
+    bool title_is_regex{false};                 // title 模式：true=正则，false=精确
+    std::optional<std::wregex> title_regex;     // regex 编译结果
+    std::wstring title_replace;                 // regex 替换模板，空=只定位、标题保留原文
     std::vector<MessageBoxMessageRule> messages;
 };
 

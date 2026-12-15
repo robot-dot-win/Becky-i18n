@@ -6,7 +6,7 @@
 
 **Non-Intrusive Internationalization & Localization Plug-In for Becky! Internet Mail**
 
-[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
+[![Release: v1.0.1](https://img.shields.io/badge/Release-v1.0.1-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
 [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
@@ -39,66 +39,17 @@ Internally, Becky! uses **ANSI MBCS encoding** with UI strings hardcoded inside 
 
 1. **Zero Binary Modification**: Works strictly as an in-process plug-in (`locale.dll`) loaded via Becky!'s official Plug-In SDK. You always run the untouched, official `B2.exe`.
 2. **100% Data-Driven**: Adding a new language or refining translations requires only editing a human-readable UTF-8 `.json` file—no recompilation needed.
-3. **Deep UI Coverage**: Translates not only standard menus, toolbars, dialogs, controls, and system message boxes (`message_boxes`), but also complex owner-draw menus (`ETO_GLYPH_INDEX`), custom double-buffered MIME tab strips (`AfxWnd`), dynamic status bar panes, list-view cell content (`column_data`), self-drawn control text (`draw_texts`), and owner-drawn GDI surfaces (`dynamic_data`), with optional per-control geometry adjustment (`widen_by` / `move_by`) to prevent text clipping.
+3. **Deep UI Coverage**: Translates not only standard menus, toolbars, dialogs, controls, and system message boxes (`message_boxes`), but also complex owner-draw menus (`ETO_GLYPH_INDEX`), custom double-buffered MIME tab strips (`AfxWnd`), dynamic status bar panes, list-view cell content (`column_data`), self-drawn control text and edit cue banners (`draw_texts`), and owner-drawn GDI surfaces (`dynamic_data`), with optional per-control geometry adjustment (`widen_by` / `move_by`) to prevent text clipping.
 
 ---
 
 ## Project Status & Roadmap
 
-**v1.0.0** is the first stable release. The core translation engine, memory-safety guards, UI Language Picker, Menu System, three resident windows, nine core dialogs, a number of system message boxes, and 20 international language packs are complete and tested.
+Becky-i18n is actively maintained and ready for daily use. The core translation engine, memory-safety guards, menu system, three resident windows, 14 dialogs, a growing collection of system message boxes, and **20 bundled international language packs** are complete and tested.
 
-### Completed in v1.0.0
+### Completed
 
-* ✅ **Main Window**:
-  * System Folder TreeView and dynamic root nodes.
-  * Mail & Profile ListView column headers and cell content.
-  * Message View header labels and Agent/Task controls.
-  * Custom Owner-Draw Message View tab strip for MIME parts.
-  * Status Bar dynamic panes.
-  * Tasks View-related UI elements.
-* ✅ **Menu System & Toolbars**:
-  * Top-level and nested popup menus across Main Frame, Compose Window, and Address Book.
-  * Global command pool covering fixed commands, multi-variant commands, dynamic ID ranges, toolbar tooltips, and status bar help hints.
-  * Custom Owner-Draw header fields popup menu and Compose priority menu.
-* ✅ **Compose Window**:
-  * Standard control and button labels, along with their tooltips, across Compose, Reply, Forward, Template.
-  * Data-driven regular-expression translation of window titles.
-  * **Inline HTML editor toolbar** commands and status hints.
-* ✅ **Address Book Window**:
-  * Persistent toolbar button-face text.
-  * Buttons, lists, combo boxes, and list-view headers.
-  * Bottom status bar panes.
-* ✅ **Dialogs (9 Dialogs)**:
-  * **General Setup**: Complete localization of all **12 preference tabs** and their child controls.
-  * **Mailbox Setup**: Complete localization of all **5 configuration tabs** and their child controls.
-  * **Find / Mail Query**: Search options, filters, result list columns, and dynamic titles.
-  * **Headlines Search**: Self-drawn placeholder text and hover hint.
-  * **Add to Address Book**, **Address Group**, and **Choosing an Address Group**: All tabs, vCard properties, search controls, and group dialogs.
-  * **List Of Templates**: Template tree categories and preview controls.
-  * **UI Language Picker**: Data-driven modal dialog with **real-time preview** of the selected language.
-* ✅ **Message Boxes**:
-  * A number of confirmation and warning message boxes.
-* ✅ **20 International Language Data Files (`locale/*.json`)**:
-  * `en_US.json` — English (Baseline template)
-  * `de_DE.json` — German (Deutsch)
-  * `es_ES.json` — Spanish (Español)
-  * `fr_FR.json` — French (Français)
-  * `id_ID.json` — Indonesian (Bahasa Indonesia)
-  * `it_IT.json` — Italian (Italiano)
-  * `ja_JP.json` — Japanese (日本語)
-  * `ko_KR.json` — Korean (한국어)
-  * `ms_MY.json` — Malay (Bahasa Melayu)
-  * `nl_NL.json` — Dutch (Nederlands)
-  * `pl_PL.json` — Polish (Polski)
-  * `pt_BR.json` — Brazilian Portuguese (Português do Brasil)
-  * `pt_PT.json` — Portuguese (Português)
-  * `ru_RU.json` — Russian (Русский)
-  * `th_TH.json` — Thai (ไทย)
-  * `tr_TR.json` — Turkish (Türkçe)
-  * `uk_UA.json` — Ukrainian (Українська)
-  * `vi_VN.json` — Vietnamese (Tiếng Việt)
-  * `zh_CN.json` — Simplified Chinese (简体中文)
-  * `zh_TW.json` — Traditional Chinese (繁體中文)
+👉 **[Completed Coverage List (`manual/Completed_Lists.md`)](manual/Completed_Lists.md)**
 
 ### To-Do (Upcoming Releases)
 
@@ -172,7 +123,7 @@ PlugIns\
 
 Adding a new language or refining an existing translation requires **no programming knowledge**. Simply copy `en_US.json` from `PlugIns\locale\`, rename it to your target locale code (e.g., `cs_CZ.json`), and edit the UTF-8 JSON file. Any UI element omitted or unmatched in the language file automatically stays in its original English text.
 
-For the complete schema reference—covering file naming, inline comments (`__COMMENT__`), metadata & the access key (`&`) contract, menu pools (`menus`), the three top-level UI sections (`windows`, `dialogs`, `message_boxes`), decoupled title matching and translation (`match.title`), dialog locators (`parent` and structural `signature`), control text rules (`texts`, `draw_texts`, `items`, `column_data`, `dynamic_data`), geometry adjustments (`widen_by` / `move_by`), and runtime safety limits—please see the dedicated manual:
+For the complete schema reference—covering file naming, inline comments (`__COMMENT__`), metadata & the access key (`&`) contract, menu pools (`menus`), the three top-level UI sections (`windows`, `dialogs`, `message_boxes`), decoupled title matching and translation (`match.title`), dialog locators (`parent` and structural `signature`), control text rules (`texts`, `draw_texts` including edit cue banners, `items`, `column_data`, `dynamic_data`), regex title/body message-box rules, geometry adjustments (`widen_by` / `move_by`), and runtime safety limits—please see the dedicated manual:
 
 👉 **[Language Pack Specification (`manual/LANG_PACK.md`)](manual/LANG_PACK.md)**
 
@@ -188,11 +139,12 @@ Because Becky! hardcodes its UI strings and uses a mix of standard Win32 control
    * Hooks into Becky!'s exported `BKC_On*` lifecycle callbacks and installs a same-thread out-of-context `SetWinEventHook` (`EVENT_OBJECT_CREATE`) to bind resident windows and modal dialogs without inline-hooking dialog creation APIs.
    * Locates dialogs reliably via decoupled `match.title` rules, optional `parent` ancestor matching (single class name or OR array), and structural `signature` fingerprinting.
    * Recursively walks the HWND hierarchy of windows and dialogs and subclasses target window procedures to intercept notifications, translate standard controls and list-view cells, and apply optional per-control geometry adjustments, while skipping subclassing on static-item trees to keep the resident folder tree isolated.
-   * Matches identifier-less controls (`65535` / `-1`) consistently, while leaving Windows standard dialog buttons (IDs `1..11`) and internal identifier controls untouched.
+   * Matches identifier-less controls (`65535` / `-1`) consistently using both exact-text and regular-expression anchoring, while keeping Windows standard dialog buttons (IDs `1..11`) untranslated by default and leaving internal identifier controls untouched.
 2. **Narrow-Scope Win32/GDI API Detours (`ApiHooks` via MinHook)**:
    * Owner-draw header popup menu (`ExtTextOutW` + EMF pre-replay) and Compose priority menu (`ETO_GLYPH_INDEX`).
    * Owner-drawn MIME tab strip interception; the same `DrawTextA` / `DrawTextW` channel also translates self-drawn control text (`draw_texts`), handle-less owner-drawn GDI text (`dynamic_data`), and owner-drawn virtual list-view cells.
-   * Message box interception (`message_boxes`) for title-grouped exact and regular-expression body localization.
+   * Edit control cue banner interception (`EM_SETCUEBANNER` via `SendMessageA`, reusing `draw_texts`) and wide-character `WM_SETTEXT` translation for dynamically updated `Static` and `Button` controls.
+   * Message box interception (`message_boxes`) supporting exact and regular-expression title matching (with exact groups prioritized), body localization, and independent title-only translation when no body rule matches.
    * Zero-overhead pass-through & memory safety: Unmatched calls pass through with near-zero overhead. All pointers inspected in hooks and callbacks are validated via user-mode address range checks and SEH readability probes so exceptions never escape into `B2.exe`.
 
 ### 2. Development Environment & Third-Party Dependencies
@@ -270,14 +222,14 @@ Once built, the compiled plug-in binary will be located at `build/Release/locale
 
 #### Optional: Appending a Pre-Release Suffix to the DLL Version Resource
 
-Official release builds (such as `1.0.0`) leave `BECKY_VERSION_SUFFIX` empty; the major/minor/patch version comes directly from the top-level `project(... VERSION ...)`. For pre-release builds, pass `-DBECKY_VERSION_SUFFIX=<identifier>` at configure time to append a SemVer pre-release suffix to the generated DLL file version and `version.hpp` (quote the argument in PowerShell when it contains a dot):
+Official release builds leave `BECKY_VERSION_SUFFIX` empty; the major/minor/patch version comes directly from the top-level `project(... VERSION ...)`. For pre-release builds, pass `-DBECKY_VERSION_SUFFIX=<identifier>` at configure time to append a SemVer pre-release suffix to the generated DLL file version and `version.hpp` (quote the argument in PowerShell when it contains a dot):
 
 ```powershell
 cmake -S . -B build -A Win32 "-DBECKY_VERSION_SUFFIX=rc.1"
 cmake --build build --config Release
 ```
 
-The example above produces version `1.0.0-rc.1` with the `VS_FF_PRERELEASE` flag set.
+The example above appends `-rc.1` to the configured project version (producing `<major>.<minor>.<patch>-rc.1`) with the `VS_FF_PRERELEASE` flag set.
 
 ---
 

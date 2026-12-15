@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "ko_KR", "name": "한국어 (ko_KR)", "access_key": "$1(&2)$3", "version": "1.1.3", "author": "Gemini AI"},
+  "meta": {"locale": "ko_KR", "name": "한국어 (ko_KR)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -2030,6 +2030,27 @@
       },
       "children": [
         {
+          "class_name": "Button",
+          "ctrl_id": 1,
+          "control_subtype": "DefPushButton",
+          "__COMMENT__": "Windows system standard dialog button: Ok",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 2,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Cancel",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 9,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Help",
+          "translate": false
+        },
+        {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
           "control_subtype": "SysTabControl32",
@@ -2635,7 +2656,11 @@
               "control_subtype": "TextStatic",
               "translate": true,
               "mode": "regex",
-              "rules": [{"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "자동: $1, 알 수 없음($2)"}, {"pattern": "^Auto:", "replace": "자동:"}]
+              "rules": [
+                {"pattern": "^Auto: (.*?)(Unknown Locale)(.*)$", "replace": "자동: $1알 수 없음$3"},
+                {"pattern": "^Auto: (.*)$", "replace": "자동: $1"},
+                {"pattern": "^(.*?)(Unknown Locale)(.*)$", "replace": "$1알 수 없음$3"}
+              ]
             },
             {
               "class_name": "Button",
@@ -5175,6 +5200,195 @@
         {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
         {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
+    },
+    "Registration Notification": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Important Notification", "dst": "중요 알림"}],
+        "signature": [{"class_name": "Button", "ctrl_id": 223}, {"class_name": "Button", "ctrl_id": 225}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Becky! Internet Mail\" is a SHAREWARE.\n\nIf you are going to use this software after a trial period, you HAVE TO PURCHASE A LICENSE/LICENSES. The trial period is up to 30 days.\nFor more information click \"About the Registration\" button.",
+          "dst": "\"Becky! Internet Mail\"은 셰어웨어(SHAREWARE)입니다.\n\n평가 기간이 끝난 후에도 이 소프트웨어를 계속 사용하려면 라이선스를 구매해야 합니다. 평가 기간은 최대 30일입니다.\n자세한 내용은 \"등록 안내\" 버튼을 클릭하세요."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This message box will not show up after the registration.",
+          "dst": "등록을 완료하면 이 메시지 창은 더 이상 표시되지 않습니다."
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "About the Registration", "dst": "등록 안내"},
+        {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "온라인 주문"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 224,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Order by E-mail/FAX/Postal Mail",
+          "dst": "이메일/팩스/우편으로 주문"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 223,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "I have purchased a license/licenses and obtained a pass code",
+          "dst": "라이선스를 구매하고 등록 코드를 받았습니다"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "RimArts, Inc.", "dst": "RimArts, Inc."},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Trial Started On", "dst": "평가판 시작일"},
+        {"class_name": "Static", "ctrl_id": 1455, "control_subtype": "TextStatic", "translate": false}
+      ]
+    },
+    "User Registration": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "User Registration", "dst": "사용자 등록"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "이름"},
+        {"class_name": "Edit", "ctrl_id": 370, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "등록 코드"},
+        {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "이메일", "widen_by": 16},
+        {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 1228, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "등록 코드"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1227,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Hide Passcode Permanently",
+          "dst": "등록 코드 영구 숨기기"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "확인"}]},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "취소"}]},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "도움말"}]}
+      ]
+    },
+    "Folder Compaction": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Folder Compaction", "dst": "폴더 압축 최적화"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Folder Name", "dst": "폴더 이름"},
+        {"class_name": "Static", "ctrl_id": 1397, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "Normal", "dst": "보통"},
+        {"class_name": "Button", "ctrl_id": 104, "control_subtype": "AutoRadioButton", "translate": true, "src": "Minimize", "dst": "최소"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Compaction Options", "dst": "압축 옵션"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes \"Received\" fields, which indicates the delivery path, from the message header.",
+          "dst": "메일 헤더에서 전송 경로를 나타내는 \"Received\" 필드를 제거합니다."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes most of the fields from the message header except \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" and \"In-Reply-To\".",
+          "dst": "메일 헤더에서 \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" 및 \"In-Reply-To\"를 제외한 대부분의 필드를 제거합니다."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
+          "dst": "참고:\n이 명령은 디스크 공간을 절약하기 위해 메일 헤더의 일부 추가 정보를 제거합니다.\n나중에 참조해야 할 수 있는 필드를 제거하지 않도록 주의하세요."
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Creating New Mailbox": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Creating New Mailbox", "dst": "새 사서함 만들기"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "사서함 이름"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1311,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Name this mailbox.", "dst": "이 사서함의 이름을 입력하세요."}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "이름"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1312,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your name.", "dst": "이름을 입력하세요."}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail Address", "dst": "이메일 주소"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1313,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your E-mail address. (mandatory)", "dst": "이메일 주소를 입력하세요. (필수)"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mail Protocol", "dst": "메일 프로토콜"},
+        {"class_name": "ComboBox", "ctrl_id": 1374, "control_subtype": "DropDownListCombo", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
+          "dst": "\"메일 프로토콜\"은 일반적으로 \"POP3\"입니다. 잘 모르시면 우선 \"POP3\"를 선택하세요.\n나중에 변경할 수 있으니 걱정하지 마세요. ;-)"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "About Becky!": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "About Becky!", "dst": "Becky! 정보"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 386,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "\\bversion\\b",
+          "replace": "버전"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This copy is licensed to",
+          "dst": "이 소프트웨어의 사용권자"
+        },
+        {"class_name": "Static", "ctrl_id": 1043, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "^Copyright\\b",
+          "replace": "Copyright"
+        },
+        {"class_name": "Button", "ctrl_id": 1515, "control_subtype": "PushButton", "translate": true, "src": "Go to Download Site", "dst": "다운로드 사이트로 이동"},
+        {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "PushButton", "translate": true, "src": "Registration Information", "dst": "등록 정보"}
+      ]
     }
   },
   "message_boxes": [
@@ -5197,7 +5411,56 @@
           "pattern": "^Are you sure you want to trash this folder \"(.*)\" and its contents\\?$",
           "replace": "\"$1\" 폴더와 그 안의 모든 내용을 지운편지함으로 이동하시겠습니까?"
         },
-        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "지운편지함을 비우시겠습니까?"}
+        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "지운편지함을 비우시겠습니까?"},
+        {"mode": "exact", "src": "Do you want to save this to Draft?", "dst": "이 메일을 임시보관함에 저장하시겠습니까?"},
+        {
+          "mode": "exact",
+          "src": "Changing the physical order of the messages according to the sent date.\nDo you want to go on?",
+          "dst": "보낸 날짜순으로 메일의 물리적 순서를 변경합니다.\n계속하시겠습니까?"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^The result of the compaction:\\n\\nSize before compaction: (\\d.+)\\nSize after compaction: (\\d.+)\\nRate:  (\\d+) percent\\n\\nThe operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "압축 결과:\n\n압축 전 크기: $1\n압축 후 크기: $2\n압축률: $3%\n\n작업이 완료되었습니다.\n원본 파일을 백업하시겠습니까?\n($4)"
+        },
+        {
+          "mode": "exact",
+          "src": "Trashing messages whose Message-Id and Date are duplicate\nDo you want to go on?",
+          "dst": "메시지 ID와 날짜가 중복되는 메일을 지운편지함으로 이동합니다.\n계속하시겠습니까?"
+        },
+        {"mode": "exact", "src": "No duplicate messages found.", "dst": "중복된 메일이 없습니다."},
+        {"mode": "regex", "pattern": "^Moved (\\d+) of (\\d+) duplicate messages to Trash\\.$", "replace": "중복 메일 $2개 중 $1개를 지운편지함으로 이동했습니다."},
+        {
+          "mode": "regex",
+          "pattern": "^The operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "작업이 완료되었습니다.\n원본 파일을 백업하시겠습니까?\n($1)"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Are you sure you want to delete the selected folder \"(.*)\"\\?\\n\\(Deleted folder will be moved to Windows Recycled Bin\\)$",
+          "replace": "선택한 폴더 \"$1\"을(를) 삭제하시겠습니까?\n(삭제된 폴더는 Windows 휴지통으로 이동됩니다)"
+        },
+        {"mode": "exact", "src": "Selected items will be permanently deleted\nIs it OK to go on?", "dst": "선택한 항목이 영구적으로 삭제됩니다.\n계속하시겠습니까?"},
+        {
+          "mode": "exact",
+          "src": "A generic template will be applied to this account.\n\nPlease refer your provider's setup guide and\nset up your account correctly.",
+          "dst": "이 계정에 일반 템플릿이 적용됩니다.\n\n서비스 제공업체의 설정 안내를 참조하여\n계정을 올바르게 설정하세요."
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
+          "replace": "포트 번호를 $1(으)로 변경하시겠습니까?\n\n변경하지 않으면 STARTTLS 명령이 사용됩니다.\n(STARTTLS는 일반적으로 SMTP 서버에서 사용됩니다.)"
+        }
+      ]
+    },
+    {
+      "title": {"__COMMENT__": "[File→System→Change Data Folder]", "mode": "regex", "pattern": "^[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*$"},
+      "message": [
+        {
+          "mode": "exact",
+          "src": "The program will be terminated to change the data folder.\nPlease restart the program and specify a new location of the data folder.\n\n!!! WARNING !!!\nIf you change the data folder, you will no more be able to see the data you are currently viewing including e-mail messages and address books. You will have to set up mailbox settings from scratch.",
+          "dst": "데이터 폴더를 변경하기 위해 프로그램이 종료됩니다.\n프로그램을 다시 시작하고 새 데이터 폴더 위치를 지정하세요.\n\n!!! 경고 !!!\n데이터 폴더를 변경하면 이메일 메시지와 주소록을 포함하여 현재 보고 있는 데이터를 더 이상 볼 수 없게 됩니다. 사서함 설정을 처음부터 다시 구성해야 합니다."
+        }
       ]
     }
   ]

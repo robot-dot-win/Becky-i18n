@@ -14,7 +14,7 @@
 2. **匹配（Match）**：通过英文原文（`src`）或正则表达式（`pattern`）查找界面元素。
 3. **替换（Replace）**：命中则输出译文（`dst` 或 `replace`）；未命中则原样保留英文原文，不做任何猜测或兜底处理。
 
-> **编写黄金法则**：只需列出你需要翻译的界面元素，用英文 `src` 原文锚定。凡是省略或未命中的元素，程序都会自动保留英文原文。
+> **编写黄金法则**：只需列出你需要翻译的界面元素，用英文 `src` 原文（或 `pattern`）锚定。凡是省略或未命中的元素，程序都会自动保留英文原文。
 
 ---
 
@@ -54,7 +54,7 @@
 | `menus` | 菜单栏、弹出菜单与菜单命令 | 按 `cmd_id`（及弹出菜单树） |
 | `windows` | 三个常驻主窗口（主窗口、撰写窗口、地址簿） | 按 `class_name` |
 | `dialogs` | 模态与非模态对话框 | 按 `match.title`，可辅以 `parent` 与 `signature` |
-| `message_boxes` | 系统消息框（`MessageBox`） | 先按 `title` 分组，再按 `message` 正文匹配 |
+| `message_boxes` | 系统消息框（`MessageBox`） | 先按 `title`（精确或正则）分组，再按 `message` 正文匹配 |
 
 > **语义键说明**：`"windows"` 与 `"dialogs"` 下的键名（如 `"Main"`、`"Compose"`、`"General Setup"`、`"List Of Templates"`）仅作便于人类阅读的标签，不参与运行时匹配。
 
@@ -65,9 +65,9 @@
 ```json
 "meta": {
   "locale": "zh_CN",
-  "name": "Chinese (Simplified)",
+  "name": "简体中文 (zh_CN)",
   "access_key": "$1(&2)$3",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "author": "Martin Young"
 }
 ```
@@ -77,7 +77,7 @@
 | `locale` | `string` | 与文件名一致的唯一语言标识（`^[A-Za-z0-9_-]{1,32}$`）。 |
 | `name` | `string` | 在 **UI Language** 语言选择器与 **About** 对话框中显示的名称。 |
 | `access_key` | `string` | 快捷键助记符（`&`）排版模式：`"as_is"` 或使用 `$1`、`&2`、`$3` 的模板。 |
-| `version` | `string` | 数据格式 / 语言文件版本号（当前格式为 `"1.1.3"`）。 |
+| `version` | `string` | 数据格式 / 语言文件版本号（当前格式为 `"1.1.4"`）。 |
 | `author` | `string` | 作者或维护者信息。 |
 
 ### 3.1 原文 `src` 的规范化
@@ -93,8 +93,8 @@
 
 ### 3.2 运行时对译文 `dst` 的处理（`as_is` 模式 vs. 模板模式）
 
-* **模式 A — `"as_is"`**（`en_US.json` 或手动管理助记符的语言使用）： 运行时原样输出 `dst`，不自动增删助记符或尾部标点。作者需自行负责 `&` 的位置、`&&` 转义以及尾部 `...` 或 `:`。
-* **模式 B — 模板模式**（如 `"$1(&2)$3"`）： `dst` 统一填写**规范化纯文本**，不写 `&` 及尾部 `...` / `:`。运行时插件会自动转义字面 `&`、插入从实时英文 `src` 提取的助记符，并恢复末尾 ASCII 标点 `...` 或 `:`（全角 `：` 与 `…` 不会自动恢复）：
+* **模式 A — `"as_is"`**（`en_US.json` 或手动管理助记符的语言使用）：运行时原样输出 `dst`，不自动增删助记符或尾部标点。作者需自行负责 `&` 的位置、`&&` 转义以及尾部 `...` 或 `:`。
+* **模式 B — 模板模式**（如 `"$1(&2)$3"`）：`dst` 统一填写**规范化纯文本**，不写 `&` 及尾部 `...` / `:`。运行时插件会自动转义字面 `&`、插入从实时英文 `src` 提取的助记符，并恢复末尾 ASCII 标点 `...` 或 `:`（全角 `：` 与 `…` 不会自动恢复）：
   * **`$1`**：译文正文（`dst`）。
   * **`&2`**：从实时 Win32 `src` 提取的快捷键助记符（如 `&A`）。
   * **`$3`**：从实时 `src` 末尾继承的 ASCII `...` 或 `:`（互斥；无则为空）。请始终将 `$3` 放在模板最末尾。
@@ -128,12 +128,12 @@
   ```json
   { "src": "Subject", "dst": "主题" }
   ```
-* **正则匹配（`mode` / `pattern` / `replace`）**：用于含动态内容（用户名、日期、数量等）的文本。`pattern` 使用 ECMAScript 正则语法，`replace` 用 `$1`、`$2` 等引用捕获组。
+* **正则匹配（`mode` / `pattern` / `replace`）**：用于含动态内容（用户名、版本号、年份、数量、文件夹路径等）的文本。`pattern` 使用 ECMAScript 正则语法，`replace` 用 `$1`、`$2` 等引用捕获组。
 * **`translate` 开关**：每个节点与文本条目均支持布尔值 `"translate"`（省略时默认为 `true`）：
   * 节点级 `"translate": false` 跳过该节点的标准文本翻译（用于容器、编辑框或签名控件）。
   * 条目级 `"translate": false` 仅跳过该条目。
-* **无 ID 控件**：部分静态标签和容器没有标准 Win32 控件 ID（跨宿主版本可能报告为 `65535` 或 `-1`）。JSON 中统一记为 `"ctrl_id": 65535`，靠 `src` 文本锚定身份。
-* **Windows 标准对话框按钮**：ID 为 `1..11` 的标准按钮（确定、取消、是、否、帮助等）由 Windows 按系统语言自动本地化，保持 `"translate": false`。
+* **无 ID 控件**：部分静态标签和容器没有标准 Win32 控件 ID（跨宿主版本可能报告为 `65535` 或 `-1`）。JSON 中统一记为 `"ctrl_id": 65535`，既可通过精确 `src` 文本锚定，**也可以**通过正则规则（`"mode": "regex"` + `"pattern"`，例如 *关于 Becky!* 中的 `^Copyright\b` 标签）锚定。同层存在多个同类的无 ID 控件时，精确文本匹配优先于正则匹配；若仍有多个候选命中，则按窗口顺序作为最终兜底。
+* **Windows 标准对话框按钮**：ID 为 `1..11` 的标准按钮（确定、取消、是、否、帮助等）通常由 Windows 按系统语言自动本地化，在 JSON 中声明为 `"translate": false`（常附带技术注释 `"__COMMENT__"`）。当特定对话框改写了标准按钮文本或需要显式翻译（如 *查找 / 邮件查询*、*注册提示* 或 *用户注册*）时，可设为 `"translate": true` 并提供 `"src"`/`"dst"` 或 `"texts"`。
 
 ---
 
@@ -257,24 +257,43 @@
 
 ## 7. 控件翻译规则
 
-### 7.1 普通控件文本（`texts` / `src` & `dst`）
+### 7.1 普通控件文本（`texts` / `src` & `dst` / 正则规则）
 
-按钮、静态标签等通过 `"texts"` 数组（或内联 `"src"` / `"dst"`）承载一条或多条精确文本对：
+按钮、静态标签等常规控件同时支持精确匹配与正则表达式规则，既覆盖初始创建，也覆盖运行期间经 ANSI 及宽字符 `WM_SETTEXT` 通道触发的动态更新：
 
-```json
-{
-  "class_name": "Button",
-  "ctrl_id": 110,
-  "translate": true,
-  "texts": [
-    { "translate": true, "src": "Search Entirely in the Folder", "dst": "在文件夹中完全搜索" }
-  ]
-}
-```
+* **精确文本**：使用内联 `"src"` / `"dst"` 或多变体 `"texts"` 数组：
 
-### 7.2 控件自绘固定文本（`draw_texts`）
+  ```json
+  {
+    "class_name": "Button",
+    "ctrl_id": 110,
+    "translate": true,
+    "texts": [
+      { "translate": true, "src": "Search Entirely in the Folder", "dst": "在文件夹中完全搜索" }
+    ]
+  }
+  ```
 
-部分控件文本并非通过 `SetWindowText` 设置，而是由控件自身通过 GDI `DrawText` 直接绘制——最典型的场景是 `Edit` 编辑框中的**灰色占位提示文字**以及**悬停提示（hint）**。在承载该绘制的控件节点上使用 `"draw_texts"` 按精确 `src` 匹配：
+* **正则文本**：设置 `"mode": "regex"`，可搭配单对 `"pattern"` / `"replace"`（包括无 ID 的 `ctrl_id: 65535` 控件）或有序 `"rules"` 数组（第一条命中即生效）：
+
+  ```json
+  {
+    "class_name": "Static",
+    "ctrl_id": 1592,
+    "control_subtype": "TextStatic",
+    "translate": true,
+    "mode": "regex",
+    "rules": [
+      { "pattern": "^Auto: (.*?)(Unknown Locale)(.*)$", "replace": "自动: $1未知区域$3" },
+      { "pattern": "^Auto: (.*)$", "replace": "自动: $1" },
+      { "pattern": "^(.*?)(Unknown Locale)(.*)$", "replace": "$1未知区域$3" }
+    ]
+  }
+  ```
+
+### 7.2 控件自绘固定文本与编辑框占位提示（`draw_texts`）
+
+部分控件文本并非通过 `SetWindowText` 设置——它们或由控件自身通过 GDI `DrawText` 直接绘制（如 *标题检索* 中的自定义占位提示与悬停提示），或通过标准 Win32 **编辑框占位提示（cue banner，`EM_SETCUEBANNER`）**设置（如 *新建邮箱* 空输入框内的灰色提示文字）。两种机制均复用宿主控件节点上的 `"draw_texts"` 数组，按精确 `src` 匹配：
 
 ```json
 {
@@ -292,7 +311,21 @@
 }
 ```
 
-> **重要**：**即使控件节点本身设置了 `"translate": false`，`draw_texts` 仍照常生效**（从而保证 `Edit` 中用户输入的内容不被翻译，而占位提示文字正常翻译）。
+编辑框 cue banner（`EM_SETCUEBANNER`）示例：
+
+```json
+{
+  "class_name": "Edit",
+  "ctrl_id": 1313,
+  "control_subtype": "Edit",
+  "translate": false,
+  "draw_texts": [
+    { "translate": true, "src": "Input your E-mail address. (mandatory)", "dst": "输入您的电子邮件地址（必填）" }
+  ]
+}
+```
+
+> **重要**：**即使控件节点本身设置了 `"translate": false`，`draw_texts` 仍照常生效**（从而保证 `Edit` 中用户输入的内容永不被翻译，而占位提示或 cue banner 文字正常翻译）。
 
 ### 7.3 下拉框与静态树控件条目（`items`）
 
@@ -388,7 +421,7 @@
 
 ## 8. 消息框（`message_boxes`）
 
-Becky! 九成以上的系统消息框标题都是 `"Message from Becky!"`，无法仅靠标题定位，因此采用**按标题分组的两级结构**：
+Becky! 九成以上的系统消息框标题都是 `"Message from Becky!"`，另有少数消息框会在运行时使用动态标题（如 Windows 文件夹路径）。因此，消息框采用**按标题分组的两级结构**，标题同时支持精确匹配与正则表达式：
 
 ```json
 "message_boxes": [
@@ -406,17 +439,34 @@ Becky! 九成以上的系统消息框标题都是 `"Message from Becky!"`，无�
         "replace": "确认要从地址簿中删除这个条目？\n\n姓名：$1\n邮件：$2"
       }
     ]
+  },
+  {
+    "title": {
+      "__COMMENT__": "[File→System→Change Data Folder]",
+      "mode": "regex",
+      "pattern": "^[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*$"
+    },
+    "message": [
+      {
+        "mode": "exact",
+        "src": "The program will be terminated to change the data folder.\nPlease restart the program and specify a new location of the data folder.\n\n!!! WARNING !!!\nIf you change the data folder, you will no more be able to see the data you are currently viewing including e-mail messages and address books. You will have to set up mailbox settings from scratch.",
+        "dst": "程序将关闭以更改数据文件夹。\n请重新启动程序，并指定新的数据文件夹位置。\n\n!!! 警告 !!!\n更改数据文件夹后，将无法再查看当前数据（包括邮件和地址簿），且需重新配置所有邮箱设置。"
+      }
+    ]
   }
 ]
 ```
 
-* **`title`**：`src` / `dst` 一对，标题本身也会被翻译。
+* **`title`**：支持两种模式：
+  * **精确模式**（`src` / `dst`，默认）：按精确文本匹配标题并翻译为 `dst`。
+  * **正则模式**（`"mode": "regex"`、`"pattern"`、可选 `"replace"`）：用于运行时动态变化的标题（如 Windows 文件夹路径）。省略 `"replace"` 或留空表示仅用于定位消息框、标题保留原文。
 * **`message`**：该标题下的有序正文规则数组：
   * **`mode: "exact"`**：用于无动态内容的固定正文。
-  * **`mode: "regex"`**：用于含动态内容（姓名、邮箱、路径等）的正文，通过捕获组（`$1`、`$2` 等）原样保留动态值。JSON 中换行用 `\n` 表示，正则元字符（如 `\?`、`\.`）须按正则规则转义。
+  * **`mode: "regex"`**：用于含动态内容（姓名、邮箱、数量、路径等）的正文，通过捕获组（`$1`、`$2` 等）原样保留动态值。JSON 中换行用 `\n` 表示，正则元字符（如 `\?`、`\.`）须按正则规则转义。
 * **匹配流程**：
-  1. 先按消息框实际标题命中对应的标题分组。
-  2. 再在该分组的 `message` 数组中**按顺序逐条匹配，第一条命中即返回**。请将更具体、更特殊的规则放在前面。
+  1. **两轮标题匹配**：优先按数组顺序匹配所有**精确标题**分组；仅在精确标题均未命中时，才按数组顺序匹配**正则标题**分组，避免通用正则误吞精确分组。
+  2. **正文匹配**：在命中的标题分组内，按 `message` 数组**顺序逐条匹配，第一条命中即返回**。请将更具体、更特殊的规则放在前面。
+  3. **标题独立翻译**：当消息框命中了可翻译的标题分组，但 `message` 中无规则命中正文时，插件仍会翻译标题并将正文保留原文。
 * **不处理的部分**：
   * 标准按钮（确定 / 取消 / 是 / 否等）由 Windows 按系统语言自动本地化，无需在数据中声明。
   * 无标题（`NULL` 标题）的消息框不处理。

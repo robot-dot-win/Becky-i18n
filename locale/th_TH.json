@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "th_TH", "name": "ไทย (th_TH)", "access_key": "$1(&2)$3", "version": "1.1.3", "author": "Gemini AI"},
+  "meta": {"locale": "th_TH", "name": "ไทย (th_TH)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -2509,6 +2509,27 @@
       },
       "children": [
         {
+          "class_name": "Button",
+          "ctrl_id": 1,
+          "control_subtype": "DefPushButton",
+          "__COMMENT__": "Windows system standard dialog button: Ok",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 2,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Cancel",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 9,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Help",
+          "translate": false
+        },
+        {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
           "control_subtype": "SysTabControl32",
@@ -3199,8 +3220,9 @@
               "translate": true,
               "mode": "regex",
               "rules": [
-                {"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "อัตโนมัติ: $1, ไม่ทราบภาษา ($2)"},
-                {"pattern": "^Auto:", "replace": "อัตโนมัติ:"}
+                {"pattern": "^Auto: (.*?)(Unknown Locale)(.*)$", "replace": "อัตโนมัติ: $1ไม่ทราบภาษา$3"},
+                {"pattern": "^Auto: (.*)$", "replace": "อัตโนมัติ: $1"},
+                {"pattern": "^(.*?)(Unknown Locale)(.*)$", "replace": "$1ไม่ทราบภาษา$3"}
               ]
             },
             {
@@ -6038,6 +6060,232 @@
         {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
         {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
+    },
+    "Registration Notification": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Important Notification", "dst": "ประกาศสำคัญ"}],
+        "signature": [{"class_name": "Button", "ctrl_id": 223}, {"class_name": "Button", "ctrl_id": 225}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Becky! Internet Mail\" is a SHAREWARE.\n\nIf you are going to use this software after a trial period, you HAVE TO PURCHASE A LICENSE/LICENSES. The trial period is up to 30 days.\nFor more information click \"About the Registration\" button.",
+          "dst": "\"Becky! Internet Mail\" เป็นซอฟต์แวร์แบบแชร์แวร์ (SHAREWARE)\n\nหากคุณต้องการใช้งานซอฟต์แวร์นี้ต่อหลังจากหมดช่วงทดลองใช้ คุณจำเป็นต้องซื้อสิทธิ์การใช้งาน ระยะเวลาทดลองใช้สูงสุด 30 วัน\nหากต้องการข้อมูลเพิ่มเติม โปรดคลิกปุ่ม \"เกี่ยวกับการลงทะเบียน\""
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This message box will not show up after the registration.",
+          "dst": "กล่องข้อความนี้จะไม่แสดงอีกหลังจากลงทะเบียนแล้ว"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {
+          "class_name": "Button",
+          "ctrl_id": 9,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "About the Registration",
+          "dst": "เกี่ยวกับการลงทะเบียน"
+        },
+        {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "สั่งซื้อออนไลน์"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 224,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Order by E-mail/FAX/Postal Mail",
+          "dst": "สั่งซื้อทางอีเมล/แฟกซ์/ไปรษณีย์"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 223,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "I have purchased a license/licenses and obtained a pass code",
+          "dst": "ฉันซื้อสิทธิ์การใช้งานและได้รับรหัสลงทะเบียนแล้ว"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "RimArts, Inc.", "dst": "RimArts, Inc."},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Your Trial Started On",
+          "dst": "เริ่มทดลองใช้เมื่อ"
+        },
+        {"class_name": "Static", "ctrl_id": 1455, "control_subtype": "TextStatic", "translate": false}
+      ]
+    },
+    "User Registration": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "User Registration", "dst": "ลงทะเบียนผู้ใช้"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "ชื่อของคุณ"},
+        {"class_name": "Edit", "ctrl_id": 370, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "รหัสลงทะเบียน"},
+        {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "อีเมล"},
+        {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 1228, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "รหัสลงทะเบียน"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1227,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Hide Passcode Permanently",
+          "dst": "ซ่อนรหัสลงทะเบียนถาวร"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "ตกลง"}]},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "ยกเลิก"}]},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "วิธีใช้"}]}
+      ]
+    },
+    "Folder Compaction": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Folder Compaction", "dst": "การบีบอัดโฟลเดอร์"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Folder Name", "dst": "ชื่อโฟลเดอร์"},
+        {"class_name": "Static", "ctrl_id": 1397, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "Normal", "dst": "ปกติ"},
+        {"class_name": "Button", "ctrl_id": 104, "control_subtype": "AutoRadioButton", "translate": true, "src": "Minimize", "dst": "เหลือน้อยที่สุด"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Compaction Options", "dst": "ตัวเลือกการบีบอัด"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes \"Received\" fields, which indicates the delivery path, from the message header.",
+          "dst": "ลบฟิลด์ \"Received\" ซึ่งระบุเส้นทางการส่ง ออกจากส่วนหัวของจดหมาย"
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes most of the fields from the message header except \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" and \"In-Reply-To\".",
+          "dst": "ลบฟิลด์ส่วนใหญ่ออกจากส่วนหัวของจดหมาย ยกเว้น \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" และ \"In-Reply-To\""
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
+          "dst": "หมายเหตุ:\nคำสั่งนี้จะลบข้อมูลเพิ่มเติมบางส่วนในส่วนหัวของจดหมายเพื่อประหยัดพื้นที่ดิสก์\nโปรดระมัดระวังอย่าลบฟิลด์ที่คุณอาจจำเป็นต้องใช้อ้างอิงในภายหลัง"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Creating New Mailbox": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Creating New Mailbox", "dst": "สร้างกล่องจดหมายใหม่"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "ชื่อกล่องจดหมาย"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1311,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Name this mailbox.", "dst": "ตั้งชื่อกล่องจดหมายนี้"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "ชื่อของคุณ"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1312,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your name.", "dst": "กรอกชื่อของคุณ"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail Address", "dst": "ที่อยู่อีเมล"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1313,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your E-mail address. (mandatory)", "dst": "กรอกที่อยู่อีเมลของคุณ (จำเป็น)"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mail Protocol", "dst": "โปรโตคอลอีเมล"},
+        {"class_name": "ComboBox", "ctrl_id": 1374, "control_subtype": "DropDownListCombo", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
+          "dst": "โดยทั่วไป \"โปรโตคอลอีเมล\" คือ \"POP3\" หากไม่แน่ใจ ให้เลือก \"POP3\" ไว้ก่อน\nคุณสามารถเปลี่ยนได้ภายหลัง ไม่ต้องกังวล ;-)"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "About Becky!": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "About Becky!", "dst": "เกี่ยวกับ Becky!"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 386,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "\\bversion\\b",
+          "replace": "รุ่น"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This copy is licensed to",
+          "dst": "สำเนานี้ได้รับอนุญาตใช้งานสำหรับ"
+        },
+        {"class_name": "Static", "ctrl_id": 1043, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "^Copyright\\b",
+          "replace": "ลิขสิทธิ์"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1515,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Go to Download Site",
+          "dst": "ไปยังเว็บไซต์ดาวน์โหลด"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1227,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Registration Information",
+          "dst": "ข้อมูลการลงทะเบียน"
+        }
+      ]
     }
   },
   "message_boxes": [
@@ -6060,7 +6308,60 @@
           "pattern": "^Are you sure you want to trash this folder \"(.*)\" and its contents\\?$",
           "replace": "คุณแน่ใจหรือไม่ว่าต้องการย้ายโฟลเดอร์ \"$1\" และเนื้อหาภายในลงถังขยะ?"
         },
-        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "คุณแน่ใจหรือไม่ว่าต้องการล้างถังขยะ?"}
+        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "คุณแน่ใจหรือไม่ว่าต้องการล้างถังขยะ?"},
+        {"mode": "exact", "src": "Do you want to save this to Draft?", "dst": "คุณต้องการบันทึกจดหมายนี้ลงในร่างจดหมายหรือไม่?"},
+        {
+          "mode": "exact",
+          "src": "Changing the physical order of the messages according to the sent date.\nDo you want to go on?",
+          "dst": "ลำดับการจัดเก็บจริงของจดหมายจะถูกจัดเรียงใหม่ตามวันที่ส่ง\nคุณต้องการดำเนินการต่อหรือไม่?"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^The result of the compaction:\\n\\nSize before compaction: (\\d.+)\\nSize after compaction: (\\d.+)\\nRate:  (\\d+) percent\\n\\nThe operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "ผลการบีบอัด:\n\nขนาดก่อนบีบอัด: $1\nขนาดหลังบีบอัด: $2\nอัตราส่วน: $3 เปอร์เซ็นต์\n\nดำเนินการเสร็จสิ้น\nคุณต้องการสำรองไฟล์ต้นฉบับไว้หรือไม่?\n($4)"
+        },
+        {
+          "mode": "exact",
+          "src": "Trashing messages whose Message-Id and Date are duplicate\nDo you want to go on?",
+          "dst": "จดหมายที่มี Message-Id และวันที่ซ้ำกันจะถูกย้ายลงถังขยะ\nคุณต้องการดำเนินการต่อหรือไม่?"
+        },
+        {"mode": "exact", "src": "No duplicate messages found.", "dst": "ไม่พบจดหมายที่ซ้ำกัน"},
+        {"mode": "regex", "pattern": "^Moved (\\d+) of (\\d+) duplicate messages to Trash\\.$", "replace": "ย้ายจดหมายซ้ำ $1 จาก $2 ฉบับลงถังขยะแล้ว"},
+        {
+          "mode": "regex",
+          "pattern": "^The operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "ดำเนินการเสร็จสิ้น\nคุณต้องการสำรองไฟล์ต้นฉบับไว้หรือไม่?\n($1)"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Are you sure you want to delete the selected folder \"(.*)\"\\?\\n\\(Deleted folder will be moved to Windows Recycled Bin\\)$",
+          "replace": "คุณแน่ใจหรือไม่ว่าต้องการลบโฟลเดอร์ที่เลือก \"$1\"?\n(โฟลเดอร์ที่ลบจะถูกย้ายไปยังถังรีไซเคิลของ Windows)"
+        },
+        {
+          "mode": "exact",
+          "src": "Selected items will be permanently deleted\nIs it OK to go on?",
+          "dst": "รายการที่เลือกจะถูกลบอย่างถาวร\nคุณต้องการดำเนินการต่อหรือไม่?"
+        },
+        {
+          "mode": "exact",
+          "src": "A generic template will be applied to this account.\n\nPlease refer your provider's setup guide and\nset up your account correctly.",
+          "dst": "ระบบจะใช้แม่แบบทั่วไปกับบัญชีนี้\n\nโปรดดูคู่มือการตั้งค่าของผู้ให้บริการของคุณ\nและตั้งค่าบัญชีให้ถูกต้อง"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
+          "replace": "คุณต้องการเปลี่ยนหมายเลขพอร์ตเป็น $1 หรือไม่?\n\nหากไม่เปลี่ยน ระบบจะใช้คำสั่ง STARTTLS\n(โดยทั่วไปเซิร์ฟเวอร์ SMTP มักใช้ STARTTLS)"
+        }
+      ]
+    },
+    {
+      "title": {"__COMMENT__": "[File→System→Change Data Folder]", "mode": "regex", "pattern": "^[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*$"},
+      "message": [
+        {
+          "mode": "exact",
+          "src": "The program will be terminated to change the data folder.\nPlease restart the program and specify a new location of the data folder.\n\n!!! WARNING !!!\nIf you change the data folder, you will no more be able to see the data you are currently viewing including e-mail messages and address books. You will have to set up mailbox settings from scratch.",
+          "dst": "โปรแกรมจะปิดตัวลงเพื่อเปลี่ยนโฟลเดอร์เก็บข้อมูล\nโปรดเปิดโปรแกรมใหม่อีกครั้งและระบุตำแหน่งโฟลเดอร์เก็บข้อมูลใหม่\n\n!!! คำเตือน !!!\nหากคุณเปลี่ยนโฟลเดอร์เก็บข้อมูล คุณจะไม่สามารถดูข้อมูลที่แสดงอยู่ในปัจจุบันได้อีกต่อไป รวมถึงจดหมายอีเมลและสมุดรายชื่อ คุณจะต้องตั้งค่ากล่องจดหมายใหม่ตั้งแต่ต้น"
+        }
       ]
     }
   ]

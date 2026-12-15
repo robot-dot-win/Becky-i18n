@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "ja_JP", "name": "日本語 (ja_JP)", "access_key": "$1(&2)$3", "version": "1.1.3", "author": "Gemini AI"},
+  "meta": {"locale": "ja_JP", "name": "日本語 (ja_JP)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -1945,6 +1945,27 @@
       },
       "children": [
         {
+          "class_name": "Button",
+          "ctrl_id": 1,
+          "control_subtype": "DefPushButton",
+          "__COMMENT__": "Windows system standard dialog button: Ok",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 2,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Cancel",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 9,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Help",
+          "translate": false
+        },
+        {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
           "control_subtype": "SysTabControl32",
@@ -2543,7 +2564,11 @@
               "control_subtype": "TextStatic",
               "translate": true,
               "mode": "regex",
-              "rules": [{"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "自動: $1, 不明($2)"}, {"pattern": "^Auto:", "replace": "自動:"}]
+              "rules": [
+                {"pattern": "^Auto: (.*?)(Unknown Locale)(.*)$", "replace": "自動: $1不明$3"},
+                {"pattern": "^Auto: (.*)$", "replace": "自動: $1"},
+                {"pattern": "^(.*?)(Unknown Locale)(.*)$", "replace": "$1不明$3"}
+              ]
             },
             {
               "class_name": "Button",
@@ -5037,6 +5062,191 @@
         {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
         {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
+    },
+    "Registration Notification": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Important Notification", "dst": "重要なお知らせ"}],
+        "signature": [{"class_name": "Button", "ctrl_id": 223}, {"class_name": "Button", "ctrl_id": 225}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Becky! Internet Mail\" is a SHAREWARE.\n\nIf you are going to use this software after a trial period, you HAVE TO PURCHASE A LICENSE/LICENSES. The trial period is up to 30 days.\nFor more information click \"About the Registration\" button.",
+          "dst": "「Becky! Internet Mail」はシェアウェアです。\n\n試用期間終了後も本ソフトウェアを継続してご利用になる場合は、ライセンスをご購入いただく必要があります。試用期間は最大30日間です。\n詳しくは「利用者登録について」ボタンをクリックしてください。"
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This message box will not show up after the registration.",
+          "dst": "このメッセージは登録完了後には表示されなくなります。"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "About the Registration", "dst": "利用者登録について"},
+        {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "オンラインで注文"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 224,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Order by E-mail/FAX/Postal Mail",
+          "dst": "メール/FAX/郵送で注文"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 223,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "I have purchased a license/licenses and obtained a pass code",
+          "dst": "ライセンスを購入済みでパスコードを取得済み"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "RimArts, Inc.", "dst": "RimArts, Inc."},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Trial Started On", "dst": "試用開始日"},
+        {"class_name": "Static", "ctrl_id": 1455, "control_subtype": "TextStatic", "translate": false}
+      ]
+    },
+    "User Registration": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "User Registration", "dst": "利用者登録"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "氏名"},
+        {"class_name": "Edit", "ctrl_id": 370, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "登録パスコード"},
+        {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "メール", "widen_by": 16},
+        {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 1228, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "登録パスコード"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1227,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Hide Passcode Permanently",
+          "dst": "パスコードを永久に非表示にする"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "OK"}]},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "キャンセル"}]},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "ヘルプ"}]}
+      ]
+    },
+    "Folder Compaction": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Folder Compaction", "dst": "フォルダ最適化"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Folder Name", "dst": "フォルダ名"},
+        {"class_name": "Static", "ctrl_id": 1397, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "Normal", "dst": "標準"},
+        {"class_name": "Button", "ctrl_id": 104, "control_subtype": "AutoRadioButton", "translate": true, "src": "Minimize", "dst": "最小限"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Compaction Options", "dst": "最適化オプション"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes \"Received\" fields, which indicates the delivery path, from the message header.",
+          "dst": "メールヘッダから配送経路を示す「Received」フィールドを削除します。"
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes most of the fields from the message header except \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" and \"In-Reply-To\".",
+          "dst": "メールヘッダから「From」「To」「Cc」「Bcc」「Date」「Reply-To」「Subject」「Content-*」「Message-Id」「References」「In-Reply-To」以外の大部分のフィールドを削除します。"
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
+          "dst": "注意：\nこのコマンドは、ディスク容量を節約するためにメールヘッダ内の付加情報の一部を削除します。\n後で参照する必要があるフィールドを削除しないようご注意ください。"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Creating New Mailbox": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Creating New Mailbox", "dst": "新規メールボックス作成"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "メールボックス名"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1311,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Name this mailbox.", "dst": "このメールボックスに名前を付けてください。"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "氏名"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1312,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your name.", "dst": "氏名を入力してください。"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail Address", "dst": "メールアドレス"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1313,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your E-mail address. (mandatory)", "dst": "メールアドレスを入力してください。（必須）"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mail Protocol", "dst": "プロトコル"},
+        {"class_name": "ComboBox", "ctrl_id": 1374, "control_subtype": "DropDownListCombo", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
+          "dst": "「プロトコル」は通常「POP3」です。よくわからない場合は、まず「POP3」を選択してください。\n後から変更できますのでご安心ください。;-)"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "About Becky!": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "About Becky!", "dst": "Becky! について"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 386,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "\\bversion\\b",
+          "replace": "バージョン"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "This copy is licensed to", "dst": "このコピーの使用許諾先"},
+        {"class_name": "Static", "ctrl_id": 1043, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "^Copyright\\b",
+          "replace": "Copyright"
+        },
+        {"class_name": "Button", "ctrl_id": 1515, "control_subtype": "PushButton", "translate": true, "src": "Go to Download Site", "dst": "ダウンロードサイトへ移動"},
+        {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "PushButton", "translate": true, "src": "Registration Information", "dst": "登録情報"}
+      ]
     }
   },
   "message_boxes": [
@@ -5055,7 +5265,56 @@
         },
         {"mode": "regex", "pattern": "^\"(.*)\" will be hidden\\. Is it OK\\?$", "replace": "「$1」を非表示にします。よろしいですか？"},
         {"mode": "regex", "pattern": "^Are you sure you want to trash this folder \"(.*)\" and its contents\\?$", "replace": "フォルダ「$1」とその内容を塵箱へ移動してもよろしいですか？"},
-        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "塵箱を空にしてもよろしいですか？"}
+        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "塵箱を空にしてもよろしいですか？"},
+        {"mode": "exact", "src": "Do you want to save this to Draft?", "dst": "このメールを下書箱に保存しますか？"},
+        {
+          "mode": "exact",
+          "src": "Changing the physical order of the messages according to the sent date.\nDo you want to go on?",
+          "dst": "送信日時に従ってメールの物理的な並び順を変更します。\n続行してもよろしいですか？"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^The result of the compaction:\\n\\nSize before compaction: (\\d.+)\\nSize after compaction: (\\d.+)\\nRate:  (\\d+) percent\\n\\nThe operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "最適化の結果：\n\n最適化前のサイズ：$1\n最適化後のサイズ：$2\n圧縮率：$3%\n\n処理が完了しました。\n元のファイルをバックアップしますか？\n($4)"
+        },
+        {
+          "mode": "exact",
+          "src": "Trashing messages whose Message-Id and Date are duplicate\nDo you want to go on?",
+          "dst": "Message-Id と日時が重複するメールを塵箱へ移動します。\n続行してもよろしいですか？"
+        },
+        {"mode": "exact", "src": "No duplicate messages found.", "dst": "重複するメールは見つかりませんでした。"},
+        {"mode": "regex", "pattern": "^Moved (\\d+) of (\\d+) duplicate messages to Trash\\.$", "replace": "$2通中$1通の重複メールを塵箱へ移動しました。"},
+        {
+          "mode": "regex",
+          "pattern": "^The operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "処理が完了しました。\n元のファイルをバックアップしますか？\n($1)"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Are you sure you want to delete the selected folder \"(.*)\"\\?\\n\\(Deleted folder will be moved to Windows Recycled Bin\\)$",
+          "replace": "選択したフォルダ「$1」を削除してもよろしいですか？\n（削除したフォルダはWindowsのごみ箱へ移動されます）"
+        },
+        {"mode": "exact", "src": "Selected items will be permanently deleted\nIs it OK to go on?", "dst": "選択した項目は完全に削除されます。\n続行してもよろしいですか？"},
+        {
+          "mode": "exact",
+          "src": "A generic template will be applied to this account.\n\nPlease refer your provider's setup guide and\nset up your account correctly.",
+          "dst": "このアカウントには汎用テンプレートが適用されます。\n\nご利用のプロバイダの設定ガイドを参照し、\nアカウントを正しく設定してください。"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
+          "replace": "ポート番号を $1 に変更しますか？\n\n変更しない場合は STARTTLS コマンドが使用されます。\n（STARTTLS は通常 SMTP サーバで使用されます。）"
+        }
+      ]
+    },
+    {
+      "title": {"__COMMENT__": "[File→System→Change Data Folder]", "mode": "regex", "pattern": "^[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*$"},
+      "message": [
+        {
+          "mode": "exact",
+          "src": "The program will be terminated to change the data folder.\nPlease restart the program and specify a new location of the data folder.\n\n!!! WARNING !!!\nIf you change the data folder, you will no more be able to see the data you are currently viewing including e-mail messages and address books. You will have to set up mailbox settings from scratch.",
+          "dst": "データフォルダを変更するため、プログラムを終了します。\nプログラムを再起動して、新しいデータフォルダの場所を指定してください。\n\n!!! 警告 !!!\nデータフォルダを変更すると、メールや住所録を含む現在表示中のデータは見えなくなります。メールボックス設定を最初からやり直す必要があります。"
+        }
       ]
     }
   ]

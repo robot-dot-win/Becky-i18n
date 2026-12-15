@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "zh_CN", "name": "简体中文 (zh_CN)", "access_key": "$1(&2)$3", "version": "1.1.3", "author": "Martin Young"},
+  "meta": {"locale": "zh_CN", "name": "简体中文 (zh_CN)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Martin Young"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -1869,6 +1869,27 @@
       },
       "children": [
         {
+          "class_name": "Button",
+          "ctrl_id": 1,
+          "control_subtype": "DefPushButton",
+          "__COMMENT__": "Windows system standard dialog button: Ok",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 2,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Cancel",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 9,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Help",
+          "translate": false
+        },
+        {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
           "control_subtype": "SysTabControl32",
@@ -2418,7 +2439,11 @@
               "control_subtype": "TextStatic",
               "translate": true,
               "mode": "regex",
-              "rules": [{"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "自动: $1, 未知区域($2)"}, {"pattern": "^Auto:", "replace": "自动:"}]
+              "rules": [
+                {"pattern": "^Auto: (.*?)(Unknown Locale)(.*)$", "replace": "自动: $1未知区域$3"},
+                {"pattern": "^Auto: (.*)$", "replace": "自动: $1"},
+                {"pattern": "^(.*?)(Unknown Locale)(.*)$", "replace": "$1未知区域$3"}
+              ]
             },
             {
               "class_name": "Button",
@@ -4801,6 +4826,181 @@
         {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
         {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
+    },
+    "Registration Notification": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Important Notification", "dst": "重要通知"}],
+        "signature": [{"class_name": "Button", "ctrl_id": 223}, {"class_name": "Button", "ctrl_id": 225}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Becky! Internet Mail\" is a SHAREWARE.\n\nIf you are going to use this software after a trial period, you HAVE TO PURCHASE A LICENSE/LICENSES. The trial period is up to 30 days.\nFor more information click \"About the Registration\" button.",
+          "dst": "“Becky! Internet Mail”是一款共享软件。\n\n如果您打算在试用期结束后继续使用本软件，必须购买相应的许可证。试用期最长为30天。\n如需了解更多信息，请点击“关于注册”按钮。"
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This message box will not show up after the registration.",
+          "dst": "完成注册后，将不再显示此提示框。"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "About the Registration", "dst": "关于注册"},
+        {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "在线订购"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 224,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Order by E-mail/FAX/Postal Mail",
+          "dst": "通过电子邮件/传真/邮寄订购"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 223,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "I have purchased a license/licenses and obtained a pass code",
+          "dst": "我已购买许可证并获得了注册码"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "RimArts, Inc.", "dst": "RimArts, Inc."},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Trial Started On", "dst": "试用开始日期"},
+        {"class_name": "Static", "ctrl_id": 1455, "control_subtype": "TextStatic", "translate": false}
+      ]
+    },
+    "User Registration": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "User Registration", "dst": "用户注册"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "姓名"},
+        {"class_name": "Edit", "ctrl_id": 370, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "注册码"},
+        {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "电子邮件", "widen_by": 32},
+        {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 1228, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "注册码"},
+        {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "AutoCheckBox", "translate": true, "src": "Hide Passcode Permanently", "dst": "永久隐藏注册码"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "确定"}]},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "取消"}]},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "帮助"}]}
+      ]
+    },
+    "Folder Compaction": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Folder Compaction", "dst": "压缩文件夹"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Folder Name", "dst": "文件夹名称"},
+        {"class_name": "Static", "ctrl_id": 1397, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "Normal", "dst": "常规"},
+        {"class_name": "Button", "ctrl_id": 104, "control_subtype": "AutoRadioButton", "translate": true, "src": "Minimize", "dst": "精简"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Compaction Options", "dst": "压缩选项"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes \"Received\" fields, which indicates the delivery path, from the message header.",
+          "dst": "从邮件头中移除用于指示投递路径的“Received”字段。"
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes most of the fields from the message header except \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" and \"In-Reply-To\".",
+          "dst": "从邮件头中移除除“发件人”“收件人”“抄送”“密送”“日期”“回信地址”“主题”“Content-*”“邮件标识”“关联邮件”和“回复至”之外的大部分字段。"
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
+          "dst": "注意：\n此命令会移除邮件头中的部分附加信息以节省磁盘空间。\n请谨慎操作，以免误删日后可能需要查阅的字段。"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Creating New Mailbox": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Creating New Mailbox", "dst": "新建邮箱"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "邮箱名称"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1311,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Name this mailbox.", "dst": "为邮箱命名"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "姓名"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1312,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your name.", "dst": "输入您的姓名"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail Address", "dst": "电子邮件"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1313,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your E-mail address. (mandatory)", "dst": "输入您的电子邮件地址（必填）"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mail Protocol", "dst": "邮件协议"},
+        {"class_name": "ComboBox", "ctrl_id": 1374, "control_subtype": "DropDownListCombo", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
+          "dst": "“邮件协议”通常为“POP3”。\n如果不确定，可以先选择“POP3”。\n您之后随时可以更改，请勿忧☺"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "About Becky!": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "About Becky!", "dst": "关于 Becky!"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 386,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "\\bversion\\b",
+          "replace": "版本"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "This copy is licensed to", "dst": "此副本已授权给"},
+        {"class_name": "Static", "ctrl_id": 1043, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "^Copyright\\b",
+          "replace": "版权所有"
+        },
+        {"class_name": "Button", "ctrl_id": 1515, "control_subtype": "PushButton", "translate": true, "src": "Go to Download Site", "dst": "前往下载网站"},
+        {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "PushButton", "translate": true, "src": "Registration Information", "dst": "注册信息"}
+      ]
     }
   },
   "message_boxes": [
@@ -4819,7 +5019,52 @@
         },
         {"mode": "regex", "pattern": "^\"(.*)\" will be hidden\\. Is it OK\\?$", "replace": "“$1”将被隐藏。确认？"},
         {"mode": "regex", "pattern": "^Are you sure you want to trash this folder \"(.*)\" and its contents\\?$", "replace": "确认要将文件夹“$1”及其内容转移到废件箱？"},
-        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "确认要清空废件箱？"}
+        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "确认要清空废件箱？"},
+        {"mode": "exact", "src": "Do you want to save this to Draft?", "dst": "是否保存到草稿箱？"},
+        {
+          "mode": "exact",
+          "src": "Changing the physical order of the messages according to the sent date.\nDo you want to go on?",
+          "dst": "将按发送日期调整邮件的物理顺序。\n\n是否继续？"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^The result of the compaction:\\n\\nSize before compaction: (\\d.+)\\nSize after compaction: (\\d.+)\\nRate:  (\\d+) percent\\n\\nThe operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "压缩结果：\n\n压缩前大小：$1\n压缩后大小：$2\n压缩率：$3%\n\n操作已完成。\n\n是否备份原始文件？\n($4)"
+        },
+        {"mode": "exact", "src": "Trashing messages whose Message-Id and Date are duplicate\nDo you want to go on?", "dst": "将把[邮件标识+日期]重复的邮件转移到废件箱。\n\n是否继续？"},
+        {"mode": "exact", "src": "No duplicate messages found.", "dst": "未发现重复邮件。"},
+        {"mode": "regex", "pattern": "^Moved (\\d+) of (\\d+) duplicate messages to Trash\\.$", "replace": "$1/$2 封重复邮件被转移到了废件箱。"},
+        {
+          "mode": "regex",
+          "pattern": "^The operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "操作已完成。\n\n是否备份原始文件？\n($1)"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Are you sure you want to delete the selected folder \"(.*)\"\\?\\n\\(Deleted folder will be moved to Windows Recycled Bin\\)$",
+          "replace": "\n\n确认要删除所选文件夹？\n【$1】\n\n（删除的文件夹将转移到Windows回收站）"
+        },
+        {"mode": "exact", "src": "Selected items will be permanently deleted\nIs it OK to go on?", "dst": "选中的项将被永久删除。\n\n是否继续？"},
+        {
+          "mode": "exact",
+          "src": "A generic template will be applied to this account.\n\nPlease refer your provider's setup guide and\nset up your account correctly.",
+          "dst": "将为此账户应用通用模板。\n\n请参考您的服务商提供的设置指南，\n正确配置您的账户。"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
+          "replace": "是否将端口号更改为$1？\n\n如果不更改，将使用STARTTLS命令。\n（STARTTLS通常用于SMTP服务器）"
+        }
+      ]
+    },
+    {
+      "title": {"__COMMENT__": "[菜单项：文件→系统→更改数据文件夹]", "mode": "regex", "pattern": "^[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*$"},
+      "message": [
+        {
+          "mode": "exact",
+          "src": "The program will be terminated to change the data folder.\nPlease restart the program and specify a new location of the data folder.\n\n!!! WARNING !!!\nIf you change the data folder, you will no more be able to see the data you are currently viewing including e-mail messages and address books. You will have to set up mailbox settings from scratch.",
+          "dst": "程序将关闭以更改数据文件夹。\n请重新启动程序，并指定新的数据文件夹位置。\n\n!!! 警告 !!!\n更改数据文件夹后，将无法再查看当前数据（包括邮件和地址簿），且需重新配置所有邮箱设置。"
+        }
       ]
     }
   ]

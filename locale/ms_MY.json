@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "ms_MY", "name": "Bahasa Melayu (ms_MY)", "access_key": "$1(&2)$3", "version": "1.1.3", "author": "Gemini AI"},
+  "meta": {"locale": "ms_MY", "name": "Bahasa Melayu (ms_MY)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -2573,6 +2573,27 @@
       },
       "children": [
         {
+          "class_name": "Button",
+          "ctrl_id": 1,
+          "control_subtype": "DefPushButton",
+          "__COMMENT__": "Windows system standard dialog button: Ok",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 2,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Cancel",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 9,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Help",
+          "translate": false
+        },
+        {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
           "control_subtype": "SysTabControl32",
@@ -3284,8 +3305,9 @@
               "translate": true,
               "mode": "regex",
               "rules": [
-                {"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "Auto: $1, Lokal Tidak Diketahui ($2)"},
-                {"pattern": "^Auto:", "replace": "Auto:"}
+                {"pattern": "^Auto: (.*?)(Unknown Locale)(.*)$", "replace": "Auto: $1Lokal Tidak Diketahui$3"},
+                {"pattern": "^Auto: (.*)$", "replace": "Auto: $1"},
+                {"pattern": "^(.*?)(Unknown Locale)(.*)$", "replace": "$1Lokal Tidak Diketahui$3"}
               ]
             },
             {
@@ -6175,6 +6197,246 @@
         {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
         {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
+    },
+    "Registration Notification": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Important Notification", "dst": "Pemberitahuan Penting"}],
+        "signature": [{"class_name": "Button", "ctrl_id": 223}, {"class_name": "Button", "ctrl_id": 225}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Becky! Internet Mail\" is a SHAREWARE.\n\nIf you are going to use this software after a trial period, you HAVE TO PURCHASE A LICENSE/LICENSES. The trial period is up to 30 days.\nFor more information click \"About the Registration\" button.",
+          "dst": "\"Becky! Internet Mail\" ialah perisian SHAREWARE.\n\nJika anda ingin terus menggunakan perisian ini selepas tempoh percubaan tamat, anda MESTI MEMBELI LESEN. Tempoh percubaan adalah sehingga 30 hari.\nUntuk maklumat lanjut, klik butang \"Perihal Pendaftaran\"."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This message box will not show up after the registration.",
+          "dst": "Kotak mesej ini tidak akan dipaparkan lagi selepas pendaftaran selesai."
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {
+          "class_name": "Button",
+          "ctrl_id": 9,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "About the Registration",
+          "dst": "Perihal Pendaftaran"
+        },
+        {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "Pesan Dalam Talian"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 224,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Order by E-mail/FAX/Postal Mail",
+          "dst": "Pesan melalui E-mel/Faks/Pos"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 223,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "I have purchased a license/licenses and obtained a pass code",
+          "dst": "Saya telah membeli lesen dan memperoleh kod laluan pendaftaran"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "RimArts, Inc.", "dst": "RimArts, Inc."},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Your Trial Started On",
+          "dst": "Tempoh Percubaan Bermula Pada"
+        },
+        {"class_name": "Static", "ctrl_id": 1455, "control_subtype": "TextStatic", "translate": false}
+      ]
+    },
+    "User Registration": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "User Registration", "dst": "Pendaftaran Pengguna"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "Nama Anda"},
+        {"class_name": "Edit", "ctrl_id": 370, "control_subtype": "Edit", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Registration Pass Code",
+          "dst": "Kod Pendaftaran"
+        },
+        {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "E-mel"},
+        {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 1228,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Registration Pass Code",
+          "dst": "Kod Pendaftaran"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1227,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Hide Passcode Permanently",
+          "dst": "Sembunyikan Kod Laluan Secara Kekal"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "OK"}]},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "Batal"}]},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "Bantuan"}]}
+      ]
+    },
+    "Folder Compaction": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Folder Compaction", "dst": "Pemadatan Folder"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Folder Name", "dst": "Nama Folder"},
+        {"class_name": "Static", "ctrl_id": 1397, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "Normal", "dst": "Biasa"},
+        {"class_name": "Button", "ctrl_id": 104, "control_subtype": "AutoRadioButton", "translate": true, "src": "Minimize", "dst": "Minimum"},
+        {"class_name": "Button", "ctrl_id": 65535, "control_subtype": "GroupBox", "translate": true, "src": "Compaction Options", "dst": "Pilihan Pemadatan"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes \"Received\" fields, which indicates the delivery path, from the message header.",
+          "dst": "Mengalih keluar medan \"Received\", yang menunjukkan laluan penghantaran, daripada pengepala mesej."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes most of the fields from the message header except \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" and \"In-Reply-To\".",
+          "dst": "Mengalih keluar kebanyakan medan daripada pengepala mesej kecuali \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" dan \"In-Reply-To\"."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
+          "dst": "Nota:\nPerintah ini mengalih keluar beberapa maklumat tambahan dalam pengepala mesej untuk menjimatkan ruang cakera.\nBerhati-hati supaya tidak mengalih keluar medan yang mungkin perlu anda rujuk kemudian."
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Creating New Mailbox": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Creating New Mailbox", "dst": "Mencipta Peti Mel Baharu"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "Nama Peti Mel"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1311,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Name this mailbox.", "dst": "Namakan peti mel ini."}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "Nama Anda"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1312,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your name.", "dst": "Masukkan nama anda."}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail Address", "dst": "Alamat E-mel"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1313,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your E-mail address. (mandatory)", "dst": "Masukkan alamat e-mel anda. (wajib)"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mail Protocol", "dst": "Protokol Mel"},
+        {"class_name": "ComboBox", "ctrl_id": 1374, "control_subtype": "DropDownListCombo", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
+          "dst": "\"Protokol Mel\" lazimnya ialah \"POP3\". Jika anda tidak pasti, pilih \"POP3\" buat masa ini.\nAnda boleh menukarnya kemudian. Jangan risau. ;-)"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "About Becky!": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "About Becky!", "dst": "Perihal Becky!"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 386,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "\\bversion\\b",
+          "replace": "versi"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This copy is licensed to",
+          "dst": "Salinan ini dilesenkan kepada"
+        },
+        {"class_name": "Static", "ctrl_id": 1043, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "^Copyright\\b",
+          "replace": "Hak Cipta"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1515,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Go to Download Site",
+          "dst": "Pergi ke Laman Muat Turun"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1227,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Registration Information",
+          "dst": "Maklumat Pendaftaran"
+        }
+      ]
     }
   },
   "message_boxes": [
@@ -6197,7 +6459,64 @@
           "pattern": "^Are you sure you want to trash this folder \"(.*)\" and its contents\\?$",
           "replace": "Adakah anda pasti ingin memindahkan folder \"$1\" dan kandungannya ke Sampah?"
         },
-        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "Adakah anda pasti ingin mengosongkan peti Sampah?"}
+        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "Adakah anda pasti ingin mengosongkan peti Sampah?"},
+        {"mode": "exact", "src": "Do you want to save this to Draft?", "dst": "Adakah anda ingin menyimpan mesej ini ke Draf?"},
+        {
+          "mode": "exact",
+          "src": "Changing the physical order of the messages according to the sent date.\nDo you want to go on?",
+          "dst": "Susunan fizikal mesej akan diubah mengikut tarikh dihantar.\nAdakah anda ingin meneruskan?"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^The result of the compaction:\\n\\nSize before compaction: (\\d.+)\\nSize after compaction: (\\d.+)\\nRate:  (\\d+) percent\\n\\nThe operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "Hasil pemadatan:\n\nSaiz sebelum pemadatan: $1\nSaiz selepas pemadatan: $2\nKadar: $3 peratus\n\nOperasi selesai.\nAdakah anda ingin menyandar fail asal?\n($4)"
+        },
+        {
+          "mode": "exact",
+          "src": "Trashing messages whose Message-Id and Date are duplicate\nDo you want to go on?",
+          "dst": "Mesej yang mempunyai ID Mesej dan Tarikh pendua akan dipindahkan ke Sampah.\nAdakah anda ingin meneruskan?"
+        },
+        {"mode": "exact", "src": "No duplicate messages found.", "dst": "Tiada mesej pendua ditemui."},
+        {
+          "mode": "regex",
+          "pattern": "^Moved (\\d+) of (\\d+) duplicate messages to Trash\\.$",
+          "replace": "$1 daripada $2 mesej pendua telah dipindahkan ke Sampah."
+        },
+        {
+          "mode": "regex",
+          "pattern": "^The operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "Operasi selesai.\nAdakah anda ingin menyandar fail asal?\n($1)"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Are you sure you want to delete the selected folder \"(.*)\"\\?\\n\\(Deleted folder will be moved to Windows Recycled Bin\\)$",
+          "replace": "Adakah anda pasti ingin memadamkan folder yang dipilih \"$1\"?\n(Folder yang dipadamkan akan dipindahkan ke Tong Kitar Semula Windows)"
+        },
+        {
+          "mode": "exact",
+          "src": "Selected items will be permanently deleted\nIs it OK to go on?",
+          "dst": "Item yang dipilih akan dipadamkan secara kekal.\nAdakah anda ingin meneruskan?"
+        },
+        {
+          "mode": "exact",
+          "src": "A generic template will be applied to this account.\n\nPlease refer your provider's setup guide and\nset up your account correctly.",
+          "dst": "Templat generik akan digunakan pada akaun ini.\n\nSila rujuk panduan tetapan pembekal perkhidmatan anda dan\nkonfigurasikan akaun anda dengan betul."
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
+          "replace": "Adakah anda ingin menukar nombor port kepada $1?\n\nJika tidak, perintah STARTTLS akan digunakan.\n(STARTTLS lazimnya digunakan dengan pelayan SMTP.)"
+        }
+      ]
+    },
+    {
+      "title": {"__COMMENT__": "[File→System→Change Data Folder]", "mode": "regex", "pattern": "^[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*$"},
+      "message": [
+        {
+          "mode": "exact",
+          "src": "The program will be terminated to change the data folder.\nPlease restart the program and specify a new location of the data folder.\n\n!!! WARNING !!!\nIf you change the data folder, you will no more be able to see the data you are currently viewing including e-mail messages and address books. You will have to set up mailbox settings from scratch.",
+          "dst": "Program akan ditamatkan untuk menukar folder data.\nSila mulakan semula program dan tentukan lokasi baharu bagi folder data.\n\n!!! AMARAN !!!\nJika anda menukar folder data, anda tidak lagi dapat melihat data yang sedang dipaparkan sekarang termasuk mesej e-mel dan buku alamat. Anda perlu menyediakan semula tetapan peti mel dari awal."
+        }
       ]
     }
   ]

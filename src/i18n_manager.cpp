@@ -109,6 +109,8 @@ HWND find_page_hwnd_by_name(HWND hParent,
 
 // 归一化定义在本匿名命名空间后文，此处先声明以供控件文本读取使用
 std::wstring NormalizeCaptionW(std::wstring_view input);
+// regex 安全包装定义在本匿名命名空间后文，此处先声明以供无 ID 控件身份锚定使用
+bool SafeRegexMatch(const std::wregex& re, const std::wstring& input) noexcept;
 
 // 读取控件当前文本，并按与文本翻译通道完全相同的归一化输出（数据 TextPair.src 即该口径）
 std::string read_normalized_control_caption(HWND hWnd) {
@@ -131,16 +133,28 @@ const ControlRule* resolve_noid_by_caption(
     const std::vector<const ControlRule*>& candidates) {
     const std::string norm = read_normalized_control_caption(hWnd);
     if (norm.empty() || candidates.empty()) return nullptr;
+    // norm 已是归一化 UTF-8，转回宽串即归一化宽文本，供 regex 身份匹配
+    const std::wstring wNorm = I18nManager::utf8_to_wide(norm);
 
-    // 先收集 src 与当前文本匹配的候选（语义身份）
+    // 收集与当前文本匹配的候选（语义身份）：精确 texts 命中，或 regex 节点的 regex_rules 命中
     std::vector<const ControlRule*> srcMatches;
     for (const auto* node : candidates) {
+        bool hit = false;
         for (const auto& tp : node->texts) {
             if (tp.src == norm) {
-                srcMatches.push_back(node);
+                hit = true;
                 break;
             }
         }
+        if (!hit && node->is_regex) {
+            for (const auto& rx : node->regex_rules) {
+                if (SafeRegexMatch(rx.pattern, wNorm)) {
+                    hit = true;
+                    break;
+                }
+            }
+        }
+        if (hit) srcMatches.push_back(node);
     }
     if (srcMatches.empty()) return nullptr;
     if (srcMatches.size() == 1) return srcMatches.front();
@@ -169,6 +183,11 @@ const ControlRule* resolve_noid_by_caption(
     const ControlRule* node = candidates[globalIdx];
     for (const auto& tp : node->texts) {
         if (tp.src == norm) return node;
+    }
+    if (node->is_regex) {
+        for (const auto& rx : node->regex_rules) {
+            if (SafeRegexMatch(rx.pattern, wNorm)) return node;
+        }
     }
     return nullptr;
 }
@@ -1070,15 +1089,32 @@ WindowRule I18nManager::parse_window_rule(const nlohmann::json& jWin,
 MessageBoxRule I18nManager::parse_message_box_rule(const nlohmann::json& j) const {
     MessageBoxRule rule;
 
-    // title 分组键：exact 定位，src 必填，dst 可选
+    // title 分组键：exact（src 必填、dst 可选）或 regex（pattern 必填、replace 可选）
     if (j.contains("title") && j["title"].is_object()) {
         const auto& jTitle = j["title"];
-        rule.title_src = TrimAsciiSpaces(jTitle.value("src", ""));
-        CheckString(rule.title_src, "message_box.title_src");
-        const std::string titleDst = jTitle.value("dst", "");
-        CheckString(titleDst, "message_box.title_dst");
-        rule.title_dst = utf8_to_wide(titleDst);
-        rule.translate_title = !titleDst.empty();
+        rule.title_is_regex = (jTitle.value("mode", "") == "regex");
+        if (rule.title_is_regex) {
+            const std::string pat = jTitle.value("pattern", "");
+            CheckString(pat, "message_box.title.pattern");
+            const std::string titleReplace = jTitle.value("replace", "");
+            CheckString(titleReplace, "message_box.title.replace");
+            rule.title_src = pat;
+            auto compiled = CompileRegexChecked(pat);
+            if (!compiled) {
+                BKI_LOG_ERROR("message_box title regex rejected: " << pat);
+            } else {
+                rule.title_regex = std::move(*compiled);
+            }
+            rule.title_replace = utf8_to_wide(titleReplace);
+            rule.translate_title = !titleReplace.empty();
+        } else {
+            rule.title_src = TrimAsciiSpaces(jTitle.value("src", ""));
+            CheckString(rule.title_src, "message_box.title_src");
+            const std::string titleDst = jTitle.value("dst", "");
+            CheckString(titleDst, "message_box.title_dst");
+            rule.title_dst = utf8_to_wide(titleDst);
+            rule.translate_title = !titleDst.empty();
+        }
     }
 
     // message 数组：数组顺序即匹配优先级
@@ -1121,36 +1157,67 @@ bool I18nManager::translate_message_box(
     std::optional<std::wstring>& outMessage,
     std::optional<std::wstring>& outTitle) const {
 
-    // 第一级：按 title 命中分组（caption 为 NULL 时无分组可匹配，直接放行）
+    // caption 为 NULL 时无分组可匹配，直接放行
     if (!srcTitle) return false;
     const std::string titleU8 = wide_to_utf8(*srcTitle);
+
+    // 第一级：按 title 命中分组。精确分组优先于正则分组，同类型按数组顺序首条命中
     const MessageBoxRule* group = nullptr;
     for (const auto& rule : message_box_rules_) {
-        if (!rule.title_src.empty() && titleU8 == rule.title_src) {
+        if (!rule.title_is_regex && !rule.title_src.empty() &&
+            titleU8 == rule.title_src) {
             group = &rule;
             break;
+        }
+    }
+    if (!group) {
+        for (const auto& rule : message_box_rules_) {
+            if (rule.title_is_regex && rule.title_regex &&
+                SafeRegexMatch(*rule.title_regex, *srcTitle)) {
+                group = &rule;
+                break;
+            }
         }
     }
     if (!group) return false;
 
     // 第二级：message 数组顺序匹配，第一条正文命中即返回
     const std::string msgU8 = wide_to_utf8(srcMessage);
+    bool matched = false;
     for (const auto& mr : group->messages) {
         if (mr.is_regex) {
             if (mr.regex && SafeRegexMatch(*mr.regex, srcMessage)) {
                 std::wstring replaced =
                     SafeRegexReplace(*mr.regex, srcMessage, mr.replace);
                 if (replaced != srcMessage) outMessage = std::move(replaced);
-                if (group->translate_title) outTitle = group->title_dst;
-                return true;
+                matched = true;
+                break;
             }
         } else if (!mr.src.empty() && msgU8 == mr.src) {
             if (!mr.dst.empty()) outMessage = mr.dst;
-            if (group->translate_title) outTitle = group->title_dst;
-            return true;
+            matched = true;
+            break;
         }
     }
-    return false;
+    // message 未命中时不设置 outMessage（调用方据此保留原文正文），仍继续输出标题译文：
+    // 即“只命中 Title 就只翻译 Title”。
+    if (!matched) {
+        BKI_LOG_INFO("message box title group matched but no message rule, keep original body");
+    }
+
+    // 标题输出：exact 输出 title_dst；regex 仅在有 replace 时按正则替换，否则保留原文
+    if (group->translate_title) {
+        if (group->title_is_regex) {
+            if (group->title_regex && !group->title_replace.empty()) {
+                std::wstring replaced = SafeRegexReplace(
+                    *group->title_regex, *srcTitle, group->title_replace);
+                if (replaced != *srcTitle) outTitle = std::move(replaced);
+            }
+        } else {
+            outTitle = group->title_dst;
+        }
+    }
+    return true;
 }
 
 ControlRule I18nManager::parse_control_node(const nlohmann::json& j, unsigned depth) const {

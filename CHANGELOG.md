@@ -5,6 +5,47 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-15
+
+### Program
+
+#### Added
+
+- Localization of edit control cue banners, the grayed placeholder text
+  shown inside empty edit fields.
+- Regular-expression matching for message-box titles, covering titles
+  that change at runtime such as folder paths; an empty replacement
+  locates the box without altering the title.
+
+#### Fixed
+
+- The Spelling Checker language text on the General Setup editor tab
+  is now translated when it changes at runtime, not only when the page
+  first opens.
+- A message box that matches only a title rule now translates the title
+  alone and keeps the original body text.
+- Regular-expression rules on identifier-free static controls now bind
+  correctly.
+
+### Language packs
+
+#### Format changes
+
+- Message-box title entries accept a regular-expression mode (a pattern,
+  with an optional replacement) alongside exact text.
+- The language-detection rules are reorganized into three forms covering
+  the Auto prefix and the unknown-locale state.
+- Standard Windows buttons (OK, Cancel, Help) are added as non-translated
+  entries with technical notes.
+
+#### Data changes
+
+- Added translations for the About Becky!, Creating New Mailbox, Folder
+  Compaction, Registration Notification, and User Registration dialogs.
+- Added translations for a number of more message boxes.
+- Adjusted a number of existing translations and the geometry of some
+  controls across the language packs.
+
 ## [1.0.0] - 2026-12-13
 
 ### Program
@@ -251,6 +292,7 @@ First public pre-release.
 - Static CRT linkage and an embedded Windows version resource, so the
   distributed DLL depends only on Windows system libraries.
 
+[1.0.1]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.7...v1.0.0
 [1.0.0-rc.7]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.6...v1.0.0-rc.7
 [1.0.0-rc.6]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.5...v1.0.0-rc.6

@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "pt_BR", "name": "Português do Brasil (pt_BR)", "access_key": "$1(&2)$3", "version": "1.1.3", "author": "Gemini AI"},
+  "meta": {"locale": "pt_BR", "name": "Português do Brasil (pt_BR)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -2653,6 +2653,27 @@
       },
       "children": [
         {
+          "class_name": "Button",
+          "ctrl_id": 1,
+          "control_subtype": "DefPushButton",
+          "__COMMENT__": "Windows system standard dialog button: Ok",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 2,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Cancel",
+          "translate": false
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 9,
+          "control_subtype": "PushButton",
+          "__COMMENT__": "Windows system standard dialog button: Help",
+          "translate": false
+        },
+        {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
           "control_subtype": "SysTabControl32",
@@ -3385,8 +3406,9 @@
               "translate": true,
               "mode": "regex",
               "rules": [
-                {"pattern": "^Auto: (.*), Unknown Locale \\((.*)\\)$", "replace": "Auto: $1, Localidade desconhecida ($2)"},
-                {"pattern": "^Auto:", "replace": "Auto:"}
+                {"pattern": "^Auto: (.*?)(Unknown Locale)(.*)$", "replace": "Auto: $1Localidade desconhecida$3"},
+                {"pattern": "^Auto: (.*)$", "replace": "Auto: $1"},
+                {"pattern": "^(.*?)(Unknown Locale)(.*)$", "replace": "$1Localidade desconhecida$3"}
               ]
             },
             {
@@ -6343,6 +6365,246 @@
         {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
         {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
+    },
+    "Registration Notification": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Important Notification", "dst": "Notificação Importante"}],
+        "signature": [{"class_name": "Button", "ctrl_id": 223}, {"class_name": "Button", "ctrl_id": 225}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Becky! Internet Mail\" is a SHAREWARE.\n\nIf you are going to use this software after a trial period, you HAVE TO PURCHASE A LICENSE/LICENSES. The trial period is up to 30 days.\nFor more information click \"About the Registration\" button.",
+          "dst": "\"Becky! Internet Mail\" é um software SHAREWARE.\n\nSe você continuar usando este software após o período de avaliação, PRECISA ADQUIRIR UMA OU MAIS LICENÇAS. O período de avaliação é de até 30 dias.\nPara mais informações, clique no botão \"Sobre o Registro\"."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This message box will not show up after the registration.",
+          "dst": "Esta caixa de mensagem não será mais exibida após o registro."
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "About the Registration", "dst": "Sobre o Registro"},
+        {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "Comprar Online"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 224,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Order by E-mail/FAX/Postal Mail",
+          "dst": "Comprar por E-mail/Fax/Correio"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 223,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "I have purchased a license/licenses and obtained a pass code",
+          "dst": "Já adquiri uma licença e obtive o código de registro"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": false, "src": "RimArts, Inc.", "dst": "RimArts, Inc."},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Your Trial Started On",
+          "dst": "Sua avaliação começou em"
+        },
+        {"class_name": "Static", "ctrl_id": 1455, "control_subtype": "TextStatic", "translate": false}
+      ]
+    },
+    "User Registration": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "User Registration", "dst": "Registro de Usuário"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "Seu nome"},
+        {"class_name": "Edit", "ctrl_id": 370, "control_subtype": "Edit", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Registration Pass Code",
+          "dst": "Código de registro"
+        },
+        {"class_name": "Edit", "ctrl_id": 113, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail", "dst": "E-mail"},
+        {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 1228,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Registration Pass Code",
+          "dst": "Código de registro"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1227,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Hide Passcode Permanently",
+          "dst": "Ocultar código permanentemente"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "OK"}]},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "Cancelar"}]},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "Ajuda"}]}
+      ]
+    },
+    "Folder Compaction": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Folder Compaction", "dst": "Compactação de Pasta"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Folder Name", "dst": "Nome da pasta"},
+        {"class_name": "Static", "ctrl_id": 1397, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "Normal", "dst": "Normal"},
+        {"class_name": "Button", "ctrl_id": 104, "control_subtype": "AutoRadioButton", "translate": true, "src": "Minimize", "dst": "Mínima"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 65535,
+          "control_subtype": "GroupBox",
+          "translate": true,
+          "src": "Compaction Options",
+          "dst": "Opções de compactação"
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes \"Received\" fields, which indicates the delivery path, from the message header.",
+          "dst": "Remove os campos \"Received\", que indicam o caminho de entrega, do cabeçalho da mensagem."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Removes most of the fields from the message header except \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" and \"In-Reply-To\".",
+          "dst": "Remove a maioria dos campos do cabeçalho da mensagem, exceto \"From\", \"To\", \"Cc\", \"Bcc\", \"Date\", \"Reply-To\", \"Subject\", \"Content-*\", \"Message-Id\", \"References\" e \"In-Reply-To\"."
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
+          "dst": "Nota:\nEste comando remove algumas informações adicionais dos cabeçalhos das mensagens para economizar espaço em disco.\nTenha cuidado para não remover campos dos quais você possa precisar depois."
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "Creating New Mailbox": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Creating New Mailbox", "dst": "Criando Nova Caixa de Correio"}]
+      },
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "Nome da caixa"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1311,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Name this mailbox.", "dst": "Dê um nome a esta caixa de correio."}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Your Name", "dst": "Seu nome"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1312,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your name.", "dst": "Digite seu nome."}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "E-mail Address", "dst": "Endereço de e-mail"},
+        {
+          "class_name": "Edit",
+          "ctrl_id": 1313,
+          "control_subtype": "Edit",
+          "translate": false,
+          "draw_texts": [{"translate": true, "src": "Input your E-mail address. (mandatory)", "dst": "Digite seu endereço de e-mail. (obrigatório)"}]
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mail Protocol", "dst": "Protocolo de e-mail"},
+        {"class_name": "ComboBox", "ctrl_id": 1374, "control_subtype": "DropDownListCombo", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
+          "dst": "\"Protocolo de e-mail\" geralmente é \"POP3\". Se não tiver certeza, escolha \"POP3\" por enquanto.\nVocê pode alterar depois. Não se preocupe. ;-)"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "About Becky!": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "About Becky!", "dst": "Sobre o Becky!"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "ImageStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 386,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "\\bversion\\b",
+          "replace": "versão"
+        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "This copy is licensed to",
+          "dst": "Esta cópia está licenciada para"
+        },
+        {"class_name": "Static", "ctrl_id": 1043, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "mode": "regex",
+          "pattern": "^Copyright\\b",
+          "replace": "Copyright"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1515,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Go to Download Site",
+          "dst": "Ir para o Site de Download"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1227,
+          "control_subtype": "PushButton",
+          "translate": true,
+          "src": "Registration Information",
+          "dst": "Informações de Registro"
+        }
+      ]
     }
   },
   "message_boxes": [
@@ -6365,7 +6627,64 @@
           "pattern": "^Are you sure you want to trash this folder \"(.*)\" and its contents\\?$",
           "replace": "Tem certeza de que deseja mover a pasta \"$1\" e seu conteúdo para a Lixeira?"
         },
-        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "Tem certeza de que deseja esvaziar a Lixeira?"}
+        {"mode": "exact", "src": "Are you sure you want to empty Trash box?", "dst": "Tem certeza de que deseja esvaziar a Lixeira?"},
+        {"mode": "exact", "src": "Do you want to save this to Draft?", "dst": "Deseja salvar esta mensagem nos Rascunhos?"},
+        {
+          "mode": "exact",
+          "src": "Changing the physical order of the messages according to the sent date.\nDo you want to go on?",
+          "dst": "A ordem física das mensagens será alterada de acordo com a data de envio.\nDeseja continuar?"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^The result of the compaction:\\n\\nSize before compaction: (\\d.+)\\nSize after compaction: (\\d.+)\\nRate:  (\\d+) percent\\n\\nThe operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "Resultado da compactação:\n\nTamanho antes da compactação: $1\nTamanho após a compactação: $2\nTaxa: $3 por cento\n\nOperação concluída.\nDeseja fazer backup dos arquivos originais?\n($4)"
+        },
+        {
+          "mode": "exact",
+          "src": "Trashing messages whose Message-Id and Date are duplicate\nDo you want to go on?",
+          "dst": "As mensagens com ID da Mensagem e Data duplicados serão movidas para a Lixeira.\nDeseja continuar?"
+        },
+        {"mode": "exact", "src": "No duplicate messages found.", "dst": "Nenhuma mensagem duplicada encontrada."},
+        {
+          "mode": "regex",
+          "pattern": "^Moved (\\d+) of (\\d+) duplicate messages to Trash\\.$",
+          "replace": "$1 de $2 mensagens duplicadas movidas para a Lixeira."
+        },
+        {
+          "mode": "regex",
+          "pattern": "^The operation complete\\.\\nDo you want to backup original files\\?\\n\\((.*)\\)$",
+          "replace": "Operação concluída.\nDeseja fazer backup dos arquivos originais?\n($1)"
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Are you sure you want to delete the selected folder \"(.*)\"\\?\\n\\(Deleted folder will be moved to Windows Recycled Bin\\)$",
+          "replace": "Tem certeza de que deseja excluir a pasta selecionada \"$1\"?\n(A pasta excluída será movida para a Lixeira do Windows)"
+        },
+        {
+          "mode": "exact",
+          "src": "Selected items will be permanently deleted\nIs it OK to go on?",
+          "dst": "Os itens selecionados serão excluídos permanentemente.\nDeseja continuar?"
+        },
+        {
+          "mode": "exact",
+          "src": "A generic template will be applied to this account.\n\nPlease refer your provider's setup guide and\nset up your account correctly.",
+          "dst": "Um modelo genérico será aplicado a esta conta.\n\nConsulte o guia de configuração do seu provedor e\nconfigure sua conta corretamente."
+        },
+        {
+          "mode": "regex",
+          "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
+          "replace": "Deseja alterar o número da porta para $1?\n\nCaso contrário, será usado o comando STARTTLS.\n(STARTTLS é comumente usado em servidores SMTP.)"
+        }
+      ]
+    },
+    {
+      "title": {"__COMMENT__": "[File→System→Change Data Folder]", "mode": "regex", "pattern": "^[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*$"},
+      "message": [
+        {
+          "mode": "exact",
+          "src": "The program will be terminated to change the data folder.\nPlease restart the program and specify a new location of the data folder.\n\n!!! WARNING !!!\nIf you change the data folder, you will no more be able to see the data you are currently viewing including e-mail messages and address books. You will have to set up mailbox settings from scratch.",
+          "dst": "O programa será encerrado para alterar a pasta de dados.\nReinicie o programa e especifique um novo local para a pasta de dados.\n\n!!! AVISO !!!\nSe você alterar a pasta de dados, não poderá mais ver os dados que está visualizando no momento, incluindo mensagens de e-mail e catálogos de endereços. Será necessário configurar as caixas de correio do zero."
+        }
       ]
     }
   ]

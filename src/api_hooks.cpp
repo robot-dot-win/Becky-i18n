@@ -990,11 +990,9 @@ std::optional<LRESULT> TryTranslateControlMessageA(HWND hWnd, UINT Msg, WPARAM w
     return std::nullopt;
 }
 
-// 统一处理发往受管 Edit 的 W 版动态文本（WM_SETTEXT / EM_REPLACESEL）。
-// 设计边界（#131，本期刻意不动逻辑）：W 通道只服务 IsTranslatableEdit（class=="Edit" 且存在
-// translate 规则）。B2 为 ANSI(x86) 程序，Button/Static 等 caption 控件的动态文本走 A 版
-// TryTranslateControlMessageA，其 WM_SETTEXT 普通分支与 ui 枚举路径共用 finalize_caption_text
-// 完成助记符/尾部标点加工；非 Edit 控件在下方闸门直接 break 并放行宿主原始 W 消息，不做 caption 加工。
+// 处理 W 版动态文本。EM_REPLACESEL 仅服务受管 Edit；WM_SETTEXT 同时覆盖 Edit 与受管
+// caption（Static/Button）。rev22 放宽了 #131 的旧边界（旧版 W 通道只放行 Edit、caption
+// 一律 break），以支持经 W 通道更新的 Static（如 General Setup 1592 的 locale 名）。
 std::optional<LRESULT> TryTranslateControlMessageW(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam) {
     if (!hWnd || !is_valid_user_mode_ptr(lParam) || ScopedHookGuard::in_hook() ||
         !I18nManager::instance().is_active()) {
@@ -1030,8 +1028,21 @@ std::optional<LRESULT> TryTranslateControlMessageW(HWND hWnd, UINT Msg, WPARAM w
         case WM_SETTEXT:
         case EM_REPLACESEL: {
             auto rules = I18nManager::instance().find_control_rules(hWnd);
-            // 仅 Edit 走 W 动态翻译；Button/Static 等 caption 控件在此直接放行（设计边界见函数头，#131）
-            if (!IsTranslatableEdit(rules)) break;
+
+            // EM_REPLACESEL 仅服务受管 Edit；WM_SETTEXT 同时覆盖 Edit 与受管 caption（Static/Button）。
+            // caption 原先在 #131 边界被直接放行，导致经 W 通道更新的 Static（如 General Setup 1592）不翻译。
+            const bool translatableEdit = IsTranslatableEdit(rules);
+            if (Msg == EM_REPLACESEL && !translatableEdit) break;
+            if (Msg == WM_SETTEXT && !translatableEdit) {
+                bool captionTranslatable = false;
+                for (const auto* r : rules) {
+                    if (r && r->translate) {
+                        captionTranslatable = true;
+                        break;
+                    }
+                }
+                if (!captionTranslatable) break;
+            }
 
             const wchar_t* lpStr = reinterpret_cast<const wchar_t*>(lParam);
             if (!lpStr || lpStr[0] == L'\0') break;
@@ -1178,6 +1189,20 @@ BOOL WINAPI DetourSetDlgItemTextA(HWND hDlg, int nIDDlgItem, LPCSTR lpString) {
 
 LRESULT WINAPI DetourSendMessageA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam) {
     try {
+        if (Msg == 0x1501 /*EM_SETCUEBANNER*/ && lParam &&
+            is_valid_user_mode_ptr(lParam)) {
+            // EM_SETCUEBANNER 的 lParam 始终是 LPCWSTR（即使经 SendMessageA 入口）：
+            // 按宽字符串读取原文，查 draw_texts 表，命中则用译文替换后再交给控件。
+            const std::wstring original = reinterpret_cast<LPCWSTR>(lParam);
+            if (auto trans = I18nManager::instance().translate_draw_text(
+                    I18nManager::wide_to_utf8(original.c_str()))) {
+                BKI_LOG_INFO("[CUE] translated: " << I18nManager::wide_to_utf8(original)
+                            << " -> " << I18nManager::wide_to_utf8(trans->c_str()));
+                return fpOrigSendMessageA(hWnd, Msg, wParam,
+                                          reinterpret_cast<LPARAM>(trans->c_str()));
+            }
+            BKI_LOG_INFO("[CUE] no rule, keep: " << I18nManager::wide_to_utf8(original));
+        }
         if (!IsInterceptedMessageA(Msg) ||
             ScopedHookGuard::in_hook() ||
             !I18nManager::instance().is_active()) {

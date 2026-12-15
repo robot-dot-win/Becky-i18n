@@ -6,7 +6,12 @@
 
 **Becky! Internet Mail 向け非侵襲型・多言語化（i18n）＆ローカライズプラグイン**
 
-[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Win32%20\(x86\)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm) [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20) [![Sponsor](https://img.shields.io/badge/Sponsor-555555?style=flat-square&logo=githubsponsors)](https://github.com/sponsors/robot-dot-win) [![Patron](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F-Patron-8b2635?style=flat-square)](patron/PATRON.ja.md)
+[![Release: v1.0.1](https://img.shields.io/badge/Release-v1.0.1-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
+[![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
+[![Sponsor](https://img.shields.io/badge/Sponsor-555555?style=flat-square&logo=githubsponsors)](https://github.com/sponsors/robot-dot-win)
+[![Patron](https://img.shields.io/badge/❤%EF%B8%8F-Patron-8b2635?style=flat-square)](patron/PATRON.ja.md)
 
 </div>
 
@@ -34,72 +39,23 @@ Becky! は内部的に **ANSI（MBCS）エンコーディング**を使用して
 
 1. **バイナリ改変ゼロ**：公式 Plug-In SDK を通じて読み込まれるインプロセスプラグイン（`locale.dll`）として動作するため、常に無改変の公式 `B2.exe`（英語版ベース）をそのまま利用できます。
 2. **100% データ駆動型**：新しい言語の追加や翻訳テキストの調整は、人間が読み書きしやすい UTF-8 `.json` ファイルを編集するだけで完結し、再コンパイルは不要です。
-3. **高度な UI 翻訳カバレッジ**：標準的なメニュー、ツールバー、ダイアログ、コントロール、システムメッセージボックス（`message_boxes`）だけでなく、複雑なオーナー描画メニュー（`ETO_GLYPH_INDEX`）、ダブルバッファリング描画されるカスタム MIME タブバー（`AfxWnd`）、動的なステータスバー領域、リストビューのセル内容（`column_data`）、コントロールの自己描画固定テキスト（`draw_texts`）、オーナー描画 GDI サーフェス（`dynamic_data`）まで幅広く対応し、文字切れを防ぐコントロールごとのジオメトリ微調整（`widen_by` / `move_by`）もサポートしています。
+3. **高度な UI 翻訳カバレッジ**：標準的なメニュー、ツールバー、ダイアログ、コントロール、システムメッセージボックス（`message_boxes`）だけでなく、複雑なオーナー描画メニュー（`ETO_GLYPH_INDEX`）、ダブルバッファリング描画されるカスタム MIME タブバー（`AfxWnd`）、動的なステータスバー領域、リストビューのセル内容（`column_data`）、コントロールの自己描画固定テキストおよびエディットコントロールのキューバナー（`draw_texts`）、オーナー描画 GDI サーフェス（`dynamic_data`）まで幅広く対応し、文字切れを防ぐコントロールごとのジオメトリ微調整（`widen_by` / `move_by`）もサポートしています。
 
 ---
 
 ## 開発状況とロードマップ
 
-**v1.0.0** は最初の正式安定版リリースです。コア翻訳エンジン、メモリ安全機構、UI 言語選択ダイアログ、メニューシステム、3 つの常駐ウィンドウ、9 つの主要ダイアログ、複数のシステムメッセージボックス、および 20 言語の言語パックが実装・検証済みです。
+Becky-i18n は継続的にメンテナンスされており、日常利用に対応しています。コア翻訳エンジン、メモリ安全機構、メニューシステム、3 つの常駐ウィンドウ、14 個のダイアログ、拡充中のシステムメッセージボックス、および **20 種類の同梱国際言語パック**が実装・検証済みです。
 
-### v1.0.0 完了項目
+### 完了項目
 
-* ✅ **メインウィンドウ（Main Window）**：
-  * システムフォルダツリーおよび動的ルートノード。
-  * メール／プロファイル一覧リストビューのカラムヘッダおよびセル内容。
-  * メール表示ペインのヘッダラベルおよびタスク（Agent/Task）操作コントロール。
-  * メール表示ペイン下部のオーナー描画 MIME タブバー。
-  * ステータスバーの各動的ペイン。
-  * タスクビュー（Tasks View）関連の UI 要素。
-* ✅ **メニューシステム ＆ ツールバー（Menu System & Toolbars）**：
-  * メインウィンドウ、メール作成ウィンドウ（Compose）、住所録（Address Book）におけるトップレベルおよび階層ポップアップメニュー。
-  * 固定コマンド、複数バリアントを持つコマンド、動的 ID 範囲、ツールバーのツールチップ、ステータスバーのヘルプヒントを統合したグローバルコマンドプール。
-  * メールヘッダ項目のオーナー描画ポップアップメニューおよびメール作成ウィンドウの優先度メニュー。
-* ✅ **メール作成ウィンドウ（Compose Window）**：
-  * 作成（Compose）、返信（Reply）、転送（Forward）、テンプレート（Template）各モードにおける標準コントロールおよびボタンのラベルとツールチップ。
-  * ウィンドウタイトルのデータ駆動型正規表現翻訳。
-  * **インライン HTML エディタツールバー**のコマンドとステータスヒント。
-* ✅ **住所録ウィンドウ（Address Book Window）**：
-  * ツールバーボタンに常時表示されるボタンフェイステキスト。
-  * ボタン、リスト、コンボボックス、リストビューヘッダー。
-  * 下部ステータスバーのペイン。
-* ✅ **ダイアログ（全 9 ダイアログ）**：
-  * **全般的な設定（General Setup）**：全 **12 個の設定タブ**および子コントロールの完全なローカライズ。
-  * **メールボックス設定（Mailbox Setup）**：全 **5 個の設定タブ**および子コントロールの完全なローカライズ。
-  * **検索 / メール検索（Find / Mail Query）**：検索オプション、フィルタ、結果一覧カラム、および動的タイトル。
-  * **ヘッドライン検索（Headlines Search）**：自己描画プレースホルダテキストおよびホバーヒント。
-  * **住所録に追加（Add to Address Book）**、**アドレスグループ（Address Group）**、**アドレスグループの選択（Choosing an Address Group）**：全タブ、vCard プロパティ、検索コントロール、グループダイアログ。
-  * **テンプレート一覧（List Of Templates）**：テンプレートツリーのカテゴリおよびプレビューコントロール。
-  * **UI 言語選択ダイアログ（UI Language Picker）**：選択した言語の**リアルタイムプレビュー**を備えたデータ駆動型モーダルダイアログ。
-* ✅ **メッセージボックス（Message Boxes）**：
-  * 複数の確認および警告メッセージボックス。
-* ✅ **20 種類の国際言語データファイル（`locale/*.json`）**：
-  * `en_US.json` — 英語（English / ベースラインテンプレート）
-  * `de_DE.json` — ドイツ語（Deutsch）
-  * `es_ES.json` — スペイン語（Español）
-  * `fr_FR.json` — フランス語（Français）
-  * `id_ID.json` — インドネシア語（Bahasa Indonesia）
-  * `it_IT.json` — イタリア語（Italiano）
-  * `ja_JP.json` — 日本語
-  * `ko_KR.json` — 韓国語（한국어）
-  * `ms_MY.json` — マレー語（Bahasa Melayu）
-  * `nl_NL.json` — オランダ語（Nederlands）
-  * `pl_PL.json` — ポーランド語（Polski）
-  * `pt_BR.json` — ブラジルポルトガル語（Português do Brasil）
-  * `pt_PT.json` — ポルトガル語（Português）
-  * `ru_RU.json` — ロシア語（Русский）
-  * `th_TH.json` — タイ語（ไทย）
-  * `tr_TR.json` — トルコ語（Türkçe）
-  * `uk_UA.json` — ウクライナ語（Українська）
-  * `vi_VN.json` — ベトナム語（Tiếng Việt）
-  * `zh_CN.json` — 中国語簡体字（简体中文）
-  * `zh_TW.json` — 中国語繁体字（繁體中文）
+👉 **[完了済みローカライズ対象一覧（`manual/Completed_Lists.ja.md`）](manual/Completed_Lists.ja.md)**
 
 ### 今後の予定（To-Do）
 
-* \[ \] **その他のダイアログとメッセージボックス**：追加のダイアログ（新着一覧、メールのプロパティ、タスクマネージャなど）およびさらなるメッセージボックス。
-* \[ \] **ヘルプドキュメント（Help Documentation）**：ユーザーマニュアルおよびコンテキストヘルプのローカライズ。
-* \[ \] **さらなる言語データファイルの追加**：コミュニティによる対応言語の拡充と翻訳品質の向上。
+* [ ] **その他のダイアログとメッセージボックス**：追加のダイアログ（新着一覧、メールのプロパティ、タスクマネージャなど）およびさらなるメッセージボックス。
+* [ ] **ヘルプドキュメント（Help Documentation）**：ユーザーマニュアルおよびコンテキストヘルプのローカライズ。
+* [ ] **さらなる言語データファイルの追加**：コミュニティによる対応言語の拡充と翻訳品質の向上。
 
 ---
 
@@ -107,7 +63,7 @@ Becky! は内部的に **ANSI（MBCS）エンコーディング**を使用して
 
 ### 1. 前提条件：`Becky! Internet Mail`（英語版）のインストール
 
-本プラグインは英語版の UI 文字列をベースラインとしてマッチングを行います。Becky! Internet Mail の\*\*英語版（English edition）\*\*を RimArts 公式サイトよりダウンロードしてインストールしてください。
+本プラグインは英語版の UI 文字列をベースラインとしてマッチングを行います。Becky! Internet Mail の**英語版（English edition）**を RimArts 公式サイトよりダウンロードしてインストールしてください。
 
 * **公式サイト ダウンロードページ**：<https://www.rimarts.jp/becky.htm#download>
 
@@ -155,8 +111,8 @@ PlugIns\
 2. **OK** をクリックし、**Becky! を再起動**すると、アプリケーション全体に選択した言語が反映されます。
    * *技術的補足*：**OK** をクリックすると、選択されたロケール識別子（例：`ja_JP` や `zh_CN`）が Windows レジストリの `HKEY_CURRENT_USER\Software\RimArts\B2\Settings` 内の `Locale` 値（`REG_SZ` 型、既定値は `en_US`）に保存されます。動作の安定性を最優先するため、セッション途中で既存のウィンドウハンドルを無理に書き換えるのではなく、起動時にクリーンに翻訳を適用する設計としています。
 
-> **⚠️ Windows システムロケールに関する重要な注意（メニューやフォルダツリーが `"?"` と表示される場合）**： Becky!（`B2.exe`）は内部的に ANSI/MBCS アプリケーションであるため、一部の Win32/MFC 描画パスは Windows の **Unicode 対応ではないプログラムの言語**（システム ANSI コードページ）に依存します。言語を切り替えた後にメニューやフォルダツリーが疑問符（`"?"`）になってしまう場合は、以下の手順でシステムロケールを変更してください：
->
+> **⚠️ Windows システムロケールに関する重要な注意（メニューやフォルダツリーが `"?"` と表示される場合）**：
+> Becky!（`B2.exe`）は内部的に ANSI/MBCS アプリケーションであるため、一部の Win32/MFC 描画パスは Windows の **Unicode 対応ではないプログラムの言語**（システム ANSI コードページ）に依存します。言語を切り替えた後にメニューやフォルダツリーが疑問符（`"?"`）になってしまう場合は、以下の手順でシステムロケールを変更してください：
 > 1. Windows の **コントロール パネル → 時計と地域 → 地域 → 管理** タブを開きます。
 > 2. **システム ロケールの変更...** をクリックし、表示したい UI 言語に対応する地域・言語を選択します。
 > 3. PC を再起動します。
@@ -167,7 +123,7 @@ PlugIns\
 
 Becky! に新しい言語を追加したり既存の翻訳を調整したりするのに、**プログラミングの知識は不要**です。`PlugIns\locale\` 内の `en_US.json` をコピーして対象のロケールコード（例：`cs_CZ.json`）にリネームし、UTF-8 JSON ファイルを編集するだけで作成できます。言語ファイルで省略された UI 要素や一致しない UI 要素は、自動的に元の英語テキストのまま保持されます。
 
-ファイル命名規則、インラインコメント（`__COMMENT__`）、メタデータおよびアクセスキー（`&`）規約、メニュープール（`menus`）、3 つのトップレベル UI セクション（`windows`、`dialogs`、`message_boxes`）、位置特定と翻訳を分離したタイトル照合（`match.title`）、ダイアログロケータ（`parent` および構造フィンガープリント `signature`）、コントロールテキストルール（`texts`、`draw_texts`、`items`、`column_data`、`dynamic_data`）、ジオメトリ微調整（`widen_by` / `move_by`）、および実行時の安全制限を含む完全なスキーマリファレンスについては、専用マニュアルをご覧ください：
+ファイル命名規則、インラインコメント（`__COMMENT__`）、メタデータおよびアクセスキー（`&`）規約、メニュープール（`menus`）、3 つのトップレベル UI セクション（`windows`、`dialogs`、`message_boxes`）、位置特定と翻訳を分離したタイトル照合（`match.title`）、ダイアログロケータ（`parent` および構造フィンガープリント `signature`）、コントロールテキストルール（`texts`、エディットコントロールのキューバナーを含む `draw_texts`、`items`、`column_data`、`dynamic_data`）、正規表現タイトル／本文対応のメッセージボックスルール、ジオメトリ微調整（`widen_by` / `move_by`）、および実行時の安全制限を含む完全なスキーマリファレンスについては、専用マニュアルをご覧ください：
 
 👉 **[言語パック仕様マニュアル（`manual/LANG_PACK.ja.md`）](manual/LANG_PACK.ja.md)**
 
@@ -183,11 +139,12 @@ Becky! は UI 文字列をバイナリ内にハードコードしており、標
    * Becky! がエクスポートする `BKC_On*` ライフサイクルコールバックをフックし、同一スレッド・アウトオブコンテキストの `SetWinEventHook`（`EVENT_OBJECT_CREATE`）をインストールすることで、ダイアログ作成 API をインラインフックせずに常駐ウィンドウおよびモーダルダイアログをバインドします。
    * 位置特定と翻訳を分離した `match.title` ルール、任意の `parent` 祖先ウィンドウ照合（単一クラス名または OR 配列）、および構造フィンガープリント `signature` によって、ダイアログを確実に特定します。
    * ウィンドウおよびダイアログの HWND 階層を再帰的に走査し、対象ウィンドウプロシージャをサブクラス化して通知メッセージをインターセプトし、標準コントロールやリストビューのセルの翻訳、および任意のジオメトリ微調整を適用します。静的アイテムのツリーについてはサブクラス化をスキップし、常駐フォルダツリーを分離して保護します。
-   * 識別子を持たないコントロール（`65535` / `-1`）を一貫して照合する一方、Windows 標準ダイアログボタン（ID `1..11`）および内部識別子を保持するコントロールは変更せずにそのまま維持します。
+   * 識別子を持たないコントロール（`65535` / `-1`）を完全一致テキストおよび正規表現アンカーの両方で一貫して照合する一方、Windows 標準ダイアログボタン（ID `1..11`）は既定で非翻訳のままにし、内部識別子を保持するコントロールには触れずに維持します。
 2. **最小スコープの Win32/GDI API フック（MinHook による `ApiHooks`）**：
    * オーナー描画ヘッダポップアップメニュー（`ExtTextOutW` ＋ 拡張メタファイル `EMF` オフスクリーン再生）およびメール作成ウィンドウの優先度メニュー（`ETO_GLYPH_INDEX`）のフック。
    * オーナー描画 MIME タブバーのフック。同じ `DrawTextA` / `DrawTextW` 経路により、コントロールの自己描画固定テキスト（`draw_texts`）、ハンドルを持たないオーナー描画 GDI テキスト（`dynamic_data`）、およびオーナー描画仮想リストビューのセルも翻訳します。
-   * タイトルごとにグループ化された完全一致および正規表現による本文ローカライズのためのメッセージボックスフック（`message_boxes`）。
+   * エディットコントロールのキューバナー（`SendMessageA` 経由の `EM_SETCUEBANNER`、`draw_texts` を再利用）のフック、および動的に更新される `Static`・`Button` コントロール向けのワイド文字 `WM_SETTEXT` 翻訳。
+   * メッセージボックスフック（`message_boxes`）：完全一致および正規表現によるタイトル照合（完全一致グループ優先）、本文ローカライズ、および本文ルールが一致しない場合のタイトル単独翻訳に対応します。
    * 非対象パスのゼロオーバーヘッド通過とメモリ安全性：ルールに一致しない呼び出しはほぼゼロオーバーヘッドでそのまま通過します。フックやコールバック内で参照されるすべてのポインタに対してユーザーモードアドレス範囲チェックと SEH メモリ読み取りプローブを実施し、例外が `B2.exe` へ漏出することを完全に防ぎます。
 
 ### 2. 開発環境とサードパーティ依存関係
@@ -265,14 +222,14 @@ cmake --build build --config Release
 
 #### 任意：DLL バージョンリソースへのプレリリースサフィックス追加
 
-正式リリースビルド（`1.0.0` など）では `BECKY_VERSION_SUFFIX` を空のままにします。メジャー／マイナー／パッチの各バージョンは最上位の `project(... VERSION ...)` から直接取得されます。プレリリースビルドでは、設定時に `-DBECKY_VERSION_SUFFIX=<識別子>` を指定すると、生成される DLL ファイルバージョンと `version.hpp` に SemVer のプレリリースサフィックスが追加されます（PowerShell でドットを含む値を指定する場合は引数全体を引用符で囲んでください）：
+正式リリースビルドでは `BECKY_VERSION_SUFFIX` を空のままにします。メジャー／マイナー／パッチの各バージョンは最上位の `project(... VERSION ...)` から直接取得されます。プレリリースビルドでは、設定時に `-DBECKY_VERSION_SUFFIX=<識別子>` を指定すると、生成される DLL ファイルバージョンと `version.hpp` に SemVer のプレリリースサフィックスが追加されます（PowerShell でドットを含む値を指定する場合は引数全体を引用符で囲んでください）：
 
 ```powershell
 cmake -S . -B build -A Win32 "-DBECKY_VERSION_SUFFIX=rc.1"
 cmake --build build --config Release
 ```
 
-上の例では、`VS_FF_PRERELEASE` フラグが設定されたバージョン `1.0.0-rc.1` が生成されます。
+上の例では、設定済みのプロジェクトバージョンに `-rc.1` が追加され（`<major>.<minor>.<patch>-rc.1` を生成）、`VS_FF_PRERELEASE` フラグが設定されます。
 
 ---
 
@@ -298,7 +255,7 @@ cmake --build build --config Release
 
 ## ご支援・スポンサーシップ（Patronage & Sponsorship）
 
-🙏本プロジェクトへの温かいご支援が、さらなる開発を進める直接の原動力となります：[![Patron](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F-Patron-8b2635?style=flat-square)](patron/PATRON.ja.md)
+🙏 本プロジェクトへの温かいご支援が、さらなる開発を進める直接の原動力となります：[![Patron](https://img.shields.io/badge/❤%EF%B8%8F-Patron-8b2635?style=flat-square)](patron/PATRON.ja.md)
 
 ---
 
