@@ -2,7 +2,7 @@
 
 # Completed Localization Coverage
 
-This document lists the UI areas, dialogs, message boxes, and bundled language packs currently completed and tested in **Becky-i18n**. For project overview, deployment instructions, and upcoming roadmap items, see [README](../README.md).
+This document lists the UI areas, dialogs, message boxes, third-party plug-in SDK capabilities, and bundled language packs currently completed and tested in **Becky-i18n**. For project overview, deployment instructions, and upcoming roadmap items, see [README](../README.md).
 
 ---
 
@@ -34,7 +34,7 @@ This document lists the UI areas, dialogs, message boxes, and bundled language p
 
 ---
 
-## Dialogs (14 Dialogs)
+## Dialogs (15 Dialogs)
 
 * ✅ **General Setup**: Complete localization of all **12 preference tabs** and their child controls, including runtime Spelling Checker language status updates on the Editor tab.
 * ✅ **Mailbox Setup**: Complete localization of all **5 configuration tabs** and their child controls.
@@ -45,6 +45,7 @@ This document lists the UI areas, dialogs, message boxes, and bundled language p
 * ✅ **UI Language Picker**: Data-driven modal dialog with **real-time preview** of the selected language.
 * ✅ **Creating New Mailbox**: Form labels, protocol guidance text, and edit control cue banners (grayed placeholder hints).
 * ✅ **Folder Compaction**: Compaction mode options, header-removal descriptions, and usage notes.
+* ✅ **Import/Export**: Import and export format options and related dialog controls.
 * ✅ **Registration Notification**: Shareware notice, licensing instructions, and ordering/registration action buttons.
 * ✅ **User Registration**: Registration form fields, permanent passcode-hiding option, and dialog buttons.
 * ✅ **About Becky!**: Program version line, license attribution, copyright notice, and download/registration buttons.
@@ -56,6 +57,14 @@ This document lists the UI areas, dialogs, message boxes, and bundled language p
 * ✅ Confirmation, warning, and operation-result message boxes under `"Message from Becky!"`.
 * ✅ Dynamic-title message boxes matched via regular expressions.
 * ✅ Independent title-only translation when a message box matches a title rule without a matching body rule.
+
+---
+
+## Third-Party Plug-In Localization Service (SDK)
+
+* ✅ **Pure C ABI (`include/bk_locale_abi.h`)**: Single versioned export (`BkLocale_GetApi`), `BkLocaleApiV1` function table (`__stdcall`), opaque slot + generation handles, status codes, and exception firewall.
+* ✅ **Thin C++20 Header-Only Shim (`include/bk_locale.hpp`)**: `bki18n::PluginLocale` with `constexpr` static construction, `std::call_once` lazy binding (`GetModuleHandleW` only, never `LoadLibrary`), zero-copy UTF-16LE lookups, and `std::vformat` formatting with automatic fallback.
+* ✅ **Service Core & Schema v1**: `BKC_OnPlugInInfo` host admission gate, `BKA_GetUILanguage` → registry `Locale` → `en_US` active locale resolution, isolated `locale\<domain>\<locale_id>.json` flat Key-Value packs, eager two-file overlay merge, strict UTF-8 → UTF-16LE conversion, and centralized safety limits.
 
 ---
 

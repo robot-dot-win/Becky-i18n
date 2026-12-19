@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "vi_VN", "name": "Tiếng Việt (vi_VN)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
+  "meta": {"locale": "vi_VN", "name": "Tiếng Việt (vi_VN)", "access_key": "$1(&2)$3", "version": "1.1.5", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -6150,7 +6150,7 @@
           "src": "This message box will not show up after the registration.",
           "dst": "Hộp thông báo này sẽ không hiển thị nữa sau khi đăng ký."
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
         {
           "class_name": "Button",
           "ctrl_id": 9,
@@ -6210,9 +6210,9 @@
           "src": "Hide Passcode Permanently",
           "dst": "Ẩn mã đăng ký vĩnh viễn"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "OK"}]},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "Hủy"}]},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "Trợ giúp"}]}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Hủy"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Trợ giúp"}
       ]
     },
     "Folder Compaction": {
@@ -6314,10 +6314,12 @@
           "control_subtype": "TextStatic",
           "translate": true,
           "mode": "regex",
-          "pattern": "\\bversion\\b",
-          "replace": "phiên bản"
+          "rules": [
+            {"pattern": "^Becky! Internet Mail version (.+) \\(Evaluation\\)$", "replace": "Becky! Internet Mail phiên bản $1\n(Dùng thử)"},
+            {"pattern": "\\bversion\\b", "replace": "phiên bản"}
+          ]
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
         {
           "class_name": "Static",
           "ctrl_id": 65535,
@@ -6352,6 +6354,37 @@
           "src": "Registration Information",
           "dst": "Thông tin đăng ký"
         }
+      ]
+    },
+    "Import/Export": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Import/Export Format", "dst": "Định dạng Nhập/Xuất"}]
+      },
+      "children": [
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "UNIX mbox", "dst": "UNIX mbox"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 104,
+          "control_subtype": "AutoRadioButton",
+          "translate": true,
+          "src": "eml (one file for one message item)",
+          "dst": "eml (mỗi tệp cho một thư)"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1489,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Write \"Date\" field as a timestamp",
+          "dst": "Ghi trường \"Date\" làm dấu thời gian"
+        },
+        {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "Tự định nghĩa"},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "Chuỗi phân tách"},
+        {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
     }
   },
@@ -6422,6 +6455,11 @@
           "mode": "regex",
           "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
           "replace": "Bạn có muốn đổi số cổng thành $1 không?\n\nNếu không, lệnh STARTTLS sẽ được sử dụng.\n(STARTTLS thường được dùng với các máy chủ SMTP.)"
+        },
+        {
+          "mode": "exact",
+          "src": "Do you want to specify the folder and import all the \"eml\" files in it?\nIf you choose \"No\", you will be able to select each file but you cannot import too many files.",
+          "dst": "Bạn có muốn chỉ định thư mục và nhập tất cả tệp \"eml\" trong đó không?\nNếu chọn \"Không\", bạn có thể chọn từng tệp riêng lẻ nhưng không thể nhập quá nhiều tệp cùng lúc."
         }
       ]
     },

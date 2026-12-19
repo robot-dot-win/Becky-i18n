@@ -15,6 +15,7 @@
 //------------------------------------------------------------------------------
 #include "i18n_manager.hpp"
 #include "config_reg.hpp"
+#include "id_validator.hpp"
 #include "limits.hpp"
 #include "logger.hpp"
 
@@ -511,18 +512,8 @@ I18nManager& I18nManager::instance() {
 }
 
 bool I18nManager::is_valid_locale_id(std::string_view id) noexcept {
-    if (id.empty() || id.size() > limits::kMaxLocaleIdLength) {
-        return false;
-    }
-    for (const char ch : id) {
-        const bool ok =
-            (ch >= 'A' && ch <= 'Z') ||
-            (ch >= 'a' && ch <= 'z') ||
-            (ch >= '0' && ch <= '9') ||
-            ch == '_' || ch == '-';
-        if (!ok) return false;
-    }
-    return true;
+    // 双引擎共享的纯校验（见 id_validator.hpp）；保留本静态方法签名以兼容现有调用点。
+    return is_valid_locale_identifier(id);
 }
 
 std::string I18nManager::wide_to_utf8(std::wstring_view wstr) {

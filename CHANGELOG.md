@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-19
+
+### Program
+
+#### Added
+
+- A declarative internationalization service for third-party Becky!
+  plug-ins, exposed through two lightweight header files and a single
+  exported C entry point. A plug-in follows the active UI language
+  without linking a library, and falls back to its built-in strings when
+  the service is missing or unavailable.
+
+### Language packs
+
+#### Format changes
+
+- Standard buttons are normalized to node-level source and translation
+  entries, with the translation flag on the OK, Cancel, and Help buttons
+  updated accordingly.
+
+#### Data changes
+
+- Added translations for the Import/Export Format dialog and a related
+  batch-import message box.
+- Modified the translation for the About version information.
+- Standard buttons with host-overridden captions on the About and
+  registration dialogs are now translated explicitly instead of relying
+  on automatic Windows localization.
+
 ## [1.0.1] - 2026-12-15
 
 ### Program
@@ -292,6 +321,7 @@ First public pre-release.
 - Static CRT linkage and an embedded Windows version resource, so the
   distributed DLL depends only on Windows system libraries.
 
+[2.0.0]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.7...v1.0.0
 [1.0.0-rc.7]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.6...v1.0.0-rc.7

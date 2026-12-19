@@ -1,17 +1,17 @@
-//  Implements the plug-in entry points, language menu registration, and Becky! plug-in callbacks.
+// Implements the plug-in entry points, language menu registration, and Becky! plug-in callbacks.
 //
-//  Copyright (C) 2026, Martin Young <martin_young@live.cn>
+// Copyright (C) 2026, Martin Young <martin_young@live.cn>
 //
-//  This program is free software: you can redistribute it and/or modify
-//  it under the terms of the MIT License.
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the MIT License.
 //
-//  This program is distributed in the hope that it will be useful,
-//  but WITHOUT ANY WARRANTY; without even the implied warranty of
-//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//  MIT License for more details.
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MIT License for more details.
 //
-//  You should have received a copy of the MIT License
-//  along with this program. If not, see <https://opensource.org/licenses/MIT>.
+// You should have received a copy of the MIT License
+// along with this program. If not, see <https://opensource.org/licenses/MIT>.
 //------------------------------------------------------------------------------
 #include <windows.h>
 #include <string>
@@ -19,6 +19,7 @@
 #include "BeckyApi.h"
 #include "config_reg.hpp"
 #include "i18n_manager.hpp"
+#include "plugin_i18n.hpp"
 #include "ui_translator.hpp"
 #include "api_hooks.hpp"
 #include "about_dialog.hpp"
@@ -93,36 +94,40 @@ void AttachLanguageMenuItem(HMENU hMainMenu) {
 
 /////////////////////////////////////////////////////////////////////////////
 // DLL 入口函数
-BOOL APIENTRY DllMain(HINSTANCE hModule, DWORD ul_reason_for_call, LPVOID /*lpReserved*/) {
+BOOL APIENTRY DllMain(HINSTANCE hModule, DWORD ul_reason_for_call, LPVOID lpReserved) {
     switch (ul_reason_for_call) {
-        case DLL_PROCESS_ATTACH: {
-            g_hInstance = hModule;
-            ::DisableThreadLibraryCalls(hModule);
+    case DLL_PROCESS_ATTACH: {
+        g_hInstance = hModule;
+        ::DisableThreadLibraryCalls(hModule);
 
-            // 最先初始化日志器，确保后续加载各阶段的诊断都可落盘
-            bki18n::Logger::instance().init();
+        // 最先初始化日志器，确保后续加载各阶段的诊断都可落盘
+        bki18n::Logger::instance().init();
 
-            if (!bka.InitAPI()) {
-                BKI_LOG_ERROR("CBeckyAPI::InitAPI failed, plug-in aborted");
-                return FALSE;
-            }
-
-            // BKC_OnMenuInit 会在 BKC_OnStart 之前触发，必须在加载阶段完成词典与 Hook 初始化
-            bki18n::I18nManager::instance().init(hModule);
-            bki18n::ApiHooks::install();
-            bki18n::UiTranslator::install_window_hook(hModule);
-            bki18n::UiTranslator::install_event_hook();
-            break;
+        if (!bka.InitAPI()) {
+            BKI_LOG_ERROR("CBeckyAPI::InitAPI failed, plug-in aborted");
+            return FALSE;
         }
-        case DLL_PROCESS_DETACH: {
-            bki18n::UiTranslator::uninstall_event_hook();
-            bki18n::UiTranslator::uninstall_window_hook();
-            bki18n::ApiHooks::uninstall();
-            bki18n::Logger::instance().shutdown();
-            break;
-        }
-        default:
-            break;
+
+        // 记录第三方插件服务所需的 locale 根目录（不调用 Becky! API，不做磁盘 I/O）
+        bki18n::PluginI18nService::instance().init(hModule);
+
+        // BKC_OnMenuInit 会在 BKC_OnStart 之前触发，必须在加载阶段完成词典与 Hook 初始化
+        bki18n::I18nManager::instance().init(hModule);
+        bki18n::ApiHooks::install();
+        bki18n::UiTranslator::install_window_hook(hModule);
+        bki18n::UiTranslator::install_event_hook();
+        break;
+    }
+    case DLL_PROCESS_DETACH: {
+        bki18n::PluginI18nService::instance().shutdown(lpReserved != nullptr);
+        bki18n::UiTranslator::uninstall_event_hook();
+        bki18n::UiTranslator::uninstall_window_hook();
+        bki18n::ApiHooks::uninstall();
+        bki18n::Logger::instance().shutdown();
+        break;
+    }
+    default:
+        break;
     }
     return TRUE;
 }
@@ -142,10 +147,14 @@ typedef struct tagBKPLUGININFO {
 
 int WINAPI BKC_OnPlugInInfo(LPBKPLUGININFO lpPlugInInfo) {
     try {
+        // 唯一防线：仅当 Becky! 在插件准入阶段调用本回调后，开放第三方插件 i18n 服务
+        // （本调用只做原子标志置位，不触碰任何 Becky! API，完全遵守 SDK 禁令）
+        bki18n::PluginI18nService::instance().mark_host_admitted();
+
         if (lpPlugInInfo) {
-            strncpy_s(lpPlugInInfo->szPlugInName,  "Becky! I18n", _TRUNCATE);
-            strncpy_s(lpPlugInInfo->szVendor,      "Martin Young", _TRUNCATE);
-            strncpy_s(lpPlugInInfo->szVersion,     bki18n::version::kVersion, _TRUNCATE);
+            strncpy_s(lpPlugInInfo->szPlugInName, "Becky! I18n", _TRUNCATE);
+            strncpy_s(lpPlugInInfo->szVendor, "Martin Young", _TRUNCATE);
+            strncpy_s(lpPlugInInfo->szVersion, bki18n::version::kVersion, _TRUNCATE);
             strncpy_s(lpPlugInInfo->szDescription, "Multi-language localization plug-in for Becky! Internet Mail.", _TRUNCATE);
         }
     } catch (...) {
@@ -178,7 +187,8 @@ int WINAPI BKC_OnStart() {
 
 int WINAPI BKC_OnExit() {
     try {
-        // 窗口仍存在时显式还原树/父窗口原窗口过程，避免 DLL 卸载后出现悬挂回调
+        // 窗口仍存在时显式还原树/父窗口原窗口过程，避免 DLL 卸载后出现悬挂回调；
+        // 注意：此处刻意不销毁 PluginI18nService 的词典，保证其他插件在晚于本回调的收尾阶段查词安全。
         bki18n::UiTranslator::restore_window_subclasses();
     } catch (...) {
         BKI_LOG_ERROR("unhandled exception in BKC_OnExit");
@@ -189,7 +199,7 @@ int WINAPI BKC_OnExit() {
 int WINAPI BKC_OnMenuInit(HWND hWnd, HMENU hMenu, int nType) {
     try {
         // 1. 以所属窗口自己的 popup 骨架为入口翻译菜单（rev12 三窗口分桶）；
-        //    窗口类无法识别时 find_window_popup_tree 返回 nullptr，translate_menu 内部全局回退。
+        // 窗口类无法识别时 find_window_popup_tree 返回 nullptr，translate_menu 内部全局回退。
         const auto* popupTree =
             bki18n::I18nManager::instance().find_window_popup_tree(hWnd);
         bki18n::UiTranslator::translate_menu(hMenu, popupTree);

@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "pl_PL", "name": "Polski (pl_PL)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
+  "meta": {"locale": "pl_PL", "name": "Polski (pl_PL)", "access_key": "$1(&2)$3", "version": "1.1.5", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -6305,7 +6305,7 @@
           "src": "This message box will not show up after the registration.",
           "dst": "Po rejestracji to okno komunikatu nie będzie się już pojawiać."
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
         {
           "class_name": "Button",
           "ctrl_id": 9,
@@ -6379,9 +6379,9 @@
           "src": "Hide Passcode Permanently",
           "dst": "Ukryj kod rejestracyjny na stałe"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "OK"}]},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "Anuluj"}]},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "Pomoc"}]}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Anuluj"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Pomoc"}
       ]
     },
     "Folder Compaction": {
@@ -6483,10 +6483,12 @@
           "control_subtype": "TextStatic",
           "translate": true,
           "mode": "regex",
-          "pattern": "\\bversion\\b",
-          "replace": "wersja"
+          "rules": [
+            {"pattern": "^Becky! Internet Mail version (.+) \\(Evaluation\\)$", "replace": "Becky! Internet Mail wersja $1\n(Wersja próbna)"},
+            {"pattern": "\\bversion\\b", "replace": "wersja"}
+          ]
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
         {
           "class_name": "Static",
           "ctrl_id": 65535,
@@ -6521,6 +6523,37 @@
           "src": "Registration Information",
           "dst": "Informacje o rejestracji"
         }
+      ]
+    },
+    "Import/Export": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Import/Export Format", "dst": "Format importu/eksportu"}]
+      },
+      "children": [
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "UNIX mbox", "dst": "UNIX mbox"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 104,
+          "control_subtype": "AutoRadioButton",
+          "translate": true,
+          "src": "eml (one file for one message item)",
+          "dst": "eml (jeden plik na jedną wiadomość)"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1489,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Write \"Date\" field as a timestamp",
+          "dst": "Zapisz pole „Date” jako znacznik czasu"
+        },
+        {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "Własny"},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "Ciąg rozdzielający"},
+        {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
     }
   },
@@ -6591,6 +6624,11 @@
           "mode": "regex",
           "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
           "replace": "Czy chcesz zmienić numer portu na $1?\n\nJeśli nie, zostanie użyte polecenie STARTTLS.\n(STARTTLS jest powszechnie używane na serwerach SMTP.)"
+        },
+        {
+          "mode": "exact",
+          "src": "Do you want to specify the folder and import all the \"eml\" files in it?\nIf you choose \"No\", you will be able to select each file but you cannot import too many files.",
+          "dst": "Czy chcesz wskazać folder i zaimportować wszystkie znajdujące się w nim pliki „eml”?\nJeśli wybierzesz „Nie”, będziesz mógł wybrać poszczególne pliki, ale nie będzie można zaimportować zbyt wielu plików naraz."
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "uk_UA", "name": "Українська (uk_UA)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
+  "meta": {"locale": "uk_UA", "name": "Українська (uk_UA)", "access_key": "$1(&2)$3", "version": "1.1.5", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -6330,7 +6330,7 @@
           "src": "This message box will not show up after the registration.",
           "dst": "Після реєстрації це повідомлення більше не відображатиметься."
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "ОК"},
         {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "About the Registration", "dst": "Про реєстрацію"},
         {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "Замовити онлайн"},
         {
@@ -6397,9 +6397,9 @@
           "src": "Hide Passcode Permanently",
           "dst": "Приховати код назавжди"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "ОК"}]},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "Скасувати"}]},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "Довідка"}]}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "ОК"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Скасувати"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Довідка"}
       ]
     },
     "Folder Compaction": {
@@ -6501,10 +6501,12 @@
           "control_subtype": "TextStatic",
           "translate": true,
           "mode": "regex",
-          "pattern": "\\bversion\\b",
-          "replace": "версія"
+          "rules": [
+            {"pattern": "^Becky! Internet Mail version (.+) \\(Evaluation\\)$", "replace": "Becky! Internet Mail версія $1\n(Пробна версія)"},
+            {"pattern": "\\bversion\\b", "replace": "версія"}
+          ]
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "ОК"},
         {
           "class_name": "Static",
           "ctrl_id": 65535,
@@ -6539,6 +6541,37 @@
           "src": "Registration Information",
           "dst": "Відомості про реєстрацію"
         }
+      ]
+    },
+    "Import/Export": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Import/Export Format", "dst": "Формат імпорту/експорту"}]
+      },
+      "children": [
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "UNIX mbox", "dst": "UNIX mbox"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 104,
+          "control_subtype": "AutoRadioButton",
+          "translate": true,
+          "src": "eml (one file for one message item)",
+          "dst": "eml (один файл для одного листа)"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1489,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Write \"Date\" field as a timestamp",
+          "dst": "Записати поле «Date» як мітку часу"
+        },
+        {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "Користувацький"},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "Рядок-роздільник"},
+        {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
     }
   },
@@ -6605,6 +6638,11 @@
           "mode": "regex",
           "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
           "replace": "Змінити номер порту на $1?\n\nЯкщо ні, буде використано команду STARTTLS.\n(STARTTLS зазвичай використовується на серверах SMTP.)"
+        },
+        {
+          "mode": "exact",
+          "src": "Do you want to specify the folder and import all the \"eml\" files in it?\nIf you choose \"No\", you will be able to select each file but you cannot import too many files.",
+          "dst": "Вказати папку та імпортувати всі файли «eml», що в ній містяться?\nЯкщо вибрати «Ні», ви зможете вибирати файли окремо, але імпортувати забагато файлів одразу не вдасться."
         }
       ]
     },

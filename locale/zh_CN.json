@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "zh_CN", "name": "简体中文 (zh_CN)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Martin Young"},
+  "meta": {"locale": "zh_CN", "name": "简体中文 (zh_CN)", "access_key": "$1(&2)$3", "version": "1.1.5", "author": "Martin Young"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -4852,7 +4852,7 @@
           "src": "This message box will not show up after the registration.",
           "dst": "完成注册后，将不再显示此提示框。"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "确定"},
         {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "About the Registration", "dst": "关于注册"},
         {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "在线订购"},
         {
@@ -4888,9 +4888,9 @@
         {"class_name": "Edit", "ctrl_id": 114, "control_subtype": "Edit", "translate": false},
         {"class_name": "Static", "ctrl_id": 1228, "control_subtype": "TextStatic", "translate": true, "src": "Registration Pass Code", "dst": "注册码"},
         {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "AutoCheckBox", "translate": true, "src": "Hide Passcode Permanently", "dst": "永久隐藏注册码"},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "确定"}]},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "取消"}]},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "帮助"}]}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "确定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "帮助"}
       ]
     },
     "Folder Compaction": {
@@ -4983,10 +4983,12 @@
           "control_subtype": "TextStatic",
           "translate": true,
           "mode": "regex",
-          "pattern": "\\bversion\\b",
-          "replace": "版本"
+          "rules": [
+            {"pattern": "^Becky! Internet Mail version (.+) \\(Evaluation\\)$", "replace": "Becky! Internet Mail 版本 $1\n(评估版)"},
+            {"pattern": "\\bversion\\b", "replace": "版本"}
+          ]
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "确定"},
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "This copy is licensed to", "dst": "此副本已授权给"},
         {"class_name": "Static", "ctrl_id": 1043, "control_subtype": "TextStatic", "translate": false},
         {
@@ -5000,6 +5002,34 @@
         },
         {"class_name": "Button", "ctrl_id": 1515, "control_subtype": "PushButton", "translate": true, "src": "Go to Download Site", "dst": "前往下载网站"},
         {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "PushButton", "translate": true, "src": "Registration Information", "dst": "注册信息"}
+      ]
+    },
+    "Import/Export": {
+      "class_name": "#32770",
+      "match": {"parent": "Becky2MainFrame", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Import/Export Format", "dst": "导入/导出格式"}]},
+      "children": [
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "UNIX mbox", "dst": "UNIX mbox"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 104,
+          "control_subtype": "AutoRadioButton",
+          "translate": true,
+          "src": "eml (one file for one message item)",
+          "dst": "eml（每封邮件存为一个文件）"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1489,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Write \"Date\" field as a timestamp",
+          "dst": "将“日期”字段写入为时间戳"
+        },
+        {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "用户自定义", "widen_by": 6},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "分隔字符串"},
+        {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
     }
   },
@@ -5054,6 +5084,11 @@
           "mode": "regex",
           "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
           "replace": "是否将端口号更改为$1？\n\n如果不更改，将使用STARTTLS命令。\n（STARTTLS通常用于SMTP服务器）"
+        },
+        {
+          "mode": "exact",
+          "src": "Do you want to specify the folder and import all the \"eml\" files in it?\nIf you choose \"No\", you will be able to select each file but you cannot import too many files.",
+          "dst": "是否指定文件夹并导入其中的所有“eml”文件？\n如果选择“否”，您可以逐个选择文件，但无法一次性导入过多文件。"
         }
       ]
     },

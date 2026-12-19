@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "ko_KR", "name": "한국어 (ko_KR)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
+  "meta": {"locale": "ko_KR", "name": "한국어 (ko_KR)", "access_key": "$1(&2)$3", "version": "1.1.5", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -5226,7 +5226,7 @@
           "src": "This message box will not show up after the registration.",
           "dst": "등록을 완료하면 이 메시지 창은 더 이상 표시되지 않습니다."
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "확인"},
         {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "About the Registration", "dst": "등록 안내"},
         {"class_name": "Button", "ctrl_id": 225, "control_subtype": "PushButton", "translate": true, "src": "Order Online", "dst": "온라인 주문"},
         {
@@ -5269,9 +5269,9 @@
           "src": "Hide Passcode Permanently",
           "dst": "등록 코드 영구 숨기기"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "확인"}]},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "취소"}]},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "도움말"}]}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "확인"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "취소"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "도움말"}
       ]
     },
     "Folder Compaction": {
@@ -5364,10 +5364,12 @@
           "control_subtype": "TextStatic",
           "translate": true,
           "mode": "regex",
-          "pattern": "\\bversion\\b",
-          "replace": "버전"
+          "rules": [
+            {"pattern": "^Becky! Internet Mail version (.+) \\(Evaluation\\)$", "replace": "Becky! Internet Mail 버전 $1\n(평가판)"},
+            {"pattern": "\\bversion\\b", "replace": "버전"}
+          ]
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "확인"},
         {
           "class_name": "Static",
           "ctrl_id": 65535,
@@ -5388,6 +5390,37 @@
         },
         {"class_name": "Button", "ctrl_id": 1515, "control_subtype": "PushButton", "translate": true, "src": "Go to Download Site", "dst": "다운로드 사이트로 이동"},
         {"class_name": "Button", "ctrl_id": 1227, "control_subtype": "PushButton", "translate": true, "src": "Registration Information", "dst": "등록 정보"}
+      ]
+    },
+    "Import/Export": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Import/Export Format", "dst": "가져오기/내보내기 형식"}]
+      },
+      "children": [
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "UNIX mbox", "dst": "UNIX mbox"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 104,
+          "control_subtype": "AutoRadioButton",
+          "translate": true,
+          "src": "eml (one file for one message item)",
+          "dst": "eml (메시지 항목당 파일 1개)"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1489,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Write \"Date\" field as a timestamp",
+          "dst": "\"Date\" 필드를 타임스탬프로 기록"
+        },
+        {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "사용자 지정"},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "구분 문자열"},
+        {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
     }
   },
@@ -5450,6 +5483,11 @@
           "mode": "regex",
           "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
           "replace": "포트 번호를 $1(으)로 변경하시겠습니까?\n\n변경하지 않으면 STARTTLS 명령이 사용됩니다.\n(STARTTLS는 일반적으로 SMTP 서버에서 사용됩니다.)"
+        },
+        {
+          "mode": "exact",
+          "src": "Do you want to specify the folder and import all the \"eml\" files in it?\nIf you choose \"No\", you will be able to select each file but you cannot import too many files.",
+          "dst": "폴더를 지정하여 해당 폴더의 모든 \"eml\" 파일을 가져오시겠습니까?\n\"아니오\"를 선택하면 파일을 개별적으로 선택할 수 있지만, 너무 많은 파일은 한 번에 가져올 수 없습니다."
         }
       ]
     },

@@ -6,7 +6,7 @@
 
 **Non-Intrusive Internationalization & Localization Plug-In for Becky! Internet Mail**
 
-[![Release: v1.0.1](https://img.shields.io/badge/Release-v1.0.1-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
+[![Release: v2.0.0](https://img.shields.io/badge/Release-v2.0.0-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
 [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
@@ -15,7 +15,7 @@
 
 </div>
 
-**Becky-i18n** (`locale.dll`) is a modern, non-intrusive, data-driven internationalization (i18n) and localization plug-in for **Becky! Internet Mail**. Built with C++20 on top of the official Becky! Plug-In SDK, Win32 window subclassing, WinEvent hooks, and narrow-scope API detours, it translates Becky!'s user interface into any language at runtime using external UTF-8 JSON language packs—**without modifying or binary-patching `B2.exe`**.
+**Becky-i18n** (`locale.dll`) is a modern, non-intrusive, data-driven internationalization (i18n) and localization plug-in for **Becky! Internet Mail**, as well as a **shared in-process localization service for third-party Becky! plug-ins**. Built with C++20 on top of the official Becky! Plug-In SDK, Win32 window subclassing, WinEvent hooks, and narrow-scope API detours, it translates Becky!'s user interface into any language at runtime using external UTF-8 JSON language packs—**without modifying or binary-patching `B2.exe`**—while exposing a pure C ABI and thin C++20 SDK so other plug-ins can localize their own interfaces with isolated language files.
 
 ---
 
@@ -33,19 +33,20 @@
 
 ### Why Becky-i18n?
 
-Internally, Becky! uses **ANSI MBCS encoding** with UI strings hardcoded inside the executable, and RimArts officially provides only **English** and **Japanese** editions. Historically, localized editions (such as Chinese, French, or German) circulated on the internet were created by directly binary-patching `B2.exe`—an approach that breaks digital signatures, lags behind official updates, and risks stability issues.
+Internally, Becky! uses **ANSI MBCS encoding** with UI strings hardcoded inside the executable. Becky! bundles its native language resources into a single executable and lets users pick the native UI language in General Setup. Currently, only **English** (`en`) and **Japanese** (`ja`) are natively supported. Historically, localized editions (such as Chinese, French, or German) circulated on the internet were created by directly binary-patching `B2.exe`—an approach that breaks digital signatures, lags behind official updates, and risks stability issues. Meanwhile, third-party Becky! plug-ins also lacked a shared, standardized way to follow Becky!'s active UI language without shipping separate parsers or coupling their strings into a single monolithic file.
 
-**Becky-i18n** solves this permanently:
+**Becky-i18n** solves both problems cleanly:
 
 1. **Zero Binary Modification**: Works strictly as an in-process plug-in (`locale.dll`) loaded via Becky!'s official Plug-In SDK. You always run the untouched, official `B2.exe`.
 2. **100% Data-Driven**: Adding a new language or refining translations requires only editing a human-readable UTF-8 `.json` file—no recompilation needed.
-3. **Deep UI Coverage**: Translates not only standard menus, toolbars, dialogs, controls, and system message boxes (`message_boxes`), but also complex owner-draw menus (`ETO_GLYPH_INDEX`), custom double-buffered MIME tab strips (`AfxWnd`), dynamic status bar panes, list-view cell content (`column_data`), self-drawn control text and edit cue banners (`draw_texts`), and owner-drawn GDI surfaces (`dynamic_data`), with optional per-control geometry adjustment (`widen_by` / `move_by`) to prevent text clipping.
+3. **Deep Host UI Coverage**: Translates not only standard menus, toolbars, dialogs, controls, and system message boxes (`message_boxes`), but also complex owner-draw menus (`ETO_GLYPH_INDEX`), custom double-buffered MIME tab strips (`AfxWnd`), dynamic status bar panes, list-view cell content (`column_data`), self-drawn control text and edit cue banners (`draw_texts`), and owner-drawn GDI surfaces (`dynamic_data`), with optional per-control geometry adjustment (`widen_by` / `move_by`) to prevent text clipping.
+4. **Shared Localization Service for Third-Party Plug-Ins**: Exports a lightweight, declarative in-process i18n service (`BkLocale_GetApi`) alongside a zero-dependency C++20 header-only shim (`bk_locale.hpp`). Third-party plug-ins ship isolated flat Key-Value JSON packs under `PlugIns\locale\<domain>\`, automatically follow Becky!'s active UI language, and degrade gracefully to their built-in strings when `locale.dll` is not installed.
 
 ---
 
 ## Project Status & Roadmap
 
-Becky-i18n is actively maintained and ready for daily use. The core translation engine, memory-safety guards, menu system, three resident windows, 14 dialogs, a growing collection of system message boxes, and **20 bundled international language packs** are complete and tested.
+Becky-i18n is actively maintained and ready for daily use. The core host translation engine, the third-party plug-in localization service (`BkLocale_GetApi` C ABI & C++20 SDK), memory-safety guards, menu system, three resident windows, 15 dialogs, a growing collection of system message boxes, and **20 bundled international language packs** are complete and tested.
 
 ### Completed
 
@@ -63,11 +64,13 @@ Becky-i18n is actively maintained and ready for daily use. The core translation 
 
 ### 1. Prerequisite: Install `Becky! Internet Mail`
 
-If you do not already have Becky! Internet Mail installed, download and install the official **English edition** from RimArts:
+If you do not already have Becky! Internet Mail installed, download and install the latest official release from RimArts:
 
 * **Official Website Download Page**: <https://www.rimarts.jp/becky.htm#download>
 
-> **Note on Host UI Language:** `Becky-i18n` respects the host's built-in UI language and stays inactive when the host already provides a localized interface (for example, the official Japanese edition of Becky!). To use `Becky-i18n`, run it with the official **English edition**.
+> **Note on Host UI Language:** Starting with Ver.2.85.01, users can select one of Becky!'s natively supported UI languages (currently English and Japanese) under **Tools → General Setup → Advanced → UI Language**. For Becky!'s own interface, `Becky-i18n` respects this setting and keeps its host translation engine inactive when a non-English native UI language (such as Japanese) is selected. To localize Becky! itself with `Becky-i18n`, set Becky!'s native UI language to **English** *(or use the English edition on releases prior to Ver.2.85.01)*.
+>
+> **Third-Party Plug-In Service under Native Localized UI:** Even when the host translation engine is inactive (such as when Becky!'s native UI language is set to Japanese on Ver.2.85.01+, or when `en_US` is selected), the **third-party plug-in localization service** remains active and automatically resolves the active language (e.g., `ja_JP` when Japanese is selected), allowing third-party plug-ins to follow the host language seamlessly.
 
 ### 2. Deploy `Becky-i18n`
 
@@ -100,7 +103,10 @@ PlugIns\
     ├── uk_UA.json      # Ukrainian (Українська)
     ├── vi_VN.json      # Vietnamese (Tiếng Việt)
     ├── zh_CN.json      # Simplified Chinese (简体中文)
-    └── zh_TW.json      # Traditional Chinese (繁體中文)
+    ├── zh_TW.json      # Traditional Chinese (繁體中文)
+    └── <domain>\       # Optional per-plug-in language packs (for third-party plug-ins)
+        ├── en_US.json
+        └── zh_CN.json
 ```
 
 > **Note:** When you launch Becky! for the first time after copying `locale.dll`, Becky! may display a prompt asking whether to load the new plug-in `locale.dll`. Click **Yes**.
@@ -108,7 +114,7 @@ PlugIns\
 ### 3. Switch UI Language
 
 1. Click the menu **Tools → UI Language** to open the language picker and select your desired language. The dialog previews the selected language in real time as you change the selection.
-2. Click **OK** and **restart Becky!** for the selected language to take effect across the entire application.
+2. Click **OK** and **restart Becky!** for the selected language to take effect across the entire application (including any third-party plug-ins consuming `locale.dll`).
    * *Technical note:* Clicking **OK** saves the selected locale identifier (e.g., `zh_CN`) to the Windows Registry under `HKEY_CURRENT_USER\Software\RimArts\B2\Settings` (value name: `Locale`, type: `REG_SZ`, default: `en_US`). By design, `Becky-i18n` performs a clean translation pass on startup rather than hot-swapping live window handles mid-session.
 
 > **⚠️ Important Note on Windows System Locale (If Menus or Folder Tree Appear as `"?"`):**
@@ -121,31 +127,50 @@ PlugIns\
 
 ## Language Pack Specification (For Localization Authors)
 
-Adding a new language or refining an existing translation requires **no programming knowledge**. Simply copy `en_US.json` from `PlugIns\locale\`, rename it to your target locale code (e.g., `cs_CZ.json`), and edit the UTF-8 JSON file. Any UI element omitted or unmatched in the language file automatically stays in its original English text.
+Adding a new language for Becky!'s host interface or refining an existing translation requires **no programming knowledge**. Simply copy `en_US.json` from `PlugIns\locale\`, rename it to your target locale code (e.g., `cs_CZ.json`), and edit the UTF-8 JSON file. Any UI element omitted or unmatched in the language file automatically stays in its original English text.
 
-For the complete schema reference—covering file naming, inline comments (`__COMMENT__`), metadata & the access key (`&`) contract, menu pools (`menus`), the three top-level UI sections (`windows`, `dialogs`, `message_boxes`), decoupled title matching and translation (`match.title`), dialog locators (`parent` and structural `signature`), control text rules (`texts`, `draw_texts` including edit cue banners, `items`, `column_data`, `dynamic_data`), regex title/body message-box rules, geometry adjustments (`widen_by` / `move_by`), and runtime safety limits—please see the dedicated manual:
+For the complete host schema reference—covering file naming, inline comments (`__COMMENT__`), metadata & the access key (`&`) contract, menu pools (`menus`), the three top-level UI sections (`windows`, `dialogs`, `message_boxes`), decoupled title matching and translation (`match.title`), dialog locators (`parent` and structural `signature`), control text rules (`texts`, `draw_texts` including edit cue banners, `items`, `column_data`, `dynamic_data`), regex title/body message-box rules, geometry adjustments (`widen_by` / `move_by`), and runtime safety limits—please see the dedicated manual:
 
 👉 **[Language Pack Specification (`manual/LANG_PACK.md`)](manual/LANG_PACK.md)**
 
 ---
 
+## Third-Party Plug-In Localization SDK (For Plug-In Developers)
+
+If you develop a third-party plug-in for **Becky! Internet Mail**, you do not need to write your own JSON parser, maintain a separate language switcher, or bundle strings into Becky!'s host language pack. `locale.dll` provides a **declarative, domain-isolated i18n service** designed specifically for third-party plug-ins:
+
+* **Zero Implicit Coupling**: Plug-ins never link a `.lib` and never call `LoadLibrary("locale.dll")`. They probe an already-loaded `locale.dll` at runtime via `GetModuleHandleW` + `GetProcAddress("BkLocale_GetApi")` and transparently fall back to built-in strings if `locale.dll` is absent or disabled.
+* **Pure C ABI + Thin C++20 Shim**: Use `include/bk_locale_abi.h` from any language (C, C++, Rust, Delphi), or drop in `include/bk_locale.hpp` (`bki18n::PluginLocale`) for `constexpr` static construction, `std::call_once` lazy binding, zero-copy `std::wstring_view` lookups, and `std::vformat` formatting with automatic fallback on malformed templates.
+* **Isolated Flat Key-Value Packs (Schema v1)**: Ship your plug-in's translations in `PlugIns\locale\<domain>\<locale_id>.json` with strict one-step overlay fallback (`<target>` → `en_US` → built-in default).
+
+For the complete developer guide—covering architecture, active locale precedence, host admission & lifecycle rules, the C++20 `PluginLocale` wrapper, the `BkLocaleApiV1` C ABI reference, Plug-In Language Pack Schema v1, runtime safety limits, and integration examples—please see the dedicated SDK manual:
+
+👉 **[Third-Party Plug-In Localization SDK (`manual/SDK.md`)](manual/SDK.md)**
+
+---
+
 ## Technical Architecture & Building from Source (For Developers)
 
-### 1. Core Translation Engine
+### 1. Core Architecture
 
-Because Becky! hardcodes its UI strings and uses a mix of standard Win32 controls, MFC views, and custom GDI owner-drawn surfaces, `locale.dll` employs a non-intrusive dual-path interception architecture:
+Because Becky! hardcodes its UI strings and uses a mix of standard Win32 controls, MFC views, and custom GDI owner-drawn surfaces, while third-party plug-ins have source access and need a clean native API, `locale.dll` is organized as two independent engines sharing a common locale, logging, and hardening foundation:
 
-1. **SDK Callbacks, WinEvent Hooks & Window Subclassing (`UiTranslator`)**:
+1. **Host Engine — SDK Callbacks, WinEvent Hooks & Window Subclassing (`UiTranslator`)**:
    * Hooks into Becky!'s exported `BKC_On*` lifecycle callbacks and installs a same-thread out-of-context `SetWinEventHook` (`EVENT_OBJECT_CREATE`) to bind resident windows and modal dialogs without inline-hooking dialog creation APIs.
    * Locates dialogs reliably via decoupled `match.title` rules, optional `parent` ancestor matching (single class name or OR array), and structural `signature` fingerprinting.
    * Recursively walks the HWND hierarchy of windows and dialogs and subclasses target window procedures to intercept notifications, translate standard controls and list-view cells, and apply optional per-control geometry adjustments, while skipping subclassing on static-item trees to keep the resident folder tree isolated.
    * Matches identifier-less controls (`65535` / `-1`) consistently using both exact-text and regular-expression anchoring, while keeping Windows standard dialog buttons (IDs `1..11`) untranslated by default and leaving internal identifier controls untouched.
-2. **Narrow-Scope Win32/GDI API Detours (`ApiHooks` via MinHook)**:
+2. **Host Engine — Narrow-Scope Win32/GDI API Detours (`ApiHooks` via MinHook)**:
    * Owner-draw header popup menu (`ExtTextOutW` + EMF pre-replay) and Compose priority menu (`ETO_GLYPH_INDEX`).
    * Owner-drawn MIME tab strip interception; the same `DrawTextA` / `DrawTextW` channel also translates self-drawn control text (`draw_texts`), handle-less owner-drawn GDI text (`dynamic_data`), and owner-drawn virtual list-view cells.
    * Edit control cue banner interception (`EM_SETCUEBANNER` via `SendMessageA`, reusing `draw_texts`) and wide-character `WM_SETTEXT` translation for dynamically updated `Static` and `Button` controls.
    * Message box interception (`message_boxes`) supporting exact and regular-expression title matching (with exact groups prioritized), body localization, and independent title-only translation when no body rule matches.
    * Zero-overhead pass-through & memory safety: Unmatched calls pass through with near-zero overhead. All pointers inspected in hooks and callbacks are validated via user-mode address range checks and SEH readability probes so exceptions never escape into `B2.exe`.
+3. **Third-Party Plug-In I18n Service (`PluginI18nService`)**:
+   * Isolated declarative localization subsystem exporting a single versioned C ABI entry point (`BkLocale_GetApi`, ordinal `@17` in `locale.def`).
+   * Protected by a host admission gate set inside `BKC_OnPlugInInfo`, rejecting unauthorized `LoadLibrary` calls from outside Becky!.
+   * Determines active locale by probing `BKA_GetUILanguage()` (Becky! Ver.2.85.01+) with non-baseline host languages taking precedence, falling back to the registry `Locale` setting and finally `en_US`.
+   * Manages per-domain immutable dictionaries (`locale\<domain>\`) via a fixed-capacity slot + generation opaque handle table (`std::shared_mutex` read concurrency), eager overlay merge (`en_US.json` + `<target>.json`), and one-shot strict UTF-8 → UTF-16LE conversion on load.
 
 ### 2. Development Environment & Third-Party Dependencies
 
@@ -178,7 +203,8 @@ Place `Becky-SDK`, `nlohmann/json`, and `minhook` as sibling directories next to
 <workspace>/
 ├── Becky-i18n/          # This repository
 │   ├── CMakeLists.txt   # Top-level CMake build script
-│   ├── locale.def       # Module definition
+│   ├── locale.def       # Module definition (BKC_On* + BkLocale_GetApi)
+│   ├── include/         # Public SDK headers (bk_locale_abi.h, bk_locale.hpp)
 │   └── src/             # C++ source files
 ├── Becky-SDK/           # Becky! Plug-In SDK
 ├── nlohmann/

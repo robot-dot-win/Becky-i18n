@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "th_TH", "name": "ไทย (th_TH)", "access_key": "$1(&2)$3", "version": "1.1.4", "author": "Gemini AI"},
+  "meta": {"locale": "th_TH", "name": "ไทย (th_TH)", "access_key": "$1(&2)$3", "version": "1.1.5", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -6086,7 +6086,7 @@
           "src": "This message box will not show up after the registration.",
           "dst": "กล่องข้อความนี้จะไม่แสดงอีกหลังจากลงทะเบียนแล้ว"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "ตกลง"},
         {
           "class_name": "Button",
           "ctrl_id": 9,
@@ -6146,9 +6146,9 @@
           "src": "Hide Passcode Permanently",
           "dst": "ซ่อนรหัสลงทะเบียนถาวร"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "texts": [{"src": "OK", "dst": "ตกลง"}]},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Cancel", "dst": "ยกเลิก"}]},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "texts": [{"src": "Help", "dst": "วิธีใช้"}]}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "ตกลง"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "ยกเลิก"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "วิธีใช้"}
       ]
     },
     "Folder Compaction": {
@@ -6247,10 +6247,12 @@
           "control_subtype": "TextStatic",
           "translate": true,
           "mode": "regex",
-          "pattern": "\\bversion\\b",
-          "replace": "รุ่น"
+          "rules": [
+            {"pattern": "^Becky! Internet Mail version (.+) \\(Evaluation\\)$", "replace": "Becky! Internet Mail รุ่น $1\n(รุ่นทดลองใช้)"},
+            {"pattern": "\\bversion\\b", "replace": "รุ่น"}
+          ]
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "ตกลง"},
         {
           "class_name": "Static",
           "ctrl_id": 65535,
@@ -6285,6 +6287,37 @@
           "src": "Registration Information",
           "dst": "ข้อมูลการลงทะเบียน"
         }
+      ]
+    },
+    "Import/Export": {
+      "class_name": "#32770",
+      "match": {
+        "parent": "Becky2MainFrame",
+        "title": [{"match": true, "translate": true, "mode": "exact", "src": "Import/Export Format", "dst": "รูปแบบการนำเข้า/ส่งออก"}]
+      },
+      "children": [
+        {"class_name": "Button", "ctrl_id": 103, "control_subtype": "AutoRadioButton", "translate": true, "src": "UNIX mbox", "dst": "UNIX mbox"},
+        {
+          "class_name": "Button",
+          "ctrl_id": 104,
+          "control_subtype": "AutoRadioButton",
+          "translate": true,
+          "src": "eml (one file for one message item)",
+          "dst": "eml (หนึ่งไฟล์ต่อหนึ่งจดหมาย)"
+        },
+        {
+          "class_name": "Button",
+          "ctrl_id": 1489,
+          "control_subtype": "AutoCheckBox",
+          "translate": true,
+          "src": "Write \"Date\" field as a timestamp",
+          "dst": "เขียนฟิลด์ \"Date\" เป็นการประทับเวลา"
+        },
+        {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "กำหนดเอง"},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "สตริงตัวคั่น"},
+        {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
       ]
     }
   },
@@ -6351,6 +6384,11 @@
           "mode": "regex",
           "pattern": "^Do you want to change the port number to (\\d+)\\?\\n\\nIf you don't, STARTTLS command will be used\\.\\n\\(STARTTLS is commonly used with SMTP servers\\.\\)$",
           "replace": "คุณต้องการเปลี่ยนหมายเลขพอร์ตเป็น $1 หรือไม่?\n\nหากไม่เปลี่ยน ระบบจะใช้คำสั่ง STARTTLS\n(โดยทั่วไปเซิร์ฟเวอร์ SMTP มักใช้ STARTTLS)"
+        },
+        {
+          "mode": "exact",
+          "src": "Do you want to specify the folder and import all the \"eml\" files in it?\nIf you choose \"No\", you will be able to select each file but you cannot import too many files.",
+          "dst": "คุณต้องการระบุโฟลเดอร์และนำเข้าไฟล์ \"eml\" ทั้งหมดในนั้นหรือไม่?\nหากคุณเลือก \"ไม่\" คุณจะสามารถเลือกทีละไฟล์ได้ แต่จะไม่สามารถนำเข้าไฟล์จำนวนมากพร้อมกันได้"
         }
       ]
     },

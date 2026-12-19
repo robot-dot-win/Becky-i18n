@@ -2,7 +2,7 @@
 
 # 已完成本地化覆盖清单
 
-本文档列出了 **Becky-i18n** 当前已完成并测试通过的界面区域、对话框、消息框及内置语言包清单。关于项目介绍、部署说明与后续路线图，请参阅 [README](../README.zh-CN.md)。
+本文档列出了 **Becky-i18n** 当前已完成并测试通过的界面区域、对话框、消息框、第三方插件 SDK 能力及内置语言包清单。关于项目介绍、部署说明与后续路线图，请参阅 [README](../README.zh-CN.md)。
 
 ---
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 对话框（共 14 个对话框）
+## 对话框（共 15 个对话框）
 
 * ✅ **常规设置（General Setup）**：全部 **12 个首选项标签页**及其子控件的完整本地化，包括编辑器页拼写检查语言状态的运行时动态更新。
 * ✅ **邮箱设置（Mailbox Setup）**：全部 **5 个配置标签页**及其子控件的完整本地化。
@@ -45,6 +45,7 @@
 * ✅ **界面语言选择对话框（UI Language Picker）**：数据驱动的模态对话框，支持所选语言的**实时预览**。
 * ✅ **新建邮箱（Creating New Mailbox）**：表单标签、协议指引说明以及编辑框占位提示（cue banner，灰色提示文字）。
 * ✅ **压缩文件夹（Folder Compaction）**：压缩模式选项、邮件头清理说明及注意事项。
+* ✅ **导入/导出（Import/Export）**：导入与导出格式选项及相关对话框控件。
 * ✅ **注册提示（Registration Notification）**：共享软件声明、许可说明及订购/注册操作按钮。
 * ✅ **用户注册（User Registration）**：注册表单字段、永久隐藏注册码选项及对话框按钮。
 * ✅ **关于 Becky!（About Becky!）**：程序版本号行、授权归属、版权声明以及下载/注册信息按钮。
@@ -56,6 +57,14 @@
 * ✅ `"Message from Becky!"` 标题下的确认、警告与操作结果类消息框。
 * ✅ 通过正则表达式匹配的动态标题消息框。
 * ✅ 当消息框命中标题规则但未命中任何正文规则时，支持标题独立翻译并保留正文原文。
+
+---
+
+## 第三方插件本地化服务（SDK）
+
+* ✅ **纯 C ABI（`include/bk_locale_abi.h`）**：单一版本化导出入口（`BkLocale_GetApi`）、`BkLocaleApiV1` 函数表（`__stdcall`）、“槽位 + 代际”不透明句柄、状态码以及异常防火墙。
+* ✅ **轻量 C++20 纯头文件封装（`include/bk_locale.hpp`）**：`bki18n::PluginLocale`，支持 `constexpr` 静态构造、`std::call_once` 懒绑定（仅 `GetModuleHandleW`，绝不调用 `LoadLibrary`）、零拷贝 UTF-16LE 查询以及带自动降级的 `std::vformat` 格式化。
+* ✅ **服务核心与 Schema v1**：`BKC_OnPlugInInfo` 宿主准入闸门、`BKA_GetUILanguage` → 注册表 `Locale` → `en_US` 生效语言判定、独立的 `locale\<domain>\<locale_id>.json` 扁平键值对语言包、注册期双文件叠合加载、严格 UTF-8 → UTF-16LE 转换以及集中式安全限额。
 
 ---
 

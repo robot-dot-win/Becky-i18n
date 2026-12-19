@@ -1,17 +1,17 @@
-//  Defines the centralized hardening limits used when loading and validating locale packages.
+// Defines the centralized hardening limits used when loading and validating locale packages.
 //
-//  Copyright (C) 2026, Martin Young <martin_young@live.cn>
+// Copyright (C) 2026, Martin Young <martin_young@live.cn>
 //
-//  This program is free software: you can redistribute it and/or modify
-//  it under the terms of the MIT License.
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the MIT License.
 //
-//  This program is distributed in the hope that it will be useful,
-//  but WITHOUT ANY WARRANTY; without even the implied warranty of
-//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//  MIT License for more details.
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MIT License for more details.
 //
-//  You should have received a copy of the MIT License
-//  along with this program. If not, see <https://opensource.org/licenses/MIT>.
+// You should have received a copy of the MIT License
+// along with this program. If not, see <https://opensource.org/licenses/MIT>.
 //------------------------------------------------------------------------------
 #pragma once
 
@@ -28,7 +28,7 @@
 namespace bki18n::limits {
 
 // 单个 locale JSON 文件最大字节数（当前语言包约 100 KB 量级）
-inline constexpr std::size_t kMaxJsonFileBytes = 2u * 1024u * 1024u;  // 2 MB
+inline constexpr std::size_t kMaxJsonFileBytes = 2u * 1024u * 1024u; // 2 MB
 
 // JSON 结构最大嵌套深度（菜单/控件树实际深度小于 15）
 inline constexpr unsigned kMaxNestingDepth = 20;
@@ -57,7 +57,7 @@ inline constexpr std::size_t kMaxLocaleFiles = 32;
 inline constexpr std::size_t kMaxLocaleIdLength = 32;
 
 // 日志文件大小上限，超过则在下一次插件启动时截断重建
-inline constexpr std::size_t kMaxLogFileBytes = 1u * 1024u * 1024u;  // 1 MB
+inline constexpr std::size_t kMaxLogFileBytes = 1u * 1024u * 1024u; // 1 MB
 
 // 正则冒烟测试合成输入的字符数
 inline constexpr std::size_t kRegexSmokeTestLength = 256;
@@ -71,4 +71,29 @@ inline constexpr int kMaxGeometryAdjustPixels = 100;
 // 否则控件会消失或不可用；应用时按此值兜底，属于运行时几何安全约束而非数据格式兜底。
 inline constexpr int kMinControlWidth = 12;
 
-}  // namespace bki18n::limits
+// ---------------------------------------------------------------------------
+// 第三方插件国际化服务（PluginI18nService）安全限额
+// ---------------------------------------------------------------------------
+
+// 第三方插件语言包当前支持的 Schema 版本
+inline constexpr int kPluginSchemaVersion = 1;
+
+// 允许同时注册的最大第三方插件域数量（同时作为句柄槽位表容量，须 <= 255）
+inline constexpr std::size_t kMaxPluginDomains = 64;
+
+// 插件 domain 标识最大长度（白名单 ^[A-Za-z0-9_-]{1,64}$）
+inline constexpr std::size_t kMaxPluginDomainLength = 64;
+
+// 插件词条扁平 Key 最大长度（白名单 ^[A-Za-z0-9_.-]{1,128}$）
+inline constexpr std::size_t kMaxPluginKeyLength = 128;
+
+// 单个插件语言包 JSON 文件最大 UTF-8 字节数
+inline constexpr std::size_t kMaxPluginJsonFileBytes = 1u * 1024u * 1024u; // 1 MB
+
+// 插件语言包 JSON 最大嵌套深度（扁平 Schema 实际深度 <= 2，预留余量防栈溢出）
+inline constexpr unsigned kMaxPluginJsonNestingDepth = 4;
+
+// 单个插件域允许加载的最大词条数
+inline constexpr std::size_t kMaxPluginEntriesPerDomain = 8192;
+
+} // namespace bki18n::limits
