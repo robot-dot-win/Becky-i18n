@@ -530,7 +530,6 @@ inline bool IsInterceptedMessageA(UINT msg) noexcept {
         case LVM_SETITEMA:
         case LVM_SETITEMTEXTA:
         case TVM_INSERTITEMA:
-        case TVM_DELETEITEM:
         case TVM_GETITEMA:
         case TVM_SETITEMA:
         case TCM_INSERTITEMA:
@@ -860,15 +859,6 @@ std::optional<LRESULT> TryTranslateControlMessageA(HWND hWnd, UINT Msg, WPARAM w
                 }
                 return hNewItem;
             }
-        }
-
-        case TVM_DELETEITEM: {
-            // lParam 是 TVITEM(EX)，首字段布局兼容，只需 hItem；删除前移除该句柄全部缓存。
-            const auto* pDel = reinterpret_cast<const TVITEMA*>(lParam);
-            if (is_memory_readable(pDel, sizeof(TVITEMA)) && pDel->hItem) {
-                I18nManager::instance().forget_tree_item(pDel->hItem);
-            }
-            break;
         }
 
         case TVM_SETITEMA: {

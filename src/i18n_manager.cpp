@@ -25,6 +25,7 @@
 #include <cwctype>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 
 namespace bki18n {
 

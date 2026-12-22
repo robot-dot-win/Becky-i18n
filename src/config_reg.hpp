@@ -61,7 +61,7 @@ inline bool write_reg_locale(std::string_view locale_id) noexcept {
     return status == ERROR_SUCCESS;
 }
 
-// 读取 B2 官方界面语言设置（UILanguage，REG_DWORD：0=跟随 Windows，1=英语，2=日语）。
+// 读取 B2 官方界面语言设置（UILanguage，REG_DWORD：0=跟随 Windows，1=日语，2=英语）。
 // 值不存在（低版本 B2）、类型不符或读取失败时返回 std::nullopt，调用方按"低版本 → 加载"处理。
 inline std::optional<DWORD> read_b2_ui_language() noexcept {
     HKEY hKey = nullptr;

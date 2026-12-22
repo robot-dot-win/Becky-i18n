@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.2] - 2026-12-22
+
+### Program
+
+#### Fixed
+
+- Folder-tree nodes no longer intermittently revert to English in a long or
+  fully expanded tree (issue [#1](https://github.com/robot-dot-win/Becky-i18n/issues/1)). Deleting a node had cleared the cached
+  state of a neighboring surviving node; deletion now removes the state of
+  the actual removed node through the tree-view delete notification.
+
 ## [2.0.1] - 2026-12-22
 
 ### Program
@@ -351,6 +362,7 @@ First public pre-release.
 - Static CRT linkage and an embedded Windows version resource, so the
   distributed DLL depends only on Windows system libraries.
 
+[2.0.2]: https://github.com/robot-dot-win/Becky-i18n/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/robot-dot-win/Becky-i18n/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0...v1.0.1

@@ -488,7 +488,7 @@ public:
     std::optional<std::string> get_tree_item_orig_text(HTREEITEM hItem) const;
 
     // 插入返回后记录节点根身份与图标；查询不到返回 nullopt，调用方据此放弃本次翻译，
-    // 绝不回头发 TVM_* 消息；forget 在 TVM_DELETEITEM 时移除该句柄的全部缓存
+    // 绝不回头发 TVM_* 消息；forget 在 TVN_DELETEITEM 通知时移除该句柄的全部缓存
     void record_tree_item_state(HTREEITEM hItem, bool isRoot, int imageIndex);
     std::optional<TreeItemState> get_tree_item_state(HTREEITEM hItem) const;
     void forget_tree_item(HTREEITEM hItem);

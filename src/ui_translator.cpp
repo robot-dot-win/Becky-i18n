@@ -207,6 +207,24 @@ LRESULT CALLBACK TreeParentSubclassProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPA
             }
         }
 
+        // 节点删除清理：TVN_DELETEITEMA 对单删、级联删、TVI_ROOT 全删都会逐节点发出，
+        // 是可靠的删除通道（SendMessage 通道拿不到真实删除意图，且会漏掉部分调用路径）。
+        // 独立于 in_hook 条件：删除是状态清理，漏做会让失效 HTREEITEM 残留在表中，句柄被
+        // 复用时新节点会查到旧状态。此时节点已删除，只用句柄值做 map 键擦除，不访问句柄。
+        if (uMsg == WM_NOTIFY &&
+            I18nManager::instance().is_active() &&
+            is_valid_user_mode_ptr(reinterpret_cast<const void*>(lParam)) &&
+            is_memory_readable(reinterpret_cast<const void*>(lParam), sizeof(NMHDR)) &&
+            is_memory_readable(reinterpret_cast<const void*>(lParam), sizeof(NMTREEVIEWA))) {
+            const auto* pHdrDel = reinterpret_cast<const NMHDR*>(lParam);
+            if (pHdrDel->hwndFrom == g_hSubclassedTree && pHdrDel->code == TVN_DELETEITEMA) {
+                const auto* pNtv = reinterpret_cast<const NMTREEVIEWA*>(lParam);
+                if (pNtv->itemOld.hItem) {
+                    I18nManager::instance().forget_tree_item(pNtv->itemOld.hItem);
+                }
+            }
+        }
+
         if (uMsg == WM_NCDESTROY && g_origTreeParentWndProc) {
             ::SetWindowLongPtrA(hWnd, GWLP_WNDPROC,
                                 reinterpret_cast<LONG_PTR>(g_origTreeParentWndProc));
