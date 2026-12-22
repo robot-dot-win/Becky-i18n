@@ -34,7 +34,7 @@
 
 ---
 
-## 对话框（共 15 个对话框）
+## 对话框（共 16 个对话框）
 
 * ✅ **常规设置（General Setup）**：全部 **12 个首选项标签页**及其子控件的完整本地化，包括编辑器页拼写检查语言状态的运行时动态更新。
 * ✅ **邮箱设置（Mailbox Setup）**：全部 **5 个配置标签页**及其子控件的完整本地化。
@@ -49,6 +49,7 @@
 * ✅ **注册提示（Registration Notification）**：共享软件声明、许可说明及订购/注册操作按钮。
 * ✅ **用户注册（User Registration）**：注册表单字段、永久隐藏注册码选项及对话框按钮。
 * ✅ **关于 Becky!（About Becky!）**：程序版本号行、授权归属、版权声明以及下载/注册信息按钮。
+* ✅ **关于 Becky! I18n（About Becky! I18n）**：插件设置/关于对话框（含可点击主页链接的插件信息、当前语言包详情及插件 SDK 摘要）。
 
 ---
 
@@ -64,7 +65,7 @@
 
 * ✅ **纯 C ABI（`include/bk_locale_abi.h`）**：单一版本化导出入口（`BkLocale_GetApi`）、`BkLocaleApiV1` 函数表（`__stdcall`）、“槽位 + 代际”不透明句柄、状态码以及异常防火墙。
 * ✅ **轻量 C++20 纯头文件封装（`include/bk_locale.hpp`）**：`bki18n::PluginLocale`，支持 `constexpr` 静态构造、`std::call_once` 懒绑定（仅 `GetModuleHandleW`，绝不调用 `LoadLibrary`）、零拷贝 UTF-16LE 查询以及带自动降级的 `std::vformat` 格式化。
-* ✅ **服务核心与 Schema v1**：`BKC_OnPlugInInfo` 宿主准入闸门、`BKA_GetUILanguage` → 注册表 `Locale` → `en_US` 生效语言判定、独立的 `locale\<domain>\<locale_id>.json` 扁平键值对语言包、注册期双文件叠合加载、严格 UTF-8 → UTF-16LE 转换以及集中式安全限额。
+* ✅ **服务核心与 Schema v1**：`DllMain`（`CBeckyAPI::InitAPI()`）宿主准入闸门（`BKC_OnPlugInInfo` 仅保留作幂等标记）、`BKA_GetUILanguage` → 注册表 `Locale` → `en_US` 生效语言判定、独立的 `locale\<domain>\<locale_id>.json` 扁平键值对语言包、注册期双文件叠合加载、严格 UTF-8 → UTF-16LE 转换以及集中式安全限额。
 
 ---
 

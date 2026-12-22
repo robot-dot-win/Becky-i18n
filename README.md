@@ -6,7 +6,7 @@
 
 **Non-Intrusive Internationalization & Localization Plug-In for Becky! Internet Mail**
 
-[![Release: v2.0.0](https://img.shields.io/badge/Release-v2.0.0-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
+[![Release: v2.0.1](https://img.shields.io/badge/Release-v2.0.1-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
 [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
@@ -46,7 +46,7 @@ Internally, Becky! uses **ANSI MBCS encoding** with UI strings hardcoded inside 
 
 ## Project Status & Roadmap
 
-Becky-i18n is actively maintained and ready for daily use. The core host translation engine, the third-party plug-in localization service (`BkLocale_GetApi` C ABI & C++20 SDK), memory-safety guards, menu system, three resident windows, 15 dialogs, a growing collection of system message boxes, and **20 bundled international language packs** are complete and tested.
+Becky-i18n is actively maintained and ready for daily use. The core host translation engine, the third-party plug-in localization service (`BkLocale_GetApi` C ABI & C++20 SDK), memory-safety guards, menu system, three resident windows, 16 dialogs, a growing collection of system message boxes, and **20 bundled international language packs** are complete and tested.
 
 ### Completed
 
@@ -168,7 +168,7 @@ Because Becky! hardcodes its UI strings and uses a mix of standard Win32 control
    * Zero-overhead pass-through & memory safety: Unmatched calls pass through with near-zero overhead. All pointers inspected in hooks and callbacks are validated via user-mode address range checks and SEH readability probes so exceptions never escape into `B2.exe`.
 3. **Third-Party Plug-In I18n Service (`PluginI18nService`)**:
    * Isolated declarative localization subsystem exporting a single versioned C ABI entry point (`BkLocale_GetApi`, ordinal `@17` in `locale.def`).
-   * Protected by a host admission gate set inside `BKC_OnPlugInInfo`, rejecting unauthorized `LoadLibrary` calls from outside Becky!.
+   * Protected by a host admission gate set inside `DllMain` (`DLL_PROCESS_ATTACH`) once `CBeckyAPI::InitAPI()` succeeds (with `BKC_OnPlugInInfo` retained only as an idempotent mark), causing unauthorized `LoadLibrary` calls from outside Becky! to fail during loading.
    * Determines active locale by probing `BKA_GetUILanguage()` (Becky! Ver.2.85.01+) with non-baseline host languages taking precedence, falling back to the registry `Locale` setting and finally `en_US`.
    * Manages per-domain immutable dictionaries (`locale\<domain>\`) via a fixed-capacity slot + generation opaque handle table (`std::shared_mutex` read concurrency), eager overlay merge (`en_US.json` + `<target>.json`), and one-shot strict UTF-8 → UTF-16LE conversion on load.
 
@@ -205,6 +205,7 @@ Place `Becky-SDK`, `nlohmann/json`, and `minhook` as sibling directories next to
 │   ├── CMakeLists.txt   # Top-level CMake build script
 │   ├── locale.def       # Module definition (BKC_On* + BkLocale_GetApi)
 │   ├── include/         # Public SDK headers (bk_locale_abi.h, bk_locale.hpp)
+│   ├── res/             # Embedded icon and resource script
 │   └── src/             # C++ source files
 ├── Becky-SDK/           # Becky! Plug-In SDK
 ├── nlohmann/

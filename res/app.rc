@@ -1,0 +1,6 @@
+#include <windows.h>
+#include "resource.h"
+
+// Application icon shown in the title bar of the plug-in's own dialogs.
+// Multi-frame icon (16/32/48, 32-bit ARGB); the system picks the best frame.
+IDI_APP_ICON ICON "app.ico"

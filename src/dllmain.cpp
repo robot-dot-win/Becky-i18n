@@ -108,8 +108,17 @@ BOOL APIENTRY DllMain(HINSTANCE hModule, DWORD ul_reason_for_call, LPVOID lpRese
             return FALSE;
         }
 
-        // 记录第三方插件服务所需的 locale 根目录（不调用 Becky! API，不做磁盘 I/O）
+        // InitAPI 成功即证明宿主是导出完整 BKA_* 的 Becky! 主进程；外部非 Becky! 进程
+        // 已因 InitAPI 失败、DllMain 返回 FALSE 而在 LoadLibrary 阶段被挡下。
+        // 先记录第三方插件服务所需的 locale 根目录（仅 GetModuleFileNameW + 路径拼接，
+        // 不调用 Becky! API、不做磁盘 I/O、不加载其他 DLL）。
         bki18n::PluginI18nService::instance().init(hModule);
+
+        // 数据（locale 根目录）写入后再发布准入标志：release 序保证其他线程经 acquire
+        // 看到 host_admitted=true 时，locale_root_dir_ 已可见，准入不依赖 loader lock 的
+        // 隐式同步。不再依赖 Becky! 是否调用 BKC_OnPlugInInfo（已登记进 ActivePlugIns 的
+        // 插件重启后不重复回调）；BKC_OnPlugInInfo 内另保留一次幂等置位。
+        bki18n::PluginI18nService::instance().mark_host_admitted();
 
         // BKC_OnMenuInit 会在 BKC_OnStart 之前触发，必须在加载阶段完成词典与 Hook 初始化
         bki18n::I18nManager::instance().init(hModule);
@@ -147,8 +156,8 @@ typedef struct tagBKPLUGININFO {
 
 int WINAPI BKC_OnPlugInInfo(LPBKPLUGININFO lpPlugInInfo) {
     try {
-        // 唯一防线：仅当 Becky! 在插件准入阶段调用本回调后，开放第三方插件 i18n 服务
-        // （本调用只做原子标志置位，不触碰任何 Becky! API，完全遵守 SDK 禁令）
+        // 幂等保留：宿主准入已在 DllMain 中 InitAPI() 成功后完成，此处再次置位无害。
+        // 本调用只做原子标志置位，不触碰任何 Becky! API，完全遵守 SDK 禁令。
         bki18n::PluginI18nService::instance().mark_host_admitted();
 
         if (lpPlugInInfo) {

@@ -53,10 +53,10 @@
 | `meta` | 语言包元信息与快捷键助记符规则 | —— |
 | `menus` | 菜单栏、弹出菜单与菜单命令 | 按 `cmd_id`（及弹出菜单树） |
 | `windows` | 三个常驻主窗口（主窗口、撰写窗口、地址簿） | 按 `class_name` |
-| `dialogs` | 模态与非模态对话框 | 按 `match.title`，可辅以 `parent` 与 `signature` |
+| `dialogs` | 模态、非模态与插件自有对话框 | 按 `match.title`（可辅以 `parent` 与 `signature`），插件自有对话框按精确键名查找 |
 | `message_boxes` | 系统消息框（`MessageBox`） | 先按 `title`（精确或正则）分组，再按 `message` 正文匹配 |
 
-> **语义键说明**：`"windows"` 与 `"dialogs"` 下的键名（如 `"Main"`、`"Compose"`、`"General Setup"`、`"List Of Templates"`）仅作便于人类阅读的标签，不参与运行时匹配。
+> **语义键说明**：`"windows"` 与 `"dialogs"` 下的键名（如 `"Main"`、`"Compose"`、`"General Setup"`、`"List Of Templates"`）通常仅作便于人类阅读的标签，不参与自动运行时匹配。**例外：** 直接按键名查找的插件自有对话框（目前为 `"About Becky! I18n"`）必须保留精确键名——请勿重命名。
 
 ---
 
@@ -67,7 +67,7 @@
   "locale": "zh_CN",
   "name": "简体中文 (zh_CN)",
   "access_key": "$1(&2)$3",
-  "version": "1.1.4",
+  "version": "1.1.6",
   "author": "Martin Young"
 }
 ```
@@ -77,7 +77,7 @@
 | `locale` | `string` | 与文件名一致的唯一语言标识（`^[A-Za-z0-9_-]{1,32}$`）。 |
 | `name` | `string` | 在 **UI Language** 语言选择器与 **About** 对话框中显示的名称。 |
 | `access_key` | `string` | 快捷键助记符（`&`）排版模式：`"as_is"` 或使用 `$1`、`&2`、`$3` 的模板。 |
-| `version` | `string` | 数据格式 / 语言文件版本号（当前格式为 `"1.1.4"`）。 |
+| `version` | `string` | 数据格式 / 语言文件版本号（当前格式为 `"1.1.6"`）。 |
 | `author` | `string` | 作者或维护者信息。 |
 
 ### 3.1 原文 `src` 的规范化
@@ -202,6 +202,7 @@
 
 * **常驻主窗口（`windows`）** 靠 `class_name` 绑定而非标题，因此其 `title` 条目设为 `"match": false`（只负责翻译）。
 * **对话框（`dialogs`）** 靠标题定位，用于定位的条目设为 `"match": true`。
+* **按键查找的插件自有对话框**（如 `"About Becky! I18n"`）存放在 `"dialogs"` 下，设为 `"match": false` 与 `"translate": true`（且无 `parent` 或 `signature`）。由于该条目没有定位锚点，自动对话框匹配会直接跳过它以避免与宿主对话框冲突，而插件会直接按精确键名取用。
 
 你也可以用正则条目**只定位、不翻译**动态标题（例如搜索对话框在运行时会加上方括号前缀）：
 

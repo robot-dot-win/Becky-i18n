@@ -41,7 +41,7 @@ typedef uint32_t BkLocaleHandle;
 
 typedef enum BkLocaleStatus {
     BKLOCALE_OK               = 0, /* Success (at least one language file loaded) */
-    BKLOCALE_ERR_NOT_ADMITTED = 1, /* locale.dll was not admitted by Becky! via BKC_OnPlugInInfo */
+    BKLOCALE_ERR_NOT_ADMITTED = 1, /* host not admitted in DllMain via InitAPI() (PluginLocale also maps a missing locale.dll or export to this code) */
     BKLOCALE_ERR_INVALID_ARG  = 2, /* domain is NULL, empty, or violates ^[A-Za-z0-9_-]{1,64}$ */
     BKLOCALE_ERR_LIMIT        = 3, /* Maximum number of registered plugin domains reached */
     BKLOCALE_ERR_NO_FILES     = 4  /* Domain registered, but no valid JSON file found in locale\<domain>\ */

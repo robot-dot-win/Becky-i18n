@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "zh_CN", "name": "简体中文 (zh_CN)", "access_key": "$1(&2)$3", "version": "1.1.5", "author": "Martin Young"},
+  "meta": {"locale": "zh_CN", "name": "简体中文 (zh_CN)", "access_key": "$1(&2)$3", "version": "1.1.6", "author": "Martin Young"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -5030,6 +5030,39 @@
         {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
         {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
         {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+      ]
+    },
+    "About Becky! I18n": {
+      "class_name": "#32770",
+      "match": {"title": [{"match": false, "translate": true, "mode": "exact", "src": "About Becky! I18n", "dst": "关于Becky! I18n"}]},
+      "children": [
+        {"class_name": "Static", "ctrl_id": 2001, "control_subtype": "TextStatic", "translate": true, "src": "Plug-in Name:", "dst": "插件名称："},
+        {"class_name": "Static", "ctrl_id": 2002, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 2003, "control_subtype": "TextStatic", "translate": true, "src": "Developer:", "dst": "开发者："},
+        {"class_name": "Static", "ctrl_id": 2004, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 2005, "control_subtype": "TextStatic", "translate": true, "src": "Homepage:", "dst": "主页："},
+        {"class_name": "Static", "ctrl_id": 2006, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2007, "control_subtype": "GroupBox", "translate": true, "src": "Active Language Pack", "dst": "当前语言包"},
+        {"class_name": "Static", "ctrl_id": 2008, "control_subtype": "TextStatic", "translate": true, "src": "Current Language:", "dst": "当前语言："},
+        {"class_name": "Static", "ctrl_id": 2009, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 2010, "control_subtype": "TextStatic", "translate": true, "src": "Language Version:", "dst": "语言版本："},
+        {"class_name": "Static", "ctrl_id": 2011, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 2012, "control_subtype": "TextStatic", "translate": true, "src": "Language Author:", "dst": "语言作者："},
+        {"class_name": "Static", "ctrl_id": 2013, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Button", "ctrl_id": 2014, "control_subtype": "GroupBox", "translate": true, "src": "Plug-in SDK", "dst": "插件SDK"},
+        {"class_name": "Static", "ctrl_id": 2015, "control_subtype": "TextStatic", "translate": true, "src": "ABI Version:", "dst": "ABI版本："},
+        {"class_name": "Static", "ctrl_id": 2016, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 2017, "control_subtype": "TextStatic", "translate": true, "src": "Entry Point:", "dst": "入口点："},
+        {"class_name": "Static", "ctrl_id": 2018, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 2019, "control_subtype": "TextStatic", "translate": true, "src": "API Functions:", "dst": "API函数："},
+        {"class_name": "Static", "ctrl_id": 2020, "control_subtype": "TextStatic", "translate": false},
+        {
+          "class_name": "Button",
+          "ctrl_id": 1,
+          "control_subtype": "DefPushButton",
+          "__COMMENT__": "Windows system standard dialog button: Ok",
+          "translate": false
+        }
       ]
     }
   },

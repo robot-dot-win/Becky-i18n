@@ -20,7 +20,7 @@ cmake_minimum_required(VERSION 3.15)
 # project()/enable_language() 之前设置，才会作为本工程及 add_subdirectory 目标的默认值。
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-project(Becky_i18n VERSION 2.0.0 LANGUAGES C CXX RC)
+project(Becky_i18n VERSION 2.0.1 LANGUAGES C CXX RC)
 
 # Becky! (B2.exe) 是 32 位程序，强制检查目标平台指针大小
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
@@ -164,6 +164,7 @@ add_library(locale SHARED
     "src/language_dialog.cpp"
     "src/dllmain.cpp"
     "${CMAKE_CURRENT_BINARY_DIR}/generated/version.rc"
+    "${CMAKE_CURRENT_SOURCE_DIR}/res/app.rc"
     "locale.def"
 )
 
@@ -182,6 +183,7 @@ target_include_directories(locale PRIVATE
     "${BECKY_SDK_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    "${CMAKE_CURRENT_SOURCE_DIR}/res"
     "${CMAKE_CURRENT_BINARY_DIR}/generated"
 )
 

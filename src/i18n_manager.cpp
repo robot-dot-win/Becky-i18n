@@ -60,6 +60,17 @@ inline bool is_noid_ctrl(int id) noexcept {
     return id == 65535 || id == -1;
 }
 
+// 对话框规则是否具备至少一个有效锚点（定位器）：title 中存在 use_in_match=true 的
+// 条目，或 parent_classes / signature 非空。三者全空的规则无法定位任何特定窗口，
+// 普通自动绑定通道（match_dialog）将其忽略，避免其匹配一切窗口而拖垮全局对话框翻译；
+// 数据本身不删除，专用通道（find_dialog_by_key）仍可直接取用。
+inline bool dialog_rule_has_anchor(const WindowRule& rule) noexcept {
+    for (const auto& tr : rule.title_rules) {
+        if (tr.use_in_match) return true;
+    }
+    return !rule.parent_classes.empty() || !rule.signature.empty();
+}
+
 // 递归全树查找第一个 SysTabControl32（不要求它是顶层直接子级）。
 // 对话框可能把 TabControl 包在无标题的子容器内，只按位置遍历直接子级会漏，故深度优先递归。
 HWND find_tab_control_recursive(HWND hParent) {
@@ -1834,6 +1845,9 @@ I18nManager::LocaleLoadStatus I18nManager::load_locale_json(const std::filesyste
         }
     }
 
+    // 注意：无锚点规则（如 About 故意 match=false 走专用通道）不在此删除，数据完整保留，
+    // 供 find_dialog_by_key 等专用通道直接取用；其在普通自动绑定通道的忽略见 match_dialog。
+
     // message_boxes 节点：title 分组数组（先按 title 命中分组，再按 message 数组顺序匹配）
     if (root.contains("message_boxes") && root["message_boxes"].is_array()) {
         const auto& jMB = root["message_boxes"];
@@ -1953,6 +1967,12 @@ const std::vector<MenuNodeRule>* I18nManager::find_window_popup_tree(HWND hOwner
     auto it = window_popup_trees_.find(bucket);
     if (it == window_popup_trees_.end()) return nullptr;
     return &it->second;
+}
+
+const WindowRule* I18nManager::find_dialog_by_key(std::string_view key) const {
+    const auto found = dialogs_.find(std::string(key));
+    if (found == dialogs_.end()) return nullptr;
+    return &found->second;
 }
 
 // rev18：按固定 cmd_id 取自绘命令 hint 译文；未收录（translate=false 或无 hint）返回 nullopt，由调用方原样放行
@@ -2414,6 +2434,10 @@ const WindowRule* I18nManager::match_dialog(HWND hTop,
                                             const std::wstring* candidateTitle) const {
     const WindowRule* hit = nullptr;
     for (const auto& [key, rule] : dialogs_) {
+        // 普通自动绑定通道只处理有锚点的规则。无锚点规则（如 About 故意 match=false、
+        // 改由 find_dialog_by_key 专用通道取用）在此直接忽略，避免其匹配一切窗口而与
+        // 具体规则产生全局歧义；规则数据仍完整保留，不影响其自身的标题/控件翻译。
+        if (!dialog_rule_has_anchor(rule)) continue;
         if (!dialog_locators_match(hTop, rule, candidateTitle)) continue;
         if (hit != nullptr) {
             BKI_LOG_ERROR("ambiguous dialog match, locators not unique: " << key);

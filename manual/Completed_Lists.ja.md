@@ -34,7 +34,7 @@
 
 ---
 
-## ダイアログ（全 15 ダイアログ）
+## ダイアログ（全 16 ダイアログ）
 
 * ✅ **全般的な設定（General Setup）**：全 **12 個の設定タブ**および子コントロールの完全なローカライズ（エディタタブにおけるスペルチェッカー言語表示の実行時動的更新を含む）。
 * ✅ **メールボックス設定（Mailbox Setup）**：全 **5 個の設定タブ**および子コントロールの完全なローカライズ。
@@ -49,6 +49,7 @@
 * ✅ **登録のご案内（Registration Notification）**：シェアウェア告知、ライセンス案内、および注文・登録アクションボタン。
 * ✅ **利用者登録（User Registration）**：登録フォーム項目、登録コードの永久非表示オプション、およびダイアログボタン。
 * ✅ **Becky! について（About Becky!）**：バージョン行、ライセンス帰属表示、著作権表記、およびダウンロード／登録情報ボタン。
+* ✅ **Becky! I18n について（About Becky! I18n）**：プラグイン設定／バージョン情報ダイアログ（クリック可能なホームページリンクを含むプラグイン情報、有効な言語パック詳細、プラグイン SDK 概要）。
 
 ---
 
@@ -64,7 +65,7 @@
 
 * ✅ **純粋な C ABI（`include/bk_locale_abi.h`）**：単一のバージョン管理されたエクスポート（`BkLocale_GetApi`）、`BkLocaleApiV1` 関数テーブル（`__stdcall`）、スロット＋世代の不透明ハンドル、ステータスコード、および例外ファイアウォール。
 * ✅ **軽量 C++20 ヘッダオンリーラッパー（`include/bk_locale.hpp`）**：`constexpr` 静的構築、`std::call_once` 遅延バインド（`GetModuleHandleW` のみ使用、`LoadLibrary` 禁止）、ゼロコピー UTF-16LE 参照、および自動フォールバック付き `std::vformat` フォーマットを備えた `bki18n::PluginLocale`。
-* ✅ **サービスコア ＆ Schema v1**：`BKC_OnPlugInInfo` ホスト承認ゲート、`BKA_GetUILanguage` → レジストリ `Locale` → `en_US` の有効言語解決、独立した `locale\<domain>\<locale_id>.json` フラット Key-Value パック、登録時の 2 ファイルオーバーレイマージ、厳格な UTF-8 → UTF-16LE 変換、および一元化された安全制限。
+* ✅ **サービスコア ＆ Schema v1**：`DllMain`（`CBeckyAPI::InitAPI()`）ホスト承認ゲート（`BKC_OnPlugInInfo` はべき等なマークとしてのみ保持）、`BKA_GetUILanguage` → レジストリ `Locale` → `en_US` の有効言語解決、独立した `locale\<domain>\<locale_id>.json` フラット Key-Value パック、登録時の 2 ファイルオーバーレイマージ、厳格な UTF-8 → UTF-16LE 変換、および一元化された安全制限。
 
 ---
 

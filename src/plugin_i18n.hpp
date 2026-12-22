@@ -36,7 +36,7 @@ namespace bki18n {
 // 面向第三方 Becky! 插件的声明式国际化服务（与宿主 B2.exe 汉化引擎并行隔离）。
 //
 // 核心契约：
-// 1. 仅在 Becky! 通过 BKC_OnPlugInInfo 准入本插件后开放服务（唯一防线）；
+// 1. DllMain 中 InitAPI() 成功即准入：先 init() 记录 locale 根目录、再置位 host_admitted（release 序），BKC_OnPlugInInfo 仅作幂等保留；
 // 2. 生效语言判定优先级：BKA_GetUILanguage()（非基准语优先）→ 注册表 Locale → en_US；
 // 3. 严格一步回退：目标语言 → en_US → 调用方代码默认串；
 // 4. 语言包固定位于 <locale.dll 同级>\locale\<domain>\<locale_id>.json；
@@ -49,7 +49,8 @@ public:
     // 在 DllMain(DLL_PROCESS_ATTACH) 调用：仅记录 locale 根目录，不调用任何 Becky! API 或磁盘 I/O
     void init(HINSTANCE hDll) noexcept;
 
-    // 在 BKC_OnPlugInInfo 调用：原子置位宿主准入标志（不调用任何 Becky! API，幂等）
+    // 原子置位宿主准入标志（不调用任何 Becky! API，幂等）。
+    // 主路径：DllMain 中 InitAPI() 成功后立即调用；BKC_OnPlugInInfo 内另保留一次幂等置位。
     void mark_host_admitted() noexcept;
 
     // 在 DllMain(DLL_PROCESS_DETACH) 调用：进程终止期不做跨模块危险释放；仅显式卸载时清理

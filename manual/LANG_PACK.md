@@ -53,10 +53,10 @@ Every language file consists of five top-level sections:
 | `meta` | Language pack metadata and access-key rules | — |
 | `menus` | Menu bars, popup menus, and menu commands | By `cmd_id` (and popup tree) |
 | `windows` | The three resident frames (Main, Compose, Address Book) | By `class_name` |
-| `dialogs` | Modal and modeless dialogs | By `match.title`, optionally `parent` and `signature` |
+| `dialogs` | Modal, modeless, and plug-in dialogs | By `match.title` (optionally `parent` and `signature`), or by exact key for plug-in-owned dialogs |
 | `message_boxes` | System message boxes (`MessageBox`) | Grouped by `title` (exact or regex), then matched by `message` body |
 
-> **Semantic Keys**: Keys under `"windows"` and `"dialogs"` (such as `"Main"`, `"Compose"`, `"General Setup"`, `"List Of Templates"`) are human-readable labels only and do not participate in runtime matching.
+> **Semantic Keys**: Keys under `"windows"` and `"dialogs"` (such as `"Main"`, `"Compose"`, `"General Setup"`, `"List Of Templates"`) are normally human-readable labels only and do not participate in automatic runtime matching. **Exception:** Plug-in-owned dialogs looked up directly by key (currently `"About Becky! I18n"`) require their exact key name—do not rename them.
 
 ---
 
@@ -67,7 +67,7 @@ Every language file consists of five top-level sections:
   "locale": "zh_CN",
   "name": "简体中文 (zh_CN)",
   "access_key": "$1(&2)$3",
-  "version": "1.1.4",
+  "version": "1.1.6",
   "author": "Martin Young"
 }
 ```
@@ -77,7 +77,7 @@ Every language file consists of five top-level sections:
 | `locale` | `string` | Unique locale identifier matching the filename (`^[A-Za-z0-9_-]{1,32}$`). |
 | `name` | `string` | Display name shown in the **UI Language** picker and **About** dialog. |
 | `access_key` | `string` | Mnemonic (`&`) formatting mode: `"as_is"` or a template using `$1`, `&2`, and `$3`. |
-| `version` | `string` | Data schema / language file version (current format: `"1.1.4"`). |
+| `version` | `string` | Data schema / language file version (current format: `"1.1.6"`). |
 | `author` | `string` | Author or maintainer information. |
 
 ### 3.1 Normalization of `src` Strings
@@ -202,6 +202,7 @@ Window and dialog titles are always expressed as a **`title` array** (even when 
 
 * **Resident frames (`windows`)** bind by `class_name` rather than title, so their `title` entries set `"match": false` (translation only).
 * **Dialogs (`dialogs`)** locate by title, so locating entries set `"match": true`.
+* **Key-looked-up plug-in dialogs** (such as `"About Becky! I18n"`) are stored under `"dialogs"` with `"match": false` and `"translate": true` (and no `parent` or `signature`). Because such an entry has no locating anchor, automatic dialog matching skips it to avoid colliding with host dialogs, while the plug-in fetches it directly by its exact key name.
 
 You can also use a regex rule to **locate without translating** dynamic titles (e.g., a search dialog whose title gets a bracketed prefix at runtime):
 

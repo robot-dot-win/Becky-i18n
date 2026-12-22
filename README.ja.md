@@ -6,7 +6,7 @@
 
 **Becky! Internet Mail 向け非侵襲型・多言語化（i18n）＆ローカライズプラグイン**
 
-[![Release: v2.0.0](https://img.shields.io/badge/Release-v2.0.0-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
+[![Release: v2.0.1](https://img.shields.io/badge/Release-v2.0.1-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
 [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
@@ -46,7 +46,7 @@ Becky! は内部的に **ANSI（MBCS）エンコーディング**を使用して
 
 ## 開発状況とロードマップ
 
-Becky-i18n は継続的にメンテナンスされており、日常利用に対応しています。コアのホスト翻訳エンジン、サードパーティプラグイン向けローカライズサービス（`BkLocale_GetApi` C ABI ＆ C++20 SDK）、メモリ安全機構、メニューシステム、3 つの常駐ウィンドウ、15 個のダイアログ、拡充中のシステムメッセージボックス、および **20 種類の同梱国際言語パック**が実装・検証済みです。
+Becky-i18n は継続的にメンテナンスされており、日常利用に対応しています。コアのホスト翻訳エンジン、サードパーティプラグイン向けローカライズサービス（`BkLocale_GetApi` C ABI ＆ C++20 SDK）、メモリ安全機構、メニューシステム、3 つの常駐ウィンドウ、16 個のダイアログ、拡充中のシステムメッセージボックス、および **20 種類の同梱国際言語パック**が実装・検証済みです。
 
 ### 完了項目
 
@@ -168,7 +168,7 @@ Becky! は UI 文字列をバイナリ内にハードコードしており、標
    * 非対象パスのゼロオーバーヘッド通過とメモリ安全性：ルールに一致しない呼び出しはほぼゼロオーバーヘッドでそのまま通過します。フックやコールバック内で参照されるすべてのポインタに対してユーザーモードアドレス範囲チェックと SEH メモリ読み取りプローブを実施し、例外が `B2.exe` へ漏出することを完全に防ぎます。
 3. **サードパーティプラグイン i18n サービス（`PluginI18nService`）**：
    * 単一のバージョン管理された C ABI エントリポイント（`BkLocale_GetApi`、`locale.def` 序数 `@17`）のみをエクスポートする独立した宣言型ローカライズサブシステム。
-   * `BKC_OnPlugInInfo` 内で設定されるホスト承認ゲートによって保護され、Becky! 外部からの不正な `LoadLibrary` 呼び出しを拒否します。
+   * `DllMain`（`DLL_PROCESS_ATTACH`）内で `CBeckyAPI::InitAPI()` の成功後に設定されるホスト承認ゲートによって保護され（`BKC_OnPlugInInfo` はべき等なマークとしてのみ保持）、Becky! 外部からの不正な `LoadLibrary` 呼び出しは読み込み時に失敗します。
    * `BKA_GetUILanguage()`（Becky! Ver.2.85.01+）を動的に検出して有効言語を決定し（非ベースラインのホスト言語を優先）、それ以外はレジストリ `Locale` 設定、最終的に `en_US` へフォールバックします。
    * 固定容量の「スロット＋世代」不透明ハンドルテーブル（`std::shared_mutex` による並列読み取り）、登録時の 2 ファイルオーバーレイ読み込み（`en_US.json` ＋ `<target>.json`）、および読み込み時の 1 回限り厳格 UTF-8 → UTF-16LE 変換によって、ドメインごとの不変辞書（`locale\<domain>\`）を管理します。
 
@@ -205,6 +205,7 @@ Becky! は UI 文字列をバイナリ内にハードコードしており、標
 │   ├── CMakeLists.txt   # トップレベル CMake ビルドスクリプト
 │   ├── locale.def       # モジュール定義ファイル（BKC_On* + BkLocale_GetApi）
 │   ├── include/         # 公開 SDK ヘッダ（bk_locale_abi.h, bk_locale.hpp）
+│   ├── res/             # 埋め込みアイコンおよびリソーススクリプト
 │   └── src/             # C++ ソースファイル群
 ├── Becky-SDK/           # Becky! Plug-In SDK（BeckyAPI.cpp と BeckyApi.h を格納）
 ├── nlohmann/

@@ -6,7 +6,7 @@
 
 **Becky! Internet Mail 非侵入式多语言国际化（i18n）与本地化插件**
 
-[![Release: v2.0.0](https://img.shields.io/badge/Release-v2.0.0-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
+[![Release: v2.0.1](https://img.shields.io/badge/Release-v2.0.1-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
 [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
@@ -46,7 +46,7 @@ Becky! 内部采用 **ANSI MBCS 编码**，界面字符串全部硬编码在可�
 
 ## 项目进度与路线图
 
-Becky-i18n 持续积极维护，已可用于日常使用。核心宿主翻译引擎、第三方插件本地化服务（`BkLocale_GetApi` C ABI 与 C++20 SDK）、内存安全防护、菜单系统、三个常驻主窗口、15 个对话框、持续扩充的系统消息框以及 **20 个内置国际语种语言包**均已完成并测试通过。
+Becky-i18n 持续积极维护，已可用于日常使用。核心宿主翻译引擎、第三方插件本地化服务（`BkLocale_GetApi` C ABI 与 C++20 SDK）、内存安全防护、菜单系统、三个常驻主窗口、16 个对话框、持续扩充的系统消息框以及 **20 个内置国际语种语言包**均已完成并测试通过。
 
 ### 已完成内容
 
@@ -168,7 +168,7 @@ PlugIns\
    * 未命中路径零开销直通与内存安全防护：未命中任何规则的调用均以近零开销直通放行。所有钩子与回调中解引用的指针均经过用户态地址范围校验与 SEH 内存可读性探针保护，确保任何异常绝不逃逸至宿主进程 `B2.exe`。
 3. **第三方插件国际化服务（`PluginI18nService`）**：
    * 独立的声明式本地化子系统，仅导出单一版本化 C ABI 入口（`BkLocale_GetApi`，`locale.def` 序号 `@17`）。
-   * 由 `BKC_OnPlugInInfo` 内置位的宿主准入闸门保护，拒绝 Becky! 之外未经授权的 `LoadLibrary` 调用。
+   * 由在 `DllMain`（`DLL_PROCESS_ATTACH`）中 `CBeckyAPI::InitAPI()` 成功后置位的宿主准入闸门保护（`BKC_OnPlugInInfo` 仅保留作幂等标记），使 Becky! 之外未经授权的 `LoadLibrary` 调用在加载阶段即失败。
    * 优先探测 `BKA_GetUILanguage()`（Becky! Ver.2.85.01+）判定生效语言（非基准宿主语言优先），否则回退读取注册表 `Locale` 设置，最终默认 `en_US`。
    * 通过固定容量“槽位 + 代际”不透明句柄表（`std::shared_mutex` 并发读）、注册期双文件叠合加载（`en_US.json` + `<target>.json`）以及加载时一次性严格 UTF-8 → UTF-16LE 转换管理各域只读词典（`locale\<domain>\`）。
 
@@ -205,6 +205,7 @@ PlugIns\
 │   ├── CMakeLists.txt   # 顶层 CMake 构建脚本
 │   ├── locale.def       # 模块导出符号定义（BKC_On* + BkLocale_GetApi）
 │   ├── include/         # 公开 SDK 头文件（bk_locale_abi.h、bk_locale.hpp）
+│   ├── res/             # 内嵌图标与资源脚本
 │   └── src/             # C++ 源代码目录
 ├── Becky-SDK/           # Becky! 官方插件 SDK（含 BeckyAPI.cpp 和 BeckyApi.h）
 ├── nlohmann/

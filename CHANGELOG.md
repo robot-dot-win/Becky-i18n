@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-22
+
+### Program
+
+#### Added
+
+- Localization of the plug-in's own About/setup dialog.
+- A Plug-in SDK section on the About I18n dialog.
+- Title-bar icons on the plug-in's own dialogs (About and UI Language).
+
+#### Fixed
+
+- The third-party plug-in localization service remains available after
+  an in-place upgrade, so consuming plug-ins keep following the active
+  UI language instead of falling back to their built-in strings.
+- An unmatched dialog no longer disables translation of all the other
+  dialogs.
+
+### Language packs
+
+#### Format changes
+
+- The About I18n dialog is stored as a regular node under dialogs, with its
+  title excluded from automatic window matching but still translated.
+
+#### Data changes
+
+- Added translations for the About Becky! I18n dialog across the
+  language packs.
+
 ## [2.0.0] - 2026-12-19
 
 ### Program
@@ -321,6 +351,7 @@ First public pre-release.
 - Static CRT linkage and an embedded Windows version resource, so the
   distributed DLL depends only on Windows system libraries.
 
+[2.0.1]: https://github.com/robot-dot-win/Becky-i18n/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.0-rc.7...v1.0.0

@@ -14,6 +14,8 @@
 //  along with this program. If not, see <https://opensource.org/licenses/MIT>.
 //------------------------------------------------------------------------------
 #include "about_dialog.hpp"
+#include "bk_locale_abi.h"
+#include "dialog_icon.hpp"
 #include "i18n_manager.hpp"
 #include "logger.hpp"
 #include "version.hpp"
@@ -41,7 +43,29 @@ constexpr WORD IDC_VAL_LANG_VER      = 2011;
 constexpr WORD IDC_LABEL_LANG_AUTHOR = 2012;
 constexpr WORD IDC_VAL_LANG_AUTHOR   = 2013;
 
+constexpr WORD IDC_GROUP_SDK         = 2014;
+constexpr WORD IDC_LABEL_SDK_ABI     = 2015;
+constexpr WORD IDC_VAL_SDK_ABI       = 2016;
+constexpr WORD IDC_LABEL_SDK_ENTRY   = 2017;
+constexpr WORD IDC_VAL_SDK_ENTRY     = 2018;
+constexpr WORD IDC_LABEL_SDK_FUNCS   = 2019;
+constexpr WORD IDC_VAL_SDK_FUNCS     = 2020;
+
+// 本对话框在语言包 dialogs 节点下的固定语义键
+constexpr const char* kAboutDialogKey = "About Becky! I18n";
+
 constexpr const wchar_t* kProjectHomepageUrl = L"https://github.com/robot-dot-win/Becky-i18n";
+
+// 在控件数据树中按 ctrl_id 递归查找节点（子容器/分组内的控件也能命中）
+const ControlRule* find_control_by_id(const std::vector<ControlRule>& nodes, int ctrlId) {
+    for (const auto& node : nodes) {
+        if (node.ctrl_id == ctrlId) return &node;
+        if (const ControlRule* deep = find_control_by_id(node.children, ctrlId)) {
+            return deep;
+        }
+    }
+    return nullptr;
+}
 
 // 内存对话框构建器（按 DWORD 对齐写入 DLGTEMPLATE 与 DLGITEMTEMPLATE）
 class DialogTemplateBuilder {
@@ -119,6 +143,7 @@ INT_PTR CALLBACK AboutDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
     try {
     switch (uMsg) {
         case WM_INITDIALOG: {
+            apply_dialog_icon(hDlg);
             // 为项目主页创建带下划线的字体
             HFONT hDlgFont = reinterpret_cast<HFONT>(::SendMessageW(hDlg, WM_GETFONT, 0, 0));
             if (hDlgFont) {
@@ -192,39 +217,80 @@ INT_PTR CALLBACK AboutDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 void AboutDialog::show(HINSTANCE hInstance, HWND hParent) {
     ScopedHookGuard guard;
 
-    const auto& meta = I18nManager::instance().active_locale_meta();
+    auto& mgr = I18nManager::instance();
+    const auto& meta = mgr.active_locale_meta();
+
+    // 本对话框即语言包 dialogs 下的一个普通节点，按固定语义键定位
+    const WindowRule* aboutRule = mgr.find_dialog_by_key(kAboutDialogKey);
+
+    // 标题：取 title_rules 中可翻译条目，未命中回退英文
+    std::wstring title = L"About Becky! I18n";
+    if (aboutRule) {
+        for (const auto& tr : aboutRule->title_rules) {
+            if (tr.translate) { title = tr.dst; break; }
+        }
+    }
+
+    // 控件标签：是否翻译与普通对话框完全一致，只看 ControlRule.translate：
+    // translate=true 才取节点译文 dst；translate=false 保留英文原文（enFallback）。
+    // 不再以 texts 是否为空作为判定依据，避免依赖数据巧合。
+    auto ctrl_label = [aboutRule](int ctrlId, const wchar_t* enFallback) -> std::wstring {
+        if (aboutRule) {
+            if (const ControlRule* c = find_control_by_id(aboutRule->children, ctrlId)) {
+                if (c->translate && !c->texts.empty()) {
+                    return c->texts.front().dst;
+                }
+                return enFallback;
+            }
+        }
+        return enFallback;
+    };
 
     DialogTemplateBuilder builder;
-    builder.begin_dialog(250, 164, L"About Becky! I18n", L"MS Shell Dlg", 9);
+    // 紧凑布局：行步进 13（控件高 12），窗口为宽扁长方形
+    builder.begin_dialog(250, 195, title.c_str(), L"MS Shell Dlg", 9);
 
     constexpr short x1 = 18;         // 左侧标签 x
     constexpr short x2 = x1+66;      // 右侧值 x
 
-    // 顶部插件信息区
-    builder.add_item(0x0082, SS_LEFT,             x1, 12, 52,  12, IDC_LABEL_PLUGIN_NAME, L"Plug-in Name:");
+    // 顶部插件信息区（y 步进 13）
+    builder.add_item(0x0082, SS_LEFT,             x1, 11, 52,  12, IDC_LABEL_PLUGIN_NAME, ctrl_label(IDC_LABEL_PLUGIN_NAME, L"Plug-in Name:").c_str());
     const std::wstring pluginName =
         std::wstring(L"Becky! I18n (v") + version::kVersionW + L")";
-    builder.add_item(0x0082, SS_LEFT,             x2, 12, 172, 12, IDC_VAL_PLUGIN_NAME,   pluginName.c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 11, 150, 12, IDC_VAL_PLUGIN_NAME,   pluginName.c_str());
 
-    builder.add_item(0x0082, SS_LEFT,             x1, 28, 52,  12, IDC_LABEL_DEV,         L"Developer:");
-    builder.add_item(0x0082, SS_LEFT,             x2, 28, 172, 12, IDC_VAL_DEV,           L"Martin Young");
+    builder.add_item(0x0082, SS_LEFT,             x1, 24, 52,  12, IDC_LABEL_DEV,         ctrl_label(IDC_LABEL_DEV, L"Developer:").c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 24, 150, 12, IDC_VAL_DEV,           L"Martin Young");
 
-    builder.add_item(0x0082, SS_LEFT,             x1, 44, 52,  12, IDC_LABEL_HOMEPAGE,    L"Homepage:");
-    builder.add_item(0x0082, SS_LEFT | SS_NOTIFY, x2, 44, 172, 12, IDC_STATIC_HOME_LINK,  kProjectHomepageUrl);
+    builder.add_item(0x0082, SS_LEFT,             x1, 37, 52,  12, IDC_LABEL_HOMEPAGE,    ctrl_label(IDC_LABEL_HOMEPAGE, L"Homepage:").c_str());
+    builder.add_item(0x0082, SS_LEFT | SS_NOTIFY, x2, 37, 150, 12, IDC_STATIC_HOME_LINK,  kProjectHomepageUrl);
 
-    // 当前语言信息分组框
-    builder.add_item(0x0080, BS_GROUPBOX,         10, 64, 230, 66, IDC_GROUP_LANG_INFO,   L"Active Language Pack");
+    // 当前语言信息分组框（top 55, height 52）
+    builder.add_item(0x0080, BS_GROUPBOX,         10, 55, 230, 52, IDC_GROUP_LANG_INFO,   ctrl_label(IDC_GROUP_LANG_INFO, L"Active Language Pack").c_str());
 
-    builder.add_item(0x0082, SS_LEFT,             x1, 78,  64, 12, IDC_LABEL_CUR_LANG,    L"Current Language:");
-    builder.add_item(0x0082, SS_LEFT,             x2, 78, 150, 12, IDC_VAL_CUR_LANG,      meta.display_name.c_str());
+    builder.add_item(0x0082, SS_LEFT,             x1, 64,  64, 12, IDC_LABEL_CUR_LANG,    ctrl_label(IDC_LABEL_CUR_LANG, L"Current Language:").c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 64, 150, 12, IDC_VAL_CUR_LANG,      meta.display_name.c_str());
 
-    builder.add_item(0x0082, SS_LEFT,             x1, 94,  64, 12, IDC_LABEL_LANG_VER,    L"Language Version:");
-    builder.add_item(0x0082, SS_LEFT,             x2, 94, 150, 12, IDC_VAL_LANG_VER,      meta.version.c_str());
+    builder.add_item(0x0082, SS_LEFT,             x1, 77,  64, 12, IDC_LABEL_LANG_VER,    ctrl_label(IDC_LABEL_LANG_VER, L"Language Version:").c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 77, 150, 12, IDC_VAL_LANG_VER,      meta.version.c_str());
 
-    builder.add_item(0x0082, SS_LEFT,             x1, 110, 64, 12, IDC_LABEL_LANG_AUTHOR, L"Language Author:");
-    builder.add_item(0x0082, SS_LEFT,             x2, 110, 150, 12, IDC_VAL_LANG_AUTHOR,  meta.author.c_str());
+    builder.add_item(0x0082, SS_LEFT,             x1, 90, 64, 12, IDC_LABEL_LANG_AUTHOR, ctrl_label(IDC_LABEL_LANG_AUTHOR, L"Language Author:").c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 90, 150, 12, IDC_VAL_LANG_AUTHOR,  meta.author.c_str());
 
-    builder.add_item(0x0080, BS_DEFPUSHBUTTON | WS_TABSTOP, 95, 138, 60, 16, IDOK, L"OK");
+    // 第三方插件 SDK 分组（top 113, height 52；右侧值为编译期静态事实，不翻译）
+    builder.add_item(0x0080, BS_GROUPBOX,         10, 113, 230, 52, IDC_GROUP_SDK,         ctrl_label(IDC_GROUP_SDK, L"Plug-in SDK").c_str());
+
+    builder.add_item(0x0082, SS_LEFT,             x1, 122, 64, 12, IDC_LABEL_SDK_ABI,     ctrl_label(IDC_LABEL_SDK_ABI, L"ABI Version:").c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 122, 150, 12, IDC_VAL_SDK_ABI,
+        std::to_wstring(BKLOCALE_ABI_VERSION_1).c_str());
+
+    builder.add_item(0x0082, SS_LEFT,             x1, 135, 64, 12, IDC_LABEL_SDK_ENTRY,   ctrl_label(IDC_LABEL_SDK_ENTRY, L"Entry Point:").c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 135, 150, 12, IDC_VAL_SDK_ENTRY,     L"BkLocale_GetApi (@17)");
+
+    builder.add_item(0x0082, SS_LEFT,             x1, 148, 64, 12, IDC_LABEL_SDK_FUNCS,   ctrl_label(IDC_LABEL_SDK_FUNCS, L"API Functions:").c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 148, 150, 12, IDC_VAL_SDK_FUNCS,     L"5");
+
+    builder.add_item(0x0080, BS_DEFPUSHBUTTON | WS_TABSTOP, 95, 173, 60, 14, IDOK, L"OK");
 
     ::DialogBoxIndirectParamW(hInstance, builder.data(), hParent, AboutDlgProc, 0);
 }

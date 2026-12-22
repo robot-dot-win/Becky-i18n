@@ -330,6 +330,9 @@ public:
     // 启动时生效的语言元信息（用于 About 窗口展示）
     const LocaleMeta& active_locale_meta() const noexcept { return active_meta_; }
 
+    // 按语义键取 dialog 规则（如本插件自身的 About 对话框）；不存在返回 nullptr
+    const WindowRule* find_dialog_by_key(std::string_view key) const;
+
     // 扫描 locale 目录得到当前可用语言包列表（含 en_US）。每次打开 UI Language 对话框时调用，
     // 不做常驻缓存，因此运行期间增删语言文件可立即生效。
     std::vector<LocaleMeta> scan_available_locales(const std::filesystem::path& localeDir);

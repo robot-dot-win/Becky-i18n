@@ -79,11 +79,11 @@
 
 ### 3.1 ホスト承認ゲート
 
-外部の未承認プロセスや不正な `LoadLibrary("locale.dll")` 呼び出しによるサービス悪用を防ぐため、`locale.dll` は単一の承認ゲートを設けています：
+外部の未承認プロセスや不正な `LoadLibrary("locale.dll")` 呼び出しによるサービス悪用を防ぐため、`locale.dll` は `CBeckyAPI::InitAPI()` に連動したホスト承認ゲートを設けています：
 
-* `DllMain(DLL_PROCESS_ATTACH)` で `CBeckyAPI::InitAPI()` によりホストを検証します。
-* `BKC_OnPlugInInfo` でアトミックな `host_admitted` フラグをセットします。
-* `host_admitted` がセットされるまで、`BkLocale_GetApi()` は `NULL` を返し、`register_domain()` はステータス `BKLOCALE_ERR_NOT_ADMITTED` とともに `BKLOCALE_INVALID_HANDLE` を返します。
+* `DllMain(DLL_PROCESS_ATTACH)` で `CBeckyAPI::InitAPI()`（ホストプロセスモジュールから Becky! のエクスポート関数を解決し、`B2.exe` 内部でのみ成功します）によりホストを検証します。`InitAPI()` が成功すると、`locale.dll` は `PluginI18nService` を初期化し、アトミックな `host_admitted` フラグをセットします。`B2.exe` 外部では `DllMain` が `FALSE` を返し、`LoadLibrary` は即座に失敗します。
+* `BKC_OnPlugInInfo` でも引き続き `host_admitted` をべき等にセットしますが、唯一の承認経路ではなくなりました（Becky! は上書きアップグレードを含む登録済みプラグインに対して、起動時に `BKC_OnPlugInInfo` を再呼び出ししません）。
+* `host_admitted` が未設定の場合（初期化完了前やシャットダウン後など）、`BkLocale_GetApi()` は `NULL` を返し、`register_domain()` はステータス `BKLOCALE_ERR_NOT_ADMITTED` とともに `BKLOCALE_INVALID_HANDLE` を返します。
 
 ### 3.2 プラグインの読み込み順と遅延バインド
 
@@ -211,7 +211,7 @@ typedef const BkLocaleApiV1* (BKLOCALE_CALL* PFN_BkLocale_GetApi)(uint32_t abi_v
 | 値 | コード | 意味 |
 | :--- | :---: | :--- |
 | `BKLOCALE_OK` | `0` | ドメインが登録され、少なくとも 1 つの有効な言語ファイル（`en_US.json` および／または `<target>.json`）が読み込まれました。 |
-| `BKLOCALE_ERR_NOT_ADMITTED` | `1` | `locale.dll` が `BKC_OnPlugInInfo` 経由で Becky! に承認されていません（`PluginLocale` では `locale.dll` 未検出時にも返されます）。 |
+| `BKLOCALE_ERR_NOT_ADMITTED` | `1` | `locale.dll` がホスト承認を通過していません（`PluginLocale` では `locale.dll` 未検出時にも返されます）。 |
 | `BKLOCALE_ERR_INVALID_ARG` | `2` | `domain` が `NULL`、読み取り不可、空、または `^[A-Za-z0-9_-]{1,64}$` に違反しています。 |
 | `BKLOCALE_ERR_LIMIT` | `3` | 同時登録可能な最大プラグインドメイン数（`64`）に達しました。 |
 | `BKLOCALE_ERR_NO_FILES` | `4` | ドメインは登録されましたが（空辞書を持つ**有効な非ゼロハンドル**を返します）、`locale\<domain>\` に有効な JSON ファイルが見つかりませんでした。 |
@@ -415,7 +415,7 @@ Becky! のホスト用言語パック（Win32 コントロールツリーやフ�
 `locale.dll` と統合したサードパーティ製プラグインをリリースする前に、以下のシナリオを確認してください：
 
 1. **`locale.dll` 未導入時のグレースフルデグラデーション**：`locale.dll` を削除または無効にして Becky! を起動します。プラグインが正常に起動し、すべての内蔵フォールバック文字列を表示し、ディスク I/O やクラッシュが発生しないことを確認します。
-2. **ホスト承認ゲート**：外部のテスト用実行ファイル（Becky! の `BKC_OnPlugInInfo` 承認フロー外）から `BkLocale_GetApi(1)` を呼び出した場合、`NULL` が返ることを確認します。
+2. **ホスト承認ゲート**：外部の非 Becky! 実行ファイルから `LoadLibraryW(L"locale.dll")` を呼び出した場合に失敗すること（`DllMain` で `CBeckyAPI::InitAPI()` が失敗して `FALSE` を返すため `NULL` になること）を確認し、`BkLocale_GetApi(1)` へアクセスできないことを検証します。
 3. **ネイティブホスト言語の優先**：Becky! Ver.2.85.01+ でネイティブ UI 言語を日本語に設定（**Tools → General Setup → Advanced → UI Language**）し、`active_locale()` が `"ja_JP"` を返して `locale\<domain>\ja_JP.json` を読み込むこと（欠落キーは `en_US.json` → コード既定値へ 1 段階フォールバック）を確認します。
 4. **レジストリによる言語切り替え**：Becky! のネイティブ UI 言語を英語に設定した状態で、**Tools → UI Language** から別ロケール（例：`zh_CN`）へ切り替えて Becky! を再起動します。`active_locale()` が `"zh_CN"` を返し、上書きキーが翻訳され、欠落キーが `en_US.json` にフォールバックし、対象言語固有キーが保持されることを確認します。
 5. **不正な書式文字列への耐性**：外部 `.json` パック内の `{0}` プレースホルダを一時的に破損（例：`{99}` や閉じ括弧なしの `{`）させ、`PluginLocale::format()` が `std::format_error` を捕捉して内蔵の `fallback` テンプレートを正しく描画することを確認します。

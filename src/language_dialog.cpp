@@ -16,6 +16,7 @@
 #include "language_dialog.hpp"
 
 #include "config_reg.hpp"
+#include "dialog_icon.hpp"
 #include "i18n_manager.hpp"
 #include "logger.hpp"
 
@@ -260,6 +261,7 @@ INT_PTR CALLBACK LanguageDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
     try {
         switch (uMsg) {
             case WM_INITDIALOG: {
+                apply_dialog_icon(hDlg);
                 auto* session = reinterpret_cast<DialogSession*>(lParam);
                 ::SetWindowLongPtrW(hDlg, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(session));
                 if (!session || !session->locales) return FALSE;

@@ -79,11 +79,11 @@ At domain registration time (**Eager Load**):
 
 ### 3.1 Host Admission Gate
 
-To prevent unauthorized external processes or rogue `LoadLibrary("locale.dll")` calls from abusing the service, `locale.dll` enforces a single admission gate:
+To prevent unauthorized external processes or rogue `LoadLibrary("locale.dll")` calls from abusing the service, `locale.dll` enforces a host admission gate tied to `CBeckyAPI::InitAPI()`:
 
-* In `DllMain(DLL_PROCESS_ATTACH)`, `locale.dll` verifies the host via `CBeckyAPI::InitAPI()`.
-* In `BKC_OnPlugInInfo`, `locale.dll` sets an atomic `host_admitted` flag.
-* Until `host_admitted` is set, `BkLocale_GetApi()` returns `NULL` and `register_domain()` returns `BKLOCALE_INVALID_HANDLE` with status `BKLOCALE_ERR_NOT_ADMITTED`.
+* In `DllMain(DLL_PROCESS_ATTACH)`, `locale.dll` verifies the host via `CBeckyAPI::InitAPI()` (which resolves Becky!'s exported functions from the host process module and succeeds only inside `B2.exe`). Once `InitAPI()` succeeds, `locale.dll` initializes `PluginI18nService` and sets the atomic `host_admitted` flag. Outside `B2.exe`, `DllMain` returns `FALSE` and `LoadLibrary` fails immediately.
+* `BKC_OnPlugInInfo` still sets `host_admitted` idempotently, but it is no longer the sole admission path (Becky! does not re-invoke `BKC_OnPlugInInfo` on startup for already-registered plug-ins, including in-place upgrades).
+* If `host_admitted` is not set (for example, before initialization completes or after shutdown), `BkLocale_GetApi()` returns `NULL` and `register_domain()` returns `BKLOCALE_INVALID_HANDLE` with status `BKLOCALE_ERR_NOT_ADMITTED`.
 
 ### 3.2 Plug-In Load Order & Lazy Binding
 
@@ -211,7 +211,7 @@ typedef const BkLocaleApiV1* (BKLOCALE_CALL* PFN_BkLocale_GetApi)(uint32_t abi_v
 | Value | Code | Meaning |
 | :--- | :---: | :--- |
 | `BKLOCALE_OK` | `0` | Domain registered and at least one valid language file (`en_US.json` and/or `<target>.json`) was loaded. |
-| `BKLOCALE_ERR_NOT_ADMITTED` | `1` | `locale.dll` was not admitted by Becky! via `BKC_OnPlugInInfo` (or was not found when reported by `PluginLocale`). |
+| `BKLOCALE_ERR_NOT_ADMITTED` | `1` | `locale.dll` has not passed host admission (or was not found when reported by `PluginLocale`). |
 | `BKLOCALE_ERR_INVALID_ARG` | `2` | `domain` is `NULL`, unreadable, empty, or violates `^[A-Za-z0-9_-]{1,64}$`. |
 | `BKLOCALE_ERR_LIMIT` | `3` | Maximum number of concurrently registered plug-in domains (`64`) has been reached. |
 | `BKLOCALE_ERR_NO_FILES` | `4` | Domain was registered (returns a **valid non-zero handle** with an empty dictionary), but no valid JSON file was found in `locale\<domain>\`. |
@@ -415,7 +415,7 @@ All third-party plug-in service limits are defined centrally in `src/limits.hpp`
 Before releasing a third-party plug-in integrated with `locale.dll`, verify the following scenarios:
 
 1. **Graceful Degradation Without `locale.dll`**: Remove or disable `locale.dll` and launch Becky!. Your plug-in must start normally, display all built-in fallback strings, and perform no disk I/O or crashes.
-2. **Host Admission Gate**: Calling `BkLocale_GetApi(1)` from an external test executable (outside Becky!'s `BKC_OnPlugInInfo` admission flow) must return `NULL`.
+2. **Host Admission Gate**: Calling `LoadLibraryW(L"locale.dll")` from an external non-Becky! executable must fail (returning `NULL` because `DllMain` fails `CBeckyAPI::InitAPI()` and returns `FALSE`), preventing access to `BkLocale_GetApi(1)`.
 3. **Native Host Language Precedence**: On Becky! Ver.2.85.01+ with Becky!'s native UI language set to Japanese (**Tools → General Setup → Advanced → UI Language**), `active_locale()` must return `"ja_JP"` and load `locale\<domain>\ja_JP.json` with one-step fallback to `en_US.json` and then code defaults.
 4. **Registry Language Switching**: With Becky!'s native UI language set to English, switch to another locale (e.g., `zh_CN`) via **Tools → UI Language** and restart Becky!. Verify `active_locale()` returns `"zh_CN"`, overlaid keys translate, missing keys fall back to `en_US.json`, and target-only keys are preserved.
 5. **Malformed Format String Resilience**: Temporarily corrupt a `{0}` placeholder in your external `.json` pack (e.g., `{99}` or unclosed `{`). Verify `PluginLocale::format()` catches `std::format_error` and cleanly renders your built-in `fallback` template.

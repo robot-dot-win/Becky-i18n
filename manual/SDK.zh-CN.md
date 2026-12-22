@@ -79,11 +79,11 @@
 
 ### 3.1 宿主准入闸门
 
-为防止未经授权的外部进程或私自 `LoadLibrary("locale.dll")` 调用滥用服务，`locale.dll` 仅保留一条准入防线：
+为防止未经授权的外部进程或私自 `LoadLibrary("locale.dll")` 调用滥用服务，`locale.dll` 实施与 `CBeckyAPI::InitAPI()` 绑定的宿主准入闸门：
 
-* 在 `DllMain(DLL_PROCESS_ATTACH)` 中，`locale.dll` 通过 `CBeckyAPI::InitAPI()` 校验宿主进程。
-* 在 `BKC_OnPlugInInfo` 中，`locale.dll` 原子置位 `host_admitted` 标志。
-* 在 `host_admitted` 置位之前，`BkLocale_GetApi()` 返回 `NULL`，`register_domain()` 返回 `BKLOCALE_INVALID_HANDLE` 且状态码为 `BKLOCALE_ERR_NOT_ADMITTED`。
+* 在 `DllMain(DLL_PROCESS_ATTACH)` 中，`locale.dll` 通过 `CBeckyAPI::InitAPI()` 校验宿主进程（该函数从主进程模块解析 Becky! 导出函数，仅在 `B2.exe` 内成功）。`InitAPI()` 成功后，`locale.dll` 初始化 `PluginI18nService` 并原子置位 `host_admitted` 标志。在 `B2.exe` 之外，`DllMain` 返回 `FALSE`，`LoadLibrary` 会立即失败。
+* `BKC_OnPlugInInfo` 仍会幂等地置位 `host_admitted`，但不再是唯一的准入路径（Becky! 在启动时不会对已登记插件再次调用 `BKC_OnPlugInInfo`，包括覆盖升级场景）。
+* 若 `host_admitted` 未置位（例如初始化完成前或关闭后），`BkLocale_GetApi()` 返回 `NULL`，`register_domain()` 返回 `BKLOCALE_INVALID_HANDLE` 且状态码为 `BKLOCALE_ERR_NOT_ADMITTED`。
 
 ### 3.2 插件加载顺序与懒绑定
 
@@ -211,7 +211,7 @@ typedef const BkLocaleApiV1* (BKLOCALE_CALL* PFN_BkLocale_GetApi)(uint32_t abi_v
 | 枚举值 | 数值 | 含义 |
 | :--- | :---: | :--- |
 | `BKLOCALE_OK` | `0` | 域注册成功，且至少加载了一个合法语言文件（`en_US.json` 和/或 `<target>.json`）。 |
-| `BKLOCALE_ERR_NOT_ADMITTED` | `1` | `locale.dll` 尚未通过 Becky! 的 `BKC_OnPlugInInfo` 准入（在 `PluginLocale` 中也用于表示未找到 `locale.dll`）。 |
+| `BKLOCALE_ERR_NOT_ADMITTED` | `1` | `locale.dll` 尚未通过宿主准入（在 `PluginLocale` 中也用于表示未找到 `locale.dll`）。 |
 | `BKLOCALE_ERR_INVALID_ARG` | `2` | `domain` 为 `NULL`、不可读、为空或不符合 `^[A-Za-z0-9_-]{1,64}$`。 |
 | `BKLOCALE_ERR_LIMIT` | `3` | 已达到最大同时注册插件域数量上限（`64`）。 |
 | `BKLOCALE_ERR_NO_FILES` | `4` | 域已注册（返回**有效的非零句柄**与空词典），但 `locale\<domain>\` 下未找到任何合法 JSON 文件。 |
@@ -415,7 +415,7 @@ const wchar_t* Tr(const char* key, const wchar_t* fallback) {
 在发布已接入 `locale.dll` 的第三方插件前，建议逐项验证以下场景：
 
 1. **无 `locale.dll` 优雅降级**：移除或禁用 `locale.dll` 后启动 Becky!。插件必须正常启动、显示全部内置兜底文本，且不产生任何磁盘 I/O 或崩溃。
-2. **宿主准入闸门**：从外部测试程序（未经 Becky! 的 `BKC_OnPlugInInfo` 准入流程）调用 `BkLocale_GetApi(1)`，必须返回 `NULL`。
+2. **宿主准入闸门**：从外部非 Becky! 可执行文件调用 `LoadLibraryW(L"locale.dll")` 必须失败（因 `DllMain` 中 `CBeckyAPI::InitAPI()` 失败并返回 `FALSE` 而返回 `NULL`），从而阻止访问 `BkLocale_GetApi(1)`。
 3. **宿主原生语言优先**：在 Becky! Ver.2.85.01+ 中将原生界面语言设为日语（**Tools → General Setup → Advanced → UI Language**），`active_locale()` 必须返回 `"ja_JP"` 并加载 `locale\<domain>\ja_JP.json`（缺失项按 `en_US.json` → 代码默认值一步回退）。
 4. **注册表语言切换**：将 Becky! 原生界面语言设为英语，通过 **Tools → UI Language** 切换至其他语言（如 `zh_CN`）并重启 Becky!。确认 `active_locale()` 返回 `"zh_CN"`，覆盖键正确翻译，缺失键回退 `en_US.json`，且目标语言独有键得以保留。
 5. **畸形格式串容错**：临时破坏外部 `.json` 语言包中的 `{0}` 占位符（例如改为 `{99}` 或未闭合的 `{`）。确认 `PluginLocale::format()` 捕获 `std::format_error` 并干净地渲染内置 `fallback` 模板。
