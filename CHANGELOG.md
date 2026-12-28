@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.3] - 2026-12-28
+
+### Program
+
+#### Changed
+
+- The "About Becky! I18n" dialog now shows a copyright line instead
+  of the former developer line.
+
+### Language packs
+
+#### Added
+
+- Translations for the context menus in the template editor and the
+  template-selection dialog.
+- Translations for the Installing Plug-in dialog.
+- A localized Becky! Mail Merge entry in the plug-in menu.
+
+#### Changed
+
+- Action buttons in the application's own dialogs now follow the active
+  language; buttons in Windows system dialogs continue to follow the
+  Windows display language.
+- Adjusted a number of existing translations.
+
+#### Fixed
+
+- The Mailbox Setup toolbar drop-down menu now displays mailbox names
+  correctly instead of incorrect translated command labels.
+
 ## [2.0.2] - 2026-12-22
 
 ### Program
@@ -362,6 +392,7 @@ First public pre-release.
 - Static CRT linkage and an embedded Windows version resource, so the
   distributed DLL depends only on Windows system libraries.
 
+[2.0.3]: https://github.com/robot-dot-win/Becky-i18n/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/robot-dot-win/Becky-i18n/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/robot-dot-win/Becky-i18n/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/robot-dot-win/Becky-i18n/compare/v1.0.1...v2.0.0

@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "zh_TW", "name": "繁體中文 (zh_TW)", "access_key": "$1(&2)$3", "version": "1.1.6", "author": "Gemini AI"},
+  "meta": {"locale": "zh_TW", "name": "繁體中文 (zh_TW)", "access_key": "$1(&2)$3", "version": "1.1.7", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -55,7 +55,8 @@
         },
         {"translate": true, "src": "View", "dst": "檢視", "children": [{"translate": true, "src": "Language", "dst": "字元集語言"}]},
         {"translate": true, "src": "Tools", "dst": "工具"},
-        {"translate": true, "src": "Help", "dst": "說明"}
+        {"translate": true, "src": "Help", "dst": "說明"},
+        {"translate": true, "src": "From Reference Message", "dst": "來自參照郵件"}
       ],
       "address": [
         {
@@ -1207,13 +1208,20 @@
         "hint_dst": "將目前外寄郵件儲存至提醒簿"
       },
       {"cmd_id": 42806, "translate": true, "src": "Edit Template", "dst": "編輯範本", "hint_src": "Create or edit a template file", "hint_dst": "建立或編輯郵件範本檔"},
-      {"cmd_id": 50000, "translate": true, "src": "From", "dst": "寄件者"},
-      {"cmd_id": 50001, "translate": true, "src": "To", "dst": "收件者"},
-      {"cmd_id": 50002, "translate": true, "src": "Subject", "dst": "主旨"},
-      {"cmd_id": 50003, "translate": true, "src": "Message-Id", "dst": "郵件識別碼"},
-      {"cmd_id": 50004, "translate": true, "src": "From, To, Cc, Subject", "dst": "寄件者、收件者、副本、主旨"},
-      {"cmd_id": 50005, "translate": true, "src": "Cc", "dst": "副本"},
-      {"cmd_id": 50006, "translate": true, "src": "To, Cc", "dst": "收件者、副本"},
+      {
+        "cmd_id": 50000,
+        "cmd_id_end": 50099,
+        "translate": true,
+        "rules": [
+          {"src": "From", "dst": "寄件者"},
+          {"src": "To", "dst": "收件者"},
+          {"src": "Subject", "dst": "主旨"},
+          {"src": "Message-Id", "dst": "郵件識別碼"},
+          {"src": "From, To, Cc, Subject", "dst": "寄件者、收件者、副本、主旨"},
+          {"src": "Cc", "dst": "副本"},
+          {"src": "To, Cc", "dst": "收件者、副本"}
+        ]
+      },
       {
         "cmd_id": 55001,
         "cmd_id_end": 55099,
@@ -1255,7 +1263,8 @@
           {"src": "Becky! PGP Plug-In", "dst": "PGP加密外掛程式"},
           {"src": "Becky! Voice Message Plug-in", "dst": "語音郵件外掛程式"},
           {"src": "Becky! Full-text Search", "dst": "全文檢索外掛程式"},
-          {"src": "Becky! I18n", "dst": "介面語言外掛程式"}
+          {"src": "Becky! I18n", "dst": "介面語言外掛程式"},
+          {"src": "Becky! Mail Merge", "dst": "郵件合併外掛程式"}
         ]
       },
       {
@@ -1300,7 +1309,51 @@
       {"cmd_id": 57665, "translate": true, "src": "Exit", "dst": "結束", "hint_src": "Quit the application", "hint_dst": "結束應用程式"},
       {"cmd_id": 57667, "translate": true, "src": "Help Topics", "dst": "說明主題", "hint_src": "List Help topics", "hint_dst": "檢視說明主題清單"},
       {"cmd_id": 59392, "translate": true, "src": "Tool Bar", "dst": "工具列", "hint_src": "Show or hide the toolbar", "hint_dst": "顯示或隱藏工具列"},
-      {"cmd_id": 59393, "translate": true, "src": "Status Bar", "dst": "狀態列", "hint_src": "Show or hide the status bar", "hint_dst": "顯示或隱藏狀態列"}
+      {"cmd_id": 59393, "translate": true, "src": "Status Bar", "dst": "狀態列", "hint_src": "Show or hide the status bar", "hint_dst": "顯示或隱藏狀態列"},
+      {
+        "cmd_id": 33030,
+        "translate": true,
+        "src": "V: vCard data from Address Book\t",
+        "dst": "V: 通訊錄中的vCard資料",
+        "hint_src": "Scroll down the current message and mark read at the end",
+        "hint_dst": "向下捲動目前郵件，並在捲至結尾時標示為已讀"
+      },
+      {"cmd_id": 41000, "translate": true, "src": "F: \"From\" field", "dst": "F: 「寄件者」欄位"},
+      {"cmd_id": 41001, "translate": true, "src": "T: \"To\" field", "dst": "T: 「收件者」欄位"},
+      {"cmd_id": 41002, "translate": true, "src": "D: \"Date\" field", "dst": "D: 「日期」欄位"},
+      {"cmd_id": 41003, "translate": true, "src": "W: Received Date", "dst": "W: 接收日期"},
+      {"cmd_id": 41004, "translate": true, "src": "V: Sent Date", "dst": "V: 傳送日期"},
+      {"cmd_id": 41005, "translate": true, "src": "R: Delivered Date", "dst": "R: 投遞日期"},
+      {"cmd_id": 41006, "translate": true, "src": "I: \"<Message-Id>\" field", "dst": "I: 「<郵件識別碼>」欄位"},
+      {"cmd_id": 41007, "translate": true, "src": "S: \"Subject\" field", "dst": "S: 「主旨」欄位"},
+      {"cmd_id": 41008, "translate": true, "src": "U: Subject (\"Re:\" is removed)", "dst": "U: 主旨（移除「Re:」）"},
+      {"cmd_id": 41009, "translate": true, "src": "N: Name part of \"From\"", "dst": "N: 「寄件者」中的姓名"},
+      {"cmd_id": 41010, "translate": true, "src": "A: E-mail part of \"From\"", "dst": "A: 「寄件者」中的電子郵件位址"},
+      {"cmd_id": 41011, "translate": true, "src": "H: Specified header", "dst": "H: 指定郵件標頭"},
+      {"cmd_id": 41012, "translate": true, "src": "M: Body", "dst": "M: 內文"},
+      {"cmd_id": 41013, "translate": true, "src": "T: Current date&time", "dst": "T: 目前日期與時間"},
+      {"cmd_id": 41014, "translate": true, "src": "C: Body with citation prefix", "dst": "C: 含引用前綴的內文"},
+      {"cmd_id": 41015, "translate": true, "src": "F: Text file", "dst": "F: 文字檔"},
+      {"cmd_id": 41016, "translate": true, "src": "N: Your name", "dst": "N: 您的姓名"},
+      {"cmd_id": 41017, "translate": true, "src": "A: Your E-mail address", "dst": "A: 您的電子郵件位址"},
+      {"cmd_id": 41018, "translate": true, "src": "B: Attachment file", "dst": "B: 附件檔"},
+      {"cmd_id": 41019, "translate": true, "src": "0: Default signature", "dst": "0: 預設簽名"},
+      {"cmd_id": 41020, "translate": true, "src": "G: Signature by name", "dst": "G: 依名稱選擇簽名"},
+      {"cmd_id": 41021, "translate": true, "src": "G: Message-Id", "dst": "G: 郵件識別碼"},
+      {"cmd_id": 41022, "translate": true, "src": "E: Name in Address Book", "dst": "E: 通訊錄中的姓名"},
+      {"cmd_id": 32815, "translate": true, "src": "Rename\tF2", "dst": "重新命名\tF2"},
+      {"cmd_id": 32817, "translate": true, "src": "Delete\tDel", "dst": "刪除\tDel"},
+      {"cmd_id": 32818, "translate": true, "src": "New Folder\tIns", "dst": "新增資料夾\tIns"},
+      {"cmd_id": 32819, "translate": true, "src": "Delete\tDel", "dst": "刪除\tDel"},
+      {"cmd_id": 32820, "translate": true, "src": "Rename\tF2", "dst": "重新命名\tF2"},
+      {
+        "cmd_id": 33028,
+        "translate": true,
+        "src": "Preview\tSpace",
+        "dst": "預覽\tSpace",
+        "hint_src": "Select above message in the list",
+        "hint_dst": "選取清單中的上一封郵件"
+      }
     ]
   },
   "windows": {
@@ -1861,6 +1914,49 @@
     }
   },
   "dialogs": {
+    "Installing Plug-in": {
+      "class_name": "#32770",
+      "match": {"parent": "AfxWnd", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Installing Plug-in", "dst": "安裝外掛程式"}]},
+      "children": [
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "A new plug-in module is found on your system.\nClick OK to load this plug-in.\nIf you click \"Cancel\" it will not be loaded. You can always load it from \"General Setup\">\"Advanced\" section.",
+          "dst": "發現了新的外掛程式模組。\n請按一下「確定」以載入此外掛程式。\n若按一下「取消」則不會載入。您隨時可在「一般設定」>「進階」中載入。"
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Name of Plug-in", "dst": "外掛程式名稱"},
+        {"class_name": "Static", "ctrl_id": 1462, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Vendor", "dst": "開發者"},
+        {"class_name": "Static", "ctrl_id": 1463, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Version", "dst": "版本"},
+        {"class_name": "Static", "ctrl_id": 1464, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Description", "dst": "說明"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 1224,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "rules": [
+            {
+              "src": "Performs mail merge by generating personalized emails from a template and a line-by-line data source.",
+              "dst": "依據範本與逐行資料來源產生個人化電子郵件，執行合併郵件。"
+            }
+          ]
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "If you have no idea with this plug-in, or if you don't need it, just click \"Cancel\" for now.",
+          "dst": "如果您不了解此外掛程式，或暫時不需要使用，請先按一下「取消」。"
+        }
+      ]
+    },
     "General Setup": {
       "class_name": "#32770",
       "match": {
@@ -1869,27 +1965,9 @@
         "signature": [{"class_name": "SysTabControl32", "ctrl_id": 12320}]
       },
       "children": [
-        {
-          "class_name": "Button",
-          "ctrl_id": 1,
-          "control_subtype": "DefPushButton",
-          "__COMMENT__": "Windows system standard dialog button: Ok",
-          "translate": false
-        },
-        {
-          "class_name": "Button",
-          "ctrl_id": 2,
-          "control_subtype": "PushButton",
-          "__COMMENT__": "Windows system standard dialog button: Cancel",
-          "translate": false
-        },
-        {
-          "class_name": "Button",
-          "ctrl_id": 9,
-          "control_subtype": "PushButton",
-          "__COMMENT__": "Windows system standard dialog button: Help",
-          "translate": false
-        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "說明"},
         {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
@@ -4386,28 +4464,6 @@
               ]
             },
             {
-              "class_name": "Button",
-              "ctrl_id": 1,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Ok",
-              "translate": false
-            },
-            {
-              "class_name": "Button",
-              "ctrl_id": 2,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Cancel",
-              "translate": false
-            },
-            {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "套用"},
-            {
-              "class_name": "Button",
-              "ctrl_id": 9,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Help",
-              "translate": false
-            },
-            {
               "class_name": "SysTabControl32",
               "ctrl_id": 12320,
               "control_subtype": "SysTabControl32",
@@ -4439,7 +4495,11 @@
         {"class_name": "Button", "ctrl_id": 1360, "control_subtype": "PushButton", "translate": true, "src": "Global Profiles", "dst": "全域設定檔", "widen_by": 16},
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Mailbox Name", "dst": "信箱名稱"},
         {"class_name": "Edit", "ctrl_id": 1375, "control_subtype": "Edit", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "納入彙總收發"}
+        {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "納入彙總收發"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "PushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"},
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "套用"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "說明"}
       ]
     },
     "Headlines Search": {
@@ -4635,8 +4695,8 @@
         },
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Current language", "dst": "目前語言"},
         {"class_name": "ComboBox", "ctrl_id": 2100, "control_subtype": "DropDownListCombo", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"}
       ]
     },
     "List Of Templates": {
@@ -4656,8 +4716,8 @@
         {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false},
         {"class_name": "SysListView32", "ctrl_id": 1002, "control_subtype": "SysListView32", "translate": false},
         {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Preview", "dst": "預覽"},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"}
       ]
     },
     "Add to Address Book": {
@@ -4799,10 +4859,10 @@
                 }
               ]
             },
-            {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-            {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+            {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"},
             {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "套用"},
-            {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "說明"},
             {
               "class_name": "SysTabControl32",
               "ctrl_id": 12320,
@@ -4824,9 +4884,9 @@
         {"class_name": "Button", "ctrl_id": 1329, "control_subtype": "PushButton", "translate": true, "src": "Search Next", "dst": "搜尋下一個"},
         {"class_name": "Button", "ctrl_id": 1330, "control_subtype": "PushButton", "translate": true, "src": "Exit Searching", "dst": "結束搜尋"},
         {"class_name": "Button", "ctrl_id": 1328, "control_subtype": "PushButton", "translate": true, "src": "Delete Entry", "dst": "刪除項目"},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "說明"}
       ]
     },
     "Choosing an Address Group": {
@@ -4834,8 +4894,8 @@
       "match": {"parent": "#32770", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Choosing an Address Group", "dst": "選擇位址群組"}]},
       "children": [
         {"class_name": "SysTreeView32", "ctrl_id": 1333, "control_subtype": "SysTreeView32", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"},
         {"class_name": "Button", "ctrl_id": 1309, "control_subtype": "PushButton", "translate": true, "src": "Add New Group", "dst": "新增群組"}
       ]
     },
@@ -4850,8 +4910,8 @@
         {"class_name": "Edit", "ctrl_id": 1335, "control_subtype": "Edit", "translate": false},
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Nick Name", "dst": "暱稱"},
         {"class_name": "Edit", "ctrl_id": 1111, "control_subtype": "Edit", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"}
       ]
     },
     "Registration Notification": {
@@ -4953,8 +5013,8 @@
           "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
           "dst": "注意：\n此命令會移除郵件標頭中的部分附加資訊，以節省磁碟空間。\n請謹慎操作，以免誤刪日後可能需要查閱的欄位。"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"}
       ]
     },
     "Creating New Mailbox": {
@@ -4995,8 +5055,8 @@
           "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
           "dst": "「郵件協定」通常為「POP3」。如果不確定，可以先選擇「POP3」。\n您之後隨時可以變更，請放心。;-)"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"}
       ]
     },
     "About Becky!": {
@@ -5055,8 +5115,8 @@
         {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "使用者自訂", "widen_by": 6},
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "分隔字串"},
         {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "取消"}
       ]
     },
     "About Becky! I18n": {
@@ -5065,7 +5125,7 @@
       "children": [
         {"class_name": "Static", "ctrl_id": 2001, "control_subtype": "TextStatic", "translate": true, "src": "Plug-in Name:", "dst": "外掛程式名稱："},
         {"class_name": "Static", "ctrl_id": 2002, "control_subtype": "TextStatic", "translate": false},
-        {"class_name": "Static", "ctrl_id": 2003, "control_subtype": "TextStatic", "translate": true, "src": "Developer:", "dst": "開發者："},
+        {"class_name": "Static", "ctrl_id": 2003, "control_subtype": "TextStatic", "translate": true, "src": "Copyright (C):", "dst": "著作權所有："},
         {"class_name": "Static", "ctrl_id": 2004, "control_subtype": "TextStatic", "translate": false},
         {"class_name": "Static", "ctrl_id": 2005, "control_subtype": "TextStatic", "translate": true, "src": "Homepage:", "dst": "首頁："},
         {"class_name": "Static", "ctrl_id": 2006, "control_subtype": "TextStatic", "translate": false},
@@ -5083,13 +5143,7 @@
         {"class_name": "Static", "ctrl_id": 2018, "control_subtype": "TextStatic", "translate": false},
         {"class_name": "Static", "ctrl_id": 2019, "control_subtype": "TextStatic", "translate": true, "src": "API Functions:", "dst": "API函式："},
         {"class_name": "Static", "ctrl_id": 2020, "control_subtype": "TextStatic", "translate": false},
-        {
-          "class_name": "Button",
-          "ctrl_id": 1,
-          "control_subtype": "DefPushButton",
-          "__COMMENT__": "Windows system standard dialog button: Ok",
-          "translate": false
-        }
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "確定"}
       ]
     }
   },

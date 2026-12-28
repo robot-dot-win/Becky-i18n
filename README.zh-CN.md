@@ -6,7 +6,6 @@
 
 **Becky! Internet Mail 非侵入式多语言国际化（i18n）与本地化插件**
 
-[![Release: v2.0.1](https://img.shields.io/badge/Release-v2.0.1-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
 [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
@@ -46,7 +45,7 @@ Becky! 内部采用 **ANSI MBCS 编码**，界面字符串全部硬编码在可�
 
 ## 项目进度与路线图
 
-Becky-i18n 持续积极维护，已可用于日常使用。核心宿主翻译引擎、第三方插件本地化服务（`BkLocale_GetApi` C ABI 与 C++20 SDK）、内存安全防护、菜单系统、三个常驻主窗口、16 个对话框、持续扩充的系统消息框以及 **20 个内置国际语种语言包**均已完成并测试通过。
+Becky-i18n 持续积极维护，已可用于日常使用。核心宿主翻译引擎、第三方插件本地化服务（`BkLocale_GetApi` C ABI 与 C++20 SDK）、内存安全防护、菜单系统、三个常驻主窗口、持续扩充的对话框与系统消息框以及 **20 个内置国际语种语言包**均已完成并测试通过。
 
 ### 已完成内容
 
@@ -54,7 +53,7 @@ Becky-i18n 持续积极维护，已可用于日常使用。核心宿主翻译引
 
 ### 后续计划（To-Do）
 
-* [ ] **其余对话框与消息框**：更多对话框（如“新到邮件”列表、邮件属性、任务管理器等）及更多系统消息框。
+* [ ] **其余对话框与消息框**：更多对话框及更多系统消息框。
 * [ ] **帮助文档（Help Documentation）**：本地化用户手册与上下文帮助文档。
 * [ ] **更多国际语言数据文件**：持续扩充社区贡献的新语种并完善现有译文。
 
@@ -159,7 +158,7 @@ PlugIns\
    * 挂载 Becky! 导出的 `BKC_On*` 生命周期回调，并安装同线程 `WINEVENT_OUTOFCONTEXT` 的 `SetWinEventHook`（`EVENT_OBJECT_CREATE`），在不内联挂钩对话框创建 API 的前提下绑定常驻主窗口与模态对话框。
    * 通过定位与翻译解耦的 `match.title` 规则、可选的 `parent` 祖先窗口匹配（单类名字符串或 OR 语义数组）以及结构指纹 `signature`，稳定可靠地识别目标对话框。
    * 递归遍历窗口与对话框的 HWND 树并对目标窗口过程进行子类化（Subclassing），实时拦截通知消息，翻译标准控件与列表视图单元格，并按需应用控件几何微调；同时跳过静态条目树的子类化，确保常驻文件夹树保持隔离不受干扰。
-   * 同时通过精确文本与正则表达式锚定一致匹配无标识符控件（`65535` / `-1`），默认保持 Windows 标准对话框按钮（ID `1..11`）不翻译，并确保承载内部标识符的控件不被修改。
+   * 同时通过精确文本与正则表达式锚定一致匹配无标识符控件（`65535` / `-1`）；在自建对话框中将 Windows 标准按钮（ID `1..11`）如同普通按钮一样处理（在 `MessageBox` 等系统对话框中交由 Windows 显示语言控制），并确保承载内部标识符的控件不被修改。
 2. **宿主引擎 — 窄范围 Win32/GDI API 钩子（基于 MinHook 的 `ApiHooks`）**：
    * 自绘邮件头弹出菜单拦截（`ExtTextOutW` + 增强图元文件 `EMF` 离屏预重放）与撰写窗口优先级自绘菜单拦截（`ETO_GLYPH_INDEX`）。
    * 自绘 MIME 页签条拦截；同一 `DrawTextA` / `DrawTextW` 通道还负责翻译控件自绘固定文本（`draw_texts`）、无独立句柄的自绘 GDI 文本（`dynamic_data`）以及自绘虚拟列表视图单元格。

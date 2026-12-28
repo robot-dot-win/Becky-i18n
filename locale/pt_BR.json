@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "pt_BR", "name": "Português do Brasil (pt_BR)", "access_key": "$1(&2)$3", "version": "1.1.6", "author": "Gemini AI"},
+  "meta": {"locale": "pt_BR", "name": "Português do Brasil (pt_BR)", "access_key": "$1(&2)$3", "version": "1.1.7", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -58,7 +58,8 @@
         },
         {"translate": true, "src": "View", "dst": "Exibir", "children": [{"translate": true, "src": "Language", "dst": "Codificação de Idioma"}]},
         {"translate": true, "src": "Tools", "dst": "Ferramentas"},
-        {"translate": true, "src": "Help", "dst": "Ajuda"}
+        {"translate": true, "src": "Help", "dst": "Ajuda"},
+        {"translate": true, "src": "From Reference Message", "dst": "Da Mensagem de Referência"}
       ],
       "address": [
         {
@@ -1822,13 +1823,20 @@
         "hint_src": "Create or edit a template file",
         "hint_dst": "Criar ou editar um arquivo de modelo"
       },
-      {"cmd_id": 50000, "translate": true, "src": "From", "dst": "De"},
-      {"cmd_id": 50001, "translate": true, "src": "To", "dst": "Para"},
-      {"cmd_id": 50002, "translate": true, "src": "Subject", "dst": "Assunto"},
-      {"cmd_id": 50003, "translate": true, "src": "Message-Id", "dst": "ID da Mensagem"},
-      {"cmd_id": 50004, "translate": true, "src": "From, To, Cc, Subject", "dst": "De, Para, Cc, Assunto"},
-      {"cmd_id": 50005, "translate": true, "src": "Cc", "dst": "Cc"},
-      {"cmd_id": 50006, "translate": true, "src": "To, Cc", "dst": "Para, Cc"},
+      {
+        "cmd_id": 50000,
+        "cmd_id_end": 50099,
+        "translate": true,
+        "rules": [
+          {"src": "From", "dst": "De"},
+          {"src": "To", "dst": "Para"},
+          {"src": "Subject", "dst": "Assunto"},
+          {"src": "Message-Id", "dst": "ID da Mensagem"},
+          {"src": "From, To, Cc, Subject", "dst": "De, Para, Cc, Assunto"},
+          {"src": "Cc", "dst": "Cc"},
+          {"src": "To, Cc", "dst": "Para, Cc"}
+        ]
+      },
       {
         "cmd_id": 55001,
         "cmd_id_end": 55099,
@@ -1887,7 +1895,8 @@
           {"src": "Becky! PGP Plug-In", "dst": "Plug-in PGP do Becky!"},
           {"src": "Becky! Voice Message Plug-in", "dst": "Plug-in de Mensagem de Voz do Becky!"},
           {"src": "Becky! Full-text Search", "dst": "Pesquisa de Texto Completo do Becky!"},
-          {"src": "Becky! I18n", "dst": "Internacionalização (I18n) do Becky!"}
+          {"src": "Becky! I18n", "dst": "Internacionalização (I18n) do Becky!"},
+          {"src": "Becky! Mail Merge", "dst": "Becky! Mala Direta"}
         ]
       },
       {
@@ -1999,6 +2008,50 @@
         "dst": "Barra de Status",
         "hint_src": "Show or hide the status bar",
         "hint_dst": "Exibir ou ocultar a barra de status"
+      },
+      {
+        "cmd_id": 33030,
+        "translate": true,
+        "src": "V: vCard data from Address Book\t",
+        "dst": "V: Dados vCard do Catálogo de Endereços",
+        "hint_src": "Scroll down the current message and mark read at the end",
+        "hint_dst": "Rolar a mensagem atual para baixo e marcar como lida no final"
+      },
+      {"cmd_id": 41000, "translate": true, "src": "F: \"From\" field", "dst": "F: Campo \"De\""},
+      {"cmd_id": 41001, "translate": true, "src": "T: \"To\" field", "dst": "T: Campo \"Para\""},
+      {"cmd_id": 41002, "translate": true, "src": "D: \"Date\" field", "dst": "D: Campo \"Date\""},
+      {"cmd_id": 41003, "translate": true, "src": "W: Received Date", "dst": "W: Data de Recebimento"},
+      {"cmd_id": 41004, "translate": true, "src": "V: Sent Date", "dst": "V: Data de Envio"},
+      {"cmd_id": 41005, "translate": true, "src": "R: Delivered Date", "dst": "R: Data de Entrega"},
+      {"cmd_id": 41006, "translate": true, "src": "I: \"<Message-Id>\" field", "dst": "I: Campo \"<Message-Id>\""},
+      {"cmd_id": 41007, "translate": true, "src": "S: \"Subject\" field", "dst": "S: Campo \"Assunto\""},
+      {"cmd_id": 41008, "translate": true, "src": "U: Subject (\"Re:\" is removed)", "dst": "U: Assunto (sem \"Re:\")"},
+      {"cmd_id": 41009, "translate": true, "src": "N: Name part of \"From\"", "dst": "N: Nome de \"De\""},
+      {"cmd_id": 41010, "translate": true, "src": "A: E-mail part of \"From\"", "dst": "A: E-mail de \"De\""},
+      {"cmd_id": 41011, "translate": true, "src": "H: Specified header", "dst": "H: Cabeçalho especificado"},
+      {"cmd_id": 41012, "translate": true, "src": "M: Body", "dst": "M: Corpo"},
+      {"cmd_id": 41013, "translate": true, "src": "T: Current date&time", "dst": "T: Data e hora atuais"},
+      {"cmd_id": 41014, "translate": true, "src": "C: Body with citation prefix", "dst": "C: Corpo com prefixo de citação"},
+      {"cmd_id": 41015, "translate": true, "src": "F: Text file", "dst": "F: Arquivo de Texto"},
+      {"cmd_id": 41016, "translate": true, "src": "N: Your name", "dst": "N: Seu nome"},
+      {"cmd_id": 41017, "translate": true, "src": "A: Your E-mail address", "dst": "A: Seu endereço de e-mail"},
+      {"cmd_id": 41018, "translate": true, "src": "B: Attachment file", "dst": "B: Arquivo anexo"},
+      {"cmd_id": 41019, "translate": true, "src": "0: Default signature", "dst": "0: Assinatura padrão"},
+      {"cmd_id": 41020, "translate": true, "src": "G: Signature by name", "dst": "G: Assinatura por nome"},
+      {"cmd_id": 41021, "translate": true, "src": "G: Message-Id", "dst": "G: Message-Id"},
+      {"cmd_id": 41022, "translate": true, "src": "E: Name in Address Book", "dst": "E: Nome no Catálogo de Endereços"},
+      {"cmd_id": 32815, "translate": true, "src": "Rename\tF2", "dst": "Renomear\tF2"},
+      {"cmd_id": 32817, "translate": true, "src": "Delete\tDel", "dst": "Excluir\tDel"},
+      {"cmd_id": 32818, "translate": true, "src": "New Folder\tIns", "dst": "Nova Pasta\tIns"},
+      {"cmd_id": 32819, "translate": true, "src": "Delete\tDel", "dst": "Excluir\tDel"},
+      {"cmd_id": 32820, "translate": true, "src": "Rename\tF2", "dst": "Renomear\tF2"},
+      {
+        "cmd_id": 33028,
+        "translate": true,
+        "src": "Preview\tSpace",
+        "dst": "Visualizar\tSpace",
+        "hint_src": "Select above message in the list",
+        "hint_dst": "Selecionar a mensagem acima na lista"
       }
     ]
   },
@@ -2644,6 +2697,49 @@
     }
   },
   "dialogs": {
+    "Installing Plug-in": {
+      "class_name": "#32770",
+      "match": {"parent": "AfxWnd", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Installing Plug-in", "dst": "Instalando Plug-in"}]},
+      "children": [
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "A new plug-in module is found on your system.\nClick OK to load this plug-in.\nIf you click \"Cancel\" it will not be loaded. You can always load it from \"General Setup\">\"Advanced\" section.",
+          "dst": "Um novo módulo de plug-in foi encontrado em seu sistema.\nClique em OK para carregar este plug-in.\nSe clicar em \"Cancelar\", ele não será carregado. Você sempre pode carregá-lo em \"Configurações Gerais\">\"Avançado\"."
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Name of Plug-in", "dst": "Nome do Plug-in"},
+        {"class_name": "Static", "ctrl_id": 1462, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Vendor", "dst": "Fornecedor"},
+        {"class_name": "Static", "ctrl_id": 1463, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Version", "dst": "Versão"},
+        {"class_name": "Static", "ctrl_id": 1464, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Description", "dst": "Descrição"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 1224,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "rules": [
+            {
+              "src": "Performs mail merge by generating personalized emails from a template and a line-by-line data source.",
+              "dst": "Realiza mala direta gerando e-mails personalizados a partir de um modelo e de uma fonte de dados linha por linha."
+            }
+          ]
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "If you have no idea with this plug-in, or if you don't need it, just click \"Cancel\" for now.",
+          "dst": "Se você não conhece este plug-in ou não precisa dele, basta clicar em \"Cancelar\" por enquanto."
+        }
+      ]
+    },
     "General Setup": {
       "class_name": "#32770",
       "match": {
@@ -2652,27 +2748,9 @@
         "signature": [{"class_name": "SysTabControl32", "ctrl_id": 12320}]
       },
       "children": [
-        {
-          "class_name": "Button",
-          "ctrl_id": 1,
-          "control_subtype": "DefPushButton",
-          "__COMMENT__": "Windows system standard dialog button: Ok",
-          "translate": false
-        },
-        {
-          "class_name": "Button",
-          "ctrl_id": 2,
-          "control_subtype": "PushButton",
-          "__COMMENT__": "Windows system standard dialog button: Cancel",
-          "translate": false
-        },
-        {
-          "class_name": "Button",
-          "ctrl_id": 9,
-          "control_subtype": "PushButton",
-          "__COMMENT__": "Windows system standard dialog button: Help",
-          "translate": false
-        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Ajuda"},
         {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
@@ -5823,28 +5901,6 @@
               ]
             },
             {
-              "class_name": "Button",
-              "ctrl_id": 1,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Ok",
-              "translate": false
-            },
-            {
-              "class_name": "Button",
-              "ctrl_id": 2,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Cancel",
-              "translate": false
-            },
-            {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "Aplicar"},
-            {
-              "class_name": "Button",
-              "ctrl_id": 9,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Help",
-              "translate": false
-            },
-            {
               "class_name": "SysTabControl32",
               "ctrl_id": 12320,
               "control_subtype": "SysTabControl32",
@@ -5900,7 +5956,11 @@
           "widen_by": 8
         },
         {"class_name": "Edit", "ctrl_id": 1375, "control_subtype": "Edit", "translate": false, "widen_by": -8, "move_by": 8},
-        {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "Coleta e Entrega"}
+        {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "Coleta e Entrega"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "PushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"},
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "Aplicar"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Ajuda"}
       ]
     },
     "Headlines Search": {
@@ -6137,8 +6197,8 @@
         },
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Current language", "dst": "Idioma atual"},
         {"class_name": "ComboBox", "ctrl_id": 2100, "control_subtype": "DropDownListCombo", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"}
       ]
     },
     "List Of Templates": {
@@ -6158,8 +6218,8 @@
         {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false},
         {"class_name": "SysListView32", "ctrl_id": 1002, "control_subtype": "SysListView32", "translate": false},
         {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Preview", "dst": "Visualizar"},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"}
       ]
     },
     "Add to Address Book": {
@@ -6308,10 +6368,10 @@
                 }
               ]
             },
-            {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-            {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+            {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"},
             {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "Aplicar"},
-            {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Ajuda"},
             {
               "class_name": "SysTabControl32",
               "ctrl_id": 12320,
@@ -6333,9 +6393,9 @@
         {"class_name": "Button", "ctrl_id": 1329, "control_subtype": "PushButton", "translate": true, "src": "Search Next", "dst": "Pesquisar Próximo"},
         {"class_name": "Button", "ctrl_id": 1330, "control_subtype": "PushButton", "translate": true, "src": "Exit Searching", "dst": "Sair da Pesquisa"},
         {"class_name": "Button", "ctrl_id": 1328, "control_subtype": "PushButton", "translate": true, "src": "Delete Entry", "dst": "Excluir Entrada"},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Ajuda"}
       ]
     },
     "Choosing an Address Group": {
@@ -6346,8 +6406,8 @@
       },
       "children": [
         {"class_name": "SysTreeView32", "ctrl_id": 1333, "control_subtype": "SysTreeView32", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"},
         {"class_name": "Button", "ctrl_id": 1309, "control_subtype": "PushButton", "translate": true, "src": "Add New Group", "dst": "Adicionar Novo Grupo"}
       ]
     },
@@ -6362,8 +6422,8 @@
         {"class_name": "Edit", "ctrl_id": 1335, "control_subtype": "Edit", "translate": false},
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Nick Name", "dst": "Apelido"},
         {"class_name": "Edit", "ctrl_id": 1111, "control_subtype": "Edit", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"}
       ]
     },
     "Registration Notification": {
@@ -6506,8 +6566,8 @@
           "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
           "dst": "Nota:\nEste comando remove algumas informações adicionais dos cabeçalhos das mensagens para economizar espaço em disco.\nTenha cuidado para não remover campos dos quais você possa precisar depois."
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"}
       ]
     },
     "Creating New Mailbox": {
@@ -6551,8 +6611,8 @@
           "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
           "dst": "\"Protocolo de e-mail\" geralmente é \"POP3\". Se não tiver certeza, escolha \"POP3\" por enquanto.\nVocê pode alterar depois. Não se preocupe. ;-)"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"}
       ]
     },
     "About Becky!": {
@@ -6635,8 +6695,8 @@
         {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "Personalizado"},
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "Texto separador"},
         {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "Cancelar"}
       ]
     },
     "About Becky! I18n": {
@@ -6645,7 +6705,7 @@
       "children": [
         {"class_name": "Static", "ctrl_id": 2001, "control_subtype": "TextStatic", "translate": true, "src": "Plug-in Name:", "dst": "Nome do Plug-in:"},
         {"class_name": "Static", "ctrl_id": 2002, "control_subtype": "TextStatic", "translate": false},
-        {"class_name": "Static", "ctrl_id": 2003, "control_subtype": "TextStatic", "translate": true, "src": "Developer:", "dst": "Desenvolvedor:"},
+        {"class_name": "Static", "ctrl_id": 2003, "control_subtype": "TextStatic", "translate": true, "src": "Copyright (C):", "dst": "Copyright:"},
         {"class_name": "Static", "ctrl_id": 2004, "control_subtype": "TextStatic", "translate": false},
         {"class_name": "Static", "ctrl_id": 2005, "control_subtype": "TextStatic", "translate": true, "src": "Homepage:", "dst": "Página inicial:"},
         {"class_name": "Static", "ctrl_id": 2006, "control_subtype": "TextStatic", "translate": false},
@@ -6670,13 +6730,7 @@
         {"class_name": "Static", "ctrl_id": 2018, "control_subtype": "TextStatic", "translate": false},
         {"class_name": "Static", "ctrl_id": 2019, "control_subtype": "TextStatic", "translate": true, "src": "API Functions:", "dst": "Funções da API:"},
         {"class_name": "Static", "ctrl_id": 2020, "control_subtype": "TextStatic", "translate": false},
-        {
-          "class_name": "Button",
-          "ctrl_id": 1,
-          "control_subtype": "DefPushButton",
-          "__COMMENT__": "Windows system standard dialog button: Ok",
-          "translate": false
-        }
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "OK"}
       ]
     }
   },

@@ -34,7 +34,7 @@ This document lists the UI areas, dialogs, message boxes, third-party plug-in SD
 
 ---
 
-## Dialogs (16 Dialogs)
+## Dialogs
 
 * ✅ **General Setup**: Complete localization of all **12 preference tabs** and their child controls, including runtime Spelling Checker language status updates on the Editor tab.
 * ✅ **Mailbox Setup**: Complete localization of all **5 configuration tabs** and their child controls.
@@ -46,6 +46,7 @@ This document lists the UI areas, dialogs, message boxes, third-party plug-in SD
 * ✅ **Creating New Mailbox**: Form labels, protocol guidance text, and edit control cue banners (grayed placeholder hints).
 * ✅ **Folder Compaction**: Compaction mode options, header-removal descriptions, and usage notes.
 * ✅ **Import/Export**: Import and export format options and related dialog controls.
+* ✅ **Installing Plug-in**: Plug-in installation dialog text and controls.
 * ✅ **Registration Notification**: Shareware notice, licensing instructions, and ordering/registration action buttons.
 * ✅ **User Registration**: Registration form fields, permanent passcode-hiding option, and dialog buttons.
 * ✅ **About Becky!**: Program version line, license attribution, copyright notice, and download/registration buttons.

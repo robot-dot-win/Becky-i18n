@@ -67,7 +67,7 @@ Every language file consists of five top-level sections:
   "locale": "zh_CN",
   "name": "简体中文 (zh_CN)",
   "access_key": "$1(&2)$3",
-  "version": "1.1.6",
+  "version": "1.0.0",
   "author": "Martin Young"
 }
 ```
@@ -77,7 +77,7 @@ Every language file consists of five top-level sections:
 | `locale` | `string` | Unique locale identifier matching the filename (`^[A-Za-z0-9_-]{1,32}$`). |
 | `name` | `string` | Display name shown in the **UI Language** picker and **About** dialog. |
 | `access_key` | `string` | Mnemonic (`&`) formatting mode: `"as_is"` or a template using `$1`, `&2`, and `$3`. |
-| `version` | `string` | Data schema / language file version (current format: `"1.1.6"`). |
+| `version` | `string` | Language pack version string (example: `"1.0.0"`). Refer to the bundled `en_US.json` for the latest version. |
 | `author` | `string` | Author or maintainer information. |
 
 ### 3.1 Normalization of `src` Strings
@@ -133,7 +133,7 @@ Adding `"as_is": true` to an individual menu, popup, or control rule bypasses `m
   * Node-level `"translate": false` skips translating the node's standard text (used for containers, edit fields, or signature controls).
   * Entry-level `"translate": false` skips only that specific entry.
 * **Identifier-Less Controls**: Some static labels and containers have no standard Win32 control ID (reported as `65535` or `-1` across host versions). They are represented as `"ctrl_id": 65535` in JSON and anchored by either their exact `src` text **or** a regular-expression rule (`"mode": "regex"` + `"pattern"`, e.g., the `^Copyright\b` label in *About Becky!*). When multiple identifier-less siblings share the same class name, exact-text matches take priority over regex matches; if multiple candidates still match, window order is used as a tiebreaker.
-* **Windows Standard Dialog Buttons**: Standard buttons with IDs `1..11` (OK, Cancel, Yes, No, Help, etc.) are normally localized automatically by Windows and declared as `"translate": false` (often accompanied by a technical `"__COMMENT__"` note). When a specific dialog overrides a standard button's label (or requires explicit translation, as in *Find / Mail Query*, *Registration Notification*, or *User Registration*), set `"translate": true` with `"src"`/`"dst"` or `"texts"`.
+* **Windows Standard Dialog Buttons**: Buttons with standard Windows IDs `1..11` (OK, Cancel, Yes, No, Help, etc.) are handled according to the dialog type. In custom (application- or plug-in-created) dialogs, they are treated just like any other button and can be translated normally via `"src"`/`"dst"` or `"texts"` (or left untranslated with `"translate": false`). In Windows system dialogs (such as `MessageBox`), they automatically follow the Windows display language and do not need to be declared.
 
 ---
 
@@ -469,7 +469,7 @@ Over 90% of Becky!'s system message boxes share the title `"Message from Becky!"
   2. **Body matching**: Inside the matched title group, evaluate the `message` array **in order; the first match wins**. Place more specific rules before general ones.
   3. **Independent title-only translation**: If a message box matches a title group whose title is translatable, but no rule in `message` matches the body, the plug-in still translates the title and leaves the original body text unchanged.
 * **Not Handled**:
-  * Standard buttons (OK / Cancel / Yes / No) are automatically localized by Windows and do not need to be declared.
+  * Standard buttons (OK / Cancel / Yes / No) automatically follow the Windows display language and do not need to be declared.
   * Untitled (`NULL` title) message boxes are not handled.
 
 ---

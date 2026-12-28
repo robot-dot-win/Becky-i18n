@@ -1,5 +1,5 @@
 {
-  "meta": {"locale": "tr_TR", "name": "Türkçe (tr_TR)", "access_key": "$1(&2)$3", "version": "1.1.6", "author": "Gemini AI"},
+  "meta": {"locale": "tr_TR", "name": "Türkçe (tr_TR)", "access_key": "$1(&2)$3", "version": "1.1.7", "author": "Gemini AI"},
   "menus": {
     "popups": {
       "main_frame": [
@@ -58,7 +58,8 @@
         },
         {"translate": true, "src": "View", "dst": "Görünüm", "children": [{"translate": true, "src": "Language", "dst": "Kodlama Dili"}]},
         {"translate": true, "src": "Tools", "dst": "Araçlar"},
-        {"translate": true, "src": "Help", "dst": "Yardım"}
+        {"translate": true, "src": "Help", "dst": "Yardım"},
+        {"translate": true, "src": "From Reference Message", "dst": "Başvuru İletisinden"}
       ],
       "address": [
         {
@@ -1762,13 +1763,20 @@
         "hint_src": "Create or edit a template file",
         "hint_dst": "Şablon dosyası oluştur veya düzenle"
       },
-      {"cmd_id": 50000, "translate": true, "src": "From", "dst": "Kimden"},
-      {"cmd_id": 50001, "translate": true, "src": "To", "dst": "Kime"},
-      {"cmd_id": 50002, "translate": true, "src": "Subject", "dst": "Konu"},
-      {"cmd_id": 50003, "translate": true, "src": "Message-Id", "dst": "İleti Kimliği"},
-      {"cmd_id": 50004, "translate": true, "src": "From, To, Cc, Subject", "dst": "Kimden, Kime, Cc, Konu"},
-      {"cmd_id": 50005, "translate": true, "src": "Cc", "dst": "Cc"},
-      {"cmd_id": 50006, "translate": true, "src": "To, Cc", "dst": "Kime, Cc"},
+      {
+        "cmd_id": 50000,
+        "cmd_id_end": 50099,
+        "translate": true,
+        "rules": [
+          {"src": "From", "dst": "Kimden"},
+          {"src": "To", "dst": "Kime"},
+          {"src": "Subject", "dst": "Konu"},
+          {"src": "Message-Id", "dst": "İleti Kimliği"},
+          {"src": "From, To, Cc, Subject", "dst": "Kimden, Kime, Cc, Konu"},
+          {"src": "Cc", "dst": "Cc"},
+          {"src": "To, Cc", "dst": "Kime, Cc"}
+        ]
+      },
       {
         "cmd_id": 55001,
         "cmd_id_end": 55099,
@@ -1827,7 +1835,8 @@
           {"src": "Becky! PGP Plug-In", "dst": "Becky! PGP Eklentisi"},
           {"src": "Becky! Voice Message Plug-in", "dst": "Becky! Sesli İleti Eklentisi"},
           {"src": "Becky! Full-text Search", "dst": "Becky! Tam Metin Araması"},
-          {"src": "Becky! I18n", "dst": "Becky! Çoklu Dil Desteği (I18n)"}
+          {"src": "Becky! I18n", "dst": "Becky! Çoklu Dil Desteği (I18n)"},
+          {"src": "Becky! Mail Merge", "dst": "Becky! Posta Birleştirme"}
         ]
       },
       {
@@ -1921,6 +1930,50 @@
         "dst": "Durum Çubuğu",
         "hint_src": "Show or hide the status bar",
         "hint_dst": "Durum çubuğunu göster veya gizle"
+      },
+      {
+        "cmd_id": 33030,
+        "translate": true,
+        "src": "V: vCard data from Address Book\t",
+        "dst": "V: Adres Defterinden vCard verileri",
+        "hint_src": "Scroll down the current message and mark read at the end",
+        "hint_dst": "Geçerli iletiyi aşağı kaydır ve sonunda okundu işaretle"
+      },
+      {"cmd_id": 41000, "translate": true, "src": "F: \"From\" field", "dst": "F: \"Kimden\" alanı"},
+      {"cmd_id": 41001, "translate": true, "src": "T: \"To\" field", "dst": "T: \"Kime\" alanı"},
+      {"cmd_id": 41002, "translate": true, "src": "D: \"Date\" field", "dst": "D: \"Date\" alanı"},
+      {"cmd_id": 41003, "translate": true, "src": "W: Received Date", "dst": "W: Alınma Tarihi"},
+      {"cmd_id": 41004, "translate": true, "src": "V: Sent Date", "dst": "V: Gönderme Tarihi"},
+      {"cmd_id": 41005, "translate": true, "src": "R: Delivered Date", "dst": "R: Teslim Tarihi"},
+      {"cmd_id": 41006, "translate": true, "src": "I: \"<Message-Id>\" field", "dst": "I: \"<Message-Id>\" alanı"},
+      {"cmd_id": 41007, "translate": true, "src": "S: \"Subject\" field", "dst": "S: \"Konu\" alanı"},
+      {"cmd_id": 41008, "translate": true, "src": "U: Subject (\"Re:\" is removed)", "dst": "U: Konu (\"Re:\" kaldırılmış)"},
+      {"cmd_id": 41009, "translate": true, "src": "N: Name part of \"From\"", "dst": "N: \"Kimden\" alanının ad kısmı"},
+      {"cmd_id": 41010, "translate": true, "src": "A: E-mail part of \"From\"", "dst": "A: \"Kimden\" alanının e-posta kısmı"},
+      {"cmd_id": 41011, "translate": true, "src": "H: Specified header", "dst": "H: Belirtilen üstbilgi"},
+      {"cmd_id": 41012, "translate": true, "src": "M: Body", "dst": "M: Gövde"},
+      {"cmd_id": 41013, "translate": true, "src": "T: Current date&time", "dst": "T: Geçerli tarih ve saat"},
+      {"cmd_id": 41014, "translate": true, "src": "C: Body with citation prefix", "dst": "C: Alıntı ön ekli gövde"},
+      {"cmd_id": 41015, "translate": true, "src": "F: Text file", "dst": "F: Metin Dosyası"},
+      {"cmd_id": 41016, "translate": true, "src": "N: Your name", "dst": "N: Adınız"},
+      {"cmd_id": 41017, "translate": true, "src": "A: Your E-mail address", "dst": "A: E-posta Adresiniz"},
+      {"cmd_id": 41018, "translate": true, "src": "B: Attachment file", "dst": "B: Ek dosya"},
+      {"cmd_id": 41019, "translate": true, "src": "0: Default signature", "dst": "0: Varsayılan imza"},
+      {"cmd_id": 41020, "translate": true, "src": "G: Signature by name", "dst": "G: Ada göre imza"},
+      {"cmd_id": 41021, "translate": true, "src": "G: Message-Id", "dst": "G: Message-Id"},
+      {"cmd_id": 41022, "translate": true, "src": "E: Name in Address Book", "dst": "E: Adres Defterindeki ad"},
+      {"cmd_id": 32815, "translate": true, "src": "Rename\tF2", "dst": "Yeniden Adlandır\tF2"},
+      {"cmd_id": 32817, "translate": true, "src": "Delete\tDel", "dst": "Sil\tDel"},
+      {"cmd_id": 32818, "translate": true, "src": "New Folder\tIns", "dst": "Yeni Klasör\tIns"},
+      {"cmd_id": 32819, "translate": true, "src": "Delete\tDel", "dst": "Sil\tDel"},
+      {"cmd_id": 32820, "translate": true, "src": "Rename\tF2", "dst": "Yeniden Adlandır\tF2"},
+      {
+        "cmd_id": 33028,
+        "translate": true,
+        "src": "Preview\tSpace",
+        "dst": "Önizleme\tSpace",
+        "hint_src": "Select above message in the list",
+        "hint_dst": "Listedeki üstteki iletiyi seç"
       }
     ]
   },
@@ -2546,6 +2599,49 @@
     }
   },
   "dialogs": {
+    "Installing Plug-in": {
+      "class_name": "#32770",
+      "match": {"parent": "AfxWnd", "title": [{"match": true, "translate": true, "mode": "exact", "src": "Installing Plug-in", "dst": "Eklenti Yükleniyor"}]},
+      "children": [
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "A new plug-in module is found on your system.\nClick OK to load this plug-in.\nIf you click \"Cancel\" it will not be loaded. You can always load it from \"General Setup\">\"Advanced\" section.",
+          "dst": "Sisteminizde yeni bir eklenti modülü bulundu.\nBu eklentiyi yüklemek için Tamam'a tıklayın.\n\"İptal\"e tıklarsanız yüklenmeyecektir. İstediğiniz zaman \"Genel Ayarlar\">\"Gelişmiş\" bölümünden yükleyebilirsiniz."
+        },
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Name of Plug-in", "dst": "Eklenti Adı"},
+        {"class_name": "Static", "ctrl_id": 1462, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Vendor", "dst": "Sağlayıcı"},
+        {"class_name": "Static", "ctrl_id": 1463, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Version", "dst": "Sürüm"},
+        {"class_name": "Static", "ctrl_id": 1464, "control_subtype": "TextStatic", "translate": false},
+        {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Description", "dst": "Açıklama"},
+        {
+          "class_name": "Static",
+          "ctrl_id": 1224,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "rules": [
+            {
+              "src": "Performs mail merge by generating personalized emails from a template and a line-by-line data source.",
+              "dst": "Bir şablondan ve satır satır veri kaynağından kişiselleştirilmiş e-postalar oluşturarak adres-mektup birleştirme işlemi yapar."
+            }
+          ]
+        },
+        {
+          "class_name": "Static",
+          "ctrl_id": 65535,
+          "control_subtype": "TextStatic",
+          "translate": true,
+          "src": "If you have no idea with this plug-in, or if you don't need it, just click \"Cancel\" for now.",
+          "dst": "Bu eklenti hakkında bilginiz yoksa veya ihtiyacınız yoksa şimdilik \"İptal\"e tıklayın."
+        }
+      ]
+    },
     "General Setup": {
       "class_name": "#32770",
       "match": {
@@ -2554,27 +2650,9 @@
         "signature": [{"class_name": "SysTabControl32", "ctrl_id": 12320}]
       },
       "children": [
-        {
-          "class_name": "Button",
-          "ctrl_id": 1,
-          "control_subtype": "DefPushButton",
-          "__COMMENT__": "Windows system standard dialog button: Ok",
-          "translate": false
-        },
-        {
-          "class_name": "Button",
-          "ctrl_id": 2,
-          "control_subtype": "PushButton",
-          "__COMMENT__": "Windows system standard dialog button: Cancel",
-          "translate": false
-        },
-        {
-          "class_name": "Button",
-          "ctrl_id": 9,
-          "control_subtype": "PushButton",
-          "__COMMENT__": "Windows system standard dialog button: Help",
-          "translate": false
-        },
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Yardım"},
         {
           "class_name": "SysTabControl32",
           "ctrl_id": 12320,
@@ -5704,28 +5782,6 @@
               ]
             },
             {
-              "class_name": "Button",
-              "ctrl_id": 1,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Ok",
-              "translate": false
-            },
-            {
-              "class_name": "Button",
-              "ctrl_id": 2,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Cancel",
-              "translate": false
-            },
-            {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "Uygula"},
-            {
-              "class_name": "Button",
-              "ctrl_id": 9,
-              "control_subtype": "PushButton",
-              "__COMMENT__": "Windows system standard dialog button: Help",
-              "translate": false
-            },
-            {
               "class_name": "SysTabControl32",
               "ctrl_id": 12320,
               "control_subtype": "SysTabControl32",
@@ -5771,7 +5827,11 @@
           "widen_by": 16
         },
         {"class_name": "Edit", "ctrl_id": 1375, "control_subtype": "Edit", "translate": false, "widen_by": -16, "move_by": 16},
-        {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "Toplu Gönder/Al"}
+        {"class_name": "Button", "ctrl_id": 1554, "control_subtype": "AutoCheckBox", "translate": true, "src": "Collection Target", "dst": "Toplu Gönder/Al"},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "PushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"},
+        {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "Uygula"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Yardım"}
       ]
     },
     "Headlines Search": {
@@ -6005,8 +6065,8 @@
         },
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Current language", "dst": "Geçerli dil"},
         {"class_name": "ComboBox", "ctrl_id": 2100, "control_subtype": "DropDownListCombo", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"}
       ]
     },
     "List Of Templates": {
@@ -6026,8 +6086,8 @@
         {"class_name": "Edit", "ctrl_id": 112, "control_subtype": "Edit", "translate": false},
         {"class_name": "SysListView32", "ctrl_id": 1002, "control_subtype": "SysListView32", "translate": false},
         {"class_name": "Button", "ctrl_id": 1551, "control_subtype": "PushButton", "translate": true, "src": "Preview", "dst": "Önizleme"},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"}
       ]
     },
     "Add to Address Book": {
@@ -6176,10 +6236,10 @@
                 }
               ]
             },
-            {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-            {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+            {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"},
             {"class_name": "Button", "ctrl_id": 12321, "control_subtype": "PushButton", "translate": true, "src": "Apply", "dst": "Uygula"},
-            {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false},
+            {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Yardım"},
             {
               "class_name": "SysTabControl32",
               "ctrl_id": 12320,
@@ -6201,9 +6261,9 @@
         {"class_name": "Button", "ctrl_id": 1329, "control_subtype": "PushButton", "translate": true, "src": "Search Next", "dst": "Sonrakini Ara"},
         {"class_name": "Button", "ctrl_id": 1330, "control_subtype": "PushButton", "translate": true, "src": "Exit Searching", "dst": "Aramadan Çık"},
         {"class_name": "Button", "ctrl_id": 1328, "control_subtype": "PushButton", "translate": true, "src": "Delete Entry", "dst": "Kaydı Sil"},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"},
+        {"class_name": "Button", "ctrl_id": 9, "control_subtype": "PushButton", "translate": true, "src": "Help", "dst": "Yardım"}
       ]
     },
     "Choosing an Address Group": {
@@ -6214,8 +6274,8 @@
       },
       "children": [
         {"class_name": "SysTreeView32", "ctrl_id": 1333, "control_subtype": "SysTreeView32", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false},
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"},
         {"class_name": "Button", "ctrl_id": 1309, "control_subtype": "PushButton", "translate": true, "src": "Add New Group", "dst": "Yeni Grup Ekle"}
       ]
     },
@@ -6230,8 +6290,8 @@
         {"class_name": "Edit", "ctrl_id": 1335, "control_subtype": "Edit", "translate": false},
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Nick Name", "dst": "Takma Ad"},
         {"class_name": "Edit", "ctrl_id": 1111, "control_subtype": "Edit", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"}
       ]
     },
     "Registration Notification": {
@@ -6360,8 +6420,8 @@
           "src": "Note:\nThis command removes some additional information in the message headers so that you can save disk space.\nBe careful not to remove the fields you may need to refer later.",
           "dst": "Not:\nBu komut, disk alanından tasarruf etmek için ileti üstbilgilerindeki bazı ek bilgileri kaldırır.\nDaha sonra başvurmanız gerekebilecek alanları kaldırmamaya dikkat edin."
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"}
       ]
     },
     "Creating New Mailbox": {
@@ -6405,8 +6465,8 @@
           "src": "\"Mail Protocol\" is generally \"POP3\". If you are not sure, choose \"POP3\" for now.\nYou can change it later. Don't worry. ;-)",
           "dst": "\"Posta Protokolü\" genellikle \"POP3\"tür. Emin değilseniz şimdilik \"POP3\"ü seçin.\nDaha sonra değiştirebilirsiniz. Merak etmeyin. ;-)"
         },
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"}
       ]
     },
     "About Becky!": {
@@ -6489,8 +6549,8 @@
         {"class_name": "Button", "ctrl_id": 105, "control_subtype": "AutoRadioButton", "translate": true, "src": "User Defined", "dst": "Kullanıcı Tanımlı"},
         {"class_name": "Static", "ctrl_id": 65535, "control_subtype": "TextStatic", "translate": true, "src": "Separator String", "dst": "Ayırıcı Dize"},
         {"class_name": "Edit", "ctrl_id": 1134, "control_subtype": "Edit", "translate": false},
-        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": false},
-        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": false}
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"},
+        {"class_name": "Button", "ctrl_id": 2, "control_subtype": "PushButton", "translate": true, "src": "Cancel", "dst": "İptal"}
       ]
     },
     "About Becky! I18n": {
@@ -6499,7 +6559,7 @@
       "children": [
         {"class_name": "Static", "ctrl_id": 2001, "control_subtype": "TextStatic", "translate": true, "src": "Plug-in Name:", "dst": "Eklenti Adı:"},
         {"class_name": "Static", "ctrl_id": 2002, "control_subtype": "TextStatic", "translate": false},
-        {"class_name": "Static", "ctrl_id": 2003, "control_subtype": "TextStatic", "translate": true, "src": "Developer:", "dst": "Geliştirici:"},
+        {"class_name": "Static", "ctrl_id": 2003, "control_subtype": "TextStatic", "translate": true, "src": "Copyright (C):", "dst": "Telif Hakkı:"},
         {"class_name": "Static", "ctrl_id": 2004, "control_subtype": "TextStatic", "translate": false},
         {"class_name": "Static", "ctrl_id": 2005, "control_subtype": "TextStatic", "translate": true, "src": "Homepage:", "dst": "Ana Sayfa:"},
         {"class_name": "Static", "ctrl_id": 2006, "control_subtype": "TextStatic", "translate": false},
@@ -6517,13 +6577,7 @@
         {"class_name": "Static", "ctrl_id": 2018, "control_subtype": "TextStatic", "translate": false},
         {"class_name": "Static", "ctrl_id": 2019, "control_subtype": "TextStatic", "translate": true, "src": "API Functions:", "dst": "API İşlevleri:"},
         {"class_name": "Static", "ctrl_id": 2020, "control_subtype": "TextStatic", "translate": false},
-        {
-          "class_name": "Button",
-          "ctrl_id": 1,
-          "control_subtype": "DefPushButton",
-          "__COMMENT__": "Windows system standard dialog button: Ok",
-          "translate": false
-        }
+        {"class_name": "Button", "ctrl_id": 1, "control_subtype": "DefPushButton", "translate": true, "src": "OK", "dst": "Tamam"}
       ]
     }
   },

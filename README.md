@@ -6,7 +6,6 @@
 
 **Non-Intrusive Internationalization & Localization Plug-In for Becky! Internet Mail**
 
-[![Release: v2.0.1](https://img.shields.io/badge/Release-v2.0.1-2e8b57.svg?style=flat-square)](https://github.com/robot-dot-win/Becky-i18n/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-806000.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Win32%20(x86)-404040.svg?style=flat-square)](https://www.rimarts.jp/becky.htm)
 [![C++20](https://img.shields.io/badge/std-C%2B%2B20-2b5b84.svg?style=flat-square)](https://en.cppreference.com/w/cpp/20)
@@ -46,7 +45,7 @@ Internally, Becky! uses **ANSI MBCS encoding** with UI strings hardcoded inside 
 
 ## Project Status & Roadmap
 
-Becky-i18n is actively maintained and ready for daily use. The core host translation engine, the third-party plug-in localization service (`BkLocale_GetApi` C ABI & C++20 SDK), memory-safety guards, menu system, three resident windows, 16 dialogs, a growing collection of system message boxes, and **20 bundled international language packs** are complete and tested.
+Becky-i18n is actively maintained and ready for daily use. The core host translation engine, the third-party plug-in localization service (`BkLocale_GetApi` C ABI & C++20 SDK), memory-safety guards, menu system, three resident windows, a growing collection of dialogs and system message boxes, and **20 bundled international language packs** are complete and tested.
 
 ### Completed
 
@@ -54,7 +53,7 @@ Becky-i18n is actively maintained and ready for daily use. The core host transla
 
 ### To-Do (Upcoming Releases)
 
-* [ ] **Remaining Dialogs & Message Boxes**: Additional dialogs (e.g., What's New, Message Property, Tasks Manager) and more message boxes.
+* [ ] **Remaining Dialogs & Message Boxes**: Additional dialogs and more message boxes.
 * [ ] **Help Documentation**: Localized user manuals and context help documentation.
 * [ ] **More International Language Data Files**: Expand community-contributed locales and regional refinements.
 
@@ -159,7 +158,7 @@ Because Becky! hardcodes its UI strings and uses a mix of standard Win32 control
    * Hooks into Becky!'s exported `BKC_On*` lifecycle callbacks and installs a same-thread out-of-context `SetWinEventHook` (`EVENT_OBJECT_CREATE`) to bind resident windows and modal dialogs without inline-hooking dialog creation APIs.
    * Locates dialogs reliably via decoupled `match.title` rules, optional `parent` ancestor matching (single class name or OR array), and structural `signature` fingerprinting.
    * Recursively walks the HWND hierarchy of windows and dialogs and subclasses target window procedures to intercept notifications, translate standard controls and list-view cells, and apply optional per-control geometry adjustments, while skipping subclassing on static-item trees to keep the resident folder tree isolated.
-   * Matches identifier-less controls (`65535` / `-1`) consistently using both exact-text and regular-expression anchoring, while keeping Windows standard dialog buttons (IDs `1..11`) untranslated by default and leaving internal identifier controls untouched.
+   * Matches identifier-less controls (`65535` / `-1`) consistently using both exact-text and regular-expression anchoring, handles Windows standard button IDs (`1..11`) just like regular buttons in custom dialogs (while leaving them to the Windows display language in system dialogs such as `MessageBox`), and leaves internal identifier controls untouched.
 2. **Host Engine — Narrow-Scope Win32/GDI API Detours (`ApiHooks` via MinHook)**:
    * Owner-draw header popup menu (`ExtTextOutW` + EMF pre-replay) and Compose priority menu (`ETO_GLYPH_INDEX`).
    * Owner-drawn MIME tab strip interception; the same `DrawTextA` / `DrawTextW` channel also translates self-drawn control text (`draw_texts`), handle-less owner-drawn GDI text (`dynamic_data`), and owner-drawn virtual list-view cells.

@@ -259,8 +259,8 @@ void AboutDialog::show(HINSTANCE hInstance, HWND hParent) {
         std::wstring(L"Becky! I18n (v") + version::kVersionW + L")";
     builder.add_item(0x0082, SS_LEFT,             x2, 11, 150, 12, IDC_VAL_PLUGIN_NAME,   pluginName.c_str());
 
-    builder.add_item(0x0082, SS_LEFT,             x1, 24, 52,  12, IDC_LABEL_DEV,         ctrl_label(IDC_LABEL_DEV, L"Developer:").c_str());
-    builder.add_item(0x0082, SS_LEFT,             x2, 24, 150, 12, IDC_VAL_DEV,           L"Martin Young");
+    builder.add_item(0x0082, SS_LEFT,             x1, 24, 52,  12, IDC_LABEL_DEV,         ctrl_label(IDC_LABEL_DEV, L"Copyright (C):").c_str());
+    builder.add_item(0x0082, SS_LEFT,             x2, 24, 150, 12, IDC_VAL_DEV,           L"Martin Young, 2026");
 
     builder.add_item(0x0082, SS_LEFT,             x1, 37, 52,  12, IDC_LABEL_HOMEPAGE,    ctrl_label(IDC_LABEL_HOMEPAGE, L"Homepage:").c_str());
     builder.add_item(0x0082, SS_LEFT | SS_NOTIFY, x2, 37, 150, 12, IDC_STATIC_HOME_LINK,  kProjectHomepageUrl);
